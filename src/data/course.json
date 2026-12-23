@@ -530,6 +530,18 @@
       "title": "La voix passive",
       "description": "Dire ce qui a été fait, sans nommer celui qui l’a fait.",
       "exercises": 8
+     },
+     {
+      "id": "b1-26",
+      "title": "Lieux, outils et métiers",
+      "description": "Deviner un nom à son moule : l’endroit, l’instrument, celui dont c’est le métier.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-27",
+      "title": "Écrire la hamza",
+      "description": "Choisir entre أ, ؤ, ئ et ء sans hésiter.",
+      "exercises": 8
      }
     ]
    },
@@ -585,6 +597,30 @@
       "title": "Les noms particuliers",
       "description": "Reconnaître les cinq noms, les mots sans tanwīn et les noms en -in.",
       "exercises": 8
+     },
+     {
+      "id": "b1-28",
+      "title": "Nier avec nuance",
+      "description": "Dire « ne… plus », « pas encore », « jamais », « personne » et « rien ».",
+      "exercises": 8
+     },
+     {
+      "id": "b1-29",
+      "title": "Sauf, ne… que, seulement",
+      "description": "Excepter et restreindre avec إِلَّا, سِوَى et مَا عَدَا.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-30",
+      "title": "S’exclamer, insister, appeler",
+      "description": "Donner du relief à une phrase avec مَا أَجْمَلَ, قَدْ et يَا.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-31",
+      "title": "Les verbes et leurs prépositions",
+      "description": "Savoir quelle préposition suit chaque verbe courant.",
+      "exercises": 8
      }
     ]
    },
@@ -603,6 +639,48 @@
       "id": "b1-17",
       "title": "Le travail",
       "description": "Lire une offre d’emploi et présenter son parcours.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-32",
+      "title": "Études et parcours",
+      "description": "Parler de sa scolarité, d’un examen, d’un choix d’études.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-33",
+      "title": "Santé et mode de vie",
+      "description": "Parler de ses habitudes et donner un conseil, du plus doux au plus ferme.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-34",
+      "title": "Raconter un voyage",
+      "description": "Décrire un départ, un imprévu et un souvenir.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-35",
+      "title": "Fêtes et traditions",
+      "description": "Présenter ses vœux, décrire une fête et une coutume.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-36",
+      "title": "Démarches et réclamations",
+      "description": "Remplir un formulaire, ouvrir un compte, signaler un problème.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-37",
+      "title": "Parler d’un livre, d’un film",
+      "description": "Résumer une histoire et dire ce qu’on en pense.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-38",
+      "title": "Sentiments et relations",
+      "description": "Dire ce que l’on ressent, s’excuser, se réconcilier.",
       "exercises": 8
      },
      {
@@ -628,6 +706,12 @@
       "title": "Écrire un message ou un courriel",
       "description": "Choisir le bon ton, ouvrir et clore un texte, demander.",
       "exercises": 8
+     },
+     {
+      "id": "b1-39",
+      "title": "Tenir une conversation",
+      "description": "Téléphoner, faire répéter, reformuler, prendre la parole.",
+      "exercises": 8
      }
     ]
    },
@@ -652,6 +736,12 @@
       "id": "b1-24",
       "title": "Lire un article",
       "description": "Comprendre un texte de presse de plusieurs phrases, sans voyelles.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-40",
+      "title": "Lire un récit",
+      "description": "Suivre une histoire entière, sans voyelles et sans tout traduire.",
       "exercises": 8
      },
      {

@@ -168,6 +168,8 @@ src/
     stories.json  expressions.json  synonyms.json  alphabet.json
     lexicon.json        calculé : quels mots apparaissent dans quelle leçon
     audio-manifest.json calculé : quels textes ont un fichier audio
+    strokes.json        le tracé des lettres, d'après la police Noto Naskh Arabic (OFL)
+    practice.ts         prépare les exercices tirés au sort
 
   pages/                une page par adresse, avec sa feuille de style
   components/
@@ -237,6 +239,23 @@ examen, où l'on revient en arrière et où rien n'est corrigé avant la fin.
 `utils/judge.ts` corrige. Pour une réponse écrite, `utils/arabicCompare.ts` accepte
 l'absence de voyelles et un support de hamza approximatif, mais pas un ه pour un ة.
 
+### Les exercices tirés au sort
+
+Une série compte douze questions environ. La première fois, tous les exercices rédigés
+de la leçon, puis quatre tirés au sort. Ensuite, cinq du cours et sept tirés au sort.
+
+`utils/practice.ts` les compose à partir des mots de la leçon, de ses phrases d'exemple
+(les lignes `- **arabe.** — français.`) et de règles qui se calculent : conjugaison,
+possessifs, nombres, heure… La fonction `ruleDraws` dit quelle règle sert à quelle
+leçon. `npm run check:data` vérifie quarante séries par leçon.
+
+### Le tracé des lettres
+
+`strokes.json` décrit chaque lettre par sa ligne médiane, dans l'ordre du geste.
+`utils/trace.ts` compare le tracé de l'élève à cette ligne : nombre de points, lettre
+complète, écart, sens. De mémoire, il compare aussi avec les autres lettres, pour dire
+laquelle on croirait lire.
+
 ### Un examen
 
 Chaque point du programme existe en deux versions. `utils/exam.ts` en tire une de
@@ -276,8 +295,20 @@ Dans un dialogue, `{أ}` ouvre une réplique de l'homme et `{ب}` une réplique 
 | `arabiti-examen-en-cours` | la copie en cours, s'il y en a une |
 | `pa-theme`, `pa-voice`, `pa-user-name` | thème, voix, prénom |
 | `pa-settings-tashkeel`, `pa-settings-romanization` | voyelles, lettres latines |
+| `arabiti-derniere-sauvegarde` | date de la dernière sauvegarde |
+| `arabiti-relecture` | remarques d'un relecteur (page `/relecture`) |
 
 `utils/migration.ts` fait suivre la progression des versions précédentes.
+
+`utils/backup.ts` écrit et relit le fichier de sauvegarde. Reprendre une sauvegarde
+n'écrase rien : les deux progressions sont fondues, en gardant le meilleur de chacune.
+
+### La mise à jour
+
+Le navigateur garde une copie du site pour fonctionner hors ligne. `utils/update.ts`
+recharge la page dès qu'une nouvelle version est prête, sauf si l'élève est occupé : un
+exercice (`data-session`), un examen (`data-focus`), un champ en cours de saisie. Le
+rechargement attend alors le changement de page.
 
 ---
 
@@ -301,6 +332,11 @@ exercice qu'à la correction, sinon elle donnerait un indice.
 
 ## 5. Interventions courantes
 
+**Ajouter une leçon.** Lui donner un identifiant neuf (`b1-41`), même si elle s'insère
+au milieu : la progression des élèves s'y rattache. L'ajouter à la bonne place dans
+`lessons/…json` **et** dans `course.json`, puis `npm run build:lexicon`,
+`npm run build:audio` et `npm run check`.
+
 **Corriger une faute dans une leçon.** Modifier `src/data/lessons/…`, puis
 `npm run build:audio` si le texte arabe s'écoute, puis `npm run check`.
 
@@ -313,5 +349,5 @@ identifiant : la progression des élèves s'y rattache.
 
 **Changer une couleur.** Modifier la variable dans `index.css`, pour chaque thème.
 
-**Publier.** `npm run build && npm run deploy`. Le navigateur peut garder l'ancienne
-version quelques instants : recharger deux fois, ou Ctrl+Maj+R.
+**Publier.** `npm run build && npm run deploy`. L'application installe la
+nouvelle version et se recharge d'elle-même ; GitHub met une à deux minutes à la servir.

@@ -727,6 +727,196 @@
   ]
  },
  {
+  "id": "b1-26",
+  "unit": "systeme",
+  "title": "Lieux, outils et métiers",
+  "description": "Deviner un nom à son moule : l’endroit, l’instrument, celui dont c’est le métier.",
+  "content": "## Le lieu : مَفْعَل\nUn préfixe **مَـ** devant la racine désigne souvent l’endroit où l’action se passe.\n\n| Verbe | Lieu | Sens |\n|:---:|:---:|---|\n| كَتَبَ | مَكْتَب | bureau |\n| لَعِبَ | مَلْعَب | stade, terrain de jeu |\n| سَبَحَ | مَسْبَح | piscine |\n| جَلَسَ | مَجْلِس | conseil, assemblée |\n| وَقَفَ | مَوْقِف | arrêt, parking |\n| حَكَمَ | مَحْكَمَة | tribunal |\n\nLa deuxième voyelle est -a- ou -i-, et certains mots prennent une ة. Au pluriel, presque tous suivent le même moule : مَكَاتِب, مَلَاعِب, مَوَاقِف.\n\nPour un verbe dérivé, le lieu a la forme du participe passif : **مُجْتَمَع**, « là où l’on se réunit », est la société.\n\n## L’outil : مِـ, ou فَعَّالَة\n| Racine | Outil | Sens |\n|:---:|:---:|---|\n| فَتَحَ, ouvrir | مِفْتَاح | clé |\n| صَعِدَ, monter | مِصْعَد | ascenseur |\n| كَنَسَ, balayer | مِكْنَسَة | balai |\n| غَسَلَ, laver | غَسَّالَة | machine à laver |\n| ثَلْج, neige | ثَلَّاجَة | réfrigérateur |\n\nLes appareils modernes aiment le moule en **فَعَّالَة** : la machine fait l’action sans cesse.\n\n## Le métier : فَعَّال\nLa consonne doublée dit l’habitude. Celui qui fait du pain (خُبْز) toute la journée est un **خَبَّاز**.\n\n- **طَبَّاخ** — cuisinier\n- **نَجَّار** — menuisier\n- **رَسَّام** — dessinateur, peintre\n- **سَبَّاح** — nageur\n\n## En contexte\n- **أَيْنَ أَقْرَبُ مَوْقِفٍ لِلسَّيَّارَاتِ؟** — Où est le parking le plus proche ?\n- **المِصْعَدُ مُعَطَّلٌ.** — L’ascenseur est en panne.\n- **اِشْتَرَيْنَا غَسَّالَةً جَدِيدَةً.** — Nous avons acheté une nouvelle machine à laver.\n- **يَعْمَلُ أَبِي نَجَّارًا.** — Mon père est menuisier.\n\n## Astuce\nRegardez la voyelle du préfixe : **مَـ** annonce plutôt un lieu, **مِـ** un outil, **مُـ** un participe.",
+  "exercises": [
+   {
+    "type": "qcm",
+    "question": "Le verbe لَعِبَ veut dire « jouer ». Que désigne مَلْعَب ?",
+    "options": [
+     "L’endroit où l’on joue",
+     "Celui qui joue",
+     "L’objet avec lequel on joue"
+    ],
+    "answer": "L’endroit où l’on joue",
+    "explanation": "Le préfixe مَـ annonce un lieu : مَلْعَب est le stade, ou le terrain de jeu."
+   },
+   {
+    "type": "match",
+    "question": "Associez chaque nom à son sens.",
+    "pairs": [
+     [
+      "مَسْبَح",
+      "piscine"
+     ],
+     [
+      "مِكْنَسَة",
+      "balai"
+     ],
+     [
+      "نَجَّار",
+      "menuisier"
+     ],
+     [
+      "مَحْكَمَة",
+      "tribunal"
+     ]
+    ],
+    "explanation": "مَـ pour les lieux, مِـ pour l’outil, la consonne doublée pour le métier."
+   },
+   {
+    "type": "qcm",
+    "question": "Lequel de ces mots désigne un outil ?",
+    "options": [
+     "مِكْنَسَة",
+     "مَوْقِف",
+     "مُدِير"
+    ],
+    "answer": "مِكْنَسَة",
+    "explanation": "مِـ annonce un outil, مَـ un lieu et مُـ un participe : celui qui dirige."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Je prends l’ascenseur jusqu’au cinquième étage ».",
+    "sentence": "آخُذُ ___ إِلَى الطَّابِقِ الخَامِسِ",
+    "options": [
+     "المِصْعَدَ",
+     "المَلْعَبَ",
+     "النَّجَّارَ"
+    ],
+    "answer": "المِصْعَدَ",
+    "explanation": "مِصْعَد vient de صَعِدَ, « monter »."
+   },
+   {
+    "type": "transform",
+    "question": "Écrivez la forme demandée.",
+    "source": "سَبَحَ",
+    "instruction": "Donnez le nom du lieu",
+    "answer": "مَسْبَح",
+    "meaning": "nager",
+    "explanation": "سَبَحَ, « nager », coulé dans le moule مَفْعَل."
+   },
+   {
+    "type": "transform",
+    "question": "Écrivez la forme demandée.",
+    "source": "غَسَلَ",
+    "instruction": "Donnez le nom de la machine",
+    "answer": "غَسَّالَة",
+    "meaning": "laver",
+    "explanation": "Le moule فَعَّالَة sert pour beaucoup d’appareils."
+   },
+   {
+    "type": "listen",
+    "question": "Que cherche cette personne ?",
+    "audio": "هَلْ هُنَاكَ مَوْقِفٌ لِلسَّيَّارَاتِ قُرْبَ المَلْعَبِ؟",
+    "options": [
+     "Un parking près du stade",
+     "Un arrêt de bus près de la piscine",
+     "Une voiture pour aller au stade"
+    ],
+    "answer": "Un parking près du stade",
+    "explanation": "مَوْقِف est l’endroit où l’on s’arrête. لِلسَّيَّارَاتِ précise : « pour les voitures »."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Mon père est boulanger », avec يَعْمَلُ.",
+    "answer": "يَعْمَلُ أَبِي خَبَّازًا",
+    "accept": [
+     "أبي يعمل خبازا",
+     "يعمل والدي خبازا"
+    ],
+    "explanation": "Le métier se met en -an : « il travaille en tant que boulanger »."
+   }
+  ]
+ },
+ {
+  "id": "b1-27",
+  "unit": "systeme",
+  "title": "Écrire la hamza",
+  "description": "Choisir entre أ, ؤ, ئ et ء sans hésiter.",
+  "content": "## Au début du mot : toujours un alif\nLa hamza se pose au-dessus de l’alif pour -a- et -u-, au-dessous pour -i- : **أَكَلَ**, **أُمّ**, **إِلَى**. Une particule collée devant n’y change rien : **سَأَكْتُبُ**.\n\n## Au milieu : la voyelle la plus forte l’emporte\nOn regarde deux voyelles, celle de la hamza et celle qui la précède. La plus forte choisit le support, dans cet ordre : **i**, puis **u**, puis **a**.\n\n| La plus forte | Support | Exemples |\n|:---:|:---:|---|\n| -i- | ئ | أَسْئِلَة (questions), بِئْر (puits) |\n| -u- | ؤ | سُؤَال (question), مُؤَلِّف (auteur) |\n| -a- | أ | سَأَلَ (demander), رَأْس (tête) |\n\nDeux cas à part : après un ā et devant un -a-, la hamza reste seule, comme dans **قِرَاءَة** ; après un ī ou un ay, elle se pose sur ئ, comme dans **بِيئَة**.\n\n## À la fin : seule compte la voyelle d’avant\n| Ce qui précède | Support | Exemple | Sens |\n|---|:---:|:---:|---|\n| -a- | أ | مَبْدَأ | principe |\n| -i- | ئ | شَاطِئ | plage |\n| -u- | ؤ | جَرُؤَ | oser |\n| une voyelle longue | ء | هُدُوء | calme |\n| une consonne seule | ء | جُزْء | partie |\n\n## Attention\nUn suffixe fait passer la hamza de la fin au milieu : le support change alors avec la voyelle de cas.\n\n- **أَصْدِقَاء** — des amis\n- **أَصْدِقَاؤُنَا** — nos amis, sujet en -u\n- **أَصْدِقَائِي** — mes amis, avec -i\n\n## En contexte\n- **سُئِلَ المُؤَلِّفُ عَنْ كِتَابِهِ.** — L’auteur a été interrogé sur son livre.\n- **أَصْدِقَاؤُنَا عَلَى الشَّاطِئِ.** — Nos amis sont à la plage.\n- **دَعَوْتُ أَصْدِقَائِي إِلَى العَشَاءِ.** — J’ai invité mes amis à dîner.\n- **هَذِهِ مَسْأَلَةٌ صَعْبَةٌ.** — C’est une question difficile.\n\n## À retenir\nاِسْم, اِبْن et اُكْتُبْ commencent par un simple alif d’appui, sans hamza : il disparaît à l’oral dès qu’un mot précède.",
+  "exercises": [
+   {
+    "type": "qcm",
+    "question": "Comment s’écrit « question » ?",
+    "options": [
+     "سُؤَال",
+     "سُأَال",
+     "سُئَال"
+    ],
+    "answer": "سُؤَال",
+    "explanation": "Entre -u- et -a-, le -u- est le plus fort : la hamza prend un wāw."
+   },
+   {
+    "type": "qcm",
+    "question": "Comment s’écrit « lecteur » ?",
+    "options": [
+     "قَارِئ",
+     "قَارِأ",
+     "قَارِء"
+    ],
+    "answer": "قَارِئ",
+    "explanation": "À la fin du mot, la voyelle d’avant décide : -i- demande ئ."
+   },
+   {
+    "type": "qcm",
+    "question": "Pourquoi رَأْس s’écrit-il avec un alif ?",
+    "options": [
+     "Le -a- qui précède est la seule voyelle en présence.",
+     "La hamza ouvre le mot.",
+     "La hamza porte un -i-."
+    ],
+    "answer": "Le -a- qui précède est la seule voyelle en présence.",
+    "explanation": "La hamza n’a pas de voyelle ; celle d’avant est -a-, d’où أ."
+   },
+   {
+    "type": "qcm",
+    "question": "Comment s’écrit « mes amis » ?",
+    "options": [
+     "أَصْدِقَائِي",
+     "أَصْدِقَاءِي",
+     "أَصْدِقَاؤِي"
+    ],
+    "answer": "أَصْدِقَائِي",
+    "explanation": "Le suffixe ـِي apporte un -i-, la voyelle la plus forte : ئ."
+   },
+   {
+    "type": "build",
+    "question": "Assemblez les lettres du mot.",
+    "word": "مُؤَلِّف",
+    "meaning": "auteur",
+    "explanation": "mu-ʾal-lif : entre -u- et -a-, c’est le -u- qui gagne."
+   },
+   {
+    "type": "dictation",
+    "question": "Écrivez ce que vous entendez.",
+    "audio": "شَاطِئ",
+    "answer": "شَاطِئ",
+    "meaning": "plage",
+    "explanation": "Le -i- qui précède pose la hamza sur ئ."
+   },
+   {
+    "type": "dictation",
+    "question": "Écrivez ce que vous entendez.",
+    "audio": "مَسْأَلَة",
+    "answer": "مَسْأَلَة",
+    "meaning": "question, affaire",
+    "explanation": "La hamza porte un -a-, et rien ne la précède de plus fort : أ."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez « nos amis », comme sujet de la phrase.",
+    "answer": "أَصْدِقَاؤُنَا",
+    "explanation": "Sujet, donc en -u- : la hamza passe sur un wāw."
+   }
+  ]
+ },
+ {
   "id": "b1-08",
   "unit": "phrases",
   "title": "Les relatifs",
@@ -1604,6 +1794,439 @@
   ]
  },
  {
+  "id": "b1-28",
+  "unit": "phrases",
+  "title": "Nier avec nuance",
+  "description": "Dire « ne… plus », « pas encore », « jamais », « personne » et « rien ».",
+  "content": "## Une négation pour chaque nuance\n| Français | Arabe | Le verbe |\n|---|:---:|---|\n| ne… plus | لَمْ يَعُدْ | suivi d’un présent en -u |\n| ne… pas encore | لَمْ… بَعْدُ | présent apocopé |\n| ne… jamais, au passé | لَمْ… قَطُّ | présent apocopé |\n| ne… jamais, en général | لَا… أَبَدًا | présent en -u |\n| ne… jamais, au futur | لَنْ… أَبَدًا | présent en -a |\n\n- **لَمْ أَعُدْ أُدَخِّنُ.** — Je ne fume plus.\n- **لَمْ يَصِلِ القِطَارُ بَعْدُ.** — Le train n’est pas encore arrivé.\n- **لَمْ أَزُرْ مِصْرَ قَطُّ.** — Je n’ai jamais visité l’Égypte.\n\nيَعُدْ se conjugue : لَمْ أَعُدْ, لَمْ تَعُدْ, لَمْ يَعُودُوا.\n\n## Personne, rien, aucun\n- **لَمْ يَأْتِ أَحَدٌ.** — Personne n’est venu.\n- **لَمْ أَفْهَمْ شَيْئًا.** — Je n’ai rien compris.\n- **لَيْسَ عِنْدِي أَيُّ مُشْكِلَةٍ.** — Je n’ai aucun problème.\n- **لَا أَشْرَبُ الشَّايَ وَلَا القَهْوَةَ.** — Je ne bois ni thé ni café.\n\n## Le لَا qui nie tout\nSuivi d’un nom en -a, sans article ni tanwīn, **لَا** exclut toute la catégorie : « il n’y a aucun… ».\n\n| Expression | Sens |\n|:---:|---|\n| لَا شَكَّ | il n’y a aucun doute |\n| لَا بَأْسَ | ce n’est pas grave |\n| لَا فَائِدَةَ | cela ne sert à rien |\n| لَا بُدَّ مِنْ | il faut absolument |\n\n## Nier un nom ou un adjectif\n- **غَيْرُ وَاضِحٍ** — pas clair\n- **عَدَمُ الفَهْمِ** — le fait de ne pas comprendre\n\n## À retenir\n**مَا** devant un passé nie aussi : مَا فَهِمْتُ équivaut à لَمْ أَفْهَمْ. Vous l’entendrez surtout à l’oral.",
+  "exercises": [
+   {
+    "type": "fill",
+    "question": "Complétez : « Le film n’a pas encore commencé ».",
+    "sentence": "لَمْ يَبْدَأِ الفِيلْمُ ___",
+    "options": [
+     "بَعْدُ",
+     "قَطُّ",
+     "أَمْسِ"
+    ],
+    "answer": "بَعْدُ",
+    "explanation": "لَمْ… بَعْدُ : « pas encore »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Il n’habite plus ici ».",
+    "sentence": "لَمْ ___ يَسْكُنُ هُنَا",
+    "options": [
+     "يَعُدْ",
+     "يَعُودُ",
+     "عَادَ"
+    ],
+    "answer": "يَعُدْ",
+    "explanation": "Après لَمْ, le verbe عَادَ est à l’apocopé : يَعُدْ."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Je n’ai jamais vu la mer ».",
+    "sentence": "لَمْ أَرَ البَحْرَ ___",
+    "options": [
+     "قَطُّ",
+     "بَعْدُ",
+     "أَيْضًا"
+    ],
+    "answer": "قَطُّ",
+    "explanation": "قَطُّ renforce une négation au passé."
+   },
+   {
+    "type": "qcm",
+    "question": "Que signifie لَا شَكَّ فِي ذَلِكَ ?",
+    "options": [
+     "Cela ne fait aucun doute.",
+     "J’ai des doutes là-dessus.",
+     "Il n’y pense plus."
+    ],
+    "answer": "Cela ne fait aucun doute.",
+    "explanation": "لَا + nom en -a : « il n’y a aucun doute là-dedans »."
+   },
+   {
+    "type": "qcm",
+    "question": "Quelqu’un vous bouscule et s’excuse. Vous répondez لَا بَأْسَ. Que dites-vous ?",
+    "options": [
+     "Ce n’est pas grave.",
+     "Faites attention !",
+     "Je ne vous connais pas."
+    ],
+    "answer": "Ce n’est pas grave.",
+    "explanation": "Mot à mot : « aucun mal »."
+   },
+   {
+    "type": "listen",
+    "question": "Qui est arrivé ?",
+    "audio": "{أ} هَلْ وَصَلَ أَحَدٌ؟ {ب} لَا، لَمْ يَأْتِ أَحَدٌ بَعْدُ.",
+    "meaning": "— Quelqu’un est-il arrivé ? — Non, personne n’est encore venu.",
+    "options": [
+     "Personne pour l’instant",
+     "Une seule personne",
+     "Tout le monde sauf un"
+    ],
+    "answer": "Personne pour l’instant",
+    "explanation": "لَمْ يَأْتِ أَحَدٌ : personne n’est venu ; بَعْدُ : pour le moment."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « Je ne mange ni viande ni poisson ».",
+    "tokens": [
+     "لَا",
+     "آكُلُ",
+     "اللَّحْمَ",
+     "وَلَا",
+     "السَّمَكَ",
+     "لَمْ"
+    ],
+    "answer": [
+     "لَا",
+     "آكُلُ",
+     "اللَّحْمَ",
+     "وَلَا",
+     "السَّمَكَ"
+    ],
+    "explanation": "لَا… وَلَا : « ni… ni ». Une habitude se nie avec لَا, pas avec لَمْ."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Je n’ai rien compris ».",
+    "answer": "لَمْ أَفْهَمْ شَيْئًا",
+    "accept": [
+     "ما فهمت شيئا",
+     "لم أفهم أي شيء"
+    ],
+    "explanation": "شَيْئًا, « une chose », devient « rien » dans une phrase négative."
+   }
+  ]
+ },
+ {
+  "id": "b1-29",
+  "unit": "phrases",
+  "title": "Sauf, ne… que, seulement",
+  "description": "Excepter et restreindre avec إِلَّا, سِوَى et مَا عَدَا.",
+  "content": "## « Sauf » : une affirmation et إِلَّا\nAprès une phrase affirmative, le nom qui suit **إِلَّا** est en -a.\n\n- **حَضَرَ الجَمِيعُ إِلَّا كَرِيمًا.** — Tout le monde est venu, sauf Karim.\n- **قَرَأْتُ الكِتَابَ كُلَّهُ إِلَّا الفَصْلَ الأَخِيرَ.** — J’ai lu tout le livre, sauf le dernier chapitre.\n\n## « Ne… que » : une négation et إِلَّا\nLe français a la même construction. Le nom prend alors le cas que demande son rôle, comme si إِلَّا n’était pas là.\n\n- **لَمْ أَشْرَبْ إِلَّا المَاءَ.** — Je n’ai bu que de l’eau.\n- **لَيْسَ عِنْدِي إِلَّا سَاعَةٌ.** — Je n’ai qu’une heure.\n\n## D’autres façons de le dire\n| Mot | Suivi de | Emploi |\n|:---:|---|---|\n| سِوَى | nom en -i | surtout « ne… que » |\n| غَيْر | nom en -i, ou suffixe | « autre que » |\n| مَا عَدَا | nom en -a | « excepté » |\n| فَقَطْ | rien | « seulement », en fin de phrase |\n\n- **لَمْ يَبْقَ سِوَى يَوْمَيْنِ.** — Il ne reste que deux jours.\n- **نَعْمَلُ كُلَّ يَوْمٍ مَا عَدَا الجُمُعَةَ.** — Nous travaillons tous les jours, excepté le vendredi.\n\n## « Seul »\n**وَحْدَ** prend un suffixe : وَحْدِي, وَحْدَكَ, وَحْدَهُ, وَحْدَهَا.\n\n- **أَسْكُنُ وَحْدِي.** — J’habite seul.\n\n## Attention\nUne seule voyelle sépare **إِلَّا**, « sauf », de **أَلَّا**, contraction de أَنْ et لَا : أُحَاوِلُ أَلَّا أَتَأَخَّرَ, « j’essaie de ne pas être en retard ».",
+  "exercises": [
+   {
+    "type": "fill",
+    "question": "Complétez : « Tous les étudiants ont réussi, sauf un ».",
+    "sentence": "نَجَحَ كُلُّ الطُّلَّابِ ___ وَاحِدًا",
+    "options": [
+     "إِلَّا",
+     "أَلَّا",
+     "لَكِنْ"
+    ],
+    "answer": "إِلَّا",
+    "explanation": "إِلَّا, avec -i- au début : « sauf ». أَلَّا veut dire « de ne pas »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Je n’ai bu que du thé ».",
+    "sentence": "لَمْ أَشْرَبْ إِلَّا ___",
+    "options": [
+     "الشَّايَ",
+     "الشَّايُ",
+     "الشَّايِ"
+    ],
+    "answer": "الشَّايَ",
+    "explanation": "Le thé est le complément de « boire » : -a, comme sans إِلَّا."
+   },
+   {
+    "type": "qcm",
+    "question": "Que signifie لَا يَأْكُلُ إِلَّا الخُضَرَ ?",
+    "options": [
+     "Il ne mange que des légumes.",
+     "Il mange de tout, sauf des légumes.",
+     "Il ne mange pas de légumes."
+    ],
+    "answer": "Il ne mange que des légumes.",
+    "explanation": "Négation et إِلَّا : « ne… que »."
+   },
+   {
+    "type": "qcm",
+    "question": "Quelle phrase veut dire « Il ne reste que deux jours » ?",
+    "options": [
+     "لَمْ يَبْقَ سِوَى يَوْمَيْنِ.",
+     "بَقِيَ يَوْمَانِ آخَرَانِ.",
+     "لَا نَبْقَى يَوْمَيْنِ."
+    ],
+    "answer": "لَمْ يَبْقَ سِوَى يَوْمَيْنِ.",
+    "explanation": "سِوَى après une négation : « ne… que »."
+   },
+   {
+    "type": "listen",
+    "question": "Quand ce musée est-il fermé ?",
+    "audio": "المَتْحَفُ مَفْتُوحٌ كُلَّ يَوْمٍ مَا عَدَا الثُّلَاثَاءَ.",
+    "options": [
+     "Le mardi",
+     "Tous les jours sauf le mardi",
+     "Le jeudi"
+    ],
+    "answer": "Le mardi",
+    "explanation": "مَا عَدَا الثُّلَاثَاءَ : « excepté le mardi ». Il est donc ouvert les autres jours."
+   },
+   {
+    "type": "transform",
+    "question": "Écrivez la forme demandée.",
+    "source": "أَتَكَلَّمُ العَرَبِيَّةَ.",
+    "instruction": "Dites « je ne parle que l’arabe »",
+    "answer": "لَا أَتَكَلَّمُ إِلَّا العَرَبِيَّةَ",
+    "meaning": "Je parle arabe.",
+    "accept": [
+     "لا أتكلم سوى العربية",
+     "لا أتكلم غير العربية"
+    ],
+    "explanation": "لَا devant le verbe, إِلَّا devant le complément."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « Il ne reste que trois places ».",
+    "tokens": [
+     "لَمْ",
+     "يَبْقَ",
+     "إِلَّا",
+     "ثَلَاثَةُ",
+     "أَمَاكِنَ",
+     "بَقِيَ"
+    ],
+    "answer": [
+     "لَمْ",
+     "يَبْقَ",
+     "إِلَّا",
+     "ثَلَاثَةُ",
+     "أَمَاكِنَ"
+    ],
+    "explanation": "Les places sont le sujet du verbe : ثَلَاثَةُ, en -u."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « J’habite seul ».",
+    "answer": "أَسْكُنُ وَحْدِي",
+    "accept": [
+     "أعيش وحدي",
+     "أنا أسكن وحدي"
+    ],
+    "explanation": "وَحْدَ et le suffixe de la personne : « à moi seul »."
+   }
+  ]
+ },
+ {
+  "id": "b1-30",
+  "unit": "phrases",
+  "title": "S’exclamer, insister, appeler",
+  "description": "Donner du relief à une phrase avec مَا أَجْمَلَ, قَدْ et يَا.",
+  "content": "## « Que c’est beau ! » : مَا أَجْمَلَ\nOn coule l’adjectif dans le moule **أَفْعَلَ**, celui du comparatif, mais avec un -a final. Le nom qui suit est lui aussi en -a.\n\n- **مَا أَجْمَلَ هَذَا المَكَانَ!** — Que cet endroit est beau !\n- **مَا أَسْرَعَ الوَقْتَ!** — Comme le temps passe vite !\n\nPour une réaction plus générale : **يَا لَهُ مِنْ يَوْمٍ!** — Quelle journée !\n\n## قَدْ : deux sens opposés\n| Verbe qui suit | Sens | Exemple |\n|---|---|:---:|\n| au passé | c’est fait, c’est sûr | لَقَدْ نَجَحْتُ |\n| au présent | peut-être | قَدْ يَأْتِي غَدًا |\n\n- **لَقَدْ وَصَلَ الضُّيُوفُ.** — Les invités sont bel et bien arrivés.\n- **قَدْ نُسَافِرُ فِي الصَّيْفِ.** — Nous partirons peut-être cet été.\n\n## Insister en répétant le verbe\nLe nom d’action du même verbe, en -an, suivi d’un adjectif, remplace nos adverbes.\n\n- **نَامَ الطِّفْلُ نَوْمًا عَمِيقًا.** — L’enfant a dormi profondément.\n- **فَرِحْنَا فَرَحًا كَبِيرًا.** — Nous avons été très heureux.\n\n## Appeler quelqu’un\n- **يَا** devant un nom sans article : يَا كَرِيمُ, يَا أُسْتَاذُ.\n- **أَيُّهَا**, ou **أَيَّتُهَا** au féminin, devant un nom avec l’article : أَيُّهَا الطُّلَّابُ, أَيَّتُهَا السَّيِّدَاتُ.\n\nLa seconde tournure est celle des discours et des annonces.\n\n## Attention\n**مَا** a déjà trois emplois : la question (مَا هَذَا؟), la négation (مَا فَهِمْتُ) et l’exclamation (مَا أَجْمَلَ!). Le mot qui suit suffit à trancher.",
+  "exercises": [
+   {
+    "type": "fill",
+    "question": "Complétez : « Que cette ville est belle ! ».",
+    "sentence": "مَا ___ هَذِهِ المَدِينَةَ!",
+    "options": [
+     "أَجْمَلَ",
+     "أَجْمَلُ",
+     "جَمِيلَةٌ"
+    ],
+    "answer": "أَجْمَلَ",
+    "explanation": "Après le مَا d’exclamation, le moule أَفْعَلَ finit en -a, au masculin comme au féminin."
+   },
+   {
+    "type": "qcm",
+    "question": "Que signifie قَدْ يَتَأَخَّرُ القِطَارُ ?",
+    "options": [
+     "Le train aura peut-être du retard.",
+     "Le train a bien eu du retard.",
+     "Le train n’a jamais de retard."
+    ],
+    "answer": "Le train aura peut-être du retard.",
+    "explanation": "قَدْ et un présent : « il se peut que »."
+   },
+   {
+    "type": "qcm",
+    "question": "Et لَقَدْ تَأَخَّرَ القِطَارُ ?",
+    "options": [
+     "Le train a bien eu du retard.",
+     "Le train aura peut-être du retard.",
+     "Le train n’est pas en retard."
+    ],
+    "answer": "Le train a bien eu du retard.",
+    "explanation": "لَقَدْ et un passé : le fait est certain."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Il a dormi profondément ».",
+    "sentence": "نَامَ ___ عَمِيقًا",
+    "options": [
+     "نَوْمًا",
+     "نَائِمًا",
+     "يَنَامُ"
+    ],
+    "answer": "نَوْمًا",
+    "explanation": "On répète le verbe sous forme de nom d’action : « il a dormi un sommeil profond »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez cette annonce : « Étudiants, le cours a commencé ».",
+    "sentence": "___ الطُّلَّابُ، بَدَأَ الدَّرْسُ",
+    "options": [
+     "أَيُّهَا",
+     "يَا",
+     "أَيَّتُهَا"
+    ],
+    "answer": "أَيُّهَا",
+    "explanation": "Devant un nom avec l’article, يَا ne suffit pas : أَيُّهَا, puisque « étudiants » est masculin."
+   },
+   {
+    "type": "listen",
+    "question": "Que pense cette personne de l’appartement ?",
+    "audio": "مَا أَغْلَى هَذِهِ الشَّقَّةَ!",
+    "options": [
+     "Il est très cher.",
+     "Il est très grand.",
+     "Il est très beau."
+    ],
+    "answer": "Il est très cher.",
+    "explanation": "أَغْلَى vient de غَالٍ, « cher »."
+   },
+   {
+    "type": "transform",
+    "question": "Écrivez la forme demandée.",
+    "source": "هَذَا البَيْتُ كَبِيرٌ.",
+    "instruction": "Faites-en une exclamation avec مَا",
+    "answer": "مَا أَكْبَرَ هَذَا البَيْتَ!",
+    "meaning": "Cette maison est grande.",
+    "explanation": "كَبِير devient أَكْبَرَ, et le nom passe en -a."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Les invités sont arrivés », avec لَقَدْ.",
+    "answer": "لَقَدْ وَصَلَ الضُّيُوفُ",
+    "accept": [
+     "لقد جاء الضيوف",
+     "لقد حضر الضيوف"
+    ],
+    "explanation": "لَقَدْ, puis le verbe au passé et au singulier, puisqu’il précède son sujet."
+   }
+  ]
+ },
+ {
+  "id": "b1-31",
+  "unit": "phrases",
+  "title": "Les verbes et leurs prépositions",
+  "description": "Savoir quelle préposition suit chaque verbe courant.",
+  "content": "## Un verbe s’apprend avec sa préposition\n« Chercher » est direct en français, et demande عَنْ en arabe. Rien ne permet de le deviner : retenez toujours les deux ensemble.\n\n| Verbe | Sens | Verbe | Sens |\n|:---:|---|:---:|---|\n| بَحَثَ عَنْ | chercher | دَافَعَ عَنْ | défendre |\n| حَصَلَ عَلَى | obtenir | اِعْتَمَدَ عَلَى | compter sur |\n| حَافَظَ عَلَى | préserver | وَافَقَ عَلَى | accepter |\n| شَارَكَ فِي | participer à | رَغِبَ فِي | désirer |\n| فَكَّرَ فِي | réfléchir à | نَجَحَ فِي | réussir à |\n| اِهْتَمَّ بِـ | s’intéresser à | اِتَّصَلَ بِـ | appeler, contacter |\n| اِحْتَاجَ إِلَى | avoir besoin de | اِسْتَمَعَ إِلَى | écouter |\n| خَافَ مِنْ | avoir peur de | تَأَكَّدَ مِنْ | s’assurer de |\n\n- **حَصَلَتْ عَلَى مِنْحَةٍ دِرَاسِيَّةٍ.** — Elle a obtenu une bourse d’études.\n- **أَهْتَمُّ بِتَارِيخِ المَغْرِبِ.** — Je m’intéresse à l’histoire du Maroc.\n- **يَعْتَمِدُ الأَطْفَالُ عَلَى آبَائِهِمْ.** — Les enfants comptent sur leurs parents.\n- **هَلْ تُوَافِقُ عَلَى هَذَا الاِقْتِرَاحِ؟** — Acceptes-tu cette proposition ?\n- **فَكِّرْ فِي الأَمْرِ.** — Réfléchis à la question.\n\n## Changer de préposition, c’est changer de sens\n| | Sens | | Sens |\n|:---:|---|:---:|---|\n| نَظَرَ إِلَى | regarder | نَظَرَ فِي | examiner |\n| رَغِبَ فِي | désirer | رَغِبَ عَنْ | se détourner de |\n| قَامَ | se lever | قَامَ بِـ | effectuer |\n\n## Avec un pronom\nLe pronom se colle à la préposition, pas au verbe : **بَحَثْتُ عَنْكَ**, je t’ai cherché ; **اِتَّصَلَ بِي**, il m’a appelé.\n\nDans une relative, la préposition reste, avec un pronom de rappel : **الكِتَابُ الَّذِي أَحْتَاجُ إِلَيْهِ**, le livre dont j’ai besoin.\n\n## Astuce\nDans vos fiches, n’écrivez jamais le verbe seul. Notez حَصَلَ عَلَى, avec un exemple court.",
+  "exercises": [
+   {
+    "type": "fill",
+    "question": "Complétez : « Je cherche mes clés ».",
+    "sentence": "أَبْحَثُ ___ مَفَاتِيحِي",
+    "options": [
+     "عَنْ",
+     "عَلَى",
+     "إِلَى"
+    ],
+    "answer": "عَنْ",
+    "explanation": "بَحَثَ عَنْ : chercher quelque chose."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Il a obtenu un nouvel emploi ».",
+    "sentence": "حَصَلَ ___ وَظِيفَةٍ جَدِيدَةٍ",
+    "options": [
+     "عَلَى",
+     "فِي",
+     "مِنْ"
+    ],
+    "answer": "عَلَى",
+    "explanation": "حَصَلَ عَلَى : obtenir."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « J’ai besoin de ton aide ».",
+    "sentence": "أَحْتَاجُ ___ مُسَاعَدَتِكَ",
+    "options": [
+     "إِلَى",
+     "مِنْ",
+     "عَنْ"
+    ],
+    "answer": "إِلَى",
+    "explanation": "Le français dit « besoin de » ; l’arabe, اِحْتَاجَ إِلَى."
+   },
+   {
+    "type": "match",
+    "question": "Associez chaque verbe à son sens.",
+    "pairs": [
+     [
+      "دَافَعَ عَنْ",
+      "défendre"
+     ],
+     [
+      "وَافَقَ عَلَى",
+      "accepter"
+     ],
+     [
+      "شَارَكَ فِي",
+      "participer à"
+     ],
+     [
+      "خَافَ مِنْ",
+      "avoir peur de"
+     ]
+    ],
+    "explanation": "Retenez chaque verbe avec sa préposition, comme un seul mot."
+   },
+   {
+    "type": "qcm",
+    "question": "Que signifie اِتَّصَلْتُ بِهَا أَمْسِ ?",
+    "options": [
+     "Je l’ai appelée hier.",
+     "Elle m’a appelé hier.",
+     "Je suis allé chez elle hier."
+    ],
+    "answer": "Je l’ai appelée hier.",
+    "explanation": "Le sujet est dans le verbe, ـتُ. Le complément suit la préposition : بِهَا."
+   },
+   {
+    "type": "listen",
+    "question": "Que raconte cette personne ?",
+    "audio": "شَارَكْتُ فِي مُسَابَقَةٍ، وَلَمْ أَفُزْ، لَكِنِّي تَعَلَّمْتُ كَثِيرًا.",
+    "options": [
+     "Elle a participé à un concours, sans gagner.",
+     "Elle a gagné un concours.",
+     "Elle a refusé de participer à un concours."
+    ],
+    "answer": "Elle a participé à un concours, sans gagner.",
+    "explanation": "شَارَكَ فِي : participer à. وَلَمْ أَفُزْ : « et je n’ai pas gagné »."
+   },
+   {
+    "type": "transform",
+    "question": "Écrivez la forme demandée.",
+    "source": "أَحْتَاجُ إِلَى الكِتَابِ.",
+    "instruction": "Remplacez le nom par un pronom",
+    "answer": "أَحْتَاجُ إِلَيْهِ",
+    "meaning": "J’ai besoin du livre.",
+    "explanation": "Le pronom se colle à la préposition : إِلَى devient إِلَيْـ."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Je m’intéresse à la musique ».",
+    "answer": "أَهْتَمُّ بِالمُوسِيقَى",
+    "accept": [
+     "أنا مهتم بالموسيقى",
+     "أنا مهتمة بالموسيقى",
+     "أنا أهتم بالموسيقى"
+    ],
+    "explanation": "اِهْتَمَّ بِـ : la préposition se colle au nom."
+   }
+  ]
+ },
+ {
   "id": "b1-16",
   "unit": "sujets",
   "title": "Donner son avis",
@@ -1839,6 +2462,854 @@
     "prompt": "Écrivez « entreprise ».",
     "answer": "شَرِكَة",
     "explanation": "De la racine ش ر ك, l’idée de partager : on la retrouve dans اِشْتَرَكَ, « participer »."
+   }
+  ]
+ },
+ {
+  "id": "b1-32",
+  "unit": "sujets",
+  "title": "Études et parcours",
+  "description": "Parler de sa scolarité, d’un examen, d’un choix d’études.",
+  "content": "## Les mots de l’école\n| Mot | Sens | Mot | Sens |\n|:---:|---|:---:|---|\n| كُلِّيَّة | faculté | تَخَصُّص | spécialité |\n| شَهَادَة | diplôme | مِنْحَة | bourse |\n| عَلَامَة | note | وَاجِب | devoir |\n| المَرْحَلَةُ الاِبْتِدَائِيَّةُ | l’école primaire | المَرْحَلَةُ الثَّانَوِيَّةُ | le lycée |\n\n## Dire ce que l’on étudie\n- **أَدْرُسُ الهَنْدَسَةَ فِي السَّنَةِ الثَّانِيَةِ.** — J’étudie l’ingénierie en deuxième année.\n- **تَخَصَّصْتُ فِي التَّارِيخِ.** — Je me suis spécialisé en histoire.\n- **أُرِيدُ أَنْ أُصْبِحَ مُحَامِيَةً.** — Je veux devenir avocate.\n\n## Réussir, échouer, recommencer\n- **حَصَلْتُ عَلَى عَلَامَةٍ جَيِّدَةٍ فِي الرِّيَاضِيَّاتِ.** — J’ai eu une bonne note en mathématiques.\n- **رَسَبَ فِي الاِمْتِحَانِ، ثُمَّ نَجَحَ فِي السَّنَةِ التَّالِيَةِ.** — Il a échoué à l’examen, puis a réussi l’année suivante.\n- **يَجِبُ أَنْ أُرَاجِعَ دُرُوسِي.** — Je dois réviser mes leçons.\n\n## Raconter un parcours\nLes outils sont ceux des leçons précédentes : **مُنْذُ** (depuis), **بَعْدَ أَنْ** (après avoir), et le relatif avec son rappel : **المَدْرَسَةُ الَّتِي دَرَسْتُ فِيهَا**, l’école où j’ai étudié.\n\n## Comparer deux systèmes\n- **فِي بَلَدِي، يَبْدَأُ الأَطْفَالُ المَدْرَسَةَ فِي سِنِّ السَّادِسَةِ.** — Dans mon pays, les enfants commencent l’école à six ans.\n- **أَمَّا فِي بِلَادٍ أُخْرَى، فَيَبْدَؤُونَ فِي سِنِّ السَّابِعَةِ.** — Dans d’autres pays, en revanche, ils commencent à sept ans.\n\n## Attention\n**دَرَسَ** est étudier, **دَرَّسَ** enseigner. Et le « professeur » d’université est un **أُسْتَاذ**, celui de l’école un **مُدَرِّس** ou un **مُعَلِّم**.",
+  "texts": {
+   "t1": {
+    "arabic": "وُلِدَتْ سَلْمَى فِي مَدِينَةٍ صَغِيرَةٍ، وَكَانَتْ تُحِبُّ العُلُومَ مُنْذُ طُفُولَتِهَا. بَعْدَ أَنْ نَجَحَتْ فِي الثَّانَوِيَّةِ، أَرَادَتْ أَنْ تَدْرُسَ الطِّبَّ، لَكِنَّ الجَامِعَةَ كَانَتْ بَعِيدَةً وَأُسْرَتَهَا كَانَتْ فَقِيرَةً. سَاعَدَتْهَا مُدَرِّسَتُهَا عَلَى كِتَابَةِ طَلَبٍ، فَحَصَلَتْ عَلَى مِنْحَةٍ. اليَوْمَ تَعْمَلُ سَلْمَى طَبِيبَةً فِي مُسْتَشْفَى مَدِينَتِهَا، وَتَزُورُ مَدْرَسَتَهَا القَدِيمَةَ كُلَّ سَنَةٍ.",
+    "translation": "Salma est née dans une petite ville, et aimait les sciences depuis son enfance. Après avoir réussi au lycée, elle a voulu étudier la médecine, mais l’université était loin et sa famille était pauvre. Son enseignante l’a aidée à écrire une demande, et elle a obtenu une bourse. Aujourd’hui, Salma est médecin à l’hôpital de sa ville, et rend visite chaque année à son ancienne école."
+   }
+  },
+  "exercises": [
+   {
+    "type": "match",
+    "question": "Associez chaque mot à son sens.",
+    "pairs": [
+     [
+      "مِنْحَة",
+      "bourse"
+     ],
+     [
+      "كُلِّيَّة",
+      "faculté"
+     ],
+     [
+      "عَلَامَة",
+      "note"
+     ],
+     [
+      "تَخَصُّص",
+      "spécialité"
+     ]
+    ],
+    "explanation": "تَخَصُّص est le nom d’action de تَخَصَّصَ, « se spécialiser »."
+   },
+   {
+    "type": "qcm",
+    "question": "Pourquoi Salma risquait-elle de ne pas étudier la médecine ?",
+    "text": "t1",
+    "options": [
+     "L’université était loin et sa famille pauvre.",
+     "Elle avait échoué au lycée.",
+     "Elle préférait enseigner."
+    ],
+    "answer": "L’université était loin et sa famille pauvre.",
+    "explanation": "لَكِنَّ introduit l’obstacle : l’éloignement et le manque d’argent."
+   },
+   {
+    "type": "qcm",
+    "question": "Comment y est-elle parvenue ?",
+    "text": "t1",
+    "options": [
+     "Grâce à une bourse, demandée avec l’aide de son enseignante",
+     "En travaillant à l’hôpital le soir",
+     "En changeant d’université"
+    ],
+    "answer": "Grâce à une bourse, demandée avec l’aide de son enseignante",
+    "explanation": "فَحَصَلَتْ عَلَى مِنْحَةٍ : « et ainsi elle a obtenu une bourse »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Il a échoué à l’examen ».",
+    "sentence": "___ فِي الاِمْتِحَانِ",
+    "options": [
+     "رَسَبَ",
+     "نَجَحَ",
+     "دَرَّسَ"
+    ],
+    "answer": "رَسَبَ",
+    "explanation": "رَسَبَ est le contraire de نَجَحَ. Les deux demandent فِي."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « La faculté où j’ai étudié ».",
+    "sentence": "الكُلِّيَّةُ الَّتِي دَرَسْتُ ___",
+    "options": [
+     "فِيهَا",
+     "فِيهِ",
+     "مِنْهَا"
+    ],
+    "answer": "فِيهَا",
+    "explanation": "Le pronom de rappel reprend كُلِّيَّة, au féminin : فِيهَا."
+   },
+   {
+    "type": "listen",
+    "question": "Quel métier cette étudiante veut-elle exercer ?",
+    "audio": "{أ} مَاذَا تَدْرُسِينَ؟ {ب} أَدْرُسُ القَانُونَ، وَأُرِيدُ أَنْ أُصْبِحَ مُحَامِيَةً.",
+    "meaning": "— Qu’étudies-tu ? — J’étudie le droit, et je veux devenir avocate.",
+    "options": [
+     "Avocate",
+     "Professeure",
+     "Médecin"
+    ],
+    "answer": "Avocate",
+    "explanation": "القَانُونُ est le droit ; مُحَامِيَة, une avocate."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « Je dois réviser mes leçons avant l’examen ».",
+    "tokens": [
+     "يَجِبُ",
+     "أَنْ",
+     "أُرَاجِعَ",
+     "دُرُوسِي",
+     "قَبْلَ",
+     "الاِمْتِحَانِ",
+     "بَعْدَ"
+    ],
+    "answer": [
+     "يَجِبُ",
+     "أَنْ",
+     "أُرَاجِعَ",
+     "دُرُوسِي",
+     "قَبْلَ",
+     "الاِمْتِحَانِ"
+    ],
+    "explanation": "يَجِبُ أَنْ et un verbe en -a : أُرَاجِعَ."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « J’étudie l’histoire ».",
+    "answer": "أَدْرُسُ التَّارِيخَ",
+    "accept": [
+     "أنا أدرس التاريخ"
+    ],
+    "explanation": "Le complément est en -a. Sans shadda : دَرَسَ est étudier."
+   }
+  ]
+ },
+ {
+  "id": "b1-33",
+  "unit": "sujets",
+  "title": "Santé et mode de vie",
+  "description": "Parler de ses habitudes et donner un conseil, du plus doux au plus ferme.",
+  "content": "## Le vocabulaire du bien-être\n| Mot | Sens | Mot | Sens |\n|:---:|---|:---:|---|\n| عَادَة | habitude | تَغْذِيَة | alimentation |\n| صِحِّيّ | sain | تَدْخِين | tabagisme |\n| وَزْن | poids | ضَغْط | pression, stress |\n| رَاحَة | repos | وِقَايَة | prévention |\n\n## Conseiller, du plus doux au plus ferme\n| Tournure | Force |\n|:---:|---|\n| لَوْ كُنْتُ مَكَانَكَ | à ta place, je… |\n| مِنَ الأَفْضَلِ أَنْ | il vaut mieux |\n| أَنْصَحُكَ بِـ | je te conseille |\n| عَلَيْكَ أَنْ | tu dois |\n| يَجِبُ أَلَّا | il ne faut pas |\n\n- **أَنْصَحُكَ بِالنَّوْمِ مُبَكِّرًا.** — Je te conseille de te coucher tôt.\n- **عَلَيْكَ أَنْ تُمَارِسَ الرِّيَاضَةَ.** — Tu dois faire du sport.\n- **يَجِبُ أَلَّا نَأْكُلَ كَثِيرًا مِنَ السُّكَّرِ.** — Il ne faut pas que nous mangions trop de sucre.\n\nأَنْصَحُ se construit avec **بِـ** et un nom d’action, ou avec **بِأَنْ** et un verbe.\n\n## Parler de soi\n- **أَقْلَعَ أَبِي عَنِ التَّدْخِينِ.** — Mon père a arrêté de fumer.\n- **أَشْعُرُ بِضَغْطٍ كَبِيرٍ فِي العَمَلِ.** — Je ressens beaucoup de stress au travail.\n- **أُحَاوِلُ أَنْ أُغَيِّرَ عَادَاتِي.** — J’essaie de changer mes habitudes.\n\n## « Plus… plus… » : كُلَّمَا\n**كُلَّمَا** est suivi de deux verbes au passé, même pour une vérité générale. On ne le répète pas.\n\n- **كُلَّمَا مَشَيْتُ أَكْثَرَ، نِمْتُ بِشَكْلٍ أَفْضَلَ.** — Plus je marche, mieux je dors.\n\n## Attention\nUn conseil à plusieurs personnes, ou poli, se met au pluriel : **أَنْصَحُكُمْ**, **عَلَيْكُمْ أَنْ**.",
+  "texts": {
+   "t1": {
+    "arabic": "يَحْتَاجُ الإِنْسَانُ إِلَى سَبْعِ سَاعَاتٍ مِنَ النَّوْمِ عَلَى الأَقَلِّ. لَكِنَّ كَثِيرًا مِنَ النَّاسِ يَنَامُونَ أَقَلَّ مِنْ ذَلِكَ، بِسَبَبِ العَمَلِ أَوِ الهَاتِفِ. يَقُولُ الأَطِبَّاءُ إِنَّ قِلَّةَ النَّوْمِ تُؤَثِّرُ عَلَى الذَّاكِرَةِ وَعَلَى القَلْبِ. لِذَلِكَ يَنْصَحُونَ بِإِغْلَاقِ الهَاتِفِ قَبْلَ النَّوْمِ بِسَاعَةٍ.",
+    "translation": "L’être humain a besoin d’au moins sept heures de sommeil. Mais beaucoup de gens dorment moins, à cause du travail ou du téléphone. Les médecins disent que le manque de sommeil agit sur la mémoire et sur le cœur. C’est pourquoi ils conseillent d’éteindre le téléphone une heure avant de dormir.",
+    "bare": true
+   }
+  },
+  "exercises": [
+   {
+    "type": "qcm",
+    "question": "Qu’est-ce qui raccourcit les nuits, selon ce texte ?",
+    "text": "t1",
+    "options": [
+     "Le travail ou le téléphone",
+     "Le bruit de la ville",
+     "Les maladies du cœur"
+    ],
+    "answer": "Le travail ou le téléphone",
+    "explanation": "بسبب العمل أو الهاتف : « à cause du travail ou du téléphone »."
+   },
+   {
+    "type": "qcm",
+    "question": "Que conseillent les médecins ?",
+    "text": "t1",
+    "options": [
+     "D’éteindre le téléphone une heure avant de dormir",
+     "De dormir une heure de plus",
+     "De ne pas téléphoner au travail"
+    ],
+    "answer": "D’éteindre le téléphone une heure avant de dormir",
+    "explanation": "قبل النوم بساعة : mot à mot, « avant le sommeil d’une heure »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Je te conseille de marcher ».",
+    "sentence": "أَنْصَحُكَ ___",
+    "options": [
+     "بِالمَشْيِ",
+     "عَلَى المَشْيِ",
+     "مِنَ المَشْيِ"
+    ],
+    "answer": "بِالمَشْيِ",
+    "explanation": "نَصَحَ بِـ : conseiller quelque chose."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Tu ne dois pas fumer ici ».",
+    "sentence": "يَجِبُ ___ تُدَخِّنَ هُنَا",
+    "options": [
+     "أَلَّا",
+     "أَنْ",
+     "إِلَّا"
+    ],
+    "answer": "أَلَّا",
+    "explanation": "أَلَّا est la contraction de أَنْ et لَا : « de ne pas »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Plus je lis, plus je comprends ».",
+    "sentence": "___ قَرَأْتُ أَكْثَرَ، فَهِمْتُ أَكْثَرَ",
+    "options": [
+     "كُلَّمَا",
+     "لِأَنَّ",
+     "حَتَّى"
+    ],
+    "answer": "كُلَّمَا",
+    "explanation": "كُلَّمَا ne se dit qu’une fois, et les deux verbes sont au passé."
+   },
+   {
+    "type": "listen",
+    "question": "Que propose la seconde personne ?",
+    "audio": "{أ} أَنَا مُتْعَبٌ دَائِمًا. {ب} لِمَاذَا لَا تَمْشِي قَلِيلًا بَعْدَ العَمَلِ؟",
+    "meaning": "— Je suis toujours fatigué. — Pourquoi ne marches-tu pas un peu après le travail ?",
+    "options": [
+     "De marcher un peu après le travail",
+     "De dormir après le travail",
+     "De travailler moins"
+    ],
+    "answer": "De marcher un peu après le travail",
+    "explanation": "لِمَاذَا لَا et un présent : « pourquoi ne pas… », une suggestion."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « Mon père a arrêté de fumer l’année dernière ».",
+    "tokens": [
+     "أَقْلَعَ",
+     "أَبِي",
+     "عَنِ",
+     "التَّدْخِينِ",
+     "فِي",
+     "السَّنَةِ",
+     "المَاضِيَةِ",
+     "عَلَى"
+    ],
+    "answer": [
+     "أَقْلَعَ",
+     "أَبِي",
+     "عَنِ",
+     "التَّدْخِينِ",
+     "فِي",
+     "السَّنَةِ",
+     "المَاضِيَةِ"
+    ],
+    "explanation": "أَقْلَعَ عَنْ : renoncer à."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez à un homme : « Tu dois te reposer », avec عَلَيْكَ.",
+    "answer": "عَلَيْكَ أَنْ تَسْتَرِيحَ",
+    "accept": [
+     "عليك أن ترتاح",
+     "عليك بالراحة"
+    ],
+    "explanation": "عَلَيْكَ أَنْ et un verbe en -a. On dit aussi تَرْتَاحَ."
+   }
+  ]
+ },
+ {
+  "id": "b1-34",
+  "unit": "sujets",
+  "title": "Raconter un voyage",
+  "description": "Décrire un départ, un imprévu et un souvenir.",
+  "content": "## Le vocabulaire du voyageur\n| Mot | Sens | Mot | Sens |\n|:---:|---|:---:|---|\n| رِحْلَة | voyage | أَمْتِعَة | bagages |\n| خَرِيطَة | carte | مَنْظَر | paysage |\n| سَائِح | touriste | ذِكْرَى | souvenir |\n| مُغَامَرَة | aventure | مُمْتَلِئ | complet, plein |\n\n## Planter le décor\n**كَانَ** décrit ; un verbe au passé, sans كَانَ, fait avancer l’histoire.\n\n- **كَانَ المَنْظَرُ رَائِعًا.** — Le paysage était magnifique.\n- **كُنْتُ أَمْشِي فِي السُّوقِ عِنْدَمَا بَدَأَ المَطَرُ.** — Je marchais dans le marché quand la pluie a commencé.\n\n## Enchaîner\n| Repère | Sens |\n|:---:|---|\n| لِأَوَّلِ مَرَّةٍ | pour la première fois |\n| فِي اليَوْمِ التَّالِي | le lendemain |\n| بَعْدَ قَلِيلٍ | un peu plus tard |\n| لِحُسْنِ الحَظِّ | heureusement |\n| فِي النِّهَايَةِ | finalement |\n\n- **فِي اليَوْمِ التَّالِي، اِسْتَأْجَرْنَا سَيَّارَةً.** — Le lendemain, nous avons loué une voiture.\n- **سَافَرْنَا إِلَى الأُرْدُنِّ لِأَوَّلِ مَرَّةٍ.** — Nous sommes allés en Jordanie pour la première fois.\n\n## L’imprévu\n- **ضَاعَتْ حَقِيبَتِي فِي المَطَارِ.** — Ma valise s’est perdue à l’aéroport.\n- **فَاتَنَا القِطَارُ.** — Nous avons raté le train.\n- **لَنْ أَنْسَى هَذِهِ الرِّحْلَةَ أَبَدًا.** — Je n’oublierai jamais ce voyage.\n\n## Attention\nAvec **فَاتَ**, tout s’inverse : c’est le train qui « échappe » au voyageur. Le train est le sujet, la personne est le complément : فَاتَنِي, فَاتَكَ, فَاتَنَا القِطَارُ. Pour un nom féminin, on dit فَاتَتْنَا الطَّائِرَةُ.",
+  "texts": {
+   "t1": {
+    "arabic": "فِي الصَّيْفِ المَاضِي، زُرْتُ مَدِينَةَ البَتْرَاءِ مَعَ أُخْتِي. وَصَلْنَا فِي المَسَاءِ، وَكَانَ الفُنْدُقُ مُمْتَلِئًا، لِأَنَّنَا نَسِينَا أَنْ نَحْجِزَ. كُنَّا مُتْعَبَتَيْنِ، فَدَعَتْنَا امْرَأَةٌ مِنَ القَرْيَةِ إِلَى بَيْتِهَا. أَكَلْنَا مَعَ أُسْرَتِهَا، وَتَكَلَّمْنَا حَتَّى مُنْتَصَفِ اللَّيْلِ. فِي الصَّبَاحِ رَأَيْنَا المَدِينَةَ الوَرْدِيَّةَ، لَكِنَّ أَجْمَلَ ذِكْرَى عِنْدِي هِيَ ذَلِكَ العَشَاءُ.",
+    "translation": "L’été dernier, j’ai visité la ville de Pétra avec ma sœur. Nous sommes arrivées le soir, et l’hôtel était complet : nous avions oublié de réserver. Nous étions fatiguées, et une femme du village nous a invitées chez elle. Nous avons mangé avec sa famille, et parlé jusqu’à minuit. Le matin, nous avons vu la ville rose, mais mon plus beau souvenir reste ce dîner."
+   }
+  },
+  "exercises": [
+   {
+    "type": "match",
+    "question": "Associez chaque mot à son sens.",
+    "pairs": [
+     [
+      "أَمْتِعَة",
+      "bagages"
+     ],
+     [
+      "خَرِيطَة",
+      "carte"
+     ],
+     [
+      "ذِكْرَى",
+      "souvenir"
+     ],
+     [
+      "مَنْظَر",
+      "paysage"
+     ]
+    ],
+    "explanation": "مَنْظَر vient de نَظَرَ, « regarder » : ce que l’on regarde."
+   },
+   {
+    "type": "qcm",
+    "question": "Pourquoi les deux sœurs n’ont-elles pas dormi à l’hôtel ?",
+    "text": "t1",
+    "options": [
+     "Elles avaient oublié de réserver.",
+     "L’hôtel était fermé.",
+     "L’hôtel était trop cher."
+    ],
+    "answer": "Elles avaient oublié de réserver.",
+    "explanation": "نَسِينَا أَنْ نَحْجِزَ : « nous avions oublié de réserver »."
+   },
+   {
+    "type": "qcm",
+    "question": "Quel est leur plus beau souvenir ?",
+    "text": "t1",
+    "options": [
+     "Le dîner dans une famille du village",
+     "La ville rose au matin",
+     "La soirée à l’hôtel"
+    ],
+    "answer": "Le dîner dans une famille du village",
+    "explanation": "La dernière phrase commence par لَكِنَّ : l’essentiel vient après."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Nous avons raté l’avion ».",
+    "sentence": "___ الطَّائِرَةُ",
+    "options": [
+     "فَاتَتْنَا",
+     "فَاتَنَا",
+     "ضَاعَتْ"
+    ],
+    "answer": "فَاتَتْنَا",
+    "explanation": "الطَّائِرَة est le sujet, et il est féminin : فَاتَتْ, puis le pronom نَا."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Le lendemain, nous avons visité le musée ».",
+    "sentence": "فِي اليَوْمِ ___، زُرْنَا المَتْحَفَ",
+    "options": [
+     "التَّالِي",
+     "المَاضِي",
+     "الأَوَّلِ"
+    ],
+    "answer": "التَّالِي",
+    "explanation": "التَّالِي : « le suivant »."
+   },
+   {
+    "type": "listen",
+    "question": "Qu’est-il arrivé au marché ?",
+    "audio": "كُنْتُ أَمْشِي فِي السُّوقِ عِنْدَمَا سُرِقَ هَاتِفِي.",
+    "options": [
+     "On lui a volé son téléphone.",
+     "Elle a acheté un téléphone.",
+     "Elle s’est perdue."
+    ],
+    "answer": "On lui a volé son téléphone.",
+    "explanation": "سُرِقَ, au passif : « a été volé »."
+   },
+   {
+    "type": "dictation",
+    "question": "Écrivez ce que vous entendez.",
+    "audio": "كَانَ المَنْظَرُ رَائِعًا.",
+    "answer": "كَانَ المَنْظَرُ رَائِعًا.",
+    "meaning": "Le paysage était magnifique.",
+    "explanation": "L’attribut de كَانَ est en -an : رَائِعًا, avec un alif final."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Je n’oublierai pas ce voyage ».",
+    "answer": "لَنْ أَنْسَى هَذِهِ الرِّحْلَةَ",
+    "accept": [
+     "لن أنسى هذا السفر",
+     "لن أنسى هذه الرحلة أبدا"
+    ],
+    "explanation": "لَنْ nie le futur. رِحْلَة est féminin : هَذِهِ."
+   }
+  ]
+ },
+ {
+  "id": "b1-35",
+  "unit": "sujets",
+  "title": "Fêtes et traditions",
+  "description": "Présenter ses vœux, décrire une fête et une coutume.",
+  "content": "## Les grandes fêtes\n| Fête | Sens |\n|:---:|---|\n| عِيدُ الفِطْرِ | la fête de la fin du ramadan |\n| عِيدُ الأَضْحَى | la fête du sacrifice |\n| رَأْسُ السَّنَةِ | le nouvel an |\n| عِيدُ المِيلَادِ | Noël, ou un anniversaire |\n| حَفْلُ الزِّفَافِ | le mariage, la cérémonie |\n\nLes fêtes musulmanes suivent un calendrier lunaire : elles avancent d’environ onze jours chaque année.\n\n## Les vœux et leurs réponses\n- **عِيدٌ مُبَارَكٌ!** — Bonne fête !\n- **كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ!** — Meilleurs vœux !\n- **أَلْفُ مَبْرُوكٍ!** — Toutes mes félicitations !\n\nÀ « كُلُّ عَامٍ وَأَنْتَ بِخَيْرٍ », on répond **وَأَنْتَ بِخَيْرٍ**, « et toi de même ».\n\n## Décrire une coutume\nUne habitude se dit au présent, souvent avec **عَادَةً**. Le passif convient quand personne n’est désigné en particulier : **تُقَدَّمُ الحَلْوَى**, « on sert des gâteaux ».\n\n- **يَحْتَفِلُ النَّاسُ بِالعِيدِ ثَلَاثَةَ أَيَّامٍ.** — Les gens célèbrent la fête pendant trois jours.\n- **تَجْتَمِعُ العَائِلَةُ حَوْلَ مَائِدَةٍ كَبِيرَةٍ.** — La famille se réunit autour d’une grande table.\n- **يَلْبَسُ الأَطْفَالُ مَلَابِسَ جَدِيدَةً.** — Les enfants portent des vêtements neufs.\n- **أَحْضَرَ الضُّيُوفُ هَدَايَا.** — Les invités ont apporté des cadeaux.\n\n## Autour de la fête\n| Mot | Sens | Mot | Sens |\n|:---:|---|:---:|---|\n| ضَيْف | invité | هَدِيَّة | cadeau |\n| مَائِدَة | table (de repas) | حَلْوَى | gâteaux, sucreries |\n| عَادَات | coutumes | تَقَالِيد | traditions |\n\n## À retenir\n**اِحْتَفَلَ بِـ** : on célèbre « avec » quelque chose. La préposition ne tombe jamais.",
+  "exercises": [
+   {
+    "type": "match",
+    "question": "Associez chaque mot à son sens.",
+    "pairs": [
+     [
+      "ضَيْف",
+      "invité"
+     ],
+     [
+      "هَدِيَّة",
+      "cadeau"
+     ],
+     [
+      "مَائِدَة",
+      "table (de repas)"
+     ],
+     [
+      "تَقَالِيد",
+      "traditions"
+     ]
+    ],
+    "explanation": "مَائِدَة est la table où l’on mange ; طَاوِلَة, le meuble."
+   },
+   {
+    "type": "qcm",
+    "question": "Que dit-on à deux amis le jour de leur mariage ?",
+    "options": [
+     "أَلْفُ مَبْرُوكٍ!",
+     "بِالشِّفَاءِ!",
+     "رِحْلَةً سَعِيدَةً!"
+    ],
+    "answer": "أَلْفُ مَبْرُوكٍ!",
+    "explanation": "أَلْفُ مَبْرُوكٍ, « mille félicitations ». بِالشِّفَاءِ se dit à un malade, رِحْلَةً سَعِيدَةً à un voyageur."
+   },
+   {
+    "type": "qcm",
+    "question": "Quelqu’un vous souhaite كُلُّ عَامٍ وَأَنْتَ بِخَيْرٍ. Que répondre ?",
+    "options": [
+     "وَأَنْتَ بِخَيْرٍ",
+     "لَا بَأْسَ",
+     "تَفَضَّلْ"
+    ],
+    "answer": "وَأَنْتَ بِخَيْرٍ",
+    "explanation": "« Et toi de même. »"
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Nous fêtons le nouvel an ».",
+    "sentence": "نَحْتَفِلُ ___ السَّنَةِ",
+    "options": [
+     "بِرَأْسِ",
+     "فِي رَأْسِ",
+     "رَأْسَ"
+    ],
+    "answer": "بِرَأْسِ",
+    "explanation": "اِحْتَفَلَ demande بِـ."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « On sert des gâteaux aux invités ».",
+    "sentence": "___ الحَلْوَى لِلضُّيُوفِ",
+    "options": [
+     "تُقَدَّمُ",
+     "تُقَدِّمُ",
+     "قَدَّمَتِ"
+    ],
+    "answer": "تُقَدَّمُ",
+    "explanation": "Au passif, l’avant-dernière voyelle est -a- : « sont servis »."
+   },
+   {
+    "type": "listen",
+    "question": "Que fait cette famille le matin de la fête ?",
+    "audio": "{أ} مَاذَا تَفْعَلُونَ فِي العِيدِ؟ {ب} نَزُورُ جَدَّتِي فِي الصَّبَاحِ، ثُمَّ نَأْكُلُ مَعًا.",
+    "meaning": "— Que faites-vous pour la fête ? — Nous rendons visite à ma grand-mère le matin, puis nous mangeons ensemble.",
+    "options": [
+     "Elle rend visite à la grand-mère.",
+     "Elle prépare le repas.",
+     "Elle va au marché."
+    ],
+    "answer": "Elle rend visite à la grand-mère.",
+    "explanation": "فِي الصَّبَاحِ va avec نَزُورُ جَدَّتِي ; le repas vient ensuite, après ثُمَّ."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « La famille se réunit autour de la table ».",
+    "tokens": [
+     "تَجْتَمِعُ",
+     "العَائِلَةُ",
+     "حَوْلَ",
+     "المَائِدَةِ",
+     "اِجْتَمَعَ"
+    ],
+    "answer": [
+     "تَجْتَمِعُ",
+     "العَائِلَةُ",
+     "حَوْلَ",
+     "المَائِدَةِ"
+    ],
+    "explanation": "Le verbe s’accorde en genre avec العَائِلَة : تَجْتَمِعُ."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Bonne fête ! ».",
+    "answer": "عِيدٌ مُبَارَكٌ",
+    "accept": [
+     "عيد سعيد",
+     "العيد مبارك",
+     "عيدكم مبارك",
+     "عيدك مبارك"
+    ],
+    "explanation": "Mot à mot : « fête bénie ». عِيدٌ سَعِيدٌ se dit aussi."
+   }
+  ]
+ },
+ {
+  "id": "b1-36",
+  "unit": "sujets",
+  "title": "Démarches et réclamations",
+  "description": "Remplir un formulaire, ouvrir un compte, signaler un problème.",
+  "content": "## Au guichet\n| Mot | Sens | Mot | Sens |\n|:---:|---|:---:|---|\n| طَلَب | demande | اِسْتِمَارَة | formulaire |\n| تَوْقِيع | signature | بِطَاقَةُ الهُوِيَّةِ | carte d’identité |\n| حِسَاب | compte | فَاتُورَة | facture |\n| شَكْوَى | réclamation | صَلَاحِيَّة | validité |\n\n## Demander avec politesse\n**أَوَدُّ أَنْ**, « je souhaiterais », est plus poli que أُرِيدُ أَنْ.\n\n- **أَوَدُّ أَنْ أَفْتَحَ حِسَابًا.** — Je souhaiterais ouvrir un compte.\n- **مَا الأَوْرَاقُ المَطْلُوبَةُ؟** — Quels sont les papiers demandés ?\n- **هَلْ بِإِمْكَانِكَ أَنْ تُسَاعِدَنِي؟** — Pourriez-vous m’aider ?\n\n## Comprendre l’employé\n- **اِمْلَأْ هَذِهِ الاِسْتِمَارَةَ مِنْ فَضْلِكَ.** — Remplissez ce formulaire, s’il vous plaît.\n- **وَقِّعْ هُنَا.** — Signez ici.\n- **اِنْتَهَتْ صَلَاحِيَّةُ جَوَازِ سَفَرِكَ.** — Votre passeport est périmé.\n\n## Réclamer : le constat, puis la demande\n- **اِشْتَرَيْتُ هَذَا الجِهَازَ أَمْسِ، وَهُوَ لَا يَعْمَلُ.** — J’ai acheté cet appareil hier, et il ne fonctionne pas.\n- **وَجَدْتُ خَطَأً فِي الفَاتُورَةِ.** — J’ai trouvé une erreur dans la facture.\n- **أُرِيدُ أَنْ أَسْتَرْجِعَ نُقُودِي.** — Je veux être remboursé.\n\n## Astuce\nRestez factuel : une date, un objet, un problème, une demande. **مَتَى سَأَحْصُلُ عَلَى جَوَابٍ؟**, « quand aurai-je une réponse ? », termine utilement l’échange.",
+  "exercises": [
+   {
+    "type": "match",
+    "question": "Associez chaque mot à son sens.",
+    "pairs": [
+     [
+      "اِسْتِمَارَة",
+      "formulaire"
+     ],
+     [
+      "تَوْقِيع",
+      "signature"
+     ],
+     [
+      "فَاتُورَة",
+      "facture"
+     ],
+     [
+      "شَكْوَى",
+      "réclamation"
+     ]
+    ],
+    "explanation": "شَكْوَى vient de شَكَا, « se plaindre »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Je souhaiterais parler au directeur ».",
+    "sentence": "___ أَنْ أَتَكَلَّمَ مَعَ المُدِيرِ",
+    "options": [
+     "أَوَدُّ",
+     "أَعْرِفُ",
+     "أَقُولُ"
+    ],
+    "answer": "أَوَدُّ",
+    "explanation": "أَوَدُّ أَنْ : la formule polie pour demander."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Il y a une erreur dans la facture ».",
+    "sentence": "هُنَاكَ ___ فِي الفَاتُورَةِ",
+    "options": [
+     "خَطَأٌ",
+     "تَوْقِيعٌ",
+     "مَوْعِدٌ"
+    ],
+    "answer": "خَطَأٌ",
+    "explanation": "خَطَأ : une erreur. Après هُنَاكَ, le nom est en -un."
+   },
+   {
+    "type": "qcm",
+    "question": "L’employé dit : لَا بُدَّ مِنْ صُورَةٍ وَبِطَاقَةِ الهُوِيَّةِ. Que faut-il apporter ?",
+    "options": [
+     "Une photo et la carte d’identité",
+     "Un formulaire et un passeport",
+     "Une photo ou la carte d’identité"
+    ],
+    "answer": "Une photo et la carte d’identité",
+    "explanation": "لَا بُدَّ مِنْ : « il faut absolument ». وَ veut dire « et »."
+   },
+   {
+    "type": "qcm",
+    "question": "Que signifie اِنْتَهَتْ صَلَاحِيَّةُ البِطَاقَةِ ?",
+    "options": [
+     "La carte est périmée.",
+     "La carte est perdue.",
+     "La carte est prête."
+    ],
+    "answer": "La carte est périmée.",
+    "explanation": "Mot à mot : « la validité de la carte est terminée »."
+   },
+   {
+    "type": "listen",
+    "question": "Que demande le client ?",
+    "audio": "{أ} هَذَا الهَاتِفُ لَا يَعْمَلُ. {ب} هَلْ عِنْدَكَ الفَاتُورَةُ؟ {أ} نَعَمْ، وَأُرِيدُ هَاتِفًا آخَرَ.",
+    "meaning": "— Ce téléphone ne fonctionne pas. — Avez-vous la facture ? — Oui, et je voudrais un autre téléphone.",
+    "options": [
+     "Un autre téléphone",
+     "Un remboursement",
+     "Une facture"
+    ],
+    "answer": "Un autre téléphone",
+    "explanation": "هَاتِفًا آخَرَ : « un autre téléphone ». C’est la vendeuse qui parle de facture."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « Remplissez ce formulaire, s’il vous plaît ».",
+    "tokens": [
+     "اِمْلَأْ",
+     "هَذِهِ",
+     "الاِسْتِمَارَةَ",
+     "مِنْ",
+     "فَضْلِكَ",
+     "هَذَا"
+    ],
+    "answer": [
+     "اِمْلَأْ",
+     "هَذِهِ",
+     "الاِسْتِمَارَةَ",
+     "مِنْ",
+     "فَضْلِكَ"
+    ],
+    "explanation": "اِسْتِمَارَة est féminin : هَذِهِ."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Je souhaiterais ouvrir un compte ».",
+    "answer": "أَوَدُّ أَنْ أَفْتَحَ حِسَابًا",
+    "accept": [
+     "أريد أن أفتح حسابا",
+     "أود فتح حساب",
+     "أريد فتح حساب"
+    ],
+    "explanation": "أَوَدُّ أَنْ et un verbe en -a."
+   }
+  ]
+ },
+ {
+  "id": "b1-37",
+  "unit": "sujets",
+  "title": "Parler d’un livre, d’un film",
+  "description": "Résumer une histoire et dire ce qu’on en pense.",
+  "content": "## Les mots de la critique\n| Mot | Sens | Mot | Sens |\n|:---:|---|:---:|---|\n| رِوَايَة | roman | مُؤَلِّف | auteur |\n| مُخْرِج | réalisateur | مُمَثِّل | acteur |\n| بَطَل | héros | دَوْر | rôle |\n| مَشْهَد | scène | أُسْلُوب | style |\n\n## Résumer\n- **يَحْكِي الفِيلْمُ قِصَّةَ شَابٍّ يَبْحَثُ عَنْ أَبِيهِ.** — Le film raconte l’histoire d’un jeune homme qui cherche son père.\n- **تَدُورُ الأَحْدَاثُ فِي القَاهِرَةِ.** — L’action se déroule au Caire.\n\nOn résume au présent, et on ne raconte pas la fin. Notez شَابٍّ يَبْحَثُ, sans الَّذِي : le nom est indéfini.\n\n## Dire que l’on a aimé\n**أَعْجَبَ** se construit comme notre « plaire » : la chose est le sujet, la personne le complément.\n\n| Ce qui a plu | On dit |\n|---|:---:|\n| le film | أَعْجَبَنِي الفِيلْمُ |\n| le roman (féminin) | أَعْجَبَتْنِي الرِّوَايَةُ |\n| le film ne m’a pas plu | لَمْ يُعْجِبْنِي الفِيلْمُ |\n\n- **أَعْجَبَتْنِي النِّهَايَةُ كَثِيرًا.** — La fin m’a beaucoup plu.\n- **وَجَدْتُ القِصَّةَ مُمِلَّةً.** — J’ai trouvé l’histoire ennuyeuse.\n\n## Nuancer et recommander\n- **الفِيلْمُ طَوِيلٌ، لَكِنَّهُ مُمْتِعٌ.** — Le film est long, mais il est plaisant.\n- **أَنْصَحُكُمْ بِقِرَاءَةِ هَذِهِ الرِّوَايَةِ.** — Je vous conseille de lire ce roman.\n\n## Attention\nNe traduisez pas « j’ai aimé le film » par أَحْبَبْتُ à chaque fois : أَعْجَبَنِي est bien plus naturel pour une impression.",
+  "texts": {
+   "t1": {
+    "arabic": "قَرَأْتُ هَذَا الأُسْبُوعَ رِوَايَةً قَصِيرَةً عَنْ رَجُلٍ عَجُوزٍ يَسْكُنُ وَحْدَهُ قُرْبَ البَحْرِ. كُلَّ صَبَاحٍ يَكْتُبُ رِسَالَةً إِلَى ابْنِهِ، وَلَا يُرْسِلُهَا. أُسْلُوبُ المُؤَلِّفِ بَسِيطٌ وَجَمِيلٌ، لَكِنَّ الفَصْلَ الأَخِيرَ سَرِيعٌ جِدًّا. وَمَعَ ذَلِكَ، أَنْصَحُ بِهَا كُلَّ مَنْ يُحِبُّ القِصَصَ الهَادِئَةَ.",
+    "translation": "J’ai lu cette semaine un court roman sur un vieil homme qui vit seul près de la mer. Chaque matin, il écrit une lettre à son fils, et ne l’envoie pas. Le style de l’auteur est simple et beau, mais le dernier chapitre est très rapide. Je le recommande malgré tout à tous ceux qui aiment les histoires calmes.",
+    "bare": true
+   }
+  },
+  "exercises": [
+   {
+    "type": "fill",
+    "question": "Complétez : « Le film m’a plu ».",
+    "sentence": "___ الفِيلْمُ",
+    "options": [
+     "أَعْجَبَنِي",
+     "أَعْجَبَتْنِي",
+     "أَعْجَبْتُ"
+    ],
+    "answer": "أَعْجَبَنِي",
+    "explanation": "Le film est le sujet, au masculin : أَعْجَبَ, puis ـنِي."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Cette histoire m’a plu ».",
+    "sentence": "___ هَذِهِ القِصَّةُ",
+    "options": [
+     "أَعْجَبَتْنِي",
+     "أَعْجَبَنِي",
+     "أُعْجِبُ"
+    ],
+    "answer": "أَعْجَبَتْنِي",
+    "explanation": "قِصَّة est féminin : أَعْجَبَتْ, puis ـنِي."
+   },
+   {
+    "type": "match",
+    "question": "Associez chaque mot à son sens.",
+    "pairs": [
+     [
+      "مُخْرِج",
+      "réalisateur"
+     ],
+     [
+      "رِوَايَة",
+      "roman"
+     ],
+     [
+      "بَطَل",
+      "héros"
+     ],
+     [
+      "مُمَثِّل",
+      "acteur"
+     ]
+    ],
+    "explanation": "مُخْرِج et مُمَثِّل sont des participes actifs : ceux qui « font sortir » et qui « représentent »."
+   },
+   {
+    "type": "qcm",
+    "question": "Que fait le vieil homme chaque matin ?",
+    "text": "t1",
+    "options": [
+     "Il écrit à son fils une lettre qu’il n’envoie pas.",
+     "Il attend une lettre de son fils.",
+     "Il se promène au bord de la mer."
+    ],
+    "answer": "Il écrit à son fils une lettre qu’il n’envoie pas.",
+    "explanation": "ولا يرسلها : « et il ne l’envoie pas »."
+   },
+   {
+    "type": "qcm",
+    "question": "Quel défaut l’auteur de cette critique relève-t-il ?",
+    "text": "t1",
+    "options": [
+     "La fin est trop rapide.",
+     "Le style est trop simple.",
+     "L’histoire est trop calme."
+    ],
+    "answer": "La fin est trop rapide.",
+    "explanation": "لكن annonce la réserve : le dernier chapitre va trop vite. « Simple » est ici un compliment."
+   },
+   {
+    "type": "listen",
+    "question": "Que pense cette personne du film ?",
+    "audio": "لَمْ يُعْجِبْنِي الفِيلْمُ، لَكِنَّ المُمَثِّلِينَ كَانُوا رَائِعِينَ.",
+    "options": [
+     "Il ne lui a pas plu, malgré de très bons acteurs.",
+     "Il lui a plu, malgré de mauvais acteurs.",
+     "Il lui a plu grâce aux acteurs."
+    ],
+    "answer": "Il ne lui a pas plu, malgré de très bons acteurs.",
+    "explanation": "لَمْ يُعْجِبْنِي : « ne m’a pas plu ». لَكِنَّ sauve les acteurs."
+   },
+   {
+    "type": "transform",
+    "question": "Écrivez la forme demandée.",
+    "source": "أَعْجَبَنِي الفِيلْمُ.",
+    "instruction": "Dites le contraire, avec لَمْ",
+    "answer": "لَمْ يُعْجِبْنِي الفِيلْمُ",
+    "meaning": "Le film m’a plu.",
+    "explanation": "لَمْ et l’apocopé du présent : يُعْجِبْ, puis ـنِي."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « L’action se déroule à Paris ».",
+    "answer": "تَدُورُ الأَحْدَاثُ فِي بَارِيسَ",
+    "explanation": "أَحْدَاث est un pluriel de choses : le verbe est au féminin singulier."
+   }
+  ]
+ },
+ {
+  "id": "b1-38",
+  "unit": "sujets",
+  "title": "Sentiments et relations",
+  "description": "Dire ce que l’on ressent, s’excuser, se réconcilier.",
+  "content": "## Un adjectif, un nom\n| Adjectif | Sens | Nom | Sens |\n|:---:|---|:---:|---|\n| غَاضِب | en colère | غَضَب | colère |\n| قَلِق | inquiet | قَلَق | inquiétude |\n| حَزِين | triste | حُزْن | tristesse |\n| وَحِيد | seul | وَحْدَة | solitude |\n| فَخُور | fier | فَخْر | fierté |\n\nDeux façons de dire la même chose : **أَنَا قَلِقٌ**, je suis inquiet, ou **أَشْعُرُ بِالقَلَقِ**, je ressens de l’inquiétude.\n\n- **أَشْعُرُ بِالوَحْدَةِ أَحْيَانًا.** — Je me sens parfois seul.\n- **أَنَا فَخُورَةٌ بِكِ.** — Je suis fière de toi. (à une femme)\n- **لَا تَغْضَبْ مِنِّي.** — Ne te fâche pas contre moi.\n\n## Se disputer, se réconcilier\nLa forme VI, en **تَـ… ـَا**, dit souvent ce que l’on fait à deux.\n\n| Verbe | Sens |\n|:---:|---|\n| تَعَارَفَ | faire connaissance |\n| تَشَاجَرَ | se disputer |\n| تَصَالَحَ | se réconcilier |\n| تَفَاهَمَ | s’entendre, se comprendre |\n\n- **تَشَاجَرْنَا، ثُمَّ تَصَالَحْنَا.** — Nous nous sommes disputés, puis réconciliés.\n- **تَعَارَفْنَا فِي الجَامِعَةِ.** — Nous nous sommes connus à l’université.\n\n## S’excuser et rassurer\n- **أَعْتَذِرُ عَنِ التَّأْخِيرِ.** — Je m’excuse du retard.\n- **لَا تَقْلَقْ، أَنَا مَعَكَ.** — Ne t’inquiète pas, je suis avec toi.\n- **أَنَا أَثِقُ بِكَ.** — J’ai confiance en toi.\n\n## À retenir\nLes prépositions ne sont pas celles du français : fier **بِـ**, confiant **بِـ**, fâché **مِنْ**, désolé **عَنْ**.",
+  "exercises": [
+   {
+    "type": "match",
+    "question": "Associez chaque adjectif à son sens.",
+    "pairs": [
+     [
+      "غَاضِب",
+      "en colère"
+     ],
+     [
+      "قَلِق",
+      "inquiet"
+     ],
+     [
+      "وَحِيد",
+      "seul"
+     ],
+     [
+      "فَخُور",
+      "fier"
+     ]
+    ],
+    "explanation": "وَحِيد a la même racine que وَاحِد, « un »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Je suis fier de mon fils ».",
+    "sentence": "أَنَا فَخُورٌ ___",
+    "options": [
+     "بِابْنِي",
+     "مِنِ ابْنِي",
+     "عَلَى ابْنِي"
+    ],
+    "answer": "بِابْنِي",
+    "explanation": "فَخُور demande بِـ."
+   },
+   {
+    "type": "transform",
+    "question": "Écrivez la forme demandée.",
+    "source": "غَاضِب",
+    "instruction": "Donnez le nom du sentiment",
+    "answer": "غَضَب",
+    "meaning": "en colère",
+    "explanation": "غَضَب : la colère. L’alif du participe disparaît."
+   },
+   {
+    "type": "qcm",
+    "question": "Un ami vous dit أَعْتَذِرُ. Que répondre pour accepter ?",
+    "options": [
+     "لَا بَأْسَ",
+     "لَا أَدْرِي",
+     "بِالشِّفَاءِ"
+    ],
+    "answer": "لَا بَأْسَ",
+    "explanation": "« Ce n’est rien. » لَا أَدْرِي veut dire « je ne sais pas »."
+   },
+   {
+    "type": "qcm",
+    "question": "Que signifie تَفَاهَمْنَا بِسُرْعَةٍ ?",
+    "options": [
+     "Nous nous sommes vite entendus.",
+     "Nous avons compris la leçon.",
+     "Nous nous sommes vite disputés."
+    ],
+    "answer": "Nous nous sommes vite entendus.",
+    "explanation": "De فَهِمَ, « comprendre », la forme VI fait « se comprendre l’un l’autre »."
+   },
+   {
+    "type": "listen",
+    "question": "Que conseille-t-on à cette femme ?",
+    "audio": "{أ} لِمَاذَا أَنْتِ حَزِينَةٌ؟ {ب} تَشَاجَرْتُ مَعَ أُخْتِي. {أ} اِتَّصِلِي بِهَا وَاعْتَذِرِي.",
+    "meaning": "— Pourquoi es-tu triste ? — Je me suis disputée avec ma sœur. — Appelle-la et excuse-toi.",
+    "options": [
+     "D’appeler sa sœur et de s’excuser",
+     "D’oublier cette dispute",
+     "D’attendre l’appel de sa sœur"
+    ],
+    "answer": "D’appeler sa sœur et de s’excuser",
+    "explanation": "اِتَّصِلِي بِهَا et اِعْتَذِرِي sont deux impératifs au féminin."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « Je me sens parfois seul ».",
+    "tokens": [
+     "أَشْعُرُ",
+     "بِالوَحْدَةِ",
+     "أَحْيَانًا",
+     "وَحِيدٌ"
+    ],
+    "answer": [
+     "أَشْعُرُ",
+     "بِالوَحْدَةِ",
+     "أَحْيَانًا"
+    ],
+    "explanation": "شَعَرَ بِـ est suivi d’un nom : « je ressens de la solitude »."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez à un homme : « J’ai confiance en toi ».",
+    "answer": "أَثِقُ بِكَ",
+    "accept": [
+     "أنا أثق بك",
+     "أثق فيك",
+     "أنا أثق فيك"
+    ],
+    "explanation": "وَثِقَ perd son و au présent, et demande بِـ."
    }
   ]
  },
@@ -2308,6 +3779,122 @@
   ]
  },
  {
+  "id": "b1-39",
+  "unit": "sujets",
+  "title": "Tenir une conversation",
+  "description": "Téléphoner, faire répéter, reformuler, prendre la parole.",
+  "content": "## Au téléphone\n- **أَلُو، مَنْ مَعِي؟** — Allô, qui est à l’appareil ?\n- **مَعَكَ كَرِيمٌ.** — C’est Karim.\n- **هَلْ يُمْكِنُنِي أَنْ أَتْرُكَ رِسَالَةً؟** — Puis-je laisser un message ?\n- **سَأَتَّصِلُ بِكَ لَاحِقًا.** — Je te rappellerai plus tard.\n\nOn dit donc « avec toi Karim », là où le français dit « c’est Karim ».\n\n## Faire répéter\n- **عَفْوًا، لَمْ أَسْمَعْ جَيِّدًا.** — Pardon, je n’ai pas bien entendu.\n- **هَلْ يُمْكِنُكَ أَنْ تُعِيدَ مِنْ فَضْلِكَ؟** — Peux-tu répéter, s’il te plaît ?\n- **هَلْ يُمْكِنُكَ أَنْ تَتَكَلَّمَ بِبُطْءٍ؟** — Peux-tu parler lentement ?\n\n## Vérifier, reformuler\n| Expression | Sens |\n|:---:|---|\n| مَاذَا تَقْصِدُ؟ | que veux-tu dire ? |\n| أَقْصِدُ أَنَّ | je veux dire que |\n| بِعِبَارَةٍ أُخْرَى | autrement dit |\n| يَعْنِي | c’est-à-dire |\n\n## Prendre la parole, la rendre\n- **أُرِيدُ أَنْ أُضِيفَ شَيْئًا.** — Je voudrais ajouter quelque chose.\n- **وَمَا رَأْيُكَ أَنْتَ؟** — Et toi, qu’en penses-tu ?\n- **دَعْنِي أُفَكِّرْ قَلِيلًا.** — Laisse-moi réfléchir un peu.\n\n## Astuce\nNe vous arrêtez pas sur un mot qui manque : décrivez la chose. **الشَّيْءُ الَّذِي نَفْتَحُ بِهِ البَابَ**, « la chose avec laquelle on ouvre la porte », fera très bien comprendre que vous cherchez une clé.",
+  "exercises": [
+   {
+    "type": "qcm",
+    "question": "Au téléphone, on vous demande مَنْ مَعِي؟ Que répondre ?",
+    "options": [
+     "مَعَكَ كَرِيمٌ",
+     "مَعِي كَرِيمٌ",
+     "أَنَا بِخَيْرٍ"
+    ],
+    "answer": "مَعَكَ كَرِيمٌ",
+    "explanation": "La question est « qui est avec moi ? » ; on répond « avec toi, Karim »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Peux-tu parler lentement ? ».",
+    "sentence": "هَلْ يُمْكِنُكَ أَنْ تَتَكَلَّمَ ___؟",
+    "options": [
+     "بِبُطْءٍ",
+     "بِسُرْعَةٍ",
+     "بِالضَّبْطِ"
+    ],
+    "answer": "بِبُطْءٍ",
+    "explanation": "بِبُطْءٍ, « avec lenteur », est le contraire de بِسُرْعَةٍ."
+   },
+   {
+    "type": "match",
+    "question": "Associez chaque phrase à son sens.",
+    "pairs": [
+     [
+      "لَمْ أَسْمَعْ جَيِّدًا",
+      "Je n’ai pas bien entendu."
+     ],
+     [
+      "مَاذَا تَقْصِدُ؟",
+      "Que veux-tu dire ?"
+     ],
+     [
+      "سَأَتَّصِلُ بِكَ لَاحِقًا",
+      "Je te rappellerai plus tard."
+     ],
+     [
+      "مَا رَأْيُكَ؟",
+      "Qu’en penses-tu ?"
+     ]
+    ],
+    "explanation": "Apprenez-les par cœur : elles servent dans toutes les conversations."
+   },
+   {
+    "type": "qcm",
+    "question": "Quelle expression annonce une reformulation ?",
+    "options": [
+     "بِعِبَارَةٍ أُخْرَى",
+     "فِي اليَوْمِ التَّالِي",
+     "لِحُسْنِ الحَظِّ"
+    ],
+    "answer": "بِعِبَارَةٍ أُخْرَى",
+    "explanation": "Mot à mot : « avec une autre expression »."
+   },
+   {
+    "type": "listen",
+    "question": "Quel message cet homme laisse-t-il ?",
+    "audio": "{أ} أَلُو، هَلِ المُدِيرَةُ مَوْجُودَةٌ؟ {ب} لَا، هِيَ فِي اجْتِمَاعٍ. هَلْ تُرِيدُ أَنْ تَتْرُكَ رِسَالَةً؟ {أ} نَعَمْ. قُولِي لَهَا إِنَّ المَوْعِدَ غَدًا فِي العَاشِرَةِ.",
+    "meaning": "— Allô, la directrice est-elle là ? — Non, elle est en réunion. Voulez-vous laisser un message ? — Oui. Dites-lui que le rendez-vous est demain à dix heures.",
+    "options": [
+     "Le rendez-vous est demain à dix heures.",
+     "Le rendez-vous est annulé.",
+     "Il rappellera demain à dix heures."
+    ],
+    "answer": "Le rendez-vous est demain à dix heures.",
+    "explanation": "قُولِي لَهَا إِنَّ : « dites-lui que ». Ce qui suit est le message."
+   },
+   {
+    "type": "order",
+    "question": "Composez : « Je voudrais ajouter quelque chose ».",
+    "tokens": [
+     "أُرِيدُ",
+     "أَنْ",
+     "أُضِيفَ",
+     "شَيْئًا",
+     "إِضَافَةَ"
+    ],
+    "answer": [
+     "أُرِيدُ",
+     "أَنْ",
+     "أُضِيفَ",
+     "شَيْئًا"
+    ],
+    "explanation": "أَضَافَ, يُضِيفُ, « ajouter ». Après أَنْ, le verbe est en -a."
+   },
+   {
+    "type": "dictation",
+    "question": "Écrivez ce que vous entendez.",
+    "audio": "مَاذَا تَقْصِدُ؟",
+    "answer": "مَاذَا تَقْصِدُ؟",
+    "meaning": "Que veux-tu dire ?",
+    "explanation": "Le ص emphatique colore le son voisin : écoutez la différence avec un س."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Je n’ai pas bien entendu ».",
+    "answer": "لَمْ أَسْمَعْ جَيِّدًا",
+    "accept": [
+     "ما سمعت جيدا",
+     "لم أسمعك جيدا"
+    ],
+    "explanation": "لَمْ et l’apocopé, puis l’adverbe en -an."
+   }
+  ]
+ },
+ {
   "id": "b1-22",
   "unit": "bilan",
   "title": "Lire sans les voyelles",
@@ -2617,11 +4204,121 @@
   ]
  },
  {
+  "id": "b1-40",
+  "unit": "bilan",
+  "title": "Lire un récit",
+  "description": "Suivre une histoire entière, sans voyelles et sans tout traduire.",
+  "content": "## Lire pour suivre, pas pour traduire\nUn récit se lit deux fois. La première, sans s’arrêter, pour répondre à trois questions : **qui** ? **où** ? **quel problème** ? La seconde, pour les détails.\n\n## Repérer les tournants\nQuelques expressions découpent l’histoire. Quand vous en croisez une, la situation change.\n\n| Expression | Ce qu’elle annonce |\n|:---:|---|\n| كَانَ… كُلَّ يَوْمٍ | la situation de départ |\n| بَعْدَ سَنَتَيْنِ | un saut dans le temps |\n| فَـ | une conséquence |\n| مُنْذُ ذَلِكَ اليَوْمِ | ce qui a changé pour toujours |\n\n- **مُنْذُ ذَلِكَ اليَوْمِ، تَغَيَّرَ كُلُّ شَيْءٍ.** — Depuis ce jour-là, tout a changé.\n- **اِبْتَسَمَ الرَّجُلُ وَلَمْ يَقُلْ شَيْئًا.** — L’homme a souri et n’a rien dit.\n- **بَعْدَ سَنَتَيْنِ، رَجَعَتْ إِلَى القَرْيَةِ.** — Deux ans plus tard, elle est revenue au village.\n\n## Savoir qui parle\nSans guillemets ni tirets, le verbe **قَالَ** et son accord vous renseignent : قالت annonce une femme, ou un nom féminin. À l’intérieur des paroles, un verbe en ـِينَ s’adresse à une femme.\n\n## Deviner un mot inconnu\nCherchez la racine. Si vous connaissez مَزْرَعَة, « ferme », vous devinez زَرَعَ, « planter, semer ».\n\nQuatre mots pour ce texte :\n\n| Mot | Sens |\n|:---:|---|\n| جَرَّة | jarre |\n| شَقّ | fente, fissure |\n| بُذُور | graines |\n| خَجِلَ | avoir honte |\n\n## À retenir\nUn mot inconnu n’est un problème que si la phrase reste obscure sans lui. Sinon, continuez.",
+  "texts": {
+   "t1": {
+    "arabic": "كَانَ لِرَجُلٍ جَرَّتَانِ كَبِيرَتَانِ، يَحْمِلُ فِيهِمَا المَاءَ مِنَ النَّهْرِ إِلَى بَيْتِهِ كُلَّ يَوْمٍ. كَانَتِ الأُولَى سَلِيمَةً، وَكَانَ فِي الثَّانِيَةِ شَقٌّ صَغِيرٌ، فَكَانَتْ تَفْقِدُ نِصْفَ مَائِهَا فِي الطَّرِيقِ. بَعْدَ سَنَتَيْنِ، قَالَتِ الجَرَّةُ الثَّانِيَةُ لِلرَّجُلِ: «أَنَا آسِفَةٌ. أَنْتَ تَتْعَبُ كُلَّ يَوْمٍ، وَأَنَا لَا أُعْطِيكَ إِلَّا نِصْفَ المَاءِ». اِبْتَسَمَ الرَّجُلُ وَقَالَ: «اُنْظُرِي إِلَى الطَّرِيقِ. هَلْ تَرَيْنَ الأَزْهَارَ؟ هِيَ فِي جَانِبِكِ فَقَطْ. كُنْتُ أَعْرِفُ عَيْبَكِ، فَزَرَعْتُ البُذُورَ فِي هَذَا الجَانِبِ، وَكُنْتِ تَسْقِينَهَا كُلَّ يَوْمٍ». مُنْذُ ذَلِكَ اليَوْمِ، لَمْ تَعُدِ الجَرَّةُ تَخْجَلُ مِنْ شَقِّهَا.",
+    "translation": "Un homme avait deux grandes jarres, dans lesquelles il portait chaque jour l’eau du fleuve à sa maison. La première était intacte ; la seconde avait une petite fente, et perdait en chemin la moitié de son eau. Au bout de deux ans, la seconde jarre dit à l’homme : « Je suis désolée. Tu te fatigues tous les jours, et je ne te donne que la moitié de l’eau. » L’homme sourit et dit : « Regarde le chemin. Vois-tu les fleurs ? Elles sont de ton côté seulement. Je connaissais ton défaut : j’ai semé des graines de ce côté-là, et tu les arrosais chaque jour. » Depuis ce jour, la jarre n’eut plus honte de sa fente.",
+    "bare": true
+   }
+  },
+  "exercises": [
+   {
+    "type": "qcm",
+    "question": "Quel est le défaut de la seconde jarre ?",
+    "text": "t1",
+    "options": [
+     "Elle a une fente.",
+     "Elle est trop petite.",
+     "Elle est trop lourde."
+    ],
+    "answer": "Elle a une fente.",
+    "explanation": "شق صغير : « une petite fente »."
+   },
+   {
+    "type": "qcm",
+    "question": "Pourquoi s’excuse-t-elle ?",
+    "text": "t1",
+    "options": [
+     "Elle ne rapporte que la moitié de l’eau.",
+     "Elle a cassé l’autre jarre.",
+     "Elle ne veut plus travailler."
+    ],
+    "answer": "Elle ne rapporte que la moitié de l’eau.",
+    "explanation": "لا أعطيك إلا نصف الماء : « je ne te donne que la moitié de l’eau »."
+   },
+   {
+    "type": "qcm",
+    "question": "Qu’avait fait l’homme ?",
+    "text": "t1",
+    "options": [
+     "Il avait semé des graines du côté de la jarre fendue.",
+     "Il avait réparé la fente.",
+     "Il avait changé de chemin."
+    ],
+    "answer": "Il avait semé des graines du côté de la jarre fendue.",
+    "explanation": "فزرعت البذور في هذا الجانب : « j’ai donc semé les graines de ce côté »."
+   },
+   {
+    "type": "qcm",
+    "question": "Dans وكنت تسقينها كل يوم, à qui l’homme parle-t-il ?",
+    "text": "t1",
+    "options": [
+     "À la jarre",
+     "Aux fleurs",
+     "À sa femme"
+    ],
+    "answer": "À la jarre",
+    "explanation": "La terminaison ـِينَ s’adresse à un féminin : ici la jarre, qui arrosait les fleurs."
+   },
+   {
+    "type": "qcm",
+    "question": "Que veut montrer cette histoire ?",
+    "text": "t1",
+    "options": [
+     "Un défaut peut se révéler utile.",
+     "Il faut remplacer ce qui est cassé.",
+     "L’eau est précieuse."
+    ],
+    "answer": "Un défaut peut se révéler utile.",
+    "explanation": "La fente a fait pousser les fleurs : c’est elle qui a rendu le chemin plus beau."
+   },
+   {
+    "type": "listen",
+    "question": "Qu’est-ce qui a changé ?",
+    "audio": "مُنْذُ ذَلِكَ اليَوْمِ، لَمْ تَعُدْ تَخْجَلُ.",
+    "options": [
+     "Elle n’a plus honte.",
+     "Elle a honte depuis ce jour.",
+     "Elle n’a jamais eu honte."
+    ],
+    "answer": "Elle n’a plus honte.",
+    "explanation": "لَمْ تَعُدْ et un présent : « ne… plus »."
+   },
+   {
+    "type": "fill",
+    "question": "Complétez : « Depuis ce jour-là, tout a changé ».",
+    "sentence": "___ ذَلِكَ اليَوْمِ، تَغَيَّرَ كُلُّ شَيْءٍ",
+    "options": [
+     "مُنْذُ",
+     "قَبْلَ",
+     "حَتَّى"
+    ],
+    "answer": "مُنْذُ",
+    "explanation": "مُنْذُ marque le point de départ."
+   },
+   {
+    "type": "write",
+    "question": "Écrivez en arabe.",
+    "prompt": "Écrivez : « Deux ans plus tard ».",
+    "answer": "بَعْدَ سَنَتَيْنِ",
+    "accept": [
+     "بعد عامين"
+    ],
+    "explanation": "بَعْدَ, puis le duel en ـَيْنِ : « après deux ans »."
+   }
+  ]
+ },
+ {
   "id": "b1-25",
   "unit": "bilan",
   "title": "Bilan et suite",
   "description": "Mesurer le chemin parcouru et choisir la prochaine étape.",
-  "content": "## Ce que vous savez faire\n| Niveau | Vous pouvez |\n|---|---|\n| A1 | lire un texte vocalisé, vous présenter, parler de votre quotidien |\n| A2 | raconter au passé, exprimer une envie ou une raison, vous débrouiller en voyage |\n| B1 | défendre une opinion, relier vos idées, lire un article sans voyelles |\n\n## Ce que l’application n’évalue pas\nVous avez beaucoup lu, écouté et écrit. **La parole**, elle, ne s’acquiert qu’en parlant. Trouvez un partenaire d’échange, lisez à voix haute, enregistrez-vous et comparez-vous aux voix de l’application.\n\n## Et maintenant ?\n- **Passez l’examen B1.** Il porte sur les quatre domaines travaillés ici et vous indique ce qu’il faut revoir.\n- **Relisez les histoires sans les voyelles**, avec le bouton *Voyelles*.\n- **Lisez un article par jour**, même court. Le titre et la première phrase suffisent au début.\n- **Écoutez** un bulletin d’information en arabe standard, en vous fixant un seul but : trouver le sujet de chaque nouvelle.\n\n## Faire reconnaître son niveau\nLes examens de cette application sont un entraînement, pas un diplôme. Pour un certificat reconnu, renseignez-vous sur le **CIMA** de l’Institut du monde arabe, à Paris, dont le format a inspiré les examens proposés ici.\n\n## Entretenir\nQuelques minutes de révision par jour valent mieux qu’une longue séance par mois. L’onglet *Réviser* du vocabulaire vous propose chaque jour les mots que vous êtes sur le point d’oublier.",
+  "content": "## Ce que vous savez faire\n| Niveau | Vous pouvez |\n|---|---|\n| A1 | lire un texte vocalisé, vous présenter, parler de votre quotidien |\n| A2 | raconter au passé, exprimer une envie ou une raison, vous débrouiller en voyage |\n| B1 | défendre une opinion, relier vos idées, lire un article sans voyelles |\n\n## Ce que l’application n’évalue pas\nVous avez beaucoup lu, écouté et écrit. **La parole**, elle, ne s’acquiert qu’en parlant. Trouvez un partenaire d’échange, lisez à voix haute, enregistrez-vous et comparez-vous aux voix de l’application.\n\n## Et maintenant ?\n- **Passez l’examen B1.** Il porte sur les quatre domaines travaillés ici et vous indique ce qu’il faut revoir.\n- **Relisez les histoires sans les voyelles**, en décochant *Voyelles* dans l’affichage.\n- **Lisez un article par jour**, même court. Le titre et la première phrase suffisent au début.\n- **Écoutez** un bulletin d’information en arabe standard, en vous fixant un seul but : trouver le sujet de chaque nouvelle.\n\n## Faire reconnaître son niveau\nLes examens de cette application sont un entraînement, pas un diplôme. Pour un certificat reconnu, renseignez-vous sur le **CIMA** de l’Institut du monde arabe, à Paris, dont le format a inspiré les examens proposés ici.\n\n## Entretenir\nQuelques minutes de révision par jour valent mieux qu’une longue séance par mois. L’onglet *Réviser* du vocabulaire vous propose chaque jour les mots que vous êtes sur le point d’oublier.",
   "exercises": [
    {
     "type": "fill",

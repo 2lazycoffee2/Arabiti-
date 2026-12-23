@@ -10,20 +10,29 @@ ligne.
 
 | | |
 |---|---|
-| Cours | 92 leçons en trois niveaux, A1 (35), A2 (32), B1 (25), et 735 exercices corrigés et expliqués |
+| Cours | 107 leçons en trois niveaux, A1 (35), A2 (32), B1 (40), et 855 exercices corrigés et expliqués, complétés par des questions tirées au sort à chaque reprise |
+| Écriture | Les 29 lettres à tracer au doigt, avec puis sans modèle |
 | Examens | Un par niveau : écoute, lecture, langue, écriture. Deux jeux de questions |
-| Vocabulaire | 2 071 mots avec pluriel ou présent, en révision espacée |
+| Vocabulaire | 2 093 mots avec pluriel ou présent, en révision espacée |
 | Conjugaison | 108 verbes calculés par un moteur, avec les négations لَمْ et لَنْ |
 | Histoires | 32 textes gradués, avec questions de compréhension |
 | Audio | Deux voix, et des dialogues à deux |
 
-Rien n'est envoyé sur un serveur : la progression reste dans le navigateur.
+Rien n'est envoyé sur un serveur : la progression reste dans le navigateur. Elle se
+sauvegarde dans un fichier depuis la page Profil, pour changer d'appareil.
 
 ## Le programme
 
 L'ordre des leçons suit les référentiels du CECRL pour l'arabe, listés dans les
 [sources](#sources). Les examens du site s'inspirent d'épreuves existantes, mais
 ne délivrent aucun diplôme, et n'évaluent pas l'expression orale.
+
+## Faire relire le contenu
+
+Le contenu n'a pas encore été relu par un arabophone. Une page lui est destinée, hors
+du menu : **https://2lazycoffee2.github.io/Arabiti-/#/relecture**. Elle présente tout
+l'arabe leçon par leçon, avec l'audio ; on y signale une ligne, puis on copie ses
+remarques pour les envoyer.
 
 ## Développer
 
