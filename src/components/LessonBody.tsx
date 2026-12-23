@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import { remarkTables } from '../utils/remarkTables';
 import { Lightbulb, AlertTriangle, Info } from 'lucide-react';
 import { MixedText, ArabicText } from './ArabicText';
 import SpeakButton from './SpeakButton';
 import { isArabicOnly, isMarkOnly } from '../utils/richText';
 import { hasAudio } from '../utils/speech';
+import { LETTER_NAMES } from '../data/letterNames';
 import './LessonBody.css';
 
 /* ──────────────────────────────────────────────────────────────────────────
@@ -123,7 +124,7 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
       )}
 
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkTables]}
         components={{
           h2: ({ children, node }) => {
             const callout = calloutFor(plain(children));
@@ -169,11 +170,12 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
           td: ({ children }) => {
             const text = plain(children).trim();
             if (isArabicOnly(text) && !isMarkOnly(text)) {
+              const spoken = LETTER_NAMES[text] ?? text;
               return (
                 <td className="is-arabic">
                   <span className="td-ar">
                     <ArabicText size="1.4rem">{text}</ArabicText>
-                    {hasAudio(text) && <SpeakButton text={text} size="sm" />}
+                    {hasAudio(spoken) && <SpeakButton text={spoken} size="sm" />}
                   </span>
                 </td>
               );
