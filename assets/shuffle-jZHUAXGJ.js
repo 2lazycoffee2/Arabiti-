@@ -1,0 +1,1 @@
+function e(e){let t=e*1103515245+12345>>>0;return()=>(t=Math.imul(t^t>>>15,739982445)+2654435769>>>0,(t>>>0)/4294967296)}function t(t,n){let r=[...t],i=e(n);for(let e=r.length-1;e>0;e--){let t=Math.floor(i()*(e+1));[r[e],r[t]]=[r[t],r[e]]}return r}export{t as n,e as t};
