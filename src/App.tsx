@@ -17,6 +17,8 @@ const Alphabet = lazy(() => import('./pages/Alphabet'));
 const Stories = lazy(() => import('./pages/Stories'));
 const StoryPage = lazy(() => import('./pages/Stories').then((m) => ({ default: m.StoryPage })));
 const Profile = lazy(() => import('./pages/Profile'));
+/* Hors du menu : le lien s'envoie à qui relit le contenu. */
+const Review = lazy(() => import('./pages/Review'));
 
 const NotFound = () => (
   <div className="notice">
@@ -43,6 +45,7 @@ const App = () => (
             <Route path="/stories" element={<Stories />} />
             <Route path="/stories/:storyId" element={<StoryPage />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/relecture" element={<Review />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
