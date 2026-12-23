@@ -9,13 +9,15 @@
 import type { ProgressState } from './progress';
 import { currentStreak, masteryBreakdown, isLessonPassed } from './progress';
 
+import type { GlyphName } from '../utils/glyphTable';
+
 export type Badge = {
   id: string;
-  icon: string;
+  /** Nom d'un pictogramme du jeu, voir components/Glyph.tsx. */
+  icon: GlyphName;
   title: string;
   /** Condition d'obtention, formulée pour l'étudiant. */
   desc: string;
-  color: string;
   current: number;
   target: number;
   group: 'Parcours' | 'Mémoire' | 'Régularité';
@@ -54,50 +56,45 @@ export function computeBadges(state: ProgressState, ctx: BadgeContext): Badge[] 
     /* ── Parcours ─────────────────────────────────────────────────────── */
     {
       id: 'first-lesson',
-      icon: '🌱',
+      icon: 'seed',
       title: 'Premiers pas',
       desc: 'Valider une première leçon',
-      color: '#22c55e',
       current: Math.min(passed(allLessonIds), 1),
       target: 1,
       group: 'Parcours',
     },
     {
       id: 'beginner-path',
-      icon: '🎓',
+      icon: 'path',
       title: 'Bases posées',
       desc: 'Valider toutes les leçons du niveau Débutant',
-      color: '#10b981',
       current: passed(ctx.lessonsByCategory['Débutant'] ?? []),
       target: (ctx.lessonsByCategory['Débutant'] ?? []).length,
       group: 'Parcours',
     },
     {
       id: 'grammar-path',
-      icon: '📐',
+      icon: 'compass',
       title: 'Grammairien',
       desc: 'Valider toutes les leçons du niveau Intermédiaire',
-      color: '#6366f1',
       current: passed(ctx.lessonsByCategory['Intermédiaire'] ?? []),
       target: (ctx.lessonsByCategory['Intermédiaire'] ?? []).length,
       group: 'Parcours',
     },
     {
       id: 'graduate',
-      icon: '🏆',
+      icon: 'summit',
       title: 'Diplômé',
       desc: 'Valider la totalité des leçons',
-      color: '#f59e0b',
       current: passed(allLessonIds),
       target: ctx.totalLessons,
       group: 'Parcours',
     },
     {
       id: 'reader',
-      icon: '📖',
+      icon: 'book',
       title: 'Lecteur',
       desc: 'Terminer 5 histoires bilingues',
-      color: '#a855f7',
       current: Math.min(state.stories.length, 5),
       target: 5,
       group: 'Parcours',
@@ -106,50 +103,45 @@ export function computeBadges(state: ProgressState, ctx: BadgeContext): Badge[] 
     /* ── Mémoire ──────────────────────────────────────────────────────── */
     {
       id: 'alphabet',
-      icon: '🔤',
+      icon: 'script',
       title: 'Alphabet',
       desc: 'Mémoriser durablement toutes les lettres',
-      color: '#0ea5e9',
       current: letters,
       target: ctx.letterIds.length,
       group: 'Mémoire',
     },
     {
       id: 'lexicon-25',
-      icon: '💎',
+      icon: 'facet',
       title: 'Lexique',
       desc: 'Mémoriser 25 mots de vocabulaire',
-      color: '#6366f1',
       current: Math.min(words, 25),
       target: 25,
       group: 'Mémoire',
     },
     {
       id: 'lexicon-60',
-      icon: '💠',
+      icon: 'lattice',
       title: 'Grand lexique',
       desc: 'Mémoriser 60 mots de vocabulaire',
-      color: '#8b5cf6',
       current: Math.min(words, 60),
       target: 60,
       group: 'Mémoire',
     },
     {
       id: 'conjugator',
-      icon: '🧩',
+      icon: 'weave',
       title: 'Conjugueur',
       desc: 'Mémoriser 5 verbes et leurs conjugaisons',
-      color: '#ec4899',
       current: Math.min(verbs, 5),
       target: 5,
       group: 'Mémoire',
     },
     {
       id: 'flawless',
-      icon: '🎯',
+      icon: 'target',
       title: 'Sans faute',
       desc: 'Terminer un quiz de conjugaison sans aucune erreur',
-      color: '#ef4444',
       current: Math.min(perfectQuiz, 1),
       target: 1,
       group: 'Mémoire',
@@ -158,30 +150,27 @@ export function computeBadges(state: ProgressState, ctx: BadgeContext): Badge[] 
     /* ── Régularité ───────────────────────────────────────────────────── */
     {
       id: 'streak-7',
-      icon: '🔥',
+      icon: 'flame',
       title: 'Assidu',
       desc: '7 jours d’affilée',
-      color: '#f97316',
       current: Math.min(currentStreak(state), 7),
       target: 7,
       group: 'Régularité',
     },
     {
       id: 'streak-30',
-      icon: '⚡',
+      icon: 'bolt',
       title: 'Infatigable',
       desc: '30 jours d’affilée',
-      color: '#eab308',
       current: Math.min(currentStreak(state), 30),
       target: 30,
       group: 'Régularité',
     },
     {
       id: 'marathon',
-      icon: '⏱️',
+      icon: 'crescent',
       title: 'Marathonien',
       desc: '10 heures d’étude cumulées',
-      color: '#14b8a6',
       current: Math.min(Math.floor(studyHours), 10),
       target: 10,
       group: 'Régularité',

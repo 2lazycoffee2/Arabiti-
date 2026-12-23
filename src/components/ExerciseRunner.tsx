@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { CheckCircle, XCircle, Lightbulb, RotateCcw, ArrowRight, Undo2, PenLine } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle, Lightbulb, PenLine, RotateCcw, Undo2, XCircle } from 'lucide-react';
 import type { Exercise, MatchExercise, OrderExercise, BuildExercise, WriteExercise } from '../types/lesson';
 import { exerciseType } from '../types/lesson';
 import { MixedText, ArabicText } from './ArabicText';
+import { withDiacritics } from './withDiacritics';
 import ArabicKeyboard from './ArabicKeyboard';
 import { compareArabic, splitLetters } from '../utils/arabicCompare';
 
@@ -115,7 +116,11 @@ const ChoiceCard = ({
             onClick={() => onPick(opt)}
             style={optionStyle(state as 'idle' | 'right' | 'wrong' | 'missed')}
           >
-            <MixedText size="1.6rem">{opt}</MixedText>
+            {/* Un signe seul porté par une tatwīl donne un trait d'un pixel
+                à côté d'un souligné : les quatre réponses d'une question sur
+                les ḥarakāt devenaient impossibles à distinguer. Avec le
+                cercle porteur, chacune se lit. */}
+            {withDiacritics(opt, 'md') ?? <MixedText size="1.6rem">{opt}</MixedText>}
           </button>
         );
       })}
@@ -306,7 +311,7 @@ const MatchCard = ({
                 )}
                 {locked && !ok && (
                   <div style={{ fontSize: '0.8rem', color: '#10b981', marginTop: '0.2rem' }}>
-                    ✓ {truth[ar]}
+                    <Check size={13} /> {truth[ar]}
                   </div>
                 )}
               </button>
@@ -598,7 +603,9 @@ export const ExerciseRunner = ({ exercises, attemptKey, onFinish }: Props) => {
 
       {/* Consigne */}
       <h3 style={{ fontSize: '1.2rem', lineHeight: 1.5, margin: 0 }}>
-        <MixedText size="1.6rem">{exercise.question}</MixedText>
+        {/* Un signe cité seul dans l'énoncé — « À quoi sert la Chadda (ـّ) ? »
+            — reçoit le même cercle porteur que dans l'alphabet. */}
+        {withDiacritics(exercise.question) ?? <MixedText size="1.6rem">{exercise.question}</MixedText>}
       </h3>
 
       {/* Corps de l'exercice */}
@@ -728,7 +735,7 @@ export const ExerciseResult = ({
       </div>
 
       <h2 style={{ fontSize: '1.7rem', marginBottom: '0.4rem' }}>
-        {ratio === 1 ? 'Sans faute 🎉' : passed ? 'Leçon validée ✅' : 'Presque — réessaie'}
+        {ratio === 1 ? 'Sans faute' : passed ? 'Leçon validée' : 'Presque — réessaie'}
       </h2>
       <p style={{ color: 'var(--pk-text-secondary)', marginBottom: '2rem' }}>
         {passed

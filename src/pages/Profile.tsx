@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Glyph } from '../components/glyphNames';
 import { useAppContext } from '../context/AppContext';
 import { isDarkTheme } from '../utils/theme';
 import type { Theme } from '../utils/theme';
@@ -33,10 +34,10 @@ const LESSON_CATEGORIES = ['Débutant', 'Intermédiaire', 'Conversation', 'Avanc
 const THEMES: { id: Theme; label: string; swatch: string }[] = [
   { id: 'light', label: 'Clair', swatch: '#6366f1' },
   { id: 'dark', label: 'Sombre', swatch: '#4f46e5' },
-  { id: 'pink-light', label: '🌸 Rose clair', swatch: '#ec4899' },
-  { id: 'pink', label: '🌸 Rose sombre', swatch: '#be185d' },
-  { id: 'green-light', label: '🌿 Vert clair', swatch: '#10b981' },
-  { id: 'green-dark', label: '🌿 Vert sombre', swatch: '#047857' },
+  { id: 'pink-light', label: 'Terre claire', swatch: '#8a5e2c' },
+  { id: 'pink', label: 'Terre sombre', swatch: '#9a6b35' },
+  { id: 'green-light', label: 'Olive claire', swatch: '#3c6149' },
+  { id: 'green-dark', label: 'Olive sombre', swatch: '#4f7a5e' },
 ];
 
 const Profile = () => {
@@ -239,32 +240,18 @@ const Profile = () => {
                   <div
                     key={badge.id}
                     title={badge.desc}
-                    style={{
-                      padding: '0.9rem',
-                      borderRadius: '12px',
-                      background: 'var(--pk-surface-solid)',
-                      border: `1px solid ${done ? badge.color : 'var(--pk-border)'}`,
-                      display: 'flex', gap: '0.8rem', alignItems: 'center',
-                    }}
+                    className={`badge-card${done ? ' is-done' : ''}`}
                   >
-                    <div
-                      style={{
-                        width: '42px', height: '42px', borderRadius: '50%', flexShrink: 0,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem',
-                        background: done ? `${badge.color}22` : 'var(--pk-surface)',
-                        filter: done ? 'none' : 'grayscale(1)',
-                        opacity: done ? 1 : 0.45,
-                      }}
-                    >
-                      {badge.icon}
-                    </div>
+                    <span className="badge-card__mark">
+                      <Glyph name={badge.icon} size={22} />
+                    </span>
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{badge.title}</div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--pk-text-secondary)', marginBottom: '0.35rem' }}>
-                        {done ? 'Débloqué' : `${badge.current} / ${badge.target}`}
+                      <div className="badge-card__title">{badge.title}</div>
+                      <div className="badge-card__state">
+                        {done ? 'Obtenu' : `${badge.current} / ${badge.target}`}
                       </div>
-                      <div className="progress-track" style={{ height: '4px' }}>
-                        <div className="progress-fill" style={{ width: `${pct}%`, background: badge.color }} />
+                      <div className="progress-track" style={{ height: '3px' }}>
+                        <div className="progress-fill" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   </div>

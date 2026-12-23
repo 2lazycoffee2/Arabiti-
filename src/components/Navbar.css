@@ -14,8 +14,6 @@
   flex-direction: column;
   padding: var(--sp-4);
   background: var(--glass-bg);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-right: 1px solid var(--pk-border);
 }
 
@@ -41,10 +39,7 @@
   font-size: 1.4rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #a855f7, #ec4899);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--pk-text-primary);
 }
 
 /* ─── Liens ──────────────────────────────────────────────────────────── */
@@ -167,8 +162,6 @@
   justify-content: space-between;
   gap: var(--sp-3);
   background: var(--glass-bg);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--pk-border);
 }
 
@@ -234,7 +227,70 @@
 
 @media (max-width: 1024px) {
   body {
-    padding-top: 60px;
+    padding-top: var(--app-header-h);
     padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
   }
+}
+
+
+/* ═══ Fenêtre moyenne : barre haute, pas barre de téléphone ════════════
+   Le seuil unique à 1024 px traitait en téléphone toute fenêtre plus
+   étroite. Or une fenêtre scindée sur un écran large fait ~960 px : on se
+   retrouvait avec cinq libellés tassés en bas, alors qu'il reste largement
+   la place d'une barre horizontale lisible.
+
+   En dessous de 600 px la barre basse reprend : là, elle est le bon
+   dispositif, à portée du pouce.
+   ═════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .navbar {
+    inset: var(--app-header-h) 0 auto 0;
+    height: auto;
+    border-top: none;
+    border-bottom: 1px solid var(--pk-border);
+    padding-bottom: 0;
+  }
+
+  .navbar-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--sp-4);
+  }
+
+  .nav-links { gap: var(--sp-1); justify-content: flex-start; }
+
+  .nav-link {
+    /* Icône et libellé côte à côte : une ligne au lieu de deux, et le
+       libellé cesse d'être tronqué. */
+    flex: 0 1 auto;
+    flex-direction: row;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-3);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .nav-link svg { width: 17px; height: 17px; }
+
+  .nav-link.active::before {
+    top: auto;
+    bottom: 0;
+    left: var(--sp-3);
+    right: var(--sp-3);
+    width: auto;
+    transform: none;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+  }
+
+  body {
+    padding-top: calc(var(--app-header-h) + 49px);
+    padding-bottom: var(--sp-5);
+  }
+}
+
+/* La barre du sommaire des leçons se cale sous les deux rangées. */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .lesson-toc { top: calc(var(--app-header-h) + 49px); }
 }

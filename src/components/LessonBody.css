@@ -25,9 +25,7 @@
   z-index: 5;
   margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) var(--sp-5);
   padding: var(--sp-3) var(--sp-4);
-  background: color-mix(in srgb, var(--pk-surface-solid) 94%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--pk-surface-solid);
   border-bottom: 1px solid var(--pk-border);
 }
 

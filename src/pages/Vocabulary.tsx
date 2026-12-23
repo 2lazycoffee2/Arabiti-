@@ -2,11 +2,10 @@ import { useMemo, useState } from 'react';
 import vocabData from '../data/vocabulary.json';
 import expressionsData from '../data/expressions.json';
 import synonymsData from '../data/synonyms.json';
+import { Glyph } from '../components/glyphNames';
+import type { GlyphName } from '../utils/glyphTable';
 import { useAppContext } from '../context/AppContext';
-import {
-  Check, X, Filter, BarChart3, MessageSquare, Layers,
-  RotateCcw, ChevronLeft, ChevronRight, Lightbulb, Sparkles, Shuffle, PenLine,
-} from 'lucide-react';
+import { BarChart3, Check, ChevronLeft, ChevronRight, Filter, Layers, Lightbulb, MessageSquare, PenLine, RotateCcw, Shuffle, Sparkles, Target, X } from 'lucide-react';
 import { ArabicText } from '../components/ArabicText';
 import SpeakButton from '../components/SpeakButton';
 import ArabicKeyboard from '../components/ArabicKeyboard';
@@ -40,11 +39,14 @@ const expressionCategories = Array.from(new Set(expressionsData.map((e) => e.cat
   (a, b) => a.localeCompare(b, 'fr'),
 );
 
-const CATEGORY_EMOJI: Record<string, string> = {
-  Adjectifs: '✨', Bases: '🧱', Boissons: '☕', Couleurs: '🎨', Émotions: '❤️',
-  Famille: '👨‍👩‍👧', Lieux: '🏛️', Nature: '🌿', Nombres: '🔢', Nourriture: '🍲',
-  Objets: '📦', Personnes: '👥', Présentation: '🤝', Questions: '❓',
-  Salutations: '👋', Temps: '⏳', Transports: '🚗', Verbes: '✅', Vêtements: '👕',
+/* Chaque catégorie porte un pictogramme du jeu maison, pas un émoji :
+   le dessin ne dépend plus du système et suit la couleur du texte. */
+const CATEGORY_GLYPH: Record<string, GlyphName> = {
+  Adjectifs: 'spark', Bases: 'brick', Boissons: 'cup', Couleurs: 'palette',
+  Émotions: 'heart', Famille: 'family', Lieux: 'arch', Nature: 'leaf',
+  Nombres: 'numbers', Nourriture: 'bowl', Objets: 'box', Personnes: 'people',
+  Présentation: 'hand', Questions: 'question', Salutations: 'greet',
+  Temps: 'hourglass', Transports: 'car', Verbes: 'verb', Vêtements: 'shirt',
 };
 
 type Tab = 'review' | 'write' | 'browse' | 'mastery' | 'expressions' | 'synonyms';
@@ -70,23 +72,20 @@ const Vocabulary = () => {
         </p>
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+      <nav className="tabbar" role="tablist" aria-label="Sections du vocabulaire">
         {TABS.map((t) => (
           <button
             key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            style={{
-              display: 'flex', alignItems: 'center', gap: '0.45rem',
-              padding: '0.6rem 1.1rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.92rem',
-              background: tab === t.id ? 'var(--pk-primary)' : 'var(--pk-surface-solid)',
-              color: tab === t.id ? 'white' : 'var(--pk-text-secondary)',
-              border: `1px solid ${tab === t.id ? 'var(--pk-primary)' : 'var(--pk-border)'}`,
-            }}
+            className={`tabbar__tab${tab === t.id ? ' is-active' : ''}`}
           >
-            {t.icon} {t.label}
+            {t.icon}
+            <span>{t.label}</span>
           </button>
         ))}
-      </div>
+      </nav>
 
       <div style={{ minHeight: '460px' }}>
         {tab === 'review' && <ReviewTab />}
@@ -143,15 +142,7 @@ const ReviewTab = () => {
   if (!queue) {
     return (
       <div className="glass-panel" style={{ padding: 'clamp(1.5rem, 5vw, 2.5rem)', textAlign: 'center' }}>
-        <div
-          style={{
-            width: '66px', height: '66px', borderRadius: '50%', margin: '0 auto 1.3rem',
-            background: 'rgba(16,185,129,0.15)', color: 'var(--pk-accent)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}
-        >
-          <Sparkles size={30} />
-        </div>
+        <Sparkles size={28} color="var(--pk-text-secondary)" style={{ marginBottom: '0.6rem' }} />
         <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>Séance de révision</h2>
         <p style={{ color: 'var(--pk-text-secondary)', maxWidth: '460px', margin: '0 auto 1.5rem', lineHeight: 1.65 }}>
           Chaque mot revient à intervalle croissant : 1 jour, 3 jours, 1 semaine,
@@ -161,9 +152,11 @@ const ReviewTab = () => {
         <CategoryFilter value={category} onChange={(c) => { setCategory(c); setQueue(null); }} />
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', margin: '1.5rem 0', flexWrap: 'wrap' }}>
-          <Metric value={due} label="à revoir" color="var(--pk-locked)" />
-          <Metric value={neuf} label="jamais vus" color="var(--pk-text-secondary)" />
-          <Metric value={pool.length} label="dans ce thème" color="var(--pk-primary)" />
+          {/* Seul « à revoir » appelle une action : lui seul porte l'accent.
+              Les deux autres sont du contexte et restent neutres. */}
+          <Metric value={due} label="à revoir" color="var(--pk-primary-ink)" />
+          <Metric value={neuf} label="jamais vus" color="var(--pk-text-primary)" />
+          <Metric value={pool.length} label="dans ce thème" color="var(--pk-text-primary)" />
         </div>
 
         <button
@@ -182,7 +175,7 @@ const ReviewTab = () => {
     const total = session.right + session.wrong;
     return (
       <div className="glass-panel" style={{ padding: '2.5rem 1.5rem', textAlign: 'center' }}>
-        <div style={{ fontSize: '2.5rem', marginBottom: '0.8rem' }}>🎯</div>
+        <Target size={30} color="var(--pk-text-secondary)" style={{ marginBottom: '0.7rem' }} />
         <h2 style={{ fontSize: '1.5rem', marginBottom: '0.6rem' }}>Séance terminée</h2>
         <p style={{ color: 'var(--pk-text-secondary)', marginBottom: '1.8rem' }}>
           {session.right} mot{session.right > 1 ? 's' : ''} retrouvé{session.right > 1 ? 's' : ''} sur {total}.
@@ -210,9 +203,9 @@ const ReviewTab = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.4rem', color: 'var(--pk-text-secondary)' }}>
           <span>Mot {index + 1} / {queue.length}</span>
           <span>
-            <span style={{ color: '#10b981' }}>{session.right} ✓</span>
+            <span style={{ color: 'var(--c-ok)' }}>{session.right} <Check size={13} /></span>
             {' · '}
-            <span style={{ color: '#ef4444' }}>{session.wrong} ✗</span>
+            <span style={{ color: 'var(--c-danger)' }}>{session.wrong} <X size={13} /></span>
           </span>
         </div>
         <div className="progress-track" style={{ height: '5px' }}>
@@ -235,7 +228,7 @@ const ReviewTab = () => {
             padding: '0.2rem 0.6rem', borderRadius: '50px',
           }}
         >
-          {CATEGORY_EMOJI[word.category] ?? '📌'} {word.category}
+          <Glyph name={CATEGORY_GLYPH[word.category] ?? 'box'} size={16} /> {word.category}
         </span>
         <span
           style={{ position: 'absolute', top: '0.9rem', left: '0.9rem', fontSize: '0.72rem', color: 'var(--pk-text-secondary)' }}
@@ -269,7 +262,7 @@ const ReviewTab = () => {
             onClick={() => grade(false)}
             style={{
               padding: '0.9rem 1.8rem', borderRadius: '10px', fontWeight: 'bold',
-              background: 'rgba(239,68,68,0.15)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.4)',
+              background: 'rgba(239,68,68,0.15)', color: 'var(--c-danger)', border: '1px solid rgba(239,68,68,0.4)',
               display: 'flex', alignItems: 'center', gap: '0.5rem',
             }}
           >
@@ -279,7 +272,7 @@ const ReviewTab = () => {
             onClick={() => grade(true)}
             style={{
               padding: '0.9rem 1.8rem', borderRadius: '10px', fontWeight: 'bold',
-              background: 'rgba(16,185,129,0.15)', color: '#10b981', border: '1px solid rgba(16,185,129,0.4)',
+              background: 'rgba(16,185,129,0.15)', color: 'var(--c-ok)', border: '1px solid rgba(16,185,129,0.4)',
               display: 'flex', alignItems: 'center', gap: '0.5rem',
             }}
           >
@@ -405,7 +398,7 @@ const WriteTab = () => {
     const total = session.right + session.wrong;
     return (
       <div className="glass-panel stack stack--4" style={{ padding: '2.5rem 1.5rem', textAlign: 'center' }}>
-        <div style={{ fontSize: '2.5rem' }}>✍️</div>
+        <PenLine size={30} color="var(--pk-text-secondary)" />
         <h2 style={{ margin: 0 }}>Séance terminée</h2>
         <p className="muted" style={{ margin: 0 }}>
           {session.right} mot{session.right > 1 ? 's' : ''} écrit{session.right > 1 ? 's' : ''} correctement sur {total}.
@@ -427,9 +420,9 @@ const WriteTab = () => {
         <div className="row" style={{ justifyContent: 'space-between', fontSize: '0.85rem' }}>
           <span className="muted">Mot {index + 1} / {queue.length}</span>
           <span className="tabular">
-            <span style={{ color: 'var(--c-ok)' }}>{session.right} ✓</span>
+            <span style={{ color: 'var(--c-ok)' }}>{session.right} <Check size={13} /></span>
             {' · '}
-            <span style={{ color: 'var(--c-danger)' }}>{session.wrong} ✗</span>
+            <span style={{ color: 'var(--c-danger)' }}>{session.wrong} <X size={13} /></span>
           </span>
         </div>
         <div className="progress-track" style={{ height: '5px', marginTop: 'var(--sp-2)' }}>
@@ -444,7 +437,7 @@ const WriteTab = () => {
           </div>
           <div style={{ fontSize: '1.4rem', fontWeight: 700, marginTop: 'var(--sp-2)' }}>{word.translation}</div>
           <div className="muted" style={{ fontSize: '0.86rem' }}>
-            {CATEGORY_EMOJI[word.category] ?? '📌'} {word.category}
+            <Glyph name={CATEGORY_GLYPH[word.category] ?? 'box'} size={16} /> {word.category}
             {' · '}
             <span className="roman-text" style={{ fontSize: '0.95em' }}>{word.transliteration}</span>
           </div>
@@ -547,7 +540,7 @@ const BrowseTab = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <p style={{ color: 'var(--pk-text-secondary)', fontSize: '0.95rem', margin: 0 }}>
-        Dépliez un thème pour parcourir ses mots. L'icône ✓ marque un mot comme
+        Dépliez un thème pour parcourir ses mots. La coche marque un mot comme
         déjà connu, ce qui le place directement au niveau le plus haut.
       </p>
 
@@ -572,7 +565,7 @@ const BrowseTab = () => {
             >
               <div style={{ flex: 1, minWidth: 0 }}>
                 <h2>
-                  <span>{CATEGORY_EMOJI[cat] ?? '📌'}</span> {cat}
+                  <span><Glyph name={CATEGORY_GLYPH[cat] ?? 'box'} size={16} /></span> {cat}
                   {acquis === list.length && <Check size={18} color="#10b981" />}
                 </h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginTop: '0.45rem' }}>
@@ -709,7 +702,7 @@ const MasteryTab = () => {
           const p = total ? Math.round((acquis / total) * 100) : 0;
           return (
             <div key={cat} className="glass-panel" style={{ padding: '1.2rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '1.4rem', marginBottom: '0.3rem' }}>{CATEGORY_EMOJI[cat] ?? '📌'}</div>
+              <div style={{ fontSize: '1.4rem', marginBottom: '0.3rem' }}><Glyph name={CATEGORY_GLYPH[cat] ?? 'box'} size={16} /></div>
               <h4 style={{ color: 'var(--pk-primary)', margin: '0 0 0.5rem', fontSize: '0.95rem' }}>{cat}</h4>
               <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--pk-accent)' }}>{p} %</div>
               <p style={{ color: 'var(--pk-text-secondary)', fontSize: '0.82rem', margin: '0.2rem 0 0.7rem' }}>

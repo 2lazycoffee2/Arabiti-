@@ -28,8 +28,20 @@ export const SpeakButton = ({ text, withSlow, size = 'md', label, voice }: Props
   const [playing, setPlaying] = useState<'normal' | 'slow' | null>(null);
   const [silent, setSilent] = useState(false);
   const mounted = useRef(true);
+  const guard = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => { mounted.current = false; stopSpeech(); }, []);
+  // `mounted` doit repasser à vrai à chaque montage. React exécute le
+  // nettoyage d'un effet juste après le premier montage en StrictMode : sans
+  // cette ligne, le drapeau restait faux pour toujours, `onEnd` n'effaçait
+  // jamais l'état « en lecture » et l'icône tournait sans fin.
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      window.clearTimeout(guard.current);
+      stopSpeech();
+    };
+  }, []);
 
   // Rien à jouer et aucune voix système : on n'affiche pas de bouton mort.
   if (!hasAudio(text) && !hasBrowserVoice()) return null;
@@ -46,6 +58,12 @@ export const SpeakButton = ({ text, withSlow, size = 'md', label, voice }: Props
     });
     if (!mounted.current) return;
     if (result === 'unavailable') { setSilent(true); setPlaying(null); }
+    // Garde-fou : si « ended » ne vient jamais — onglet masqué, décodage en
+    // échec — le bouton ne doit pas rester bloqué sur l'icône d'attente.
+    window.clearTimeout(guard.current);
+    guard.current = window.setTimeout(() => {
+      if (mounted.current) setPlaying(null);
+    }, 12000);
   };
 
   const btn = (slow: boolean) => {

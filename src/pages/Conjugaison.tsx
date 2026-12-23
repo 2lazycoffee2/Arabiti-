@@ -1,11 +1,9 @@
 import { useState, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { Glyph } from '../components/glyphNames';
 import { useAppContext } from '../context/AppContext';
 import rawConjugations from '../data/conjugations.json';
-import {
-  ArrowLeft, CheckCircle, XCircle, Edit3, BookOpen, Brain,
-  ChevronRight, ChevronLeft, RotateCcw, Lightbulb, Info,
-} from 'lucide-react';
+import { ArrowLeft, BookOpen, Brain, Check, CheckCircle, ChevronLeft, ChevronRight, Edit3, Lightbulb, RotateCcw, XCircle } from 'lucide-react';
 import { ArabicText } from '../components/ArabicText';
 import SpeakButton from '../components/SpeakButton';
 import { buildReviewQueue, dueCount } from '../utils/progress';
@@ -47,19 +45,31 @@ type Verb = {
 
 const verbs = rawConjugations as Verb[];
 
+/* Vert / orange / rouge faisait lire « danger » là où il faut comprendre
+   « plus exigeant ». Le niveau se dit par un compteur de barres, comme une
+   force de signal : trois états d'une même échelle, pas trois alertes. */
 const LEVELS = {
-  easy: { label: 'Facile', description: 'Verbes sains de forme I', color: '#10b981', questions: 10 },
-  medium: { label: 'Intermédiaire', description: 'Verbes creux, assimilés, à hamza', color: '#f59e0b', questions: 15 },
-  hard: { label: 'Difficile', description: 'Redoublés, formes dérivées, impératif', color: '#ef4444', questions: 20 },
+  easy: { label: 'Facile', description: 'Verbes sains de forme I', rank: 1, questions: 10 },
+  medium: { label: 'Intermédiaire', description: 'Verbes creux, assimilés, à hamza', rank: 2, questions: 15 },
+  hard: { label: 'Difficile', description: 'Redoublés, formes dérivées, impératif', rank: 3, questions: 20 },
 } as const;
+
+/** Trois barres dont `rank` sont pleines. */
+const LevelBars = ({ rank }: { rank: number }) => (
+  <span className="level-bars" aria-hidden="true">
+    {[1, 2, 3].map((i) => (
+      <i key={i} className={i <= rank ? 'is-on' : undefined} />
+    ))}
+  </span>
+);
 
 type Difficulty = keyof typeof LEVELS;
 
 const TENSES = {
-  past: { label: 'Passé', emoji: '⏰', hint: 'الماضي' },
-  present: { label: 'Présent', emoji: '⌛', hint: 'المضارع' },
-  future: { label: 'Futur', emoji: '🔮', hint: 'سـ + المضارع' },
-  imperative: { label: 'Impératif', emoji: '📣', hint: 'الأمر' },
+  past: { label: 'Passé', glyph: 'past', hint: 'الماضي' },
+  present: { label: 'Présent', glyph: 'present', hint: 'المضارع' },
+  future: { label: 'Futur', glyph: 'future', hint: 'سـ + المضارع' },
+  imperative: { label: 'Impératif', glyph: 'imperative', hint: 'الأمر' },
 } as const;
 
 type Tense = keyof typeof TENSES;
@@ -248,40 +258,51 @@ const Conjugaison = () => {
           </div>
         )}
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1.2rem' }}>
-          <ModeCard
-            icon={<BookOpen size={28} style={{ color: 'var(--pk-primary)' }} />}
-            title="Flash Cards"
-            description="Parcourez les tableaux de conjugaison, retournez les cartes et marquez les verbes acquis."
-            onPick={startFlashcards}
-          />
-          <ModeCard
-            icon={<Brain size={28} style={{ color: 'var(--pk-secondary)' }} />}
-            title="Quiz"
-            description="Retrouvez la bonne forme parmi quatre propositions du même verbe."
-            onPick={startQuiz}
-            showCount
-          />
-        </div>
-
-        {/* Récapitulatif des types de verbes présents */}
-        <div className="glass-panel">
-          <h3 style={{ margin: '0 0 1rem', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Info size={18} color="var(--pk-text-secondary)" /> Ce que couvre chaque niveau
-          </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-            {(Object.keys(LEVELS) as Difficulty[]).map((level) => (
-              <div key={level} style={{ display: 'flex', gap: '0.8rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <span style={{ color: LEVELS[level].color, fontWeight: 700, minWidth: '110px' }}>
-                  {LEVELS[level].label}
-                </span>
-                <span style={{ color: 'var(--pk-text-secondary)', fontSize: '0.9rem', flex: 1, minWidth: '200px' }}>
-                  {LEVELS[level].description} — {verbsFor(level).length} verbes
-                </span>
-              </div>
-            ))}
+        {/* Un choix à la fois : le niveau, puis l'activité. L'ancienne grille
+            posait six boutons d'un coup, et répétait la description des
+            niveaux dans un encadré séparé juste en dessous. */}
+        <section className="pick">
+          <h2 className="pick__title">1. Choisissez un niveau</h2>
+          <div className="pick__levels">
+            {(Object.keys(LEVELS) as Difficulty[]).map((level) => {
+              const on = difficulty === level;
+              return (
+                <button
+                  key={level}
+                  onClick={() => setDifficulty(level)}
+                  aria-pressed={on}
+                  className={`level-card${on ? ' is-on' : ''}`}
+                >
+                  <span className="level-card__head">
+                    <LevelBars rank={LEVELS[level].rank} />
+                    <strong>{LEVELS[level].label}</strong>
+                  </span>
+                  <span className="level-card__desc">{LEVELS[level].description}</span>
+                  <span className="level-card__count">{verbsFor(level).length} verbes</span>
+                </button>
+              );
+            })}
           </div>
-        </div>
+
+          <h2 className="pick__title">2. Comment réviser&nbsp;?</h2>
+          <div className="pick__modes">
+            <button onClick={() => startFlashcards(difficulty)} className="mode-card">
+              <BookOpen size={22} />
+              <span>
+                <strong>Flash Cards</strong>
+                <em>Parcourir les tableaux, retourner les cartes, marquer les verbes acquis.</em>
+              </span>
+            </button>
+            <button onClick={() => startQuiz(difficulty)} className="mode-card">
+              <Brain size={22} />
+              <span>
+                <strong>Quiz — {LEVELS[difficulty].questions} questions</strong>
+                <em>Retrouver la bonne forme parmi quatre propositions du même verbe.</em>
+              </span>
+            </button>
+          </div>
+        </section>
+
       </div>
     );
   }
@@ -310,7 +331,7 @@ const Conjugaison = () => {
           </div>
         </div>
         <h2 style={{ fontSize: '1.7rem', marginBottom: '0.5rem' }}>
-          {ratio === 1 ? 'Sans faute 🎉' : ratio >= 0.8 ? 'Très bon score' : 'À retravailler'}
+          {ratio === 1 ? 'Sans faute' : ratio >= 0.8 ? 'Très bon score' : 'À retravailler'}
         </h2>
         <p style={{ color: 'var(--pk-text-secondary)', marginBottom: '2rem' }}>
           Quiz {LEVELS[difficulty].label.toLowerCase()} terminé. Les verbes où vous
@@ -360,7 +381,7 @@ const Conjugaison = () => {
               color: mastered ? '#10b981' : 'var(--pk-text-secondary)',
             }}
           >
-            {mastered ? '✓ Acquis' : 'Marquer acquis'}
+            {mastered ? <><Check size={14} /> Acquis</> : 'Marquer acquis'}
           </button>
         </div>
 
@@ -397,7 +418,7 @@ const Conjugaison = () => {
                 border: shownTense === t ? 'none' : '1px solid var(--pk-border)',
               }}
             >
-              {TENSES[t].emoji} {TENSES[t].label}
+              <Glyph name={TENSES[t].glyph} size={16} /> {TENSES[t].label}
             </button>
           ))}
         </div>
@@ -501,10 +522,10 @@ const Conjugaison = () => {
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
             <span style={{ color: 'var(--pk-text-secondary)' }}>Question {step} / {total}</span>
-            <span style={{ fontWeight: 600, color: LEVELS[difficulty].color }}>Score {score}</span>
+            <span style={{ fontWeight: 600, color: 'var(--pk-primary-ink)' }}>Score {score}</span>
           </div>
           <div className="progress-track" style={{ height: '6px' }}>
-            <div className="progress-fill" style={{ width: `${(step / total) * 100}%`, background: LEVELS[difficulty].color }} />
+            <div className="progress-fill" style={{ width: `${(step / total) * 100}%`, background: 'var(--pk-primary)' }} />
           </div>
         </div>
 
@@ -524,12 +545,12 @@ const Conjugaison = () => {
           <div
             style={{
               padding: '1.2rem', borderRadius: '12px', textAlign: 'center',
-              border: `2px solid ${LEVELS[difficulty].color}`,
-              background: `${LEVELS[difficulty].color}14`,
+              border: '2px solid var(--pk-primary)',
+              background: `var(--pk-primary-wash)`,
             }}
           >
             <div style={{ fontSize: '1.05rem', marginBottom: '0.8rem' }}>
-              {tenseInfo.emoji} Conjuguez au <strong>{tenseInfo.label.toLowerCase()}</strong>
+              <Glyph name={tenseInfo.glyph} size={16} /> Conjuguez au <strong>{tenseInfo.label.toLowerCase()}</strong>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
               <ArabicText size="1.5rem" color="var(--pk-primary)">{info?.pronoun ?? ''}</ArabicText>
@@ -630,43 +651,5 @@ const Chip = ({ children }: { children: React.ReactNode }) => (
   </span>
 );
 
-const ModeCard = ({
-  icon, title, description, onPick, showCount,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-  onPick: (level: Difficulty) => void;
-  showCount?: boolean;
-}) => (
-  <div className="glass-panel" style={{ padding: '1.8rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-      {icon}
-      <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{title}</h2>
-    </div>
-    <p style={{ color: 'var(--pk-text-secondary)', lineHeight: 1.6, fontSize: '0.92rem', flex: 1 }}>{description}</p>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      {(Object.keys(LEVELS) as Difficulty[]).map((level) => (
-        <button
-          key={level}
-          onClick={() => onPick(level)}
-          className="hover-lift"
-          style={{
-            padding: '0.8rem 1rem', borderRadius: '8px', fontWeight: 'bold',
-            border: `1px solid ${LEVELS[level].color}`,
-            background: `${LEVELS[level].color}20`,
-            color: LEVELS[level].color,
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          }}
-        >
-          <span>{LEVELS[level].label}</span>
-          <span style={{ fontSize: '0.78rem', opacity: 0.85 }}>
-            {showCount ? `${LEVELS[level].questions} questions` : `${verbsFor(level).length} verbes`}
-          </span>
-        </button>
-      ))}
-    </div>
-  </div>
-);
 
 export default Conjugaison;

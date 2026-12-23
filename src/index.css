@@ -1,25 +1,53 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
 
+/* ══════════════════════════════════════════════════════════════════════
+   Socle visuel.
+
+   Trois règles, qui sont le contraire de ce qu'on trouve par défaut dans
+   une application générée :
+
+   1. Les surfaces sont neutres dans TOUS les thèmes. Un thème ne change
+      qu'une couleur d'accent. Teinter les fonds en rose ou en vert donnait
+      ces écrans saturés où rien ne ressort, parce que tout ressort.
+   2. Le texte n'est jamais de la couleur d'accent. L'accent sert aux
+      actions et à l'état courant, pas à la décoration.
+   3. Pas de dégradé, pas de verre dépoli. Un aplat et un filet d'un pixel
+      portent mieux la hiérarchie qu'un flou.
+
+   Les identifiants de thème ('pink', 'green-dark'…) sont historiques : les
+   renommer invaliderait les préférences déjà enregistrées.
+   ══════════════════════════════════════════════════════════════════════ */
+
 :root {
-  /* Dynamic Color Palette */
-  --pk-primary: #6366f1;
-  --pk-primary-hover: #4f46e5;
-  --pk-secondary: #ec4899;
-  --pk-background: #0f172a;
-  --pk-surface: rgba(30, 41, 59, 0.7);
-  --pk-surface-solid: #1e293b;
-  --pk-border: rgba(255, 255, 255, 0.1);
-  --pk-text-primary: #f8fafc;
-  --pk-text-secondary: #94a3b8;
-  --pk-accent: #10b981;
-  --pk-locked: #f59e0b;
-  
+  /* ─── Encre : un noir chaud, pas un gris ───────────────────────────────
+     Un neutre parfaitement désaturé rend l'écran éteint. Les fonds portent
+     ici une pointe de chaud (teinte ~35°, saturation 6 %) : à l'œil nu on
+     ne voit pas de couleur, mais la page cesse d'être grise. Les trois
+     niveaux sont espacés assez pour qu'une carte se détache sans ombre. */
+  --pk-background: #121110;
+  --pk-surface: #1a1917;
+  --pk-surface-solid: #1a1917;
+  --pk-surface-raised: #232120;
+  --pk-border: rgba(240, 232, 220, 0.09);
+  --pk-border-strong: rgba(240, 232, 220, 0.19);
+  /* Blanc de papier, pas blanc d'écran : le blanc pur vibre sur du noir. */
+  --pk-text-primary: #ece7df;
+  --pk-text-secondary: #9b958b;
+
+  /* Bleu d'encre : assez saturé pour être vivant, assez sombre pour porter
+     du texte blanc (contraste 5,0 : 1). */
+  --pk-primary: #456eb0;
+  --pk-primary-hover: #517dc4;
+  --pk-primary-ink: #8fb4e8;
+  --pk-primary-wash: rgba(69, 110, 176, 0.15);
+  --pk-on-primary: #ffffff;
+
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-arabic: 'Noto Naskh Arabic', 'Amiri', serif;
+  /* Pour les signes montrés comme objet d'étude. */
+  --font-arabic-teaching: 'Amiri', 'Noto Naskh Arabic', serif;
 
-  /* ─── Échelles ───────────────────────────────────────────────────────
-     Un pas unique pour les marges et les rayons : sans cela, chaque écran
-     inventait ses propres 0.7rem / 0.8rem / 1.2rem. */
+  /* ─── Échelles ─────────────────────────────────────────────────────── */
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
@@ -28,108 +56,136 @@
   --sp-6: 2rem;
   --sp-7: 3rem;
 
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 22px;
+  /* Rayons resserrés : au-delà, une carte prend un air de bulle. */
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
 
-  --t-fast: 0.15s ease;
-  --t-slow: 0.4s ease;
+  --t-fast: 0.13s ease;
+  --t-slow: 0.3s ease;
 
-  /* Couleurs de statut, identiques dans tous les thèmes. */
-  --c-ok: #10b981;
-  --c-warn: #f59e0b;
-  --c-danger: #ef4444;
-  --c-info: #0ea5e9;
+  /* Statuts sourds : ils doivent informer, pas alerter. */
+  --c-ok: #5c9e73;
+  --c-warn: #b8903c;
+  --c-danger: #c4645a;
+  --c-info: #5585ad;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.14);
-  --shadow-md: 0 4px 16px -6px rgb(0 0 0 / 0.3);
-  --shadow-lg: 0 18px 40px -20px rgb(0 0 0 / 0.45);
-  
-  --glass-bg: rgba(30, 41, 59, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.05);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  /* La profondeur vient des filets et des aplats, pas du flou. */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 2px 10px -4px rgb(0 0 0 / 0.42);
+  --shadow-lg: 0 14px 34px -20px rgb(0 0 0 / 0.6);
+
+  --app-header-h: 60px;
+
+  /* ─── Alias de transition ─────────────────────────────────────────────
+     Une trentaine d'endroits coloraient chaque tuile d'une teinte propre.
+     Les faire retomber sur l'accent ou sur un neutre suffit : quatre
+     tuiles en quatre couleurs, c'est de la décoration, pas de la
+     hiérarchie. */
+  --pk-accent: var(--pk-primary-ink);
+  --pk-secondary: var(--pk-text-secondary);
+  --pk-locked: var(--c-warn);
+  --glass-bg: var(--pk-surface-solid);
+  --glass-border: var(--pk-border);
+  --glass-shadow: var(--shadow-md);
 }
 
+/* ─── Papier (clair) ──────────────────────────────────────────────────── */
 :root[data-theme='light'] {
-  --pk-background: #f8fafc;
-  --pk-surface: rgba(255, 255, 255, 0.9);
-  --pk-surface-solid: #ffffff;
-  --pk-border: rgba(15, 23, 42, 0.12);
-  --pk-text-primary: #0f172a;
-  --pk-text-secondary: #475569;
-  
-  --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.05);
+  /* Papier crème. Un blanc pur fatigue sur de longues lectures, et fait
+     disparaître les cartes blanches posées dessus. */
+  --pk-background: #f5f2ec;
+  --pk-surface: #fffdf9;
+  --pk-surface-solid: #fffdf9;
+  --pk-surface-raised: #ffffff;
+  --pk-border: rgba(40, 33, 24, 0.12);
+  --pk-border-strong: rgba(40, 33, 24, 0.22);
+  --pk-text-primary: #1e1a15;
+  --pk-text-secondary: #6a6359;
+
+  --pk-primary: #3a63a3;
+  --pk-primary-hover: #2f5289;
+  --pk-primary-ink: #2f5289;
+  --pk-primary-wash: rgba(58, 99, 163, 0.09);
+
+  --shadow-sm: 0 1px 2px rgb(40 33 24 / 0.07);
+  --shadow-md: 0 2px 10px -4px rgb(40 33 24 / 0.1);
+  --shadow-lg: 0 14px 34px -20px rgb(40 33 24 / 0.18);
 }
 
+/* ─── Terre : ocre de manuscrit ───────────────────────────────────────── */
 :root[data-theme='pink'] {
-  --pk-primary: #ec4899;
-  --pk-primary-hover: #db2777;
-  --pk-secondary: #a855f7;
-  --pk-background: #1e0a14;
-  --pk-surface: rgba(45, 10, 25, 0.7);
-  --pk-surface-solid: #2d0a19;
-  --pk-border: rgba(236, 72, 153, 0.2);
-  --pk-text-primary: #fdf2f8;
-  --pk-text-secondary: #f472b6;
-  --pk-accent: #fbbf24;
-  
-  --glass-bg: rgba(60, 12, 33, 0.74);
-  --glass-border: rgba(236, 72, 153, 0.15);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  --pk-background: #141110;
+  --pk-surface: #1c1917;
+  --pk-surface-solid: #1c1917;
+  --pk-surface-raised: #252120;
+  --pk-border: rgba(245, 230, 210, 0.10);
+  --pk-border-strong: rgba(245, 230, 210, 0.20);
+  --pk-text-primary: #efe7dc;
+  --pk-text-secondary: #a09588;
+
+  --pk-primary: #96632c;
+  --pk-primary-hover: #ab7334;
+  --pk-primary-ink: #dba96c;
+  --pk-primary-wash: rgba(150, 99, 44, 0.16);
 }
 
 :root[data-theme='pink-light'] {
-  --pk-primary: #ec4899;
-  --pk-primary-hover: #db2777;
-  --pk-secondary: #a855f7;
-  --pk-background: #fff1f2;
-  --pk-surface: rgba(255, 255, 255, 0.8);
-  --pk-surface-solid: #ffffff;
-  --pk-border: rgba(236, 72, 153, 0.15);
-  --pk-text-primary: #831843;
-  --pk-text-secondary: #db2777;
-  --pk-accent: #f59e0b;
-  
-  --glass-bg: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(236, 72, 153, 0.1);
-  --glass-shadow: 0 10px 40px -10px rgba(236, 72, 153, 0.1);
+  --pk-background: #f7f3ea;
+  --pk-surface: #fffdf7;
+  --pk-surface-solid: #fffdf7;
+  --pk-surface-raised: #ffffff;
+  --pk-border: rgba(48, 36, 20, 0.12);
+  --pk-border-strong: rgba(48, 36, 20, 0.22);
+  --pk-text-primary: #221b12;
+  --pk-text-secondary: #6d6354;
+
+  --pk-primary: #8a5c24;
+  --pk-primary-hover: #744d1d;
+  --pk-primary-ink: #744d1d;
+  --pk-primary-wash: rgba(138, 92, 36, 0.09);
+
+  --shadow-sm: 0 1px 2px rgb(48 36 20 / 0.07);
+  --shadow-md: 0 2px 10px -4px rgb(48 36 20 / 0.1);
+  --shadow-lg: 0 14px 34px -20px rgb(48 36 20 / 0.18);
 }
 
+/* ─── Olive ───────────────────────────────────────────────────────────── */
 :root[data-theme='green-dark'] {
-  --pk-primary: #10b981;
-  --pk-primary-hover: #059669;
-  --pk-secondary: #047857;
-  --pk-background: #022c22;
-  --pk-surface: rgba(6, 78, 59, 0.7);
-  --pk-surface-solid: #064e3b;
-  --pk-border: rgba(16, 185, 129, 0.2);
-  --pk-text-primary: #ecfdf5;
-  --pk-text-secondary: #6ee7b7;
-  --pk-accent: #fbbf24;
-  
-  --glass-bg: rgba(5, 64, 48, 0.74);
-  --glass-border: rgba(16, 185, 129, 0.15);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  --pk-background: #101311;
+  --pk-surface: #181c19;
+  --pk-surface-solid: #181c19;
+  --pk-surface-raised: #212522;
+  --pk-border: rgba(230, 240, 232, 0.09);
+  --pk-border-strong: rgba(230, 240, 232, 0.19);
+  --pk-text-primary: #e5ebe4;
+  --pk-text-secondary: #929a90;
+
+  --pk-primary: #44784f;
+  --pk-primary-hover: #4f8a5c;
+  --pk-primary-ink: #8bbd97;
+  --pk-primary-wash: rgba(68, 120, 79, 0.16);
 }
 
 :root[data-theme='green-light'] {
-  --pk-primary: #059669;
-  --pk-primary-hover: #047857;
-  --pk-secondary: #10b981;
-  --pk-background: #ecfdf5;
-  --pk-surface: rgba(255, 255, 255, 0.8);
-  --pk-surface-solid: #ffffff;
-  --pk-border: rgba(16, 185, 129, 0.15);
-  --pk-text-primary: #022c22;
-  --pk-text-secondary: #059669;
-  --pk-accent: #f59e0b;
-  
-  --glass-bg: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(16, 185, 129, 0.1);
-  --glass-shadow: 0 10px 40px -10px rgba(16, 185, 129, 0.1);
+  --pk-background: #f2f5ef;
+  --pk-surface: #fcfdfa;
+  --pk-surface-solid: #fcfdfa;
+  --pk-surface-raised: #ffffff;
+  --pk-border: rgba(26, 36, 26, 0.12);
+  --pk-border-strong: rgba(26, 36, 26, 0.22);
+  --pk-text-primary: #182018;
+  --pk-text-secondary: #5f675d;
+
+  --pk-primary: #3a6544;
+  --pk-primary-hover: #2f5438;
+  --pk-primary-ink: #2f5438;
+  --pk-primary-wash: rgba(58, 101, 68, 0.09);
+
+  --shadow-sm: 0 1px 2px rgb(26 36 26 / 0.07);
+  --shadow-md: 0 2px 10px -4px rgb(26 36 26 / 0.1);
+  --shadow-lg: 0 14px 34px -20px rgb(26 36 26 / 0.18);
 }
 
 * {
@@ -140,51 +196,16 @@
 
 body {
   font-family: var(--font-sans);
+  /* Fond uni. Les halos en coin — un bleu, un rose, fixés au défilement —
+     sont le marqueur le plus reconnaissable d'une interface produite à la
+     chaîne, et ils brouillaient le contraste du texte par-dessus. */
   background-color: var(--pk-background);
   color: var(--pk-text-primary);
   line-height: 1.6;
   min-height: 100vh;
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-    radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
-    radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
-  background-attachment: fixed;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-:root[data-theme='light'] body {
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(210, 40%, 98%, 1) 0, transparent 50%), 
-    radial-gradient(at 50% 0%, hsla(215, 60%, 94%, 0.5) 0, transparent 50%), 
-    radial-gradient(at 100% 0%, hsla(220, 30%, 96%, 1) 0, transparent 50%);
-}
-
-:root[data-theme='pink'] body {
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(330, 60%, 15%, 1) 0, transparent 50%), 
-    radial-gradient(at 50% 0%, hsla(330, 80%, 25%, 0.2) 0, transparent 50%), 
-    radial-gradient(at 100% 0%, hsla(280, 70%, 20%, 0.2) 0, transparent 50%);
-}
-
-:root[data-theme='pink-light'] body {
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(350, 100%, 98%, 1) 0, transparent 50%), 
-    radial-gradient(at 50% 0%, hsla(350, 100%, 94%, 0.5) 0, transparent 50%), 
-    radial-gradient(at 100% 0%, hsla(350, 100%, 92%, 1) 0, transparent 50%);
-}
-
-:root[data-theme='green-dark'] body {
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(160, 60%, 12%, 1) 0, transparent 50%), 
-    radial-gradient(at 50% 0%, hsla(160, 80%, 20%, 0.2) 0, transparent 50%), 
-    radial-gradient(at 100% 0%, hsla(140, 70%, 15%, 0.2) 0, transparent 50%);
-}
-
-:root[data-theme='green-light'] body {
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(160, 100%, 98%, 1) 0, transparent 50%), 
-    radial-gradient(at 50% 0%, hsla(160, 100%, 94%, 0.5) 0, transparent 50%), 
-    radial-gradient(at 100% 0%, hsla(160, 100%, 92%, 1) 0, transparent 50%);
+  transition: background-color var(--t-slow), color var(--t-slow);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -229,15 +250,20 @@ button {
 
 /* Romanisation : toujours de gauche à droite, même au milieu d'un texte
    arabe, et visuellement subordonnée au mot qu'elle transcrit. */
+/* La romanisation est ce que l'élève lit en premier : elle était composée
+   à 0.82em d'un corps déjà réduit, soit 10 px à l'écran. */
 .roman-text {
   direction: ltr;
   unicode-bidi: isolate;
   font-style: italic;
   font-weight: 500;
-  font-size: 0.82em;
-  color: var(--pk-primary);
+  font-size: 0.95rem;
+  letter-spacing: .01em;
+  color: var(--pk-primary-ink);
   white-space: nowrap;
 }
+
+.roman-text--lg { font-size: 1.5rem; font-weight: 600; }
 
 /* En-tête de section repliable : le titre doit rester lisible dans les
    thèmes clairs, où un `color: white` codé en dur devenait invisible. */
@@ -311,8 +337,6 @@ button {
   background: var(--glass-bg);
   /* Le flou est volontairement léger : à 12px le texte au-dessus paraissait
      délavé sur tous les thèmes. */
-  backdrop-filter: blur(6px) saturate(130%);
-  -webkit-backdrop-filter: blur(6px) saturate(130%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-md);
   border-radius: var(--r-lg);
@@ -407,12 +431,12 @@ button.glass-panel:hover {
   }
 }
 
-/* Gradients */
+/* Le dégradé violet-rose sur les titres était purement décoratif, et
+   illisible dès qu'on changeait de thème. Un titre porte sa hiérarchie par
+   sa taille et sa graisse, pas par sa couleur. */
 .text-gradient {
-  background: linear-gradient(135deg, #a855f7, #ec4899);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--pk-text-primary);
+  letter-spacing: -0.02em;
 }
 
 /* ═══ Classes héritées ═════════════════════════════════════════════════
@@ -468,7 +492,7 @@ button.glass-panel:hover {
 .bg-gradient-primary:active { transform: translateY(1px); }
 
 .bg-gradient-primary {
-  background: linear-gradient(135deg, var(--pk-primary), var(--pk-secondary));
+  background: var(--pk-primary);
 }
 
 /* Animations */
@@ -853,3 +877,376 @@ button.glass-panel:hover {
 @keyframes spin { to { transform: rotate(360deg); } }
 .spin { animation: spin 0.9s linear infinite; }
 .stack--1 { gap: var(--sp-1); }
+
+/* ═══ Signes de vocalisation ═══════════════════════════════════════════
+   Le cercle pointillé tient lieu de consonne absente : il montre où la
+   marque se pose. La police d'étude est choisie pour ses signes, pas pour
+   son texte courant — c'est elle qui trace la ḍammatān en deux ḍamma.
+   ═════════════════════════════════════════════════════════════════════ */
+
+.diacritic {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  vertical-align: middle;
+}
+
+.diacritic__glyph {
+  font-family: var(--font-arabic-teaching);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pk-text-primary);
+  /* Le porteur est un repère, pas le sujet : il s'efface derrière la marque. */
+  font-feature-settings: 'ss01';
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.diacritic--md .diacritic__glyph {
+  display: inline-block;
+  padding: .05em .3em;
+  border-radius: var(--r-sm);
+  background: var(--pk-primary-wash);
+  color: var(--pk-text-primary);
+}
+
+.diacritic--sm .diacritic__glyph {
+  display: inline-block;
+  padding: 0 .18em;
+  border-radius: var(--r-sm);
+  background: var(--pk-primary-wash);
+  color: var(--pk-primary-ink);
+}
+
+.diacritic--lg {
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.diacritic--lg .diacritic__glyph {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid var(--pk-border);
+  border-radius: var(--r-lg);
+  background: var(--pk-surface-raised);
+}
+
+.diacritic__name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.diacritic__name strong { font-size: .95rem; }
+
+.diacritic__sound {
+  font-size: .78rem;
+  color: var(--pk-text-secondary);
+}
+
+.diacritic--lg .diacritic__name { align-items: center; text-align: center; }
+
+/* Décomposition d'un tanwīn : le signe simple, montré deux fois. */
+.diacritic__parts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 1px dashed var(--pk-border);
+  font-size: .8rem;
+  color: var(--pk-text-secondary);
+}
+
+.diacritic__parts > span {
+  font-family: var(--font-arabic-teaching);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--pk-text-primary);
+}
+
+.diacritic__parts em { font-size: .72rem; font-style: normal; }
+
+/* ═══ Badges ═══════════════════════════════════════════════════════════
+   Chaque badge avait sa couleur : treize teintes dans une grille, et plus
+   aucun moyen de voir d'un coup d'œil lesquels étaient obtenus. Un seul
+   signal maintenant — obtenu ou non — porté par le contraste.
+   ═════════════════════════════════════════════════════════════════════ */
+
+.badge-card {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--pk-surface-solid);
+  border: 1px solid var(--pk-border);
+  opacity: .5;
+  transition: opacity var(--t-fast), border-color var(--t-fast);
+}
+
+.badge-card.is-done { opacity: 1; border-color: var(--pk-border-strong); }
+
+.badge-card__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-text-secondary);
+}
+
+.badge-card.is-done .badge-card__mark {
+  border-color: transparent;
+  background: var(--pk-primary-wash);
+  color: var(--pk-primary-ink);
+}
+
+.badge-card__title { font-weight: 650; font-size: .88rem; }
+
+.badge-card__state {
+  font-size: .74rem;
+  color: var(--pk-text-secondary);
+  margin-bottom: var(--sp-2);
+}
+
+/* ═══ Barre d'onglets ══════════════════════════════════════════════════
+   Six pavés pleins côte à côte se disputaient l'attention et pesaient
+   autant que le contenu en dessous. Un soulignement suffit à dire où l'on
+   est : c'est la convention des onglets, et elle laisse la page respirer.
+   La même barre sert dans le vocabulaire, la conjugaison et les leçons.
+   ═════════════════════════════════════════════════════════════════════ */
+
+.tabbar {
+  display: flex;
+  gap: var(--sp-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--pk-border);
+  /* Le trait de soulignement doit couvrir celui du conteneur. */
+  margin-bottom: -1px;
+}
+
+.tabbar::-webkit-scrollbar { display: none; }
+
+.tabbar__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  color: var(--pk-text-secondary);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--t-fast), border-color var(--t-fast);
+}
+
+.tabbar__tab:hover { color: var(--pk-text-primary); }
+
+.tabbar__tab.is-active {
+  color: var(--pk-text-primary);
+  border-bottom-color: var(--pk-primary);
+}
+
+.tabbar__tab svg { opacity: .75; }
+.tabbar__tab.is-active svg { opacity: 1; color: var(--pk-primary-ink); }
+
+@media (max-width: 560px) {
+  .tabbar__tab { padding: var(--sp-3) var(--sp-3); font-size: .84rem; }
+  .tabbar__tab span { display: none; }
+  .tabbar__tab.is-active span { display: inline; }
+}
+
+/* ═══ Choix guidé (conjugaison) ════════════════════════════════════════ */
+
+.pick { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.pick__title {
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pk-text-secondary);
+  margin-top: var(--sp-4);
+}
+
+.pick__title:first-child { margin-top: 0; }
+
+.pick__levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--sp-3);
+}
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface-solid);
+  color: var(--pk-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.level-card:hover { border-color: var(--pk-border-strong); }
+
+.level-card.is-on {
+  border-color: var(--pk-primary);
+  background: var(--pk-primary-wash);
+}
+
+.level-card__head { display: flex; align-items: center; gap: var(--sp-2); }
+.level-card__head strong { font-size: .95rem; }
+
+.level-card__desc {
+  font-size: .8rem;
+  color: var(--pk-text-secondary);
+  line-height: 1.45;
+}
+
+.level-card__count {
+  font-size: .74rem;
+  color: var(--pk-text-secondary);
+  margin-top: var(--sp-1);
+}
+
+/* Trois barres croissantes : une échelle, pas un feu tricolore. */
+.level-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.level-bars i { width: 3px; background: var(--pk-border-strong); border-radius: 1px; }
+.level-bars i:nth-child(1) { height: 5px; }
+.level-bars i:nth-child(2) { height: 9px; }
+.level-bars i:nth-child(3) { height: 13px; }
+.level-bars i.is-on { background: var(--pk-primary-ink); }
+
+.pick__modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-3);
+}
+
+.mode-card {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface-solid);
+  color: var(--pk-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+
+.mode-card:hover { border-color: var(--pk-primary); }
+.mode-card:active { transform: translateY(1px); }
+.mode-card > svg { flex-shrink: 0; margin-top: 2px; color: var(--pk-primary-ink); }
+.mode-card span { display: flex; flex-direction: column; gap: 3px; }
+.mode-card strong { font-size: .95rem; }
+.mode-card em {
+  font-style: normal;
+  font-size: .8rem;
+  color: var(--pk-text-secondary);
+  line-height: 1.45;
+}
+
+/* ═══ Fiche d'une lettre ═══════════════════════════════════════════════ */
+
+.letter-facts {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-5);
+  margin: var(--sp-4) 0 0;
+}
+
+.letter-facts dt {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pk-text-secondary);
+  margin-bottom: 2px;
+}
+
+.letter-facts dd { margin: 0; font-size: 1rem; font-weight: 600; }
+
+.roman-note {
+  margin: var(--sp-4) 0 0;
+  padding: var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--pk-primary-wash);
+  font-size: .82rem;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--pk-text-secondary);
+}
+
+.roman-note strong { color: var(--pk-text-primary); }
+
+/* ═══ Typographie ══════════════════════════════════════════════════════
+   L'épure tient autant à la composition qu'à la couleur. Trois réglages
+   qui manquaient : des titres resserrés (un gros titre à interlettrage
+   normal paraît mou), des chiffres à chasse fixe pour que les compteurs
+   ne tressautent pas, et une mesure de ligne bornée.
+   ═════════════════════════════════════════════════════════════════════ */
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.021em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 650; }
+
+p { text-wrap: pretty; }
+
+/* Les compteurs changent de valeur : sans chasse fixe, tout se décale. */
+.tabular, .progress-value, .nav-stat, .letter-facts dd {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.muted { color: var(--pk-text-secondary); }
+
+/* Une carte se distingue par son filet, pas par une ombre portée. */
+.glass-panel {
+  background: var(--pk-surface-solid);
+  border: 1px solid var(--pk-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+
+/* Les séparateurs doivent se deviner, pas se lire. */
+hr { border: none; border-top: 1px solid var(--pk-border); }
+
+/* Anneau de focus unique, visible sur les six thèmes. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--pk-primary-ink);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* Signes montrés en ligne dans une explication. */
+.inline-marks {
+  font-family: var(--font-arabic-teaching);
+  font-size: 1.3rem;
+  color: var(--pk-text-primary);
+  white-space: nowrap;
+}

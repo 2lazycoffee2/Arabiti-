@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Lightbulb, AlertTriangle, Info } from 'lucide-react';
 import { MixedText, ArabicText } from './ArabicText';
+import { withDiacritics } from './withDiacritics';
 import SpeakButton from './SpeakButton';
 import { hasArabic } from '../utils/arabic';
 import { hasAudio } from '../utils/speech';
@@ -131,7 +132,12 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
           },
 
           h3: ({ children }) => <h3 className="lesson-h3"><MixedText size="1.3rem">{children}</MixedText></h3>,
-          p: ({ children }) => <p className="lesson-p"><MixedText size="1.45rem">{children}</MixedText></p>,
+          p: ({ children }) => {
+            // Un signe de vocalisation cité seul reçoit son cercle porteur,
+            // le même que dans l'alphabet : l'élève reconnaît la forme.
+            const marques = typeof children === 'string' ? withDiacritics(children) : null;
+            return <p className="lesson-p">{marques ?? <MixedText size="1.45rem">{children}</MixedText>}</p>;
+          },
           ul: ({ children }) => <ul className="lesson-list">{children}</ul>,
           ol: ({ children }) => <ol className="lesson-list">{children}</ol>,
           li: ({ children }) => <li><MixedText size="1.4rem">{children}</MixedText></li>,

@@ -146,7 +146,7 @@ const AlphabetGames = ({ data }: { data: AlphabetEntry[] }) => {
             {mastery.fragile > 0 && ` · ${mastery.fragile} encore fragile${mastery.fragile > 1 ? 's' : ''}`}
           </span>
           <span>
-            Séance : <span style={{ color: '#10b981' }}>{session.right} ✓</span> · <span style={{ color: '#ef4444' }}>{session.wrong} ✗</span>
+            Séance : <span style={{ color: 'var(--c-ok)' }}>{session.right} <Check size={13} /></span> · <span style={{ color: 'var(--c-danger)' }}>{session.wrong} <X size={13} /></span>
           </span>
         </div>
       </div>

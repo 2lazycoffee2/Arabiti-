@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import alphabetData from '../data/alphabet.json';
 import AlphabetGames from '../components/AlphabetGames';
+import { romanNote } from '../utils/romanNotes';
+import { MARKS, PORTEUR } from '../utils/diacritics';
 import { ArabicText } from '../components/ArabicText';
 import { Info } from 'lucide-react';
 import SpeakButton from '../components/SpeakButton';
@@ -27,6 +29,10 @@ const Alphabet = () => {
   const categories = useMemo(() => Array.from(new Set(data.map((l) => l.category))), []);
   const filtered = useMemo(() => data.filter((l) => l.category === category), [category]);
   const selected = data.find((l) => l.id === selectedId) ?? filtered[0];
+  // Ce que signifie le signe employé par la romanisation, s'il en appelle un.
+  const note = romanNote(selected?.transliteration ?? '');
+  // Le signe nu, sans son cercle porteur, pour consulter la table.
+  const marque = selected?.letter?.replace(PORTEUR, '') ?? '';
 
   const showsForms = selected.category === 'Lettres' || selected.category === 'Lettres spéciales';
   const isCompact = selected.category === 'Voyelles Longues' || selected.category === 'Lettres spéciales';
@@ -107,14 +113,41 @@ const Alphabet = () => {
                   <h2 style={{ fontSize: '1.7rem', margin: 0 }}>{selected.name}</h2>
                   <SpeakButton text={selected.nameArabic} withSlow label={selected.name} />
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '0.6rem', flexWrap: 'wrap' }}>
-                  <span style={{ background: 'var(--pk-surface-solid)', padding: '0.25rem 0.7rem', borderRadius: '50px', fontSize: '0.85rem', border: '1px solid var(--pk-border)' }}>
-                    son : <strong>{selected.pronunciation}</strong>
-                  </span>
-                  <span style={{ background: 'var(--pk-surface-solid)', padding: '0.25rem 0.7rem', borderRadius: '50px', fontSize: '0.85rem', border: '1px solid var(--pk-border)' }}>
-                    noté <strong className="roman-text" style={{ fontSize: '0.95em' }}>{selected.transliteration}</strong>
-                  </span>
-                </div>
+                <dl className="letter-facts">
+                  <div>
+                    <dt>Se prononce</dt>
+                    <dd>{selected.pronunciation}</dd>
+                  </div>
+                  <div>
+                    <dt>Se note</dt>
+                    <dd>
+                      <span className="roman-text roman-text--lg">{selected.transliteration}</span>
+                    </dd>
+                  </div>
+                </dl>
+
+                {/* Une apostrophe seule n'apprend rien : on dit laquelle et
+                    pourquoi, car la convention est régulière. */}
+                {note && (
+                  <p className="roman-note">
+                    <strong>{note.titre}</strong> — {note.detail}
+                  </p>
+                )}
+
+                {/* « Ḍammatān » veut dire « deux ḍamma », mais aucune police
+                    ne les dessine séparées : elles sont soudées en un seul
+                    tracé. On montre donc la décomposition. */}
+                {marque && MARKS[marque]?.faitDe && (
+                  <p className="roman-note">
+                    <strong>{MARKS[marque].nom}</strong> veut dire «&nbsp;deux{' '}
+                    {MARKS[MARKS[marque].faitDe!]?.nom.toLowerCase()}&nbsp;». La police les
+                    soude en un seul tracé, mais c'est bien{' '}
+                    <span className="inline-marks">
+                      {PORTEUR}{MARKS[marque].faitDe} + {PORTEUR}{MARKS[marque].faitDe}
+                    </span>{' '}
+                    que vous entendez redoublé.
+                  </p>
+                )}
               </div>
 
               {showsForms && selected.initial !== '-' && (
@@ -208,7 +241,7 @@ const Alphabet = () => {
                     <span style={{ fontSize: '0.8rem', color: 'var(--pk-text-secondary)', fontWeight: 'bold', textAlign: 'center' }}>
                       {letter.name}
                     </span>
-                    <span className="roman-text" style={{ fontSize: '0.75rem' }}>{letter.transliteration}</span>
+                    <span className="roman-text">{letter.transliteration}</span>
                   </button>
                 );
               })}
