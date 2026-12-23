@@ -7,14 +7,15 @@
    et on explique la nuance plutôt que de sanctionner.
 ────────────────────────────────────────────────────────────────────────── */
 
-import { stripTashkeel } from './arabic';
+import { stripTashkeel } from './arabic.ts';
 
 const TATWEEL = /\u0640/g;
 const HARAKAT = /[\u064B-\u0652\u0670]/;
 
-/** Met la chaîne sous une forme comparable : NFC, sans tatwīl ni espaces en trop. */
+/** Met la chaîne sous une forme comparable : NFC, sans tatwīl, ponctuation ni
+ *  espaces en trop. Le clavier à l'écran n'a pas de signes de ponctuation. */
 const clean = (text: string) =>
-  text.normalize('NFC').replace(TATWEEL, '').replace(/\s+/g, ' ').trim();
+  text.normalize('NFC').replace(TATWEEL, '').replace(/[؟?!.,،؛:«»"…]/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Ramène les variantes de l'alif et du yāʾ à une forme unique. */
 const flattenCarriers = (text: string) =>
@@ -65,18 +66,13 @@ export function compareArabic(given: string, expected: string): Comparison {
 
   if (aBare === bBare) {
     // Mêmes lettres. Reste à savoir si les voyelles sont absentes ou fausses.
-    const givenHasHarakat = HARAKAT.test(a);
-    if (!givenHasHarakat) {
-      return {
-        level: 'skeleton',
-        accepted: true,
-        note: 'Les lettres sont justes. C’est d’ailleurs ainsi qu’on écrit l’arabe au quotidien — les voyelles ne se notent que dans les textes d’apprentissage.',
-      };
-    }
+    // Écrire sans voyelles est la norme, et la consigne le dit : rien à redire.
     return {
       level: 'skeleton',
       accepted: true,
-      note: 'Les lettres sont justes, mais une voyelle diffère de la forme attendue.',
+      note: HARAKAT.test(a)
+        ? 'Les lettres sont justes, mais une voyelle diffère de la forme attendue.'
+        : null,
     };
   }
 
@@ -87,8 +83,8 @@ export function compareArabic(given: string, expected: string): Comparison {
       level: 'taa-marbuta',
       accepted: false,
       note: expectedTaa
-        ? 'Le mot se termine par une Tāʾ Marbūṭa (ة), pas par un ه : c’est la marque du féminin.'
-        : 'Le mot se termine par un ه ordinaire, pas par une Tāʾ Marbūṭa (ة).',
+        ? 'Le mot se termine par une tāʾ marbūṭa (ة), pas par un ه\u00A0: c’est la marque du féminin.'
+        : 'Le mot se termine par un ه ordinaire, pas par une tāʾ marbūṭa (ة).',
     };
   }
 
@@ -133,5 +129,3 @@ export function splitLetters(word: string): LetterTile[] {
   return tiles;
 }
 
-/** Recompose un mot à partir de tuiles. */
-export const joinLetters = (tiles: LetterTile[]) => tiles.map((t) => t.full).join('');

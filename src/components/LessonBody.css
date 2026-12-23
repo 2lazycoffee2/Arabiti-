@@ -6,11 +6,11 @@
 
 .lesson-body {
   /* ~68 caractères : au-delà, l'œil perd la ligne en revenant à la marge. */
-  max-width: 68ch;
+  max-width: 68ch; width: 100%;
   margin: 0 auto;
   font-size: 1.02rem;
   line-height: 1.75;
-  color: var(--pk-text-secondary);
+  color: var(--pk-text-primary);
 }
 
 /* ─── Sommaire ──────────────────────────────────────────────────────── */
@@ -19,50 +19,27 @@
    croire au routeur à un changement de page. */
 .lesson-toc {
   position: sticky;
-  /* Sous l'en-tête fixe de l'application, sinon les pastilles passent
-     dessous et deviennent incliquables dès qu'on fait défiler. */
-  top: var(--app-header-h, 60px);
+  /* Sous l'en-tête fixe, là où il y en a un : voir --sticky-top. */
+  top: var(--sticky-top);
   z-index: 5;
-  margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) var(--sp-5);
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--pk-surface-solid);
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-3) 0;
+  background: var(--pk-background);
   border-bottom: 1px solid var(--pk-border);
 }
 
-.lesson-toc__head {
-  display: block;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--pk-text-secondary);
-  margin-bottom: var(--sp-2);
-}
-
 .lesson-toc ol {
-  display: flex;
-  gap: var(--sp-2);
+  display: flex; gap: var(--sp-2);
   margin: 0;
-  padding: 0 0 2px;
+  /* La marge de fin sort la dernière pastille du fondu. */
+  padding: 0 28px 0 0;
   list-style: none;
-  /* Défilement horizontal plutôt que retour à la ligne : la barre garde une
-     hauteur constante, même sur une leçon à huit sections. */
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  /* Barre masquée : un dégradé sur le bord droit suffit à dire qu'il reste
-     des sections, sans ajouter un trait épais sous les pastilles. */
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  /* Défilement plutôt que retour à la ligne : la barre garde une hauteur
+     constante, même sur une leçon à huit sections. Le fondu à droite dit
+     qu'il en reste. */
+  overflow-x: auto; scrollbar-width: none;
   mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
 }
-
-.lesson-toc ol::-webkit-scrollbar { display: none; }
-
-/* Sans débordement, pas de dégradé à droite : le masque s'efface. */
-.lesson-toc ol:not(:hover) { scroll-behavior: smooth; }
-
-.lesson-toc li { scroll-snap-align: start; }
 
 .lesson-toc button {
   display: inline-flex;
@@ -72,7 +49,7 @@
   padding: .3rem .8rem;
   border-radius: 999px;
   border: 1px solid var(--pk-border);
-  background: var(--pk-surface);
+  background: var(--pk-surface-solid);
   color: var(--pk-text-secondary);
   font: inherit;
   font-size: .82rem;
@@ -101,46 +78,24 @@
 
 /* ─── Titres ────────────────────────────────────────────────────────── */
 .lesson-h2 {
-  display: flex; align-items: flex-start; gap: var(--sp-2);
+  display: flex; align-items: center; gap: var(--sp-2);
   margin: var(--sp-7) 0 var(--sp-3);
-  padding-bottom: var(--sp-2);
-  font-size: 1.32rem;
+  font-size: 1.35rem;
   color: var(--pk-text-primary);
-  border-bottom: 2px solid var(--pk-border);
-  /* Dégage l'en-tête fixe *et* la barre du sommaire. */
-  scroll-margin-top: 9.5rem;
+  /* Dégage l'en-tête fixe et la barre du sommaire. */
+  scroll-margin-top: calc(var(--sticky-top) + 4.5rem);
 }
-.lesson-body > :first-child.lesson-h2,
 .lesson-toc + .lesson-h2 { margin-top: 0; }
 
-/* Filet coloré devant les titres ordinaires : un repère de section discret,
-   là où les encadrés portent une icône. */
-.lesson-h2__rule {
-  width: 3px;
-  height: 1.1em;
-  flex-shrink: 0;
-  margin-top: .18em;
-  border-radius: 2px;
-  background: var(--pk-primary);
-}
-
-/* Un titre qui annonce une astuce ou un piège devient un encadré coloré :
-   on repère d'un coup d'œil ce qui est une règle et ce qui est un avertissement. */
-.lesson-h2--tip, .lesson-h2--warn, .lesson-h2--info {
-  border-bottom: none;
-  border-radius: var(--r-md);
-  padding: var(--sp-3) var(--sp-4);
-  font-size: 1.1rem;
-  align-items: center;
-}
-.lesson-h2--tip  { background: color-mix(in srgb, var(--c-ok) 12%, transparent);     color: var(--c-ok); }
-.lesson-h2--warn { background: color-mix(in srgb, var(--c-warn) 14%, transparent);   color: var(--c-warn); }
-.lesson-h2--info { background: color-mix(in srgb, var(--pk-primary) 14%, transparent); color: var(--pk-primary); }
+/* Une astuce, un piège, un rappel : l'icône et la couleur suffisent. */
+.lesson-h2--tip  { color: var(--c-ok); }
+.lesson-h2--warn { color: var(--c-warn); }
+.lesson-h2--info { color: var(--pk-primary-ink); }
 
 .lesson-h3 {
   margin: var(--sp-5) 0 var(--sp-2);
   font-size: 1.05rem;
-  color: var(--pk-secondary);
+  color: var(--pk-text-secondary);
 }
 
 /* ─── Texte ─────────────────────────────────────────────────────────── */
@@ -171,15 +126,8 @@
 .lesson-hr { border: none; border-top: 1px solid var(--pk-border); margin: var(--sp-6) 0; }
 
 /* ─── Exemple arabe mis en valeur ───────────────────────────────────── */
-.ar-example {
-  display: inline-flex; align-items: center; gap: .35rem;
-  padding: .1rem .5rem .1rem .3rem;
-  margin: 0 .1rem;
-  border-radius: var(--r-sm);
-  background: color-mix(in srgb, var(--pk-primary) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--pk-primary) 22%, transparent);
-  vertical-align: middle;
-}
+.ar-example { display: inline-flex; align-items: center; gap: .4rem; vertical-align: middle; }
+.ar-example .arabic-text { color: var(--pk-text-primary); font-weight: 700; line-height: 1.7; }
 
 /* ─── Tableaux ──────────────────────────────────────────────────────── */
 .lesson-table-wrap {
@@ -188,15 +136,6 @@
   border-radius: var(--r-md);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  /* Ombre portée au bord droit tant qu'il reste du tableau à faire défiler. */
-  background:
-    linear-gradient(to right, var(--pk-surface-solid) 30%, transparent),
-    linear-gradient(to left, var(--pk-surface-solid) 30%, transparent) 100% 0,
-    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / .28), transparent),
-    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / .28), transparent) 100% 0;
-  background-repeat: no-repeat;
-  background-size: 36px 100%, 36px 100%, 14px 100%, 14px 100%;
-  background-attachment: local, local, scroll, scroll;
 }
 
 .lesson-table {
@@ -209,8 +148,7 @@
   position: sticky; top: 0;
   background: color-mix(in srgb, var(--pk-primary) 16%, var(--pk-surface-solid));
   color: var(--pk-text-primary);
-  font-size: .76rem; font-weight: 700;
-  letter-spacing: .05em; text-transform: uppercase;
+  font-size: .86rem; font-weight: 600;
   text-align: left; white-space: nowrap;
   padding: var(--sp-3) var(--sp-4);
   border-bottom: 1px solid var(--pk-border);
@@ -220,7 +158,6 @@
   padding: var(--sp-2) var(--sp-4);
   border-bottom: 1px solid var(--pk-border);
   vertical-align: middle;
-  color: var(--pk-text-secondary);
 }
 
 .lesson-table tbody tr:last-child td { border-bottom: none; }
@@ -232,87 +169,7 @@
 .td-ar { display: inline-flex; align-items: center; gap: .4rem; }
 
 @media (max-width: 640px) {
-  .lesson-body { font-size: .98rem; }
   .lesson-table { font-size: .9rem; }
   .lesson-table thead th, .lesson-table td { padding: var(--sp-2); }
   .lesson-h2 { margin-top: var(--sp-6); }
-}
-
-/* ═══ Enveloppe de la page leçon ═══════════════════════════════════════ */
-
-.lesson-head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-4);
-  flex-wrap: wrap;
-}
-
-.lesson-head__text { flex: 1; min-width: 0; }
-
-.lesson-head__crumb {
-  display: inline-block;
-  font-size: .7rem; font-weight: 700;
-  letter-spacing: .09em; text-transform: uppercase;
-  color: var(--pk-primary);
-  margin-bottom: .15rem;
-}
-
-.lesson-head__title {
-  margin: 0;
-  font-size: clamp(1.35rem, 4vw, 1.9rem);
-  color: var(--pk-text-primary);
-}
-
-.lesson-head__desc {
-  margin: .2rem 0 0;
-  color: var(--pk-text-secondary);
-  font-size: .92rem;
-}
-
-.lesson-head__badge {
-  display: inline-flex; align-items: center; gap: .4rem;
-  padding: .35rem .8rem; border-radius: 999px;
-  background: color-mix(in srgb, var(--c-ok) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--c-ok) 35%, transparent);
-  color: var(--c-ok); font-size: .8rem; font-weight: 700;
-  white-space: nowrap;
-}
-
-/* ─── Onglets ───────────────────────────────────────────────────────── */
-.lesson-tabs {
-  display: flex;
-  gap: var(--sp-1);
-  border-bottom: 1px solid var(--pk-border);
-}
-
-.lesson-tabs button {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: var(--sp-3) var(--sp-4);
-  font-size: .94rem; font-weight: 600;
-  color: var(--pk-text-secondary);
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition: color var(--t-fast), border-color var(--t-fast);
-}
-
-.lesson-tabs button:hover { color: var(--pk-text-primary); }
-
-.lesson-tabs button[aria-selected='true'] {
-  color: var(--pk-primary);
-  border-bottom-color: var(--pk-primary);
-}
-
-.lesson-tabs__count {
-  font-size: .72rem; font-weight: 700;
-  padding: .05rem .4rem; border-radius: 999px;
-  background: var(--pk-surface-solid);
-  border: 1px solid var(--pk-border);
-}
-
-/* Le panneau ne doit pas rogner la barre collante du sommaire. */
-.lesson-panel { overflow: visible; }
-.lesson-panel > * { padding-inline: var(--sp-2); }
-@media (min-width: 720px) {
-  .lesson-panel { padding: var(--sp-5) !important; }
-  .lesson-toc { margin-inline: calc(var(--sp-5) * -1); padding-inline: var(--sp-5); }
 }

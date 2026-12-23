@@ -1,74 +1,66 @@
-# React + TypeScript + Vite
+# Arabiti
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Apprendre l'arabe standard (fuṣḥā) depuis le français, de la première lettre au
+niveau B1. Une application web qui s'installe sur téléphone et fonctionne hors
+ligne.
 
-Currently, two official plugins are available:
+**En ligne : https://2lazycoffee2.github.io/Arabiti-/**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Ce qu'on y trouve
 
-## React Compiler
+| | |
+|---|---|
+| Cours | 92 leçons en trois niveaux, A1 (35), A2 (32), B1 (25), et 735 exercices corrigés et expliqués |
+| Examens | Un par niveau : écoute, lecture, langue, écriture. Deux jeux de questions |
+| Vocabulaire | 2 071 mots avec pluriel ou présent, en révision espacée |
+| Conjugaison | 108 verbes calculés par un moteur, avec les négations لَمْ et لَنْ |
+| Histoires | 32 textes gradués, avec questions de compréhension |
+| Audio | Deux voix, et des dialogues à deux |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Rien n'est envoyé sur un serveur : la progression reste dans le navigateur.
 
-## Expanding the ESLint configuration
+## Le programme
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+L'ordre des leçons suit les référentiels du CECRL pour l'arabe :
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [Programmes d'arabe de l'Université de Vienne, A1 à B1](https://sprachenzentrum.univie.ac.at/en/niveau-beschreibungen/arabic)
+- [Programme d'arabe du lycée](https://www.education.gouv.fr/sites/default/files/ensel621_annexe6.pdf) et
+  [repères de progressivité](https://eduscol.education.fr/document/14587/download)
+- [Guide du candidat au CIMA](https://imarabe.org/sites/default/files/2024-10/guide-du-candidat-cima.pdf), Institut du monde arabe
+- [telc Arabic B1](https://www.telc.net/en/language-examinations/certificate-exams/arabic/telc-arabic-b1/)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Les examens du site s'inspirent de ces épreuves, mais ne délivrent aucun
+diplôme, et n'évaluent pas l'expression orale.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Développer
+
+Node 22.18 ou plus récent.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173/Arabiti-/
+npm run check        # contenu, puis audio
+npm run lint
+npm run build
+npm run deploy       # publie dist/ sur la branche gh-pages
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Un `git push` ne met pas le site à jour : c'est `npm run deploy` qui publie.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Modifier le contenu
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Tout est dans `src/data`. Après une modification :
+
+| Vous avez changé | Lancez |
+|---|---|
+| une leçon, une histoire ou le lexique | `npm run build:lexicon` |
+| un texte arabe qui s'écoute | `npm run build:audio` |
+| n'importe quoi | `npm run check` |
+
+La synthèse vocale demande `ffmpeg` et un environnement Python :
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install edge-tts
 ```
-# Arabiti-
+
+L'architecture est décrite dans [DETAILS.md](DETAILS.md).

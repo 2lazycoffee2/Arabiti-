@@ -3,9 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Lightbulb, AlertTriangle, Info } from 'lucide-react';
 import { MixedText, ArabicText } from './ArabicText';
-import { withDiacritics } from './withDiacritics';
 import SpeakButton from './SpeakButton';
-import { hasArabic } from '../utils/arabic';
+import { isArabicOnly, isMarkOnly } from '../utils/richText';
 import { hasAudio } from '../utils/speech';
 import './LessonBody.css';
 
@@ -83,6 +82,16 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
     return () => observer.disconnect();
   }, [sections]);
 
+  /* La pastille active reste visible : sur un téléphone, la barre défile. */
+  const bar = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = bar.current;
+    const item = list?.children[active] as HTMLElement | undefined;
+    if (list && item) {
+      list.scrollTo({ left: item.offsetLeft - (list.clientWidth - item.clientWidth) / 2, behavior: 'smooth' });
+    }
+  }, [active]);
+
   const goTo = useCallback((index: number, line: number) => {
     const target = document.getElementById(`sec-${line}`);
     if (!target) return;
@@ -95,8 +104,7 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
     <div className="lesson-body" ref={root}>
       {sections.length > 1 && (
         <nav className="lesson-toc" aria-label="Sections de la leçon">
-          <span className="lesson-toc__head">Dans cette leçon</span>
-          <ol>
+          <ol ref={bar}>
             {sections.map((s, i) => (
               <li key={s.line}>
                 <button
@@ -125,56 +133,52 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
                 id={line ? `sec-${line}` : undefined}
                 className={callout ? `lesson-h2 lesson-h2--${callout.kind}` : 'lesson-h2'}
               >
-                {callout ? <callout.icon size={17} /> : <span className="lesson-h2__rule" aria-hidden="true" />}
-                <span><MixedText size="1.4rem">{children}</MixedText></span>
+                {callout && <callout.icon size={20} aria-hidden="true" />}
+                <span><MixedText>{children}</MixedText></span>
               </h2>
             );
           },
 
-          h3: ({ children }) => <h3 className="lesson-h3"><MixedText size="1.3rem">{children}</MixedText></h3>,
-          p: ({ children }) => {
-            // Un signe de vocalisation cité seul reçoit son cercle porteur,
-            // le même que dans l'alphabet : l'élève reconnaît la forme.
-            const marques = typeof children === 'string' ? withDiacritics(children) : null;
-            return <p className="lesson-p">{marques ?? <MixedText size="1.45rem">{children}</MixedText>}</p>;
-          },
+          h3: ({ children }) => <h3 className="lesson-h3"><MixedText>{children}</MixedText></h3>,
+          p: ({ children }) => <p className="lesson-p"><MixedText>{children}</MixedText></p>,
           ul: ({ children }) => <ul className="lesson-list">{children}</ul>,
           ol: ({ children }) => <ol className="lesson-list">{children}</ol>,
-          li: ({ children }) => <li><MixedText size="1.4rem">{children}</MixedText></li>,
+          li: ({ children }) => <li><MixedText>{children}</MixedText></li>,
 
           strong: ({ children }) => {
             const text = plain(children).trim();
-            // Un exemple arabe mis en valeur : on l'isole et on l'offre à l'écoute.
-            if (hasArabic(text) && !/[a-zA-Z]/.test(text)) {
+            // Un exemple arabe mis en valeur s'écoute.
+            if (isArabicOnly(text) && !isMarkOnly(text)) {
               return (
                 <span className="ar-example">
-                  <ArabicText size="1.6rem" style={{ fontWeight: 700 }}>{text}</ArabicText>
+                  <ArabicText size="1.5rem">{text}</ArabicText>
                   {hasAudio(text) && <SpeakButton text={text} size="sm" />}
                 </span>
               );
             }
-            return <strong className="lesson-strong">{children}</strong>;
+            return <strong className="lesson-strong"><MixedText>{children}</MixedText></strong>;
           },
+          em: ({ children }) => <em><MixedText>{children}</MixedText></em>,
 
           code: ({ children }) => <code className="lesson-code">{children}</code>,
 
           table: ({ children }) => (
             <div className="lesson-table-wrap"><table className="lesson-table">{children}</table></div>
           ),
-          th: ({ children }) => <th><MixedText size="1.25rem">{children}</MixedText></th>,
+          th: ({ children }) => <th><MixedText>{children}</MixedText></th>,
           td: ({ children }) => {
-            const text = plain(children).replace(/\*\*/g, '').trim();
-            if (hasArabic(text) && !/[a-zA-Z]/.test(text) && text.length <= 40) {
+            const text = plain(children).trim();
+            if (isArabicOnly(text) && !isMarkOnly(text)) {
               return (
                 <td className="is-arabic">
                   <span className="td-ar">
-                    <ArabicText size="1.5rem">{text}</ArabicText>
+                    <ArabicText size="1.4rem">{text}</ArabicText>
                     {hasAudio(text) && <SpeakButton text={text} size="sm" />}
                   </span>
                 </td>
               );
             }
-            return <td><MixedText size="1.35rem">{children}</MixedText></td>;
+            return <td><MixedText size="1.35em">{children}</MixedText></td>;
           },
 
           blockquote: ({ children }) => <div className="lesson-quote">{children}</div>,

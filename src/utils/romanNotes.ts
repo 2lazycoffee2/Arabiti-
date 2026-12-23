@@ -14,36 +14,36 @@ const NOTES: { test: RegExp; note: Note }[] = [
   {
     test: /ʾ/,
     note: {
-      titre: 'apostrophe tournée à droite',
-      detail: 'Marque la hamza, le coup de glotte — l’arrêt du souffle au début de « un âne ».',
+      titre: 'Le signe ʾ',
+      detail: 'il marque toujours la hamza.',
     },
   },
   {
     test: /ʿ/,
     note: {
-      titre: 'apostrophe tournée à gauche',
-      detail: 'Marque le ʿayn, une friction au fond de la gorge. C’est l’inverse exact du signe de la hamza : ne les confondez pas.',
+      titre: 'Le signe ʿ',
+      detail: 'il marque toujours le ʿayn. Il est tourné à l’inverse de celui de la hamza, ʾ.',
     },
   },
   {
     test: /[āīū]/,
     note: {
-      titre: 'trait au-dessus',
-      detail: 'Voyelle longue : elle dure environ deux fois la brève correspondante.',
+      titre: 'Le trait au-dessus',
+      detail: 'il marque une voyelle longue.',
     },
   },
   {
     test: /[ḥṣḍṭẓ]/,
     note: {
-      titre: 'point souscrit',
-      detail: 'Consonne emphatique ou de gorge : la langue recule et la voyelle voisine s’assombrit.',
+      titre: 'Le point au-dessous',
+      detail: 'il distingue une consonne emphatique, ou soufflée dans le cas de ḥ, de sa voisine ordinaire.',
     },
   },
   {
     test: /[ṯḏšġ]|th|dh|sh|gh|kh/,
     note: {
-      titre: 'digramme',
-      detail: 'Deux lettres pour un seul son, qui n’existe pas tel quel en français.',
+      titre: 'Deux lettres',
+      detail: 'elles ne notent qu’un seul son.',
     },
   },
 ];

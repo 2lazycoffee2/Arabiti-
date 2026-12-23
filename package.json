@@ -2,18 +2,22 @@
   "name": "arabiti",
   "private": true,
   "homepage": "https://2lazycoffee2.github.io/Arabiti-/",
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "deploy": "gh-pages -d dist",
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "check:data": "node scripts/check-data.mjs",
     "preview": "vite preview",
-    "build:audio": ".venv/bin/python scripts/build_audio.py",
+    "lint": "eslint .",
+    "check": "npm run check:data && npm run check:audio",
+    "check:data": "node scripts/check-data.mjs",
     "check:audio": "node scripts/check-audio.mjs",
-    "check": "npm run check:data && npm run check:audio"
+    "build:lexicon": "node scripts/build-lexicon.mjs",
+    "build:audio": ".venv/bin/python scripts/build_audio.py",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

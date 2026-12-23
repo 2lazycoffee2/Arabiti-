@@ -1,20 +1,18 @@
-/** Une entrée du fichier alphabet.json : lettre, signe vocalique ou ligature. */
+/** Une entrée de `alphabet.json` : lettre, signe vocalique ou ligature. */
 export type AlphabetEntry = {
   id: string;
-  name: string;
-  /** Nom de la lettre en arabe : c'est ce que l'audio prononce. */
-  nameArabic: string;
+  category: 'lettres' | 'signes' | 'longues' | 'speciales';
   letter: string;
-  isolated: string;
-  initial: string;
-  medial: string;
-  final: string;
-  /** Description du son, en français. */
-  pronunciation: string;
+  name: string;
+  /** Nom en arabe : c'est ce que l'audio prononce. */
+  nameArabic: string;
+  /** Le son, en deux mots. Sert de réponse dans les jeux : jamais deux fois le même. */
+  sound: string;
   /** Notation latine, dans la convention de `utils/arabic`. */
-  transliteration: string;
-  type: string;
-  category: 'Lettres' | 'Tashkeel' | 'Voyelles Longues' | 'Lettres spéciales' | string;
-  description?: string;
-  example?: string;
+  roman: string;
+  /** Comment le prononcer ou le lire. */
+  how: string;
+  /** Isolée, au début, au milieu, à la fin. */
+  forms?: [string, string, string, string];
+  example: { arabic: string; translation: string };
 };

@@ -1,0 +1,1242 @@
+{
+ "level": "A2",
+ "minutes": 45,
+ "sections": [
+  {
+   "id": "co",
+   "slots": [
+    {
+     "lesson": "a2-02",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Qu’a fait la femme hier, en dernier ?",
+         "audio": "{أ} أَيْنَ كُنْتِ أَمْسِ؟ {ب} ذَهَبْتُ إِلَى السُّوقِ مَعَ أُخْتِي، ثُمَّ زُرْنَا جَدَّتَنَا.",
+         "options": [
+          "Elle a rendu visite à sa grand-mère.",
+          "Elle est allée au marché.",
+          "Elle est restée avec sa mère."
+         ],
+         "answer": "Elle a rendu visite à sa grand-mère.",
+         "explanation": "ثُمَّ زُرْنَا جَدَّتَنَا : « puis nous avons rendu visite à notre grand-mère ». Le marché vient avant."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Pourquoi l’homme a-t-il manqué le cours ?",
+         "audio": "{ب} لِمَاذَا لَمْ تَأْتِ إِلَى الدَّرْسِ أَمْسِ؟ {أ} كُنْتُ مَرِيضًا، فَبَقِيتُ فِي البَيْتِ.",
+         "options": [
+          "Il était malade.",
+          "Il était en voyage.",
+          "Il avait oublié."
+         ],
+         "answer": "Il était malade.",
+         "explanation": "كُنْتُ مَرِيضًا : « j’étais malade »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-05",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Combien de temps durera le voyage ?",
+         "audio": "{أ} مَاذَا سَتَفْعَلِينَ فِي العُطْلَةِ؟ {ب} سَأُسَافِرُ إِلَى مِصْرَ مَعَ صَدِيقَاتِي. سَنَبْقَى أُسْبُوعَيْنِ.",
+         "options": [
+          "Deux semaines",
+          "Une semaine",
+          "Deux mois"
+         ],
+         "answer": "Deux semaines",
+         "explanation": "أُسْبُوعَيْنِ est un duel : « deux semaines »."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Que dit l’homme ?",
+         "audio": "{ب} هَلْ سَتَحْضُرُ الاِجْتِمَاعَ غَدًا؟ {أ} لَا، لَنْ أَحْضُرَ. سَأَكُونُ فِي الدَّارِ البَيْضَاءِ.",
+         "options": [
+          "Il n’assistera pas à la réunion.",
+          "Il arrivera en retard à la réunion.",
+          "La réunion aura lieu à Casablanca."
+         ],
+         "answer": "Il n’assistera pas à la réunion.",
+         "explanation": "لَنْ أَحْضُرَ nie le futur : « je n’assisterai pas »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-22",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Quel chemin faut-il prendre ?",
+         "audio": "{أ} كَيْفَ أَصِلُ إِلَى المَتْحَفِ؟ {ب} اِمْشِ إِلَى الأَمَامِ، ثُمَّ خُذِ الشَّارِعَ الثَّانِيَ عَلَى اليَسَارِ.",
+         "options": [
+          "Tout droit, puis la deuxième rue à gauche",
+          "Tout droit, puis la deuxième rue à droite",
+          "La première rue à gauche, puis tout droit"
+         ],
+         "answer": "Tout droit, puis la deuxième rue à gauche",
+         "explanation": "إِلَى الأَمَامِ : tout droit. الثَّانِيَ : deuxième. عَلَى اليَسَارِ : à gauche."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Où est la pharmacie ?",
+         "audio": "{ب} أَيْنَ تُوجَدُ الصَّيْدَلِيَّةُ، مِنْ فَضْلِكَ؟ {أ} هِيَ فِي نِهَايَةِ الشَّارِعِ، مُقَابِلَ المَدْرَسَةِ.",
+         "options": [
+          "Au bout de la rue, en face de l’école",
+          "Au début de la rue, en face de l’école",
+          "Au bout de la rue, derrière l’école"
+         ],
+         "answer": "Au bout de la rue, en face de l’école",
+         "explanation": "فِي نِهَايَةِ : au bout de. مُقَابِلَ : en face de."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-25",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Que commande le client ?",
+         "audio": "{ب} مَاذَا تُرِيدُ أَنْ تَأْكُلَ؟ {أ} أُرِيدُ دَجَاجًا مَعَ الأَرُزِّ، وَبِدُونِ سَلَطَةٍ. {ب} وَمَاذَا تَشْرَبُ؟ {أ} مَاءً فَقَطْ.",
+         "options": [
+          "Du poulet, du riz et de l’eau",
+          "Du poulet, une salade et de l’eau",
+          "Du riz, une salade et un jus"
+         ],
+         "answer": "Du poulet, du riz et de l’eau",
+         "explanation": "بِدُونِ سَلَطَةٍ : « sans salade ». مَاءً فَقَطْ : « seulement de l’eau »."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Que demande le client au début ?",
+         "audio": "{أ} الحِسَابَ مِنْ فَضْلِكِ. {ب} تَفَضَّلْ، مِئَةٌ وَعِشْرُونَ دِرْهَمًا. هَلْ أَعْجَبَكَ الطَّعَامُ؟ {أ} نَعَمْ، كَانَ لَذِيذًا جِدًّا.",
+         "options": [
+          "L’addition",
+          "Le menu",
+          "Un dessert"
+         ],
+         "answer": "L’addition",
+         "explanation": "الحِسَاب : l’addition. Le repas est donc terminé."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-28",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Depuis quand la femme a-t-elle mal ?",
+         "audio": "{أ} مَا المُشْكِلَةُ؟ {ب} أَشْعُرُ بِأَلَمٍ فِي بَطْنِي مُنْذُ يَوْمَيْنِ. {أ} خُذِي هَذَا الدَّوَاءَ ثَلَاثَ مَرَّاتٍ فِي اليَوْمِ.",
+         "options": [
+          "Depuis deux jours",
+          "Depuis trois jours",
+          "Depuis ce matin"
+         ],
+         "answer": "Depuis deux jours",
+         "explanation": "مُنْذُ يَوْمَيْنِ : « depuis deux jours ». Trois fois par jour, c’est la prise du médicament."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Que ressent l’homme ?",
+         "audio": "{ب} هَلْ عِنْدَكَ حُمَّى؟ {أ} لَا، لَكِنَّ رَأْسِي يُؤْلِمُنِي، وَلَا أَسْتَطِيعُ أَنْ أَنَامَ.",
+         "options": [
+          "Un mal de tête",
+          "De la fièvre",
+          "Un mal de ventre"
+         ],
+         "answer": "Un mal de tête",
+         "explanation": "رَأْسِي يُؤْلِمُنِي : « ma tête me fait mal ». Il n’a pas de fièvre."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-13",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Quel est l’avantage du bus, selon la femme ?",
+         "audio": "{أ} أَيُّهُمَا أَفْضَلُ، القِطَارُ أَمِ الحَافِلَةُ؟ {ب} القِطَارُ أَسْرَعُ، لَكِنَّ الحَافِلَةَ أَرْخَصُ.",
+         "options": [
+          "Il coûte moins cher.",
+          "Il est plus rapide.",
+          "Il est plus confortable."
+         ],
+         "answer": "Il coûte moins cher.",
+         "explanation": "أَرْخَصُ : moins cher. أَسْرَعُ, plus rapide, s’applique au train."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Qui est le plus âgé ?",
+         "audio": "{ب} هَلْ أُخْتُكَ أَكْبَرُ مِنْكَ؟ {أ} لَا، أَنَا أَكْبَرُ مِنْهَا بِسَنَتَيْنِ.",
+         "options": [
+          "L’homme",
+          "Sa sœur",
+          "Ils ont le même âge."
+         ],
+         "answer": "L’homme",
+         "explanation": "أَنَا أَكْبَرُ مِنْهَا بِسَنَتَيْنِ : « j’ai deux ans de plus qu’elle »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-23",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Quel est l’inconvénient de l’appartement ?",
+         "audio": "{ب} كَمْ غُرْفَةً فِي الشَّقَّةِ؟ {أ} ثَلَاثُ غُرَفٍ، وَهِيَ فِي الطَّابِقِ الرَّابِعِ. {ب} وَهَلْ يُوجَدُ مِصْعَدٌ؟ {أ} لَا، لِلأَسَفِ.",
+         "options": [
+          "Il n’y a pas d’ascenseur.",
+          "Il est trop petit.",
+          "Il est au rez-de-chaussée."
+         ],
+         "answer": "Il n’y a pas d’ascenseur.",
+         "explanation": "مِصْعَد : ascenseur. La réponse est « non, malheureusement », pour un quatrième étage."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Combien coûte le loyer ?",
+         "audio": "{أ} هَلِ الشَّقَّةُ مَفْرُوشَةٌ؟ {ب} نَعَمْ، وَالإِيجَارُ ثَلَاثَةُ آلَافِ دِرْهَمٍ فِي الشَّهْرِ.",
+         "options": [
+          "3 000 dirhams par mois",
+          "300 dirhams par mois",
+          "3 000 dirhams par an"
+         ],
+         "answer": "3 000 dirhams par mois",
+         "explanation": "ثَلَاثَةُ آلَافِ : trois mille. فِي الشَّهْرِ : par mois."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-29",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Quel temps annonce-t-on ?",
+         "audio": "غَدًا سَيَكُونُ الجَوُّ بَارِدًا فِي الشَّمَالِ، وَسَيَنْزِلُ المَطَرُ فِي المَسَاءِ.",
+         "options": [
+          "Froid dans le nord, avec de la pluie le soir",
+          "Froid dans le nord, avec de la neige le soir",
+          "De la pluie toute la journée dans le sud"
+         ],
+         "answer": "Froid dans le nord, avec de la pluie le soir",
+         "explanation": "بَارِد : froid. الشَّمَال : le nord. المَطَر : la pluie, le soir seulement."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "listen",
+         "question": "Quand vaut-il mieux visiter cette ville ?",
+         "audio": "فِي الصَّيْفِ تَكُونُ الحَرَارَةُ عَالِيَةً فِي هَذِهِ المَدِينَةِ، لَكِنَّ الجَوَّ جَمِيلٌ فِي الرَّبِيعِ.",
+         "options": [
+          "Au printemps",
+          "En été",
+          "En hiver"
+         ],
+         "answer": "Au printemps",
+         "explanation": "En été, la chaleur est élevée. الجَوُّ جَمِيلٌ فِي الرَّبِيعِ : « il fait beau au printemps »."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ce",
+   "slots": [
+    {
+     "lesson": "a2-32",
+     "variants": [
+      {
+       "passage": {
+        "arabic": "عَزِيزِي سَمِيرٌ، كَيْفَ حَالُكَ؟ وَصَلْتُ إِلَى بَيْرُوتَ يَوْمَ السَّبْتِ. المَدِينَةُ رَائِعَةٌ وَالنَّاسُ لُطَفَاءُ. أَمْسِ زُرْتُ المَتْحَفَ وَأَكَلْتُ فِي مَطْعَمٍ قُرْبَ البَحْرِ. غَدًا سَأَذْهَبُ إِلَى الجَبَلِ مَعَ أَصْدِقَاءَ جُدُدٍ. سَأَرْجِعُ بَعْدَ أُسْبُوعٍ. أَرَاكَ قَرِيبًا. لَيْلَى",
+        "translation": "Cher Samir, comment vas-tu ? Je suis arrivée à Beyrouth samedi. La ville est magnifique et les gens sont gentils. Hier, j’ai visité le musée et j’ai mangé dans un restaurant près de la mer. Demain, j’irai à la montagne avec de nouveaux amis. Je rentrerai dans une semaine. À bientôt. Leïla"
+       },
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Qu’a fait Leïla hier ?",
+         "options": [
+          "Elle a visité le musée.",
+          "Elle est allée à la montagne.",
+          "Elle est arrivée à Beyrouth."
+         ],
+         "answer": "Elle a visité le musée.",
+         "explanation": "أَمْسِ زُرْتُ المَتْحَفَ : « hier, j’ai visité le musée »."
+        },
+        {
+         "type": "qcm",
+         "question": "Que pense-t-elle des habitants ?",
+         "options": [
+          "Ils sont gentils.",
+          "Ils sont pressés.",
+          "Elle ne dit rien d’eux."
+         ],
+         "answer": "Ils sont gentils.",
+         "explanation": "النَّاسُ لُطَفَاءُ : « les gens sont gentils »."
+        },
+        {
+         "type": "qcm",
+         "question": "Quand va-t-elle rentrer ?",
+         "options": [
+          "Dans une semaine",
+          "Demain",
+          "Samedi"
+         ],
+         "answer": "Dans une semaine",
+         "explanation": "بَعْدَ أُسْبُوعٍ : « dans une semaine »."
+        }
+       ]
+      },
+      {
+       "passage": {
+        "arabic": "أَخِي العَزِيزَ، شُكْرًا عَلَى رِسَالَتِكَ. أَنَا آسِفَةٌ لِأَنَّنِي لَمْ أَكْتُبْ لَكَ مِنْ قَبْلُ، فَقَدْ كُنْتُ مَشْغُولَةً جِدًّا بِالاِمْتِحَانَاتِ. الحَمْدُ لِلَّهِ، نَجَحْتُ! سَأَبْدَأُ العَمَلَ فِي شَرِكَةٍ كَبِيرَةٍ فِي شَهْرِ سِبْتَمْبِر. هَلْ تَسْتَطِيعُ أَنْ تَزُورَنِي قَبْلَ ذَلِكَ؟ أُخْتُكَ مَرْيَمُ",
+        "translation": "Mon cher frère, merci pour ta lettre. Je suis désolée de ne pas t’avoir écrit plus tôt, j’étais très occupée par les examens. Dieu merci, j’ai réussi ! Je commencerai à travailler dans une grande entreprise en septembre. Peux-tu me rendre visite avant ? Ta sœur Maryam"
+       },
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Pourquoi Maryam n’a-t-elle pas écrit plus tôt ?",
+         "options": [
+          "Elle préparait des examens.",
+          "Elle était malade.",
+          "Elle avait perdu l’adresse."
+         ],
+         "answer": "Elle préparait des examens.",
+         "explanation": "كُنْتُ مَشْغُولَةً جِدًّا بِالاِمْتِحَانَاتِ : « j’étais très occupée par les examens »."
+        },
+        {
+         "type": "qcm",
+         "question": "Que se passera-t-il en septembre ?",
+         "options": [
+          "Elle commencera à travailler.",
+          "Elle passera un examen.",
+          "Son frère viendra la voir."
+         ],
+         "answer": "Elle commencera à travailler.",
+         "explanation": "سَأَبْدَأُ العَمَلَ : « je commencerai le travail »."
+        },
+        {
+         "type": "qcm",
+         "question": "Que demande-t-elle à son frère ?",
+         "options": [
+          "De venir la voir avant septembre",
+          "De lui trouver un travail",
+          "De lui écrire plus souvent"
+         ],
+         "answer": "De venir la voir avant septembre",
+         "explanation": "هَلْ تَسْتَطِيعُ أَنْ تَزُورَنِي قَبْلَ ذَلِكَ؟ : « peux-tu me rendre visite avant cela ? »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-26",
+     "variants": [
+      {
+       "passage": {
+        "arabic": "فُنْدُقُ النَّخِيلِ: يَقَعُ الفُنْدُقُ فِي وَسَطِ المَدِينَةِ، قَرِيبًا مِنْ مَحَطَّةِ القِطَارِ. عِنْدَنَا خَمْسُونَ غُرْفَةً، وَفِي كُلِّ غُرْفَةٍ حَمَّامٌ وَتِلْفَازٌ. ثَمَنُ اللَّيْلَةِ أَرْبَعُمِئَةِ دِرْهَمٍ، مَعَ الفَطُورِ. المَسْبَحُ مَفْتُوحٌ فِي الصَّيْفِ فَقَطْ. لِلْحَجْزِ، اتَّصِلُوا بِنَا قَبْلَ يَوْمَيْنِ.",
+        "translation": "Hôtel des Palmiers : l’hôtel se trouve au centre-ville, près de la gare. Nous avons cinquante chambres, et dans chaque chambre une salle de bains et une télévision. Le prix de la nuit est de quatre cents dirhams, petit-déjeuner compris. La piscine est ouverte en été seulement. Pour réserver, appelez-nous deux jours à l’avance."
+       },
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Que comprend le prix de la nuit ?",
+         "options": [
+          "Le petit-déjeuner",
+          "Le dîner",
+          "L’accès à la piscine"
+         ],
+         "answer": "Le petit-déjeuner",
+         "explanation": "مَعَ الفَطُورِ : « avec le petit-déjeuner »."
+        },
+        {
+         "type": "qcm",
+         "question": "Quand la piscine est-elle ouverte ?",
+         "options": [
+          "En été seulement",
+          "Toute l’année",
+          "Le week-end"
+         ],
+         "answer": "En été seulement",
+         "explanation": "فِي الصَّيْفِ فَقَطْ : « en été seulement »."
+        },
+        {
+         "type": "qcm",
+         "question": "Que faut-il faire pour réserver ?",
+         "options": [
+          "Appeler deux jours avant",
+          "Venir à la réception",
+          "Payer deux nuits d’avance"
+         ],
+         "answer": "Appeler deux jours avant",
+         "explanation": "اتَّصِلُوا بِنَا قَبْلَ يَوْمَيْنِ : « appelez-nous deux jours à l’avance »."
+        }
+       ]
+      },
+      {
+       "passage": {
+        "arabic": "إِلَى جَمِيعِ المُسَافِرِينَ: القِطَارُ رَقْمُ عِشْرِينَ، المُتَّجِهُ إِلَى فَاسَ، سَيَتَأَخَّرُ سَاعَةً كَامِلَةً بِسَبَبِ الجَوِّ. سَيُغَادِرُ المَحَطَّةَ فِي السَّاعَةِ السَّادِسَةِ مَسَاءً، لَا فِي السَّاعَةِ الخَامِسَةِ. يَسْتَطِيعُ المُسَافِرُونَ أَنْ يُغَيِّرُوا تَذَاكِرَهُمْ مَجَّانًا فِي المَكْتَبِ الأَوَّلِ. نَعْتَذِرُ عَنِ التَّأْخِيرِ.",
+        "translation": "À tous les voyageurs : le train numéro vingt à destination de Fès aura une heure de retard en raison du temps. Il quittera la gare à six heures du soir et non à cinq heures. Les voyageurs peuvent changer leurs billets gratuitement au premier guichet. Nous nous excusons pour le retard."
+       },
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Pourquoi le train est-il en retard ?",
+         "options": [
+          "À cause du temps",
+          "À cause d’une panne",
+          "À cause d’une grève"
+         ],
+         "answer": "À cause du temps",
+         "explanation": "بِسَبَبِ الجَوِّ : « à cause du temps »."
+        },
+        {
+         "type": "qcm",
+         "question": "À quelle heure partira-t-il finalement ?",
+         "options": [
+          "À six heures du soir",
+          "À cinq heures du soir",
+          "À six heures du matin"
+         ],
+         "answer": "À six heures du soir",
+         "explanation": "فِي السَّاعَةِ السَّادِسَةِ مَسَاءً : « à six heures du soir », et non à cinq heures."
+        },
+        {
+         "type": "qcm",
+         "question": "Que peuvent faire les voyageurs ?",
+         "options": [
+          "Changer leur billet sans payer",
+          "Se faire rembourser",
+          "Prendre un bus"
+         ],
+         "answer": "Changer leur billet sans payer",
+         "explanation": "أَنْ يُغَيِّرُوا تَذَاكِرَهُمْ مَجَّانًا : « changer leurs billets gratuitement »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-19",
+     "variants": [
+      {
+       "passage": {
+        "arabic": "كَانَ كَرِيمٌ يَسْكُنُ فِي مَدِينَةٍ كَبِيرَةٍ، لَكِنَّهُ لَمْ يَكُنْ سَعِيدًا، لِأَنَّ الحَيَاةَ كَانَتْ صَعْبَةً وَغَالِيَةً. قَبْلَ سَنَتَيْنِ، انْتَقَلَ إِلَى قَرْيَةٍ صَغِيرَةٍ لِكَيْ يَعِيشَ قُرْبَ الطَّبِيعَةِ. اشْتَرَى بَيْتًا قَدِيمًا وَأَصْلَحَهُ بِنَفْسِهِ. الآنَ يَزْرَعُ الخُضَرَ وَيَبِيعُهَا فِي السُّوقِ. يَقُولُ إِنَّهُ لَا يُرِيدُ أَنْ يَرْجِعَ إِلَى المَدِينَةِ.",
+        "translation": "Karim habitait dans une grande ville, mais il n’était pas heureux, car la vie était difficile et chère. Il y a deux ans, il s’est installé dans un petit village pour vivre près de la nature. Il a acheté une vieille maison et l’a réparée lui-même. Maintenant, il cultive des légumes et les vend au marché. Il dit qu’il ne veut pas retourner en ville."
+       },
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Pourquoi Karim n’était-il pas heureux en ville ?",
+         "options": [
+          "La vie y était difficile et chère.",
+          "Il n’y avait pas d’amis.",
+          "Il ne trouvait pas de travail."
+         ],
+         "answer": "La vie y était difficile et chère.",
+         "explanation": "لِأَنَّ الحَيَاةَ كَانَتْ صَعْبَةً وَغَالِيَةً : « parce que la vie était difficile et chère »."
+        },
+        {
+         "type": "qcm",
+         "question": "Que fait-il aujourd’hui pour vivre ?",
+         "options": [
+          "Il vend les légumes qu’il cultive.",
+          "Il répare de vieilles maisons.",
+          "Il travaille en ville."
+         ],
+         "answer": "Il vend les légumes qu’il cultive.",
+         "explanation": "يَزْرَعُ الخُضَرَ وَيَبِيعُهَا فِي السُّوقِ : « il cultive des légumes et les vend au marché »."
+        },
+        {
+         "type": "qcm",
+         "question": "Que pense-t-il d’un retour en ville ?",
+         "options": [
+          "Il n’en veut pas.",
+          "Il l’espère bientôt.",
+          "Il hésite encore."
+         ],
+         "answer": "Il n’en veut pas.",
+         "explanation": "لَا يُرِيدُ أَنْ يَرْجِعَ : « il ne veut pas revenir »."
+        }
+       ]
+      },
+      {
+       "passage": {
+        "arabic": "قَرَّرَتْ هُدَى أَنْ تَتَعَلَّمَ اللُّغَةَ العَرَبِيَّةَ لِأَنَّ جَدَّتَهَا لَا تَتَكَلَّمُ الفَرَنْسِيَّةَ. كَانَتِ الدُّرُوسُ صَعْبَةً فِي البِدَايَةِ، لَكِنَّهَا لَمْ تَتَوَقَّفْ. كُلَّ مَسَاءٍ كَانَتْ تَسْتَمِعُ إِلَى الأَغَانِي وَتَكْتُبُ الكَلِمَاتِ الجَدِيدَةَ. فِي الصَّيْفِ المَاضِي، سَافَرَتْ إِلَى الجَزَائِرِ، وَتَكَلَّمَتْ مَعَ جَدَّتِهَا لِأَوَّلِ مَرَّةٍ بِدُونِ مُسَاعَدَةٍ. كَانَتْ جَدَّتُهَا فَخُورَةً بِهَا.",
+        "translation": "Houda a décidé d’apprendre l’arabe parce que sa grand-mère ne parle pas français. Les cours étaient difficiles au début, mais elle ne s’est pas arrêtée. Chaque soir, elle écoutait des chansons et écrivait les nouveaux mots. L’été dernier, elle est allée en Algérie et a parlé avec sa grand-mère pour la première fois sans aide. Sa grand-mère était fière d’elle."
+       },
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Pourquoi Houda apprend-elle l’arabe ?",
+         "options": [
+          "Pour parler avec sa grand-mère",
+          "Pour trouver un travail",
+          "Pour voyager en Égypte"
+         ],
+         "answer": "Pour parler avec sa grand-mère",
+         "explanation": "لِأَنَّ جَدَّتَهَا لَا تَتَكَلَّمُ الفَرَنْسِيَّةَ : sa grand-mère ne parle pas français."
+        },
+        {
+         "type": "qcm",
+         "question": "Comment travaillait-elle le soir ?",
+         "options": [
+          "Elle écoutait des chansons et notait des mots.",
+          "Elle regardait des films.",
+          "Elle téléphonait à sa grand-mère."
+         ],
+         "answer": "Elle écoutait des chansons et notait des mots.",
+         "explanation": "تَسْتَمِعُ إِلَى الأَغَانِي : « elle écoute les chansons ». وَتَكْتُبُ الكَلِمَاتِ الجَدِيدَةَ : « et elle écrit les nouveaux mots »."
+        },
+        {
+         "type": "qcm",
+         "question": "Que s’est-il passé l’été dernier ?",
+         "options": [
+          "Elle a parlé avec sa grand-mère sans aide.",
+          "Sa grand-mère est venue en France.",
+          "Elle a arrêté les cours."
+         ],
+         "answer": "Elle a parlé avec sa grand-mère sans aide.",
+         "explanation": "لِأَوَّلِ مَرَّةٍ بِدُونِ مُسَاعَدَةٍ : « pour la première fois sans aide »."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "st",
+   "slots": [
+    {
+     "lesson": "a2-02",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Elle a écrit une lettre ».",
+         "sentence": "___ رِسَالَةً",
+         "options": [
+          "كَتَبَتْ",
+          "كَتَبْتُ",
+          "كَتَبَ"
+         ],
+         "answer": "كَتَبَتْ",
+         "explanation": "Au passé, « elle » prend la terminaison ـَتْ."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Nous avons mangé au restaurant ».",
+         "sentence": "___ فِي المَطْعَمِ",
+         "options": [
+          "أَكَلْنَا",
+          "أَكَلُوا",
+          "نَأْكُلُ"
+         ],
+         "answer": "أَكَلْنَا",
+         "explanation": "Au passé, « nous » prend la terminaison ـْنَا."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-04",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Il n’a pas bu le café ».",
+         "sentence": "لَمْ ___ القَهْوَةَ",
+         "options": [
+          "يَشْرَبِ",
+          "شَرِبَ",
+          "يَشْرَبُ"
+         ],
+         "answer": "يَشْرَبِ",
+         "explanation": "Après لَمْ, on met l’apocopé : يَشْرَبْ. La kasra finale sert seulement à la liaison."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Je ne voyagerai pas demain ».",
+         "sentence": "___ أُسَافِرَ غَدًا",
+         "options": [
+          "لَنْ",
+          "لَمْ",
+          "لَا"
+         ],
+         "answer": "لَنْ",
+         "explanation": "لَنْ, suivi du subjonctif, nie le futur. لَمْ nie le passé."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-03",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Le temps était beau ».",
+         "sentence": "كَانَ الجَوُّ ___",
+         "options": [
+          "جَمِيلًا",
+          "جَمِيلٌ",
+          "جَمِيلٍ"
+         ],
+         "answer": "جَمِيلًا",
+         "explanation": "Après كَانَ, l’attribut se met au cas direct : ـًا."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Les filles jouaient dans le jardin ».",
+         "sentence": "كَانَتِ البَنَاتُ ___ فِي الحَدِيقَةِ",
+         "options": [
+          "يَلْعَبْنَ",
+          "لَعِبَتْ",
+          "تَلْعَبِينَ"
+         ],
+         "answer": "يَلْعَبْنَ",
+         "explanation": "كَانَ suivi du présent donne l’imparfait. Au féminin pluriel : يَلْعَبْنَ."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-06",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Les étudiants sont arrivés ».",
+         "sentence": "___ الطُّلَّابُ",
+         "options": [
+          "وَصَلَ",
+          "وَصَلُوا",
+          "وَصَلْنَ"
+         ],
+         "answer": "وَصَلَ",
+         "explanation": "Quand le verbe précède son sujet, il reste au singulier."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Les livres sont nouveaux ».",
+         "sentence": "الكُتُبُ ___",
+         "options": [
+          "جَدِيدَةٌ",
+          "جُدُدٌ",
+          "جَدِيدٌ"
+         ],
+         "answer": "جَدِيدَةٌ",
+         "explanation": "Un pluriel de choses s’accorde comme un féminin singulier."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-07",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « J’ai vu Karim et je l’ai salué ».",
+         "sentence": "رَأَيْتُ كَرِيمًا وَسَلَّمْتُ ___",
+         "options": [
+          "عَلَيْهِ",
+          "عَلَيْهَا",
+          "لَهُ"
+         ],
+         "answer": "عَلَيْهِ",
+         "explanation": "سَلَّمَ se construit avec عَلَى. Avec « lui » : عَلَيْهِ."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Que signifie أَعْطَيْتُهَا الكِتَابَ ?",
+         "options": [
+          "Je lui ai donné le livre (à elle).",
+          "Elle m’a donné le livre.",
+          "Je lui ai donné le livre (à lui)."
+         ],
+         "answer": "Je lui ai donné le livre (à elle).",
+         "explanation": "ـتُ : « je ». ـهَا : « à elle »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-09",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Choisissez la bonne terminaison.",
+         "sentence": "قَرَأَ الطَّالِبُ ___",
+         "options": [
+          "الكِتَابَ",
+          "الكِتَابُ",
+          "الكِتَابِ"
+         ],
+         "answer": "الكِتَابَ",
+         "explanation": "Le complément du verbe se met au cas direct : -a."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Choisissez la bonne terminaison.",
+         "sentence": "ذَهَبْتُ إِلَى ___",
+         "options": [
+          "المَدْرَسَةِ",
+          "المَدْرَسَةُ",
+          "المَدْرَسَةَ"
+         ],
+         "answer": "المَدْرَسَةِ",
+         "explanation": "Après une préposition, on met le cas indirect : -i."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-11",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Quel est le pluriel de كِتَاب ?",
+         "options": [
+          "كُتُب",
+          "كِتَابَات",
+          "كِتَابُونَ"
+         ],
+         "answer": "كُتُب",
+         "explanation": "C’est un pluriel brisé : les voyelles internes changent."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "qcm",
+         "question": "Quel est le pluriel de بَيْت ?",
+         "options": [
+          "بُيُوت",
+          "بَيْتَات",
+          "أَبْيَات"
+         ],
+         "answer": "بُيُوت",
+         "explanation": "C’est un pluriel brisé, sur le modèle فُعُول."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-12",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « deux livres ».",
+         "sentence": "عِنْدِي ___",
+         "options": [
+          "كِتَابَانِ",
+          "كِتَابَيْنِ",
+          "كُتُبٌ"
+         ],
+         "answer": "كِتَابَانِ",
+         "explanation": "Le duel sujet se termine par ـَانِ. ـَيْنِ sert aux autres cas."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « J’ai acheté deux billets ».",
+         "sentence": "اشْتَرَيْتُ ___",
+         "options": [
+          "تَذْكِرَتَيْنِ",
+          "تَذْكِرَتَانِ",
+          "تَذَاكِرَ"
+         ],
+         "answer": "تَذْكِرَتَيْنِ",
+         "explanation": "Complément du verbe : le duel prend ـَيْنِ."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-13",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Le train est plus rapide que le bus ».",
+         "sentence": "القِطَارُ ___ مِنَ الحَافِلَةِ",
+         "options": [
+          "أَسْرَعُ",
+          "سَرِيعٌ",
+          "الأَسْرَعُ"
+         ],
+         "answer": "أَسْرَعُ",
+         "explanation": "Le comparatif suit le modèle أَفْعَل, puis مِنْ."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « C’est le plus grand hôtel de la ville ».",
+         "sentence": "هَذَا ___ فُنْدُقٍ فِي المَدِينَةِ",
+         "options": [
+          "أَكْبَرُ",
+          "كَبِيرُ",
+          "الكَبِيرُ"
+         ],
+         "answer": "أَكْبَرُ",
+         "explanation": "أَفْعَل suivi d’un nom indéfini donne le superlatif."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-17",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Ne sors pas ! » (à un homme).",
+         "sentence": "لَا ___",
+         "options": [
+          "تَخْرُجْ",
+          "تَخْرُجُ",
+          "اُخْرُجْ"
+         ],
+         "answer": "تَخْرُجْ",
+         "explanation": "L’interdiction se forme avec لَا suivi de l’apocopé."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Écris ton nom ! » (à une femme).",
+         "sentence": "___ اسْمَكِ",
+         "options": [
+          "اُكْتُبِي",
+          "اُكْتُبْ",
+          "تَكْتُبِينَ"
+         ],
+         "answer": "اُكْتُبِي",
+         "explanation": "À une femme, l’impératif se termine par ـِي."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-18",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Je veux apprendre l’arabe ».",
+         "sentence": "أُرِيدُ أَنْ ___ العَرَبِيَّةَ",
+         "options": [
+          "أَتَعَلَّمَ",
+          "أَتَعَلَّمُ",
+          "تَعَلَّمْتُ"
+         ],
+         "answer": "أَتَعَلَّمَ",
+         "explanation": "Après أَنْ, on met le subjonctif : -a."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Il faut dormir tôt ».",
+         "sentence": "يَجِبُ ___ تَنَامَ مُبَكِّرًا",
+         "options": [
+          "أَنْ",
+          "أَنَّ",
+          "لِأَنَّ"
+         ],
+         "answer": "أَنْ",
+         "explanation": "يَجِبُ أَنْ + subjonctif : « il faut que »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-20",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Je pense que le cours est facile ».",
+         "sentence": "أَظُنُّ أَنَّ الدَّرْسَ ___",
+         "options": [
+          "سَهْلٌ",
+          "سَهْلًا",
+          "سَهْلٍ"
+         ],
+         "answer": "سَهْلٌ",
+         "explanation": "Après أَنَّ, le sujet est au cas direct et l’attribut au cas sujet."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "fill",
+         "question": "Complétez : « Elle a dit qu’elle était malade ».",
+         "sentence": "قَالَتْ ___ مَرِيضَةٌ",
+         "options": [
+          "إِنَّهَا",
+          "أَنَّهَا",
+          "أَنْ"
+         ],
+         "answer": "إِنَّهَا",
+         "explanation": "Après قَالَ, on emploie إِنَّ, ici avec le pronom ـهَا."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pe",
+   "slots": [
+    {
+     "lesson": "a2-31",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "dictation",
+         "question": "Écoutez et écrivez ce que vous entendez.",
+         "audio": "أُرِيدُ أَنْ أَحْجِزَ غُرْفَةً",
+         "answer": "أُرِيدُ أَنْ أَحْجِزَ غُرْفَةً",
+         "meaning": "Je veux réserver une chambre.",
+         "explanation": "أريد أن أحجز غرفة. Les voyelles sont facultatives."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "dictation",
+         "question": "Écoutez et écrivez ce que vous entendez.",
+         "audio": "ذَهَبْنَا إِلَى المَطْعَمِ أَمْسِ",
+         "answer": "ذَهَبْنَا إِلَى المَطْعَمِ أَمْسِ",
+         "meaning": "Nous sommes allés au restaurant hier.",
+         "explanation": "ذهبنا إلى المطعم أمس. Les voyelles sont facultatives."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-02",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "transform",
+         "question": "Changez le temps du verbe.",
+         "instruction": "Mettez au passé",
+         "source": "أَذْهَبُ إِلَى السُّوقِ",
+         "answer": "ذَهَبْتُ إِلَى السُّوقِ",
+         "meaning": "je vais au marché",
+         "explanation": "ذَهَبَ, avec la terminaison ـْتُ de « je »."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "transform",
+         "question": "Changez le temps du verbe.",
+         "instruction": "Mettez au passé",
+         "source": "نَدْرُسُ العَرَبِيَّةَ",
+         "answer": "دَرَسْنَا العَرَبِيَّةَ",
+         "meaning": "nous étudions l’arabe",
+         "explanation": "دَرَسَ, avec la terminaison ـْنَا de « nous »."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-05",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "write",
+         "question": "Écrivez en arabe.",
+         "prompt": "Écrivez : « Je voyagerai demain ».",
+         "answer": "سَأُسَافِرُ غَدًا",
+         "accept": [
+          "سوف أسافر غدا",
+          "غدا سأسافر",
+          "غدا سوف أسافر"
+         ],
+         "explanation": "Le futur se forme avec سَـ ou سَوْفَ devant le présent."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "write",
+         "question": "Écrivez en arabe.",
+         "prompt": "Écrivez : « Nous reviendrons demain ».",
+         "answer": "سَنَرْجِعُ غَدًا",
+         "accept": [
+          "سنعود غدا",
+          "سوف نرجع غدا",
+          "سوف نعود غدا",
+          "غدا سنرجع",
+          "غدا سنعود"
+         ],
+         "explanation": "سَـ devant le présent. رَجَعَ et عَادَ ont le même sens."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-19",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "write",
+         "question": "Écrivez en arabe.",
+         "prompt": "Écrivez : « parce que je suis fatigué ».",
+         "answer": "لِأَنَّنِي مُتْعَبٌ",
+         "accept": [
+          "لأني متعب",
+          "لأنني متعبة",
+          "لأني متعبة",
+          "لأنني تعبان",
+          "لأني تعبان"
+         ],
+         "explanation": "لِأَنَّ prend le pronom suffixe : لِأَنَّنِي ou لِأَنِّي."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "write",
+         "question": "Écrivez en arabe.",
+         "prompt": "Écrivez : « parce qu’il est malade ».",
+         "answer": "لِأَنَّهُ مَرِيضٌ",
+         "explanation": "لِأَنَّ + ـهُ."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-22",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "order",
+         "question": "Composez : « La pharmacie est entre la banque et l’école ».",
+         "tokens": [
+          "الصَّيْدَلِيَّةُ",
+          "بَيْنَ",
+          "البَنْكِ",
+          "وَالمَدْرَسَةِ",
+          "أَمَامَ"
+         ],
+         "answer": [
+          "الصَّيْدَلِيَّةُ",
+          "بَيْنَ",
+          "البَنْكِ",
+          "وَالمَدْرَسَةِ"
+         ],
+         "explanation": "بَيْنَ : entre. Les deux noms qui suivent sont au cas indirect."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "order",
+         "question": "Composez : « Le musée est en face du grand jardin ».",
+         "tokens": [
+          "المَتْحَفُ",
+          "مُقَابِلَ",
+          "الحَدِيقَةِ",
+          "الكَبِيرَةِ",
+          "الكَبِيرِ"
+         ],
+         "answer": [
+          "المَتْحَفُ",
+          "مُقَابِلَ",
+          "الحَدِيقَةِ",
+          "الكَبِيرَةِ"
+         ],
+         "explanation": "مُقَابِلَ : en face de. L’adjectif s’accorde avec حَدِيقَة, féminin."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "lesson": "a2-11",
+     "variants": [
+      {
+       "exercises": [
+        {
+         "type": "transform",
+         "question": "Donnez le pluriel.",
+         "instruction": "Mettez au pluriel",
+         "source": "مُدَرِّسٌ",
+         "answer": "مُدَرِّسُونَ",
+         "meaning": "un professeur",
+         "explanation": "Pluriel régulier : ـُونَ. Aux autres cas : ـِينَ."
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "type": "transform",
+         "question": "Donnez le pluriel.",
+         "instruction": "Mettez au pluriel",
+         "source": "مُهَنْدِسٌ",
+         "answer": "مُهَنْدِسُونَ",
+         "meaning": "un ingénieur",
+         "explanation": "Pluriel régulier : ـُونَ. Aux autres cas : ـِينَ."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "free": {
+  "prompt": "Racontez votre dernier week-end en cinq phrases, au passé.",
+  "model": "يَوْمَ السَّبْتِ اسْتَيْقَظْتُ مُتَأَخِّرًا. ذَهَبْتُ إِلَى السُّوقِ مَعَ أَخِي، وَاشْتَرَيْنَا السَّمَكَ. فِي المَسَاءِ شَاهَدْتُ فِيلْمًا. يَوْمَ الأَحَدِ زُرْتُ جَدَّتِي، لِأَنَّهَا كَانَتْ مَرِيضَةً. كَانَتِ العُطْلَةُ قَصِيرَةً!",
+  "translation": "Samedi, je me suis réveillé tard. Je suis allé au marché avec mon frère et nous avons acheté du poisson. Le soir, j’ai regardé un film. Dimanche, j’ai rendu visite à ma grand-mère, parce qu’elle était malade. Le week-end a été court !"
+ }
+}

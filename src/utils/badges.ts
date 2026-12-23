@@ -7,8 +7,10 @@
 ────────────────────────────────────────────────────────────────────────── */
 
 import type { ProgressState } from './progress';
-import { currentStreak, masteryBreakdown, isLessonPassed } from './progress';
-
+import { isLessonPassed, longestStreak, masteryBreakdown } from './progress';
+import { LESSONS } from '../data/course';
+import { LEVELS } from '../types/lesson';
+import type { Level } from '../types/lesson';
 import type { GlyphName } from '../utils/glyphTable';
 
 export type Badge = {
@@ -23,160 +25,51 @@ export type Badge = {
   group: 'Parcours' | 'Mémoire' | 'Régularité';
 };
 
-export type BadgeContext = {
-  /** Identifiants de leçon regroupés par catégorie. */
-  lessonsByCategory: Record<string, string[]>;
-  totalLessons: number;
-  totalStories: number;
-  /** Les listes d'identifiants, pour ne compter que des items qui existent
-   *  encore : un identifiant hérité d'une version antérieure des données ne
-   *  doit pas gonfler un badge. */
-  letterIds: string[];
-  vocabIds: string[];
-  verbIds: string[];
-};
-
 const unlocked = (b: Badge) => b.current >= b.target;
 
 export const isUnlocked = unlocked;
 
+/** Les listes d'identifiants servent à ne compter que des éléments qui
+ *  existent encore : un reste d'une ancienne version ne gonfle pas un badge. */
+export type BadgeContext = {
+  letterIds: string[];
+  vocabIds: string[];
+  verbIds: string[];
+  storyIds: string[];
+};
+
 export function computeBadges(state: ProgressState, ctx: BadgeContext): Badge[] {
-  const passed = (ids: string[]) =>
-    ids.filter((id) => isLessonPassed(state.lessons[id])).length;
-
-  const allLessonIds = Object.values(ctx.lessonsByCategory).flat();
-  const perfectQuiz = state.quizzes.filter((q) => q.total > 0 && q.score === q.total).length;
-  const studyHours = state.studySeconds / 3600;
-
+  const passed = LESSONS.filter((l) => isLessonPassed(state.lessons[l.id])).length;
   const letters = masteryBreakdown(state, 'letter', ctx.letterIds).acquis;
   const words = masteryBreakdown(state, 'vocab', ctx.vocabIds).acquis;
   const verbs = masteryBreakdown(state, 'verb', ctx.verbIds).acquis;
+  const stories = state.stories.filter((id) => ctx.storyIds.includes(id)).length;
+  const perfect = state.quizzes.filter((q) => q.kind === 'conjugaison' && q.total > 0 && q.score === q.total).length;
+  const hours = Math.floor(state.studySeconds / 3600);
+  const streak = longestStreak(state);
 
-  const badges: Badge[] = [
-    /* ── Parcours ─────────────────────────────────────────────────────── */
-    {
-      id: 'first-lesson',
-      icon: 'seed',
-      title: 'Premiers pas',
-      desc: 'Valider une première leçon',
-      current: Math.min(passed(allLessonIds), 1),
-      target: 1,
-      group: 'Parcours',
-    },
-    {
-      id: 'beginner-path',
-      icon: 'path',
-      title: 'Bases posées',
-      desc: 'Valider toutes les leçons du niveau Débutant',
-      current: passed(ctx.lessonsByCategory['Débutant'] ?? []),
-      target: (ctx.lessonsByCategory['Débutant'] ?? []).length,
-      group: 'Parcours',
-    },
-    {
-      id: 'grammar-path',
-      icon: 'compass',
-      title: 'Grammairien',
-      desc: 'Valider toutes les leçons du niveau Intermédiaire',
-      current: passed(ctx.lessonsByCategory['Intermédiaire'] ?? []),
-      target: (ctx.lessonsByCategory['Intermédiaire'] ?? []).length,
-      group: 'Parcours',
-    },
-    {
-      id: 'graduate',
-      icon: 'summit',
-      title: 'Diplômé',
-      desc: 'Valider la totalité des leçons',
-      current: passed(allLessonIds),
-      target: ctx.totalLessons,
-      group: 'Parcours',
-    },
-    {
-      id: 'reader',
-      icon: 'book',
-      title: 'Lecteur',
-      desc: 'Terminer 5 histoires bilingues',
-      current: Math.min(state.stories.length, 5),
-      target: 5,
-      group: 'Parcours',
-    },
+  const badge = (
+    group: Badge['group'], id: string, icon: GlyphName, title: string, desc: string, current: number, target: number,
+  ): Badge => ({ id, icon, title, desc, group, current: Math.min(current, target), target });
 
-    /* ── Mémoire ──────────────────────────────────────────────────────── */
-    {
-      id: 'alphabet',
-      icon: 'script',
-      title: 'Alphabet',
-      desc: 'Mémoriser durablement toutes les lettres',
-      current: letters,
-      target: ctx.letterIds.length,
-      group: 'Mémoire',
-    },
-    {
-      id: 'lexicon-25',
-      icon: 'facet',
-      title: 'Lexique',
-      desc: 'Mémoriser 25 mots de vocabulaire',
-      current: Math.min(words, 25),
-      target: 25,
-      group: 'Mémoire',
-    },
-    {
-      id: 'lexicon-60',
-      icon: 'lattice',
-      title: 'Grand lexique',
-      desc: 'Mémoriser 60 mots de vocabulaire',
-      current: Math.min(words, 60),
-      target: 60,
-      group: 'Mémoire',
-    },
-    {
-      id: 'conjugator',
-      icon: 'weave',
-      title: 'Conjugueur',
-      desc: 'Mémoriser 5 verbes et leurs conjugaisons',
-      current: Math.min(verbs, 5),
-      target: 5,
-      group: 'Mémoire',
-    },
-    {
-      id: 'flawless',
-      icon: 'target',
-      title: 'Sans faute',
-      desc: 'Terminer un quiz de conjugaison sans aucune erreur',
-      current: Math.min(perfectQuiz, 1),
-      target: 1,
-      group: 'Mémoire',
-    },
+  const levelIcon: Record<Level, GlyphName> = { A1: 'path', A2: 'compass', B1: 'summit' };
 
-    /* ── Régularité ───────────────────────────────────────────────────── */
-    {
-      id: 'streak-7',
-      icon: 'flame',
-      title: 'Assidu',
-      desc: '7 jours d’affilée',
-      current: Math.min(currentStreak(state), 7),
-      target: 7,
-      group: 'Régularité',
-    },
-    {
-      id: 'streak-30',
-      icon: 'bolt',
-      title: 'Infatigable',
-      desc: '30 jours d’affilée',
-      current: Math.min(currentStreak(state), 30),
-      target: 30,
-      group: 'Régularité',
-    },
-    {
-      id: 'marathon',
-      icon: 'crescent',
-      title: 'Marathonien',
-      desc: '10 heures d’étude cumulées',
-      current: Math.min(Math.floor(studyHours), 10),
-      target: 10,
-      group: 'Régularité',
-    },
+  return [
+    badge('Parcours', 'first-lesson', 'seed', 'Premier pas', 'Valider une leçon', passed, 1),
+    ...LEVELS.map((level) =>
+      badge('Parcours', `exam-${level}`, levelIcon[level], `Niveau ${level}`, `Réussir l’examen ${level}`, state.exams[level]?.passedAt ? 1 : 0, 1)),
+    badge('Parcours', 'graduate', 'arch', 'Parcours complet', `Valider les ${LESSONS.length} leçons`, passed, LESSONS.length),
+    badge('Parcours', 'reader', 'book', 'Lecteur', 'Lire dix histoires', stories, 10),
+
+    badge('Mémoire', 'alphabet', 'script', 'Alphabet', 'Mémoriser toutes les lettres', letters, ctx.letterIds.length),
+    badge('Mémoire', 'lexicon-50', 'facet', 'Cinquante mots', 'Mémoriser 50 mots', words, 50),
+    badge('Mémoire', 'lexicon-250', 'lattice', 'Lexique solide', 'Mémoriser 250 mots', words, 250),
+    badge('Mémoire', 'lexicon-1000', 'spark', 'Mille mots', 'Mémoriser 1 000 mots', words, 1000),
+    badge('Mémoire', 'conjugator', 'weave', 'Conjugueur', 'Mémoriser vingt verbes', verbs, 20),
+    badge('Mémoire', 'flawless', 'target', 'Sans faute', 'Réussir une série de conjugaison sans erreur', perfect, 1),
+
+    badge('Régularité', 'streak-7', 'flame', 'Une semaine', 'Travailler 7 jours d’affilée', streak, 7),
+    badge('Régularité', 'streak-30', 'bolt', 'Un mois', 'Travailler 30 jours d’affilée', streak, 30),
+    badge('Régularité', 'marathon', 'crescent', 'Dix heures', 'Cumuler 10 heures d’étude', hours, 10),
   ];
-
-  // Un badge dont la cible est nulle (catégorie vide) n'a pas de sens.
-  return badges.filter((b) => b.target > 0);
 }

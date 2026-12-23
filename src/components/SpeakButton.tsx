@@ -21,12 +21,18 @@ type Props = {
   label?: string;
   /** Force une voix, au lieu de celle choisie par l'utilisateur (aperçus). */
   voice?: VoiceId;
+  /** Plus d'écoute disponible (examens). */
+  disabled?: boolean;
+  /** Appelé à chaque lecture lancée (examens). */
+  onPlay?: () => void;
 };
 
-export const SpeakButton = ({ text, withSlow, size = 'md', label, voice }: Props) => {
+export const SpeakButton = ({ text, withSlow, size = 'md', label, voice, disabled, onPlay }: Props) => {
   const { voiceId } = useAppContext();
   const [playing, setPlaying] = useState<'normal' | 'slow' | null>(null);
   const [silent, setSilent] = useState(false);
+  /** Dernière lecture en échec : on peut réessayer. */
+  const [failed, setFailed] = useState(false);
   const mounted = useRef(true);
   const guard = useRef<number | undefined>(undefined);
 
@@ -46,24 +52,33 @@ export const SpeakButton = ({ text, withSlow, size = 'md', label, voice }: Props
   // Rien à jouer et aucune voix système : on n'affiche pas de bouton mort.
   if (!hasAudio(text) && !hasBrowserVoice()) return null;
 
-  const px = size === 'sm' ? 30 : size === 'lg' ? 46 : 38;
-  const icon = size === 'sm' ? 15 : size === 'lg' ? 22 : 18;
+  const icon = size === 'sm' ? 15 : size === 'lg' ? 23 : 18;
 
   const play = async (slow: boolean) => {
+    // Un second appui pendant la lecture l'interrompt.
+    if (playing === (slow ? 'slow' : 'normal')) { stopSpeech(); return; }
+    // Avant de changer d'état : l'arrêt du son précédent remet le sien à zéro.
+    stopSpeech();
     setPlaying(slow ? 'slow' : 'normal');
+    setFailed(false);
     const result = await speak(text, {
       slow,
       voice: voice ?? voiceId,
       onEnd: () => { if (mounted.current) setPlaying(null); },
     });
     if (!mounted.current) return;
-    if (result === 'unavailable') { setSilent(true); setPlaying(null); }
+    if (result === 'stopped') return;
+    if (result === 'unavailable') setSilent(true);
+    if (result === 'failed') setFailed(true);
+    if (result === 'unavailable' || result === 'failed') return;
+    // Une écoute ne se décompte que si le son est bien parti.
+    onPlay?.();
     // Garde-fou : si « ended » ne vient jamais — onglet masqué, décodage en
     // échec — le bouton ne doit pas rester bloqué sur l'icône d'attente.
     window.clearTimeout(guard.current);
     guard.current = window.setTimeout(() => {
       if (mounted.current) setPlaying(null);
-    }, 12000);
+    }, 60_000);
   };
 
   const btn = (slow: boolean) => {
@@ -72,26 +87,20 @@ export const SpeakButton = ({ text, withSlow, size = 'md', label, voice }: Props
       <button
         type="button"
         onClick={(e) => { e.stopPropagation(); void play(slow); }}
-        disabled={silent}
+        disabled={silent || disabled}
+        className={`speak speak--${size} ${active ? 'is-playing' : ''}`}
         aria-label={
           silent ? 'Audio indisponible'
             : slow ? `Écouter lentement${label ? ' : ' + label : ''}`
               : `Écouter${label ? ' : ' + label : ''}`
         }
-        title={silent ? 'Aucune voix arabe disponible' : slow ? 'Écouter lentement' : 'Écouter'}
-        style={{
-          width: px, height: px, flexShrink: 0,
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '50%',
-          border: `1px solid ${active ? 'var(--pk-primary)' : 'var(--pk-border)'}`,
-          background: active ? 'var(--pk-primary)' : 'var(--pk-surface-solid)',
-          color: active ? '#fff' : silent ? 'var(--pk-text-secondary)' : 'var(--pk-primary)',
-          opacity: silent ? 0.4 : 1,
-          cursor: silent ? 'not-allowed' : 'pointer',
-          transition: 'all var(--t-fast)',
-        }}
+        title={
+          silent ? 'Aucune voix arabe disponible'
+            : failed ? 'Le son n’a pas pu se charger. Réessayez.'
+              : slow ? 'Écouter lentement' : 'Écouter'
+        }
       >
-        {silent ? <VolumeX size={icon} />
+        {silent || failed ? <VolumeX size={icon} />
           : active ? <Loader2 size={icon} className="spin" />
             : slow ? <Turtle size={icon} /> : <Volume2 size={icon} />}
       </button>
@@ -99,7 +108,7 @@ export const SpeakButton = ({ text, withSlow, size = 'md', label, voice }: Props
   };
 
   return (
-    <span style={{ display: 'inline-flex', gap: '0.35rem', alignItems: 'center' }}>
+    <span className="speak-group">
       {btn(false)}
       {withSlow && btn(true)}
     </span>

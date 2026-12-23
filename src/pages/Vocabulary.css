@@ -1,0 +1,93 @@
+.vocab { display: flex; flex-direction: column; gap: var(--sp-5); max-width: 860px; margin-inline: auto; padding-bottom: var(--sp-7); }
+.vocab h2 { font-size: 1.2rem; margin: 0; }
+.vocab p { margin: 0; }
+
+.vocab__start { display: grid; gap: var(--sp-4); }
+.vocab__due { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5); }
+.vocab__due p, .vocab__new p { color: var(--pk-text-secondary); font-size: .94rem; max-width: 56ch; }
+.vocab__due p { margin-top: .25rem; }
+.vocab__due .btn { flex-shrink: 0; }
+.vocab__new { display: grid; gap: var(--sp-4); justify-items: start; }
+.vocab__browse { display: grid; gap: var(--sp-4); }
+.vocab__title { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-4) !important; }
+.vocab__title svg { color: var(--pk-primary-ink); }
+
+.scope { display: flex; flex-wrap: wrap; gap: var(--sp-3); width: 100%; }
+.scope__theme { flex: 1; min-width: 200px; max-width: 320px; }
+.scope .field { min-height: 42px; padding-block: 0; }
+/* ─── Thèmes ────────────────────────────────────────────────────────── */
+.themes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--sp-2); }
+.theme {
+  width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 var(--sp-3);
+  min-height: 62px; padding: var(--sp-3) var(--sp-4); text-align: start;
+  border: 1px solid var(--pk-border); border-radius: var(--r-md);
+  background: var(--pk-surface-solid); color: var(--pk-text-primary);
+  transition: border-color var(--t-fast);
+}
+.theme:hover { border-color: var(--pk-primary); }
+.theme svg { color: var(--pk-text-secondary); }
+.theme__label { font-size: .95rem; font-weight: 550; line-height: 1.3; }
+.theme__count { font-size: .8rem; color: var(--pk-text-secondary); }
+.theme__bar { grid-column: 1 / -1; height: 3px; margin-top: var(--sp-2); border-radius: 2px; background: var(--pk-border); overflow: hidden; }
+.theme__bar i { display: block; height: 100%; background: var(--pk-primary); }
+
+/* ─── Liste de mots ─────────────────────────────────────────────────── */
+.words { list-style: none; border: 1px solid var(--pk-border); border-radius: var(--r-lg); background: var(--pk-surface-solid); overflow: hidden; }
+.word {
+  display: grid; grid-template-columns: auto minmax(120px, 1.1fr) 1.4fr minmax(110px, 1fr) auto;
+  align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); min-height: 58px;
+}
+.word + .word { border-top: 1px solid var(--pk-border); }
+.word .arabic-text { color: var(--pk-text-primary); line-height: 1.6; }
+.word__more { display: flex; align-items: baseline; gap: .45rem; }
+.word__more small { font-size: .76rem; color: var(--pk-text-secondary); }
+.word__more .arabic-text { color: var(--pk-text-secondary); }
+.word__known {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--pk-border); color: var(--pk-text-secondary); opacity: .6;
+}
+.word__known:hover { opacity: 1; border-color: var(--c-ok); }
+.word__known.is-on { opacity: 1; background: color-mix(in srgb, var(--c-ok) 18%, transparent); border-color: transparent; color: var(--c-ok); }
+
+/* ─── Cartes ────────────────────────────────────────────────────────── */
+.flash { display: flex; flex-direction: column; gap: var(--sp-4); max-width: 520px; width: 100%; margin-inline: auto; }
+.flash__card {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-4);
+  min-height: 320px; padding: var(--sp-6) var(--sp-5) var(--sp-5); text-align: center;
+  border: 1px solid var(--pk-border); border-radius: var(--r-lg); background: var(--pk-surface-solid);
+}
+.flash__mode { position: absolute; top: var(--sp-3); font-size: .84rem; color: var(--pk-text-secondary); }
+.flash__ar { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); }
+.flash__ar .arabic-text { color: var(--pk-text-primary); line-height: 1.5; }
+.flash__fr { font-size: 1.35rem; font-weight: 600; }
+.flash__more { display: flex; align-items: baseline; gap: .5rem; }
+.flash__more small { font-size: .84rem; color: var(--pk-text-secondary); }
+.flash__grades { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.flash__no { border-color: var(--pk-border-strong); }
+.flash__yes { background: color-mix(in srgb, var(--c-ok) 20%, var(--pk-surface-solid)); border-color: var(--c-ok); }
+.flash-end { text-align: center; display: grid; gap: var(--sp-3); justify-items: center; padding-block: var(--sp-6); }
+
+/* ─── Expressions et nuances ────────────────────────────────────────── */
+.expressions, .nuances { list-style: none; display: grid; gap: var(--sp-3); }
+.expressions li { display: grid; gap: var(--sp-2); }
+.expression__head { display: flex; align-items: center; gap: var(--sp-3); }
+.expression__head .arabic-text { color: var(--pk-text-primary); line-height: 1.6; }
+.expressions p { font-size: .94rem; color: var(--pk-text-secondary); }
+.expressions blockquote { display: grid; gap: .1rem; padding-top: var(--sp-2); border-top: 1px solid var(--pk-border); }
+.expressions blockquote span:last-child { font-size: .92rem; }
+.nuances { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.nuances h3 { margin: 0 0 var(--sp-3); font-size: 1.02rem; }
+.nuances dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding: .3rem 0; }
+.nuances dd { margin: 0; font-size: .9rem; color: var(--pk-text-secondary); text-align: end; }
+
+@media (max-width: 640px) {
+  .vocab__due { flex-direction: column; align-items: stretch; }
+  .word { grid-template-columns: auto 1fr auto; padding-inline: var(--sp-3); gap: .1rem var(--sp-3); }
+  .word__ar { grid-column: 2; }
+  .word__fr { grid-column: 2; grid-row: 2; font-size: .92rem; color: var(--pk-text-secondary); }
+  .word__more { grid-column: 2; grid-row: 3; }
+  .word__more:empty { display: none; }
+  .word > .speak-group { grid-row: 1 / span 2; }
+  .word__known { grid-column: 3; grid-row: 1 / span 2; }
+  .themes { grid-template-columns: 1fr; }
+}

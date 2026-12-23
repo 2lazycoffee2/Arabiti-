@@ -1,216 +1,201 @@
-import { useParams, Link } from 'react-router-dom';
-import { useState, useEffect, useMemo } from 'react';
-import rawLessons from '../data/lessons.json';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, GraduationCap } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
-import { ArrowLeft, Award, ChevronLeft, ChevronRight, Dumbbell, BookOpen } from 'lucide-react';
-import type { Lesson, Exercise } from '../types/lesson';
 import { ExerciseRunner, ExerciseResult } from '../components/ExerciseRunner';
 import LessonBody from '../components/LessonBody';
-import type { ExerciseOutcome } from '../components/ExerciseRunner';
+import { LESSONS, lessonRef, loadLessons, loadedLessons } from '../data/course';
+import type { LessonRef } from '../data/course';
+import type { Exercise, Lesson } from '../types/lesson';
+import { useFocusMode } from '../utils/focusMode';
+import LEXICON from '../data/lexicon.json';
 
-const lessonsData = rawLessons as Lesson[];
-
-/**
- * Enveloppe qui lit l'identifiant de l'URL. La vue est remontée à chaque
- * changement de leçon grâce à la clé React : son état (onglet, série en
- * cours, résultat) repart de zéro sans effet de remise à zéro.
- */
+/** Lit l'identifiant de l'URL, puis charge le niveau s'il ne l'est pas encore. */
 const LessonDetail = () => {
   const { lessonId } = useParams();
-  const lesson = lessonsData.find((l) => l.id === lessonId);
+  const ref = lessonRef(lessonId);
 
-  if (!lesson) {
+  if (!ref) {
     return (
-      <div style={{ textAlign: 'center', marginTop: '4rem' }}>
-        Leçon introuvable. <Link to="/lessons" style={{ color: 'var(--pk-primary)' }}>Retour aux leçons</Link>
+      <div className="notice">
+        <h1>Leçon introuvable</h1>
+        <p>L’adresse vient peut-être d’une ancienne version du cours.</p>
+        <Link to="/lessons" className="btn btn--primary">Voir toutes les leçons</Link>
       </div>
     );
   }
-
-  return <LessonView key={lesson.id} lesson={lesson} />;
+  // La clé remonte la vue à chaque leçon : onglet, série et résultat repartent de zéro.
+  return <LessonLoader key={ref.id} lesson={ref} />;
 };
 
-const LessonView = ({ lesson }: { lesson: Lesson }) => {
-  const lessonId = lesson.id;
-  const { isLessonCompleted, submitLesson, progress } = useAppContext();
+const LessonLoader = ({ lesson }: { lesson: LessonRef }) => {
+  const [lessons, setLessons] = useState<Lesson[] | undefined>(() => loadedLessons(lesson.level));
+  const [failed, setFailed] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<'content' | 'exercises'>('content');
-  /** Sous-ensemble d'exercices en cours (série complète ou erreurs seules). */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (lessons) return;
+    let alive = true;
+    loadLessons(lesson.level)
+      .then((list) => { if (alive) setLessons(list); })
+      .catch(() => { if (alive) setFailed(true); });
+    return () => { alive = false; };
+  }, [lesson.level, lessons]);
+
+  const full = lessons?.find((l) => l.id === lesson.id);
+  if (failed) {
+    return (
+      <div className="notice">
+        <h1>La leçon n’a pas pu se charger</h1>
+        <p>Vérifiez votre connexion, puis réessayez.</p>
+        <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>Réessayer</button>
+      </div>
+    );
+  }
+  return full ? <LessonView lesson={full} info={lesson} /> : <div className="notice" aria-busy="true" />;
+};
+
+const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
+  const { isLessonCompleted, submitLesson, progress } = useAppContext();
+  const [tab, setTab] = useState<'content' | 'exercises'>('content');
+  /** Exercices en cours : la série complète, ou les seules erreurs. */
   const [queue, setQueue] = useState<Exercise[] | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ score: number; total: number; wrong: Exercise[] } | null>(null);
 
-  const currentIndex = lessonsData.findIndex((l) => l.id === lessonId);
-  const prevLesson = currentIndex > 0 ? lessonsData[currentIndex - 1] : null;
-  const nextLesson =
-    currentIndex >= 0 && currentIndex < lessonsData.length - 1 ? lessonsData[currentIndex + 1] : null;
+  const index = LESSONS.findIndex((l) => l.id === lesson.id);
+  const previous = LESSONS[index - 1];
+  const following = LESSONS[index + 1];
+  const endOfLevel = !following || following.level !== info.level;
+  const best = progress.lessons[lesson.id];
+  const total = lesson.exercises.length;
 
-  const exercises = useMemo(() => lesson.exercises ?? [], [lesson]);
-  const isCompleted = isLessonCompleted(lessonId);
-  const best = progress.lessons[lessonId];
-
-  // Remonter en haut est une action sur le DOM, pas une mise à jour d'état.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [lessonId]);
-
-  const startSeries = (items: Exercise[]) => {
+  const start = (items: Exercise[]) => {
     setQueue(items);
     setResult(null);
     setAttempt((a) => a + 1);
+    setTab('exercises');
+    window.scrollTo(0, 0);
   };
 
-  const handleFinish = (score: number, total: number, outcomes: ExerciseOutcome[]) => {
-    const running = queue ?? exercises;
-    const wrong = outcomes.filter((o) => !o.correct).map((o) => running[o.index]);
-    setResult({ score, total, wrong });
-    // Seule la série complète compte pour la progression : rejouer uniquement
-    // ses erreurs ne doit pas permettre de valider une leçon à 100 %.
-    if (lessonId && running.length === exercises.length) {
-      submitLesson(lessonId, score, total);
+  const finish = (score: number, wrong: Exercise[]) => {
+    const running = queue ?? lesson.exercises;
+    setResult({ score, total: running.length, wrong });
+    // Seule la série complète compte : rejouer ses erreurs ne valide rien.
+    if (running.length === total) {
+      submitLesson(lesson.id, score, total, (LEXICON.lessons as Record<string, string[]>)[lesson.id] ?? []);
     }
+    window.scrollTo(0, 0);
   };
 
-  return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', maxWidth: '820px', margin: '0 auto' }}>
+  /* Pendant une série, la page s'efface : il ne reste que la question. */
+  const running = tab === 'exercises' && queue !== null && result === null;
+  useFocusMode(running);
 
-      {/* En-tête */}
+  const onward = endOfLevel ? (
+    <Link to={`/examen/${info.level.toLowerCase()}`} className="btn btn--primary btn--lg">
+      <GraduationCap size={19} /> Passer l’examen {info.level}
+    </Link>
+  ) : (
+    <Link to={`/lessons/${following.id}`} className="btn btn--primary btn--lg">
+      Leçon suivante <ArrowRight size={18} />
+    </Link>
+  );
+
+  const head = running ? (
+    <button type="button" className="back" onClick={() => setQueue(null)}>
+      <ArrowLeft size={16} /> {lesson.title}
+    </button>
+  ) : (
+    <>
       <header className="lesson-head">
-        <Link to="/lessons" className="btn btn--ghost btn--icon" aria-label="Retour aux leçons">
-          <ArrowLeft size={19} />
+        <Link to={`/lessons?niveau=${info.level}`} className="lesson-head__crumb">
+          <ArrowLeft size={15} /> {info.level} · {info.unit.title}
         </Link>
-        <div className="lesson-head__text">
-          <span className="lesson-head__crumb">{lesson.category}</span>
-          <h1 className="lesson-head__title">
-            {lesson.title.replace(/^Leçon\s*\d+\s*:\s*/, '')}
-          </h1>
-          <p className="lesson-head__desc">{lesson.description}</p>
-        </div>
-        {isCompleted && (
-          <span className="lesson-head__badge">
-            <Award size={15} /> Validée
-          </span>
-        )}
+        <h1 className="lesson-head__title">{lesson.title}</h1>
+        <p className="lesson-head__desc">
+          {lesson.description}
+          {isLessonCompleted(lesson.id) && <span className="lesson-head__done"><Check size={15} /> Validée</span>}
+        </p>
       </header>
 
-      {/* Onglets */}
-      <div className="lesson-tabs" role="tablist">
-        <button
-          role="tab"
-          aria-selected={activeTab === 'content'}
-          onClick={() => setActiveTab('content')}
-        >
-          <BookOpen size={16} /> Apprentissage
+      <div className="tabbar" role="tablist">
+        <button role="tab" className={`tabbar__tab ${tab === 'content' ? 'is-active' : ''}`} aria-selected={tab === 'content'} onClick={() => setTab('content')}>
+          Le cours
         </button>
-        {exercises.length > 0 && (
-          <button
-            role="tab"
-            aria-selected={activeTab === 'exercises'}
-            onClick={() => setActiveTab('exercises')}
-          >
-            <Dumbbell size={16} /> Exercices
-            <span className="lesson-tabs__count">{exercises.length}</span>
-          </button>
-        )}
+        <button role="tab" className={`tabbar__tab ${tab === 'exercises' ? 'is-active' : ''}`} aria-selected={tab === 'exercises'} onClick={() => setTab('exercises')}>
+          Les exercices <small className="tabular">{total}</small>
+        </button>
       </div>
+    </>
+  );
 
-      <div
-        className="glass-panel lesson-panel"
-        style={{ minHeight: '420px', padding: 'var(--sp-4)' }}
-      >
-        {activeTab === 'content' ? (
+  return (
+    <article className="animate-fade-in lesson">
+      {head}
+
+      {tab === 'content' ? (
+        <>
           <LessonBody markdown={lesson.content} />
-        ) : result ? (
-          <ExerciseResult
-            score={result.score}
-            total={result.total}
-            onRetryAll={() => startSeries(exercises)}
-            onRetryWrong={result.wrong.length ? () => startSeries(result.wrong) : null}
-          >
-            {nextLesson && (
-              <Link
-                to={`/lessons/${nextLesson.id}`}
-                style={{ padding: '0.95rem', borderRadius: '12px', border: '1px solid var(--pk-border)', color: 'var(--pk-text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
-              >
-                Leçon suivante <ChevronRight size={18} />
-              </Link>
-            )}
-          </ExerciseResult>
-        ) : queue ? (
-          <ExerciseRunner exercises={queue} attemptKey={attempt} onFinish={handleFinish} />
-        ) : (
-          <ExerciseIntro
-            count={exercises.length}
-            best={best ? { score: best.bestScore, total: best.total, attempts: best.attempts } : null}
-            onStart={() => startSeries(exercises)}
-          />
-        )}
-      </div>
+          <div className="lesson-end">
+            <p>La suite se joue dans les exercices&nbsp;: c’est en répondant qu’on retient.</p>
+            <button type="button" className="btn btn--primary btn--lg" onClick={() => start(lesson.exercises)}>
+              Faire les {total} exercices <ArrowRight size={18} />
+            </button>
+          </div>
+        </>
+      ) : result ? (
+        <ExerciseResult
+          score={result.score}
+          total={result.total}
+          partial={result.total !== total}
+          onRetryAll={() => start(lesson.exercises)}
+          onRetryWrong={result.wrong.length ? () => start(result.wrong) : null}
+        >
+          {isLessonCompleted(lesson.id) ? onward : null}
+        </ExerciseResult>
+      ) : queue ? (
+        <ExerciseRunner
+          key={attempt}
+          exercises={queue}
+          texts={lesson.texts}
+          attemptKey={attempt}
+          onFinish={finish}
+        />
+      ) : (
+        <div className="ex-result">
+          <h2>{total} exercices</h2>
+          <p className="muted">
+            Chaque réponse est corrigée et expliquée aussitôt. Il faut 80&#8239;% de
+            bonnes réponses pour valider la leçon.
+            {best && ` Votre meilleur score\u00A0: ${best.bestScore} / ${best.total}.`}
+          </p>
+          <div className="ex-result__actions">
+            <button type="button" className="btn btn--primary btn--lg" onClick={() => start(lesson.exercises)}>
+              {best ? 'Recommencer' : 'Commencer'}
+            </button>
+          </div>
+        </div>
+      )}
 
-      {/* Navigation entre leçons */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', paddingTop: '1.5rem', borderTop: '1px solid var(--pk-border)' }}>
-        {prevLesson ? (
-          <Link to={`/lessons/${prevLesson.id}`} className="action-btn" style={{ width: 'auto', padding: '0.75rem 1.2rem', borderRadius: '12px' }}>
-            <ChevronLeft size={20} />
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <span style={{ fontSize: '0.7rem', color: 'var(--pk-text-secondary)', textTransform: 'uppercase' }}>Précédent</span>
-              <span style={{ fontWeight: 'bold' }}>{prevLesson.title.split(':')[0]}</span>
-            </div>
-          </Link>
-        ) : <div />}
-
-        {nextLesson ? (
-          <Link to={`/lessons/${nextLesson.id}`} className="bg-gradient-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.2rem', borderRadius: '12px', color: 'white', fontWeight: 'bold' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-              <span style={{ fontSize: '0.7rem', opacity: 0.8, textTransform: 'uppercase' }}>Suivant</span>
-              <span>{nextLesson.title.split(':')[0]}</span>
-            </div>
-            <ChevronRight size={20} />
-          </Link>
-        ) : <div />}
-      </div>
-    </div>
+      {!running && (
+        <nav className="lesson-nav" aria-label="Autres leçons">
+          {previous ? (
+            <Link to={`/lessons/${previous.id}`}>
+              <span>Précédente</span>
+              <strong>{previous.title}</strong>
+            </Link>
+          ) : <span />}
+          {following ? (
+            <Link to={`/lessons/${following.id}`} className="lesson-nav__next">
+              <span>Suivante</span>
+              <strong>{following.title}</strong>
+            </Link>
+          ) : <span />}
+        </nav>
+      )}
+    </article>
   );
 };
-
-/* ─── Écran d'accueil des exercices ────────────────────────────────────── */
-
-const ExerciseIntro = ({
-  count, best, onStart,
-}: {
-  count: number;
-  best: { score: number; total: number; attempts: number } | null;
-  onStart: () => void;
-}) => (
-  <div style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
-    <div
-      style={{
-        width: '72px', height: '72px', borderRadius: '50%', margin: '0 auto 1.5rem',
-        background: 'rgba(99,102,241,0.15)', color: 'var(--pk-primary)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-      }}
-    >
-      <Dumbbell size={32} />
-    </div>
-    <h2 style={{ fontSize: '1.6rem', marginBottom: '0.5rem' }}>{count} exercices</h2>
-    <p style={{ color: 'var(--pk-text-secondary)', maxWidth: '420px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
-      Une question à la fois, avec la correction expliquée juste après.
-      Il faut <strong>80 % de bonnes réponses</strong> pour valider la leçon.
-    </p>
-    {best && (
-      <p style={{ color: 'var(--pk-text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-        Meilleur score : <strong style={{ color: 'var(--pk-text-primary)' }}>{best.score} / {best.total}</strong>
-        {' · '}{best.attempts} tentative{best.attempts > 1 ? 's' : ''}
-      </p>
-    )}
-    <button
-      onClick={onStart}
-      className="bg-gradient-primary"
-      style={{ padding: '1rem 2.2rem', borderRadius: '50px', color: 'white', fontWeight: 'bold', fontSize: '1.05rem' }}
-    >
-      {best ? 'Refaire les exercices' : 'Commencer'}
-    </button>
-  </div>
-);
 
 export default LessonDetail;

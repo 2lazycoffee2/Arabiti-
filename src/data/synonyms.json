@@ -1,219 +1,218 @@
 [
-  {
-    "id": "syn1",
-    "theme": "Dire bonjour",
-    "words": [
-      "مَرْحَبًا",
-      "أَهْلًا وَسَهْلًا",
-      "السَّلَامُ عَلَيْكُمْ"
-    ],
-    "transliterations": [
-      "marḥaban",
-      "ʾahlan wasahlan",
-      "as-salāmu ʿalaykum"
-    ],
-    "translations": [
-      "Bonjour (informel)",
-      "Bienvenue / Bonjour (chaud)",
-      "Paix sur vous (formule islamique)"
-    ]
-  },
-  {
-    "id": "syn2",
-    "theme": "Grand / Immense",
-    "words": [
-      "كَبِير",
-      "ضَخْم",
-      "عَظِيم",
-      "هَائِل"
-    ],
-    "transliterations": [
-      "kabīr",
-      "ḍakhm",
-      "ʿaẓīm",
-      "hāʾil"
-    ],
-    "translations": [
-      "Grand (général)",
-      "Massif, imposant",
-      "Grandiose, majestueux",
-      "Formidable, impressionnant"
-    ]
-  },
-  {
-    "id": "syn3",
-    "theme": "Parler / Dire",
-    "words": [
-      "قَالَ",
-      "تَكَلَّمَ",
-      "حَدَّثَ",
-      "أَخْبَرَ"
-    ],
-    "transliterations": [
-      "qāla",
-      "takallama",
-      "ḥaddatha",
-      "ʾakhbara"
-    ],
-    "translations": [
-      "Dit (verbe simple)",
-      "Parler (convers.)",
-      "Raconter, narrer",
-      "Informer, rapporter"
-    ]
-  },
-  {
-    "id": "syn4",
-    "theme": "Beau / Joli",
-    "words": [
-      "جَمِيل",
-      "حَسَن",
-      "رَائِع",
-      "بَدِيع"
-    ],
-    "transliterations": [
-      "jamīl",
-      "ḥasan",
-      "rāʾiʿ",
-      "badīʿ"
-    ],
-    "translations": [
-      "Beau, joli",
-      "Bien, bon",
-      "Magnifique, superbe",
-      "Splendide, admirable"
-    ]
-  },
-  {
-    "id": "syn5",
-    "theme": "Triste / Malheureux",
-    "words": [
-      "حَزِين",
-      "كَئِيب",
-      "مُكْتَئِب",
-      "مُحَطَّم"
-    ],
-    "transliterations": [
-      "ḥazīn",
-      "kaʾīb",
-      "muktaʾib",
-      "muḥaṭṭam"
-    ],
-    "translations": [
-      "Triste (général)",
-      "Mélancolique, abattu",
-      "Déprimé",
-      "Brisé, anéanti"
-    ]
-  },
-  {
-    "id": "syn6",
-    "theme": "Rapide / Vite",
-    "words": [
-      "سَرِيع",
-      "عَاجِل",
-      "خَاطِف",
-      "مُتَسَارِع"
-    ],
-    "transliterations": [
-      "sarīʿ",
-      "ʿājil",
-      "khāṭif",
-      "mutasāriʿ"
-    ],
-    "translations": [
-      "Rapide (général)",
-      "Urgent, pressé",
-      "Fulgurant, éclair",
-      "Accéléré, croissant"
-    ]
-  },
-  {
-    "id": "syn7",
-    "theme": "Chercher / Rechercher",
-    "words": [
-      "بَحَثَ",
-      "فَتَّشَ",
-      "نَقَّبَ",
-      "تَقَصَّى"
-    ],
-    "transliterations": [
-      "baḥatha",
-      "fattasha",
-      "naqqaba",
-      "taqaṣṣā"
-    ],
-    "translations": [
-      "Chercher (général)",
-      "Fouiller, perquisitionner",
-      "Explorer, sonder",
-      "Enquêter, investiguer"
-    ]
-  },
-  {
-    "id": "syn8",
-    "theme": "Lumière / Clarté",
-    "words": [
-      "نُور",
-      "ضِيَاء",
-      "سَنَا",
-      "بَرِيق"
-    ],
-    "transliterations": [
-      "nūr",
-      "ḍiyāʾ",
-      "sanā",
-      "barīq"
-    ],
-    "translations": [
-      "Lumière (général)",
-      "Éclat, rayonnement",
-      "Lueur, éclat divin",
-      "Brillance, scintillement"
-    ]
-  },
-  {
-    "id": "syn9",
-    "theme": "Espoir / Attente",
-    "words": [
-      "أَمَل",
-      "رَجَاء",
-      "تَفَاؤُل",
-      "طُمُوح"
-    ],
-    "transliterations": [
-      "ʾamal",
-      "rajāʾ",
-      "tafāʾul",
-      "ṭumūḥ"
-    ],
-    "translations": [
-      "Espoir (général)",
-      "Espoir, sollicitation",
-      "Optimisme",
-      "Ambition, aspiration"
-    ]
-  },
-  {
-    "id": "syn10",
-    "theme": "Chemin / Route",
-    "words": [
-      "طَرِيق",
-      "دَرْب",
-      "مَسَار",
-      "سَبِيل"
-    ],
-    "transliterations": [
-      "ṭarīq",
-      "darb",
-      "masār",
-      "sabīl"
-    ],
-    "translations": [
-      "Route, chemin (général)",
-      "Sentier, piste étroite",
-      "Parcours, trajectoire",
-      "Voie (souvent figurée)"
-    ]
-  }
+ {
+  "id": "syn1",
+  "theme": "Dire bonjour",
+  "words": [
+   {
+    "arabic": "مَرْحَبًا",
+    "nuance": "bonjour, salut"
+   },
+   {
+    "arabic": "أَهْلًا وَسَهْلًا",
+    "nuance": "bienvenue, chaleureux"
+   },
+   {
+    "arabic": "السَّلَامُ عَلَيْكُمْ",
+    "nuance": "la paix soit sur vous, à toute heure"
+   }
+  ]
+ },
+ {
+  "id": "syn2",
+  "theme": "Grand",
+  "words": [
+   {
+    "arabic": "كَبِير",
+    "nuance": "grand : le mot général"
+   },
+   {
+    "arabic": "ضَخْم",
+    "nuance": "massif, imposant"
+   },
+   {
+    "arabic": "عَظِيم",
+    "nuance": "grandiose, majestueux"
+   },
+   {
+    "arabic": "هَائِل",
+    "nuance": "formidable, impressionnant"
+   }
+  ]
+ },
+ {
+  "id": "syn3",
+  "theme": "Dire",
+  "words": [
+   {
+    "arabic": "قَالَ",
+    "nuance": "dire, le verbe courant"
+   },
+   {
+    "arabic": "تَكَلَّمَ",
+    "nuance": "parler, tenir conversation"
+   },
+   {
+    "arabic": "حَدَّثَ",
+    "nuance": "raconter, rapporter des propos"
+   },
+   {
+    "arabic": "أَخْبَرَ",
+    "nuance": "informer, rapporter"
+   }
+  ]
+ },
+ {
+  "id": "syn4",
+  "theme": "Beau",
+  "words": [
+   {
+    "arabic": "جَمِيل",
+    "nuance": "beau, joli"
+   },
+   {
+    "arabic": "حَسَن",
+    "nuance": "bien, bon"
+   },
+   {
+    "arabic": "رَائِع",
+    "nuance": "magnifique, superbe"
+   },
+   {
+    "arabic": "بَدِيع",
+    "nuance": "splendide, admirable"
+   }
+  ]
+ },
+ {
+  "id": "syn5",
+  "theme": "Triste",
+  "words": [
+   {
+    "arabic": "حَزِين",
+    "nuance": "triste : le mot général"
+   },
+   {
+    "arabic": "كَئِيب",
+    "nuance": "mélancolique, abattu"
+   },
+   {
+    "arabic": "مُكْتَئِب",
+    "nuance": "déprimé"
+   },
+   {
+    "arabic": "مُحَطَّم",
+    "nuance": "brisé, anéanti"
+   }
+  ]
+ },
+ {
+  "id": "syn6",
+  "theme": "Rapide",
+  "words": [
+   {
+    "arabic": "سَرِيع",
+    "nuance": "rapide : le mot général"
+   },
+   {
+    "arabic": "عَاجِل",
+    "nuance": "urgent, pressé"
+   },
+   {
+    "arabic": "خَاطِف",
+    "nuance": "fulgurant, éclair"
+   },
+   {
+    "arabic": "مُتَسَارِع",
+    "nuance": "accéléré, croissant"
+   }
+  ]
+ },
+ {
+  "id": "syn7",
+  "theme": "Chercher",
+  "words": [
+   {
+    "arabic": "بَحَثَ",
+    "nuance": "chercher : le mot général"
+   },
+   {
+    "arabic": "فَتَّشَ",
+    "nuance": "fouiller, perquisitionner"
+   },
+   {
+    "arabic": "نَقَّبَ",
+    "nuance": "explorer, sonder"
+   },
+   {
+    "arabic": "تَقَصَّى",
+    "nuance": "enquêter, investiguer"
+   }
+  ]
+ },
+ {
+  "id": "syn8",
+  "theme": "Lumière",
+  "words": [
+   {
+    "arabic": "نُور",
+    "nuance": "lumière : le mot général"
+   },
+   {
+    "arabic": "ضِيَاء",
+    "nuance": "éclat, rayonnement"
+   },
+   {
+    "arabic": "سَنَا",
+    "nuance": "lueur, éclat (littéraire)"
+   },
+   {
+    "arabic": "بَرِيق",
+    "nuance": "brillance, scintillement"
+   }
+  ]
+ },
+ {
+  "id": "syn9",
+  "theme": "Espoir",
+  "words": [
+   {
+    "arabic": "أَمَل",
+    "nuance": "espoir : le mot général"
+   },
+   {
+    "arabic": "رَجَاء",
+    "nuance": "espoir, sollicitation"
+   },
+   {
+    "arabic": "تَفَاؤُل",
+    "nuance": "optimisme"
+   },
+   {
+    "arabic": "طُمُوح",
+    "nuance": "ambition, aspiration"
+   }
+  ]
+ },
+ {
+  "id": "syn10",
+  "theme": "Chemin",
+  "words": [
+   {
+    "arabic": "طَرِيق",
+    "nuance": "route, chemin : le mot général"
+   },
+   {
+    "arabic": "دَرْب",
+    "nuance": "sentier, piste étroite"
+   },
+   {
+    "arabic": "مَسَار",
+    "nuance": "parcours, trajectoire"
+   },
+   {
+    "arabic": "سَبِيل",
+    "nuance": "voie, souvent au sens figuré"
+   }
+  ]
+ }
 ]

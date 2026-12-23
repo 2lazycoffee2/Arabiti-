@@ -1,5 +1,8 @@
-/* Hauteur de l'en-tête fixe : le sommaire des leçons s'y accroche. */
-:root { --app-header-h: 60px; }
+/* `--sticky-top` : où s'arrête l'en-tête fixe. Les barres collantes (sommaire
+   d'une leçon, chronomètre d'un examen) s'y accrochent. */
+:root { --app-header-h: 60px; --sticky-top: 0px; }
+@media (max-width: 1024px) { :root { --sticky-top: var(--app-header-h); } }
+@media (min-width: 600px) and (max-width: 1024px) { :root { --sticky-top: calc(var(--app-header-h) + 49px); } }
 
 /* ═══════════════════════════════════════════════════════════════════════
    Navigation — barre latérale au-delà de 1024 px, barre basse en dessous.
@@ -13,7 +16,7 @@
   display: flex;
   flex-direction: column;
   padding: var(--sp-4);
-  background: var(--glass-bg);
+  background: var(--pk-surface-solid);
   border-right: 1px solid var(--pk-border);
 }
 
@@ -33,7 +36,7 @@
   margin-bottom: var(--sp-3);
 }
 
-.logo-icon { color: var(--pk-primary); width: 30px; height: 30px; flex-shrink: 0; }
+.logo-mark { width: 30px; height: 30px; flex-shrink: 0; }
 
 .logo-text {
   font-size: 1.4rem;
@@ -93,62 +96,25 @@
   flex-shrink: 0;
 }
 
-.nav-stats { display: flex; gap: var(--sp-2); }
+.nav-streak { display: flex; align-items: center; gap: .4rem; margin: 0; padding-inline: var(--sp-1); font-size: .88rem; color: var(--pk-text-secondary); }
 
-.nav-stat {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-1);
-  padding: var(--sp-2);
-  border-radius: var(--r-sm);
-  background: var(--pk-surface-solid);
-  border: 1px solid var(--pk-border);
-  color: var(--pk-text-secondary);
-  font-size: 0.82rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.nav-stat:first-child { color: #f97316; }
-.nav-stat:last-child { color: var(--pk-accent); }
+/* ─── Réglages de lecture ────────────────────────────────────────────── */
+.nav-toggles { display: grid; grid-template-columns: 1fr 1fr 40px; gap: var(--sp-2); }
 
-.nav-toggles { display: flex; gap: var(--sp-2); }
-
-/* ─── Bascules compactes ─────────────────────────────────────────────── */
 .icon-toggle {
-  flex: 1;
-  min-width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
+  min-width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
   border-radius: var(--r-sm);
   border: 1px solid var(--pk-border);
-  background: var(--pk-surface-solid);
   color: var(--pk-text-secondary);
-  cursor: pointer;
-  transition: all var(--t-fast);
+  font-size: .84rem;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
 }
-.icon-toggle:hover { border-color: var(--pk-primary); color: var(--pk-primary); }
-.icon-toggle.is-on {
-  border-color: var(--pk-primary);
-  background: color-mix(in srgb, var(--pk-primary) 16%, transparent);
-  color: var(--pk-primary);
-}
-
-.icon-toggle__tag {
-  font-family: var(--font-arabic);
-  font-size: 1rem;
-  line-height: 1;
-}
-.icon-toggle__tag--latin {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  font-style: italic;
-}
+.icon-toggle b { font-weight: 600; line-height: 1; }
+.icon-toggle b[lang='ar'] { font-family: var(--font-arabic-teaching); font-size: 1.15rem; }
+.nav-toggles .icon-toggle b:not([lang]) { display: none; }
+.icon-toggle:hover { border-color: var(--pk-border-strong); color: var(--pk-text-primary); }
+.icon-toggle.is-on { border-color: var(--pk-primary); background: var(--pk-primary-wash); color: var(--pk-text-primary); }
 
 /* ─── En-tête mobile ─────────────────────────────────────────────────── */
 .mobile-header {
@@ -161,15 +127,18 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
-  background: var(--glass-bg);
+  background: var(--pk-surface-solid);
   border-bottom: 1px solid var(--pk-border);
 }
 
 .mobile-header .nav-logo { margin-bottom: 0; padding: 0; }
 .mobile-header__actions { display: flex; gap: var(--sp-2); }
-.mobile-header__actions .icon-toggle { flex: 0 0 auto; width: 36px; }
+.mobile-header__actions .icon-toggle { width: 40px; }
+.mobile-header__actions .icon-toggle span { display: none; }
 
 /* ═══ Mobile ═══════════════════════════════════════════════════════════ */
+@media (max-width: 599px) { .not-on-phone { display: none !important; } }
+
 @media (max-width: 1024px) {
   .desktop-only { display: none !important; }
 
@@ -185,7 +154,7 @@
     padding-bottom: env(safe-area-inset-bottom, 0);
   }
 
-  .navbar-container { flex-direction: row; align-items: stretch; gap: 0; }
+  .navbar-container { flex-direction: row; align-items: stretch; gap: 0; width: 100%; }
 
   .nav-links {
     flex-direction: row;
@@ -290,7 +259,8 @@
   }
 }
 
-/* La barre du sommaire des leçons se cale sous les deux rangées. */
-@media (min-width: 600px) and (max-width: 1024px) {
-  .lesson-toc { top: calc(var(--app-header-h) + 49px); }
+/* ═══ Mode concentré ═══════════════════════════════════════════════════ */
+@media (max-width: 599px) {
+  body[data-focus] { padding-bottom: env(safe-area-inset-bottom, 0); }
+  body[data-focus] .navbar { display: none; }
 }

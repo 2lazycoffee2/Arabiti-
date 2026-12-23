@@ -1,0 +1,667 @@
+[
+ {
+  "level": "A1",
+  "units": [
+   {
+    "id": "lire",
+    "title": "Lire et écrire",
+    "description": "Les lettres, les voyelles et les signes, jusqu’à déchiffrer n’importe quel mot vocalisé.",
+    "lessons": [
+     {
+      "id": "a1-01",
+      "title": "Premiers repères",
+      "description": "Les quatre idées qui expliquent toute l’écriture arabe.",
+      "exercises": 7
+     },
+     {
+      "id": "a1-02",
+      "title": "Les 28 lettres",
+      "description": "Reconnaître chaque lettre, son nom et le son qu’elle note.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-03",
+      "title": "Les quatre formes et les six rebelles",
+      "description": "Comprendre comment une lettre change de dessin selon sa place.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-04",
+      "title": "Les voyelles brèves",
+      "description": "Lire a, i, ou, l’absence de voyelle et la consonne doublée.",
+      "exercises": 7
+     },
+     {
+      "id": "a1-05",
+      "title": "Les voyelles longues",
+      "description": "Reconnaître ā, ī et ū, et les distinguer des brèves.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-06",
+      "title": "Des lettres aux syllabes",
+      "description": "Découper un mot pour le lire sans hésiter.",
+      "exercises": 7
+     },
+     {
+      "id": "a1-07",
+      "title": "Lire ses premiers mots",
+      "description": "Déchiffrer des mots entiers et repérer leur racine.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-08",
+      "title": "Les sons propres à l’arabe",
+      "description": "Entendre et distinguer les emphatiques et les sons de gorge.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-09",
+      "title": "Hamza, tāʾ marbūṭa et autres signes",
+      "description": "Lire les lettres qui ne figurent pas dans l’alphabet.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-10",
+      "title": "L’article ال",
+      "description": "Dire « le », « la », « les », et prononcer les lettres solaires.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "presenter",
+    "title": "Se présenter",
+    "description": "Saluer, dire qui l’on est, poser ses premières questions.",
+    "lessons": [
+     {
+      "id": "a1-11",
+      "title": "Saluer et se présenter",
+      "description": "Engager une première conversation, du bonjour à l’au revoir.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-12",
+      "title": "Les pronoms personnels",
+      "description": "Dire « je », « tu », « il », « elle » et leurs pluriels.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-13",
+      "title": "Masculin et féminin",
+      "description": "Reconnaître le genre d’un mot et former son féminin.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-14",
+      "title": "La phrase sans « être »",
+      "description": "Construire une phrase complète avec un sujet et un attribut.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-15",
+      "title": "Poser une question",
+      "description": "Demander qui, quoi, où, quand, comment, pourquoi et combien.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-16",
+      "title": "Pays et nationalités",
+      "description": "Dire d’où l’on vient et quelles langues on parle.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-17",
+      "title": "Ceci, cela",
+      "description": "Désigner un objet ou une personne, près ou loin.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "entourage",
+    "title": "Décrire son entourage",
+    "description": "La famille, les objets, la ville, ce que l’on possède.",
+    "lessons": [
+     {
+      "id": "a1-18",
+      "title": "La famille",
+      "description": "Nommer ses proches et présenter sa famille.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-19",
+      "title": "Mon, ton, son",
+      "description": "Exprimer l’appartenance avec les suffixes possessifs.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-20",
+      "title": "« J’ai » et « il y a »",
+      "description": "Dire ce que l’on possède et ce qui se trouve quelque part.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-21",
+      "title": "Les objets du quotidien",
+      "description": "Nommer ce qui vous entoure, à la maison et au travail.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-22",
+      "title": "Les adjectifs",
+      "description": "Décrire une personne ou un objet, et accorder l’adjectif.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-23",
+      "title": "Les couleurs",
+      "description": "Nommer les couleurs et les accorder.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-24",
+      "title": "Compter jusqu’à vingt",
+      "description": "Dire un nombre, un âge, un numéro de téléphone.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "quotidien",
+    "title": "Vivre au quotidien",
+    "description": "Le présent, l’heure, la journée, les achats.",
+    "lessons": [
+     {
+      "id": "a1-25",
+      "title": "Les prépositions",
+      "description": "Situer, accompagner, aller et venir.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-26",
+      "title": "En ville",
+      "description": "Trouver un lieu et comprendre une direction.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-27",
+      "title": "Le présent",
+      "description": "Conjuguer un verbe au présent.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-28",
+      "title": "Dire non",
+      "description": "Nier un verbe, un état ou une possession.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-29",
+      "title": "Ma journée",
+      "description": "Raconter une journée ordinaire, du réveil au coucher.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-30",
+      "title": "L’heure",
+      "description": "Demander l’heure, la dire et fixer un moment.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-31",
+      "title": "Les jours et les mois",
+      "description": "Donner un jour, un mois, une date.",
+      "exercises": 8
+     },
+     {
+      "id": "a1-32",
+      "title": "L’annexion",
+      "description": "Relier deux noms : « la porte de la maison ».",
+      "exercises": 8
+     },
+     {
+      "id": "a1-33",
+      "title": "Au marché",
+      "description": "Acheter des provisions et demander un prix.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "bilan",
+    "title": "Faire le point",
+    "description": "Écouter et lire sans aide, avant l’examen.",
+    "lessons": [
+     {
+      "id": "a1-34",
+      "title": "Comprendre à l’oral",
+      "description": "Saisir l’essentiel de phrases et de courts dialogues sans les lire.",
+      "exercises": 9
+     },
+     {
+      "id": "a1-35",
+      "title": "Lire un premier texte",
+      "description": "Comprendre deux textes complets avec ce que vous avez appris.",
+      "exercises": 8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "level": "A2",
+  "units": [
+   {
+    "id": "raconter",
+    "title": "Raconter",
+    "description": "Le passé, le futur, la négation, l’accord du verbe.",
+    "lessons": [
+     {
+      "id": "a2-01",
+      "title": "Racines et schèmes",
+      "description": "Deviner le sens d’un mot à partir de sa racine et de son moule.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-02",
+      "title": "Le passé",
+      "description": "Raconter ce que l’on a fait.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-03",
+      "title": "« Était » et l’imparfait",
+      "description": "Employer كَانَ pour décrire le passé et parler de ses habitudes d’avant.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-04",
+      "title": "Nier au passé et au futur",
+      "description": "Dire « je n’ai pas fait » et « je ne ferai pas ».",
+      "exercises": 8
+     },
+     {
+      "id": "a2-05",
+      "title": "Le futur",
+      "description": "Parler de ses projets et faire des promesses.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-06",
+      "title": "L’accord du verbe",
+      "description": "Savoir quand le verbe reste au singulier.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-07",
+      "title": "Le, la, lui, avec moi",
+      "description": "Remplacer un nom par un pronom après un verbe ou une préposition.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-08",
+      "title": "Aller, venir, revenir",
+      "description": "Employer les verbes de mouvement avec la bonne préposition.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "comparer",
+    "title": "Décrire et comparer",
+    "description": "Cas, pluriels, duel, comparaison, grands nombres.",
+    "lessons": [
+     {
+      "id": "a2-09",
+      "title": "Les trois terminaisons",
+      "description": "Comprendre pourquoi un même mot finit en -u, -a ou -i.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-10",
+      "title": "Le pluriel régulier",
+      "description": "Former les pluriels en -ūna et en -āt.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-11",
+      "title": "Le pluriel brisé",
+      "description": "Reconnaître les pluriels qui changent l’intérieur du mot, et bien les accorder.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-12",
+      "title": "Le duel",
+      "description": "Parler de deux choses ou de deux personnes.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-13",
+      "title": "Comparer",
+      "description": "Dire « plus… que », « le plus » et « aussi… que ».",
+      "exercises": 8
+     },
+     {
+      "id": "a2-14",
+      "title": "Les grands nombres",
+      "description": "Compter de 20 à 1 000, dire un prix et une année.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-15",
+      "title": "Premier, deuxième, et la date",
+      "description": "Classer, donner un étage, écrire une date complète.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-16",
+      "title": "Tous, quelques, un autre",
+      "description": "Quantifier et désigner sans préciser.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "agir",
+    "title": "Demander, vouloir, expliquer",
+    "description": "Donner un ordre, exprimer une envie, une cause, un but.",
+    "lessons": [
+     {
+      "id": "a2-17",
+      "title": "L’impératif et la défense",
+      "description": "Donner une consigne, inviter, interdire.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-18",
+      "title": "Vouloir, pouvoir, devoir",
+      "description": "Exprimer une envie, une capacité ou une obligation avec أَنْ.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-19",
+      "title": "Parce que, pour que",
+      "description": "Donner une raison et exprimer un but.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-20",
+      "title": "إِنَّ et le discours rapporté",
+      "description": "Affirmer, donner son impression, rapporter des paroles.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-21",
+      "title": "Les adverbes",
+      "description": "Dire quand, comment et à quel point.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "situations",
+    "title": "Se débrouiller partout",
+    "description": "Logement, restaurant, voyage, santé, météo.",
+    "lessons": [
+     {
+      "id": "a2-22",
+      "title": "Se repérer dans l’espace",
+      "description": "Situer précisément une chose par rapport à une autre.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-23",
+      "title": "Le logement",
+      "description": "Décrire son logement, lire une annonce, poser des questions sur un loyer.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-24",
+      "title": "Acheter des vêtements",
+      "description": "Demander une taille, essayer, comparer et payer.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-25",
+      "title": "Au restaurant",
+      "description": "Réserver, commander, donner son avis et demander l’addition.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-26",
+      "title": "Voyager et dormir à l’hôtel",
+      "description": "Acheter un billet, se repérer dans une gare et réserver une chambre.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-27",
+      "title": "Le corps",
+      "description": "Nommer les parties du corps et décrire une personne.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-28",
+      "title": "Chez le médecin",
+      "description": "Prendre rendez-vous, décrire des symptômes, comprendre une ordonnance.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-29",
+      "title": "La météo et les saisons",
+      "description": "Parler du temps qu’il fait et comprendre un bulletin.",
+      "exercises": 8
+     },
+     {
+      "id": "a2-30",
+      "title": "Animaux et nature",
+      "description": "Nommer les animaux courants et les paysages.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "bilan",
+    "title": "Faire le point",
+    "description": "Écouter et lire sans aide, avant l’examen.",
+    "lessons": [
+     {
+      "id": "a2-31",
+      "title": "Comprendre à l’oral",
+      "description": "Suivre des échanges courants et relever les informations utiles.",
+      "exercises": 9
+     },
+     {
+      "id": "a2-32",
+      "title": "Lire une lettre et un récit",
+      "description": "Comprendre deux textes au passé et au futur.",
+      "exercises": 8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "level": "B1",
+  "units": [
+   {
+    "id": "systeme",
+    "title": "Le verbe en profondeur",
+    "description": "Formes dérivées, participes, modes, verbes irréguliers, passif.",
+    "lessons": [
+     {
+      "id": "b1-01",
+      "title": "Les formes dérivées",
+      "description": "Comprendre comment un verbe en produit d’autres, et deviner leur sens.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-02",
+      "title": "Les participes",
+      "description": "Employer « celui qui fait » et « ce qui est fait », comme noms, adjectifs ou verbes.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-03",
+      "title": "Le nom d’action",
+      "description": "Transformer un verbe en nom avec le maṣdar.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-04",
+      "title": "Les trois modes du présent",
+      "description": "Choisir entre -u, -a et l’absence de voyelle.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-05",
+      "title": "Verbes assimilés et creux",
+      "description": "Conjuguer les verbes dont une consonne est و ou ي.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-06",
+      "title": "Verbes défectueux et redoublés",
+      "description": "Conjuguer les verbes dont la fin est faible ou double.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-07",
+      "title": "La voix passive",
+      "description": "Dire ce qui a été fait, sans nommer celui qui l’a fait.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "phrases",
+    "title": "Relier ses idées",
+    "description": "Relatives, temps, condition, opposition, nuance.",
+    "lessons": [
+     {
+      "id": "b1-08",
+      "title": "Les relatifs",
+      "description": "Relier deux phrases avec « qui », « que » ou « ce que ».",
+      "exercises": 8
+     },
+     {
+      "id": "b1-09",
+      "title": "Quand, avant, après",
+      "description": "Organiser des actions dans le temps.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-10",
+      "title": "La condition",
+      "description": "Dire « si », pour le probable, le possible et l’irréel.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-11",
+      "title": "Devenir, rester, commencer",
+      "description": "Nuancer le déroulement d’une action avec كَانَ et ses sœurs.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-12",
+      "title": "أَنْ, أَنَّ, إِنَّ",
+      "description": "Ne plus hésiter entre les trois « que ».",
+      "exercises": 8
+     },
+     {
+      "id": "b1-13",
+      "title": "Opposer, nuancer, choisir",
+      "description": "Enchaîner ses idées avec les bons connecteurs.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-14",
+      "title": "Dire comment, dire en quoi",
+      "description": "Décrire un état ou préciser une comparaison.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-15",
+      "title": "Les noms particuliers",
+      "description": "Reconnaître les cinq noms, les mots sans tanwīn et les noms en -in.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "sujets",
+    "title": "Parler de tout",
+    "description": "Donner son avis sur le travail, les médias, la société ; écrire et raconter.",
+    "lessons": [
+     {
+      "id": "b1-16",
+      "title": "Donner son avis",
+      "description": "Défendre une opinion, nuancer, être d’accord ou non.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-17",
+      "title": "Le travail",
+      "description": "Lire une offre d’emploi et présenter son parcours.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-18",
+      "title": "Médias et internet",
+      "description": "Comprendre un titre, citer une source, parler des réseaux.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-19",
+      "title": "La ville et l’environnement",
+      "description": "Parler d’un problème collectif et proposer des solutions.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-20",
+      "title": "Raconter une histoire",
+      "description": "Planter un décor, créer une surprise, conclure.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-21",
+      "title": "Écrire un message ou un courriel",
+      "description": "Choisir le bon ton, ouvrir et clore un texte, demander.",
+      "exercises": 8
+     }
+    ]
+   },
+   {
+    "id": "bilan",
+    "title": "Faire le point",
+    "description": "Lire sans voyelles, suivre un texte long, préparer la suite.",
+    "lessons": [
+     {
+      "id": "b1-22",
+      "title": "Lire sans les voyelles",
+      "description": "Aborder un vrai texte arabe, tel qu’il s’imprime.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-23",
+      "title": "Comprendre à l’oral",
+      "description": "Suivre un message, une annonce, une interview.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-24",
+      "title": "Lire un article",
+      "description": "Comprendre un texte de presse de plusieurs phrases, sans voyelles.",
+      "exercises": 8
+     },
+     {
+      "id": "b1-25",
+      "title": "Bilan et suite",
+      "description": "Mesurer le chemin parcouru et choisir la prochaine étape.",
+      "exercises": 8
+     }
+    ]
+   }
+  ]
+ }
+]

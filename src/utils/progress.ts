@@ -8,9 +8,11 @@
 ────────────────────────────────────────────────────────────────────────── */
 
 import { safeGetJSON, safeSetJSON, safeGetItem, safeRemoveItem } from './storage';
+import { migrateLessonIds, REMOVED_WORDS } from './migration';
+import type { Level } from '../types/lesson';
 
 export const PROGRESS_KEY = 'arabiti-progress';
-const PROGRESS_VERSION = 2;
+const PROGRESS_VERSION = 3;
 
 /* ─── Répétition espacée (système de Leitner) ──────────────────────────── */
 
@@ -37,6 +39,25 @@ export type LessonResult = {
   lastAt: string;
 };
 
+/** Notes d'un examen, en pourcentage par épreuve. */
+export type ExamAttempt = {
+  at: string;
+  /** Note globale, sur 100. */
+  score: number;
+  passed: boolean;
+  sections: Record<string, number>;
+  /** Le sujet tiré, pour que la tentative suivante en propose un autre. */
+  seed: number;
+};
+
+export type ExamRecord = {
+  best: number;
+  /** Jour de la première réussite. */
+  passedAt?: string;
+  /** Les dix dernières tentatives. */
+  attempts: ExamAttempt[];
+};
+
 export type QuizRun = {
   kind: 'conjugaison' | 'alphabet';
   level: string;
@@ -59,6 +80,7 @@ export type ProgressState = {
   stories: string[];
   /** Les 50 dernières sessions de quiz. */
   quizzes: QuizRun[];
+  exams: Partial<Record<Level, ExamRecord>>;
 };
 
 export type SrsDomain = 'vocab' | 'verb' | 'letter';
@@ -98,22 +120,31 @@ export const emptyProgress = (): ProgressState => ({
   lessons: {},
   stories: [],
   quizzes: [],
+  exams: {},
 });
 
 /** Complète un état partiel ou issu d'une version antérieure. */
 const normalize = (raw: Partial<ProgressState> | null): ProgressState => {
   const base = emptyProgress();
   if (!raw || typeof raw !== 'object') return base;
+  const srs = { ...(raw.srs ?? {}) };
+  let lessons = raw.lessons ?? {};
+  if ((raw.version ?? 0) < 3) {
+    // Version 3 : le cours a été réorganisé en A1, A2, B1 et le lexique refait.
+    lessons = migrateLessonIds(lessons);
+    for (const id of REMOVED_WORDS) delete srs[srsKey('vocab', id)];
+  }
   return {
     ...base,
     ...raw,
     version: PROGRESS_VERSION,
     startDate: raw.startDate || base.startDate,
     days: raw.days ?? {},
-    srs: raw.srs ?? {},
-    lessons: raw.lessons ?? {},
+    srs,
+    lessons,
     stories: Array.isArray(raw.stories) ? raw.stories : [],
     quizzes: Array.isArray(raw.quizzes) ? raw.quizzes.slice(-50) : [],
+    exams: raw.exams ?? {},
   };
 };
 
@@ -127,7 +158,7 @@ const migrateLegacy = (state: ProgressState): ProgressState => {
   const adopt = (domain: SrsDomain, ids: unknown) => {
     if (!Array.isArray(ids)) return;
     for (const id of ids) {
-      if (typeof id !== 'string') continue;
+      if (typeof id !== 'string' || (domain === 'vocab' && REMOVED_WORDS.includes(id))) continue;
       const key = srsKey(domain, id);
       if (state.srs[key]) continue;
       state.srs[key] = {
@@ -144,6 +175,18 @@ const migrateLegacy = (state: ProgressState): ProgressState => {
   adopt('vocab', safeGetJSON<unknown>('parallel-arabic-acquired', null));
   adopt('verb', safeGetJSON<unknown>('parallel-arabic-verbs', null));
   adopt('letter', safeGetJSON<unknown>('masteredLetters', null));
+
+  // La toute première version ne notait qu'une liste de leçons terminées. On
+  // leur donne un score juste suffisant : validées, mais à refaire si besoin.
+  const legacyLessons = safeGetJSON<unknown>('pa-progress-lessons', null);
+  if (Array.isArray(legacyLessons)) {
+    const old = Object.fromEntries(
+      legacyLessons
+        .filter((id): id is string => typeof id === 'string')
+        .map((id) => [id, { bestScore: 8, total: 10, attempts: 1, lastAt: today }]),
+    );
+    state.lessons = { ...migrateLessonIds(old), ...state.lessons };
+  }
 
   const legacyStories = safeGetJSON<unknown>('pa-progress-stories', null);
   if (Array.isArray(legacyStories)) {
@@ -199,10 +242,6 @@ const withActivity = (state: ProgressState, xp: number): ProgressState => {
   };
 };
 
-/** Enregistre une activité sans objet révisé (lecture, exploration). */
-export const addXp = (state: ProgressState, xp: number): ProgressState =>
-  withActivity(state, xp);
-
 export const addStudyTime = (state: ProgressState, seconds: number): ProgressState => {
   if (seconds <= 0) return state;
   const today = dayKey();
@@ -217,6 +256,7 @@ export const addStudyTime = (state: ProgressState, seconds: number): ProgressSta
 export const XP = {
   exercise: 2,
   lessonPassed: 20,
+  examPassed: 100,
   reviewCorrect: 3,
   reviewWrong: 1,
   quizCorrect: 3,
@@ -281,23 +321,69 @@ export const markKnown = (
   return withActivity({ ...state, srs }, XP.reviewCorrect);
 };
 
+/**
+ * Fait entrer des mots rencontrés dans la file de révision. Ils partent en
+ * boîte 1, pas 0 : ils ont été vus, pas appris. Un mot déjà suivi n'est pas
+ * touché, pour ne pas effacer un historique plus avancé.
+ */
+const meetWords = (srs: Record<string, SrsItem>, ids: string[]): Record<string, SrsItem> => {
+  const today = dayKey();
+  const next = { ...srs };
+  for (const id of ids) {
+    const key = srsKey('vocab', id);
+    next[key] ??= {
+      box: 1, due: addDays(today, BOX_INTERVALS[1]), seen: 1, correct: 0, lapses: 0, lastAt: today,
+    };
+  }
+  return next;
+};
+
+/** Enregistre une série complète. À la première validation, le vocabulaire
+ *  nouveau de la leçon rejoint les révisions. */
 export const recordLessonAttempt = (
   state: ProgressState,
   lessonId: string,
   score: number,
   total: number,
+  vocabIds: string[] = [],
 ): ProgressState => {
   const prev = state.lessons[lessonId];
+  // Une leçon enrichie depuis la dernière fois change de total : l'ancien
+  // record n'est comparable qu'en proportion.
+  const keepBest = prev && prev.bestScore / prev.total > score / total;
   const result: LessonResult = {
-    bestScore: Math.max(prev?.bestScore ?? 0, score),
-    total,
+    bestScore: keepBest ? prev.bestScore : score,
+    total: keepBest ? prev.total : total,
     attempts: (prev?.attempts ?? 0) + 1,
     lastAt: dayKey(),
   };
-  const firstPass = !isLessonPassed(prev, total) && isLessonPassed(result, total);
+  const firstPass = !isLessonPassed(prev) && isLessonPassed(result);
   return withActivity(
-    { ...state, lessons: { ...state.lessons, [lessonId]: result } },
+    {
+      ...state,
+      lessons: { ...state.lessons, [lessonId]: result },
+      srs: firstPass ? meetWords(state.srs, vocabIds) : state.srs,
+    },
     score * XP.exercise + (firstPass ? XP.lessonPassed : 0),
+  );
+};
+
+export const recordExam = (
+  state: ProgressState,
+  level: Level,
+  attempt: Omit<ExamAttempt, 'at'>,
+): ProgressState => {
+  const prev = state.exams[level];
+  const at = dayKey();
+  const firstPass = attempt.passed && !prev?.passedAt;
+  const record: ExamRecord = {
+    best: Math.max(prev?.best ?? 0, attempt.score),
+    ...(prev?.passedAt || attempt.passed ? { passedAt: prev?.passedAt ?? at } : {}),
+    attempts: [...(prev?.attempts ?? []), { ...attempt, at }].slice(-10),
+  };
+  return withActivity(
+    { ...state, exams: { ...state.exams, [level]: record } },
+    firstPass ? XP.examPassed : XP.exercise * 5,
   );
 };
 
@@ -307,47 +393,18 @@ export const recordQuizRun = (state: ProgressState, run: Omit<QuizRun, 'at'>): P
     run.score * XP.quizCorrect,
   );
 
-/**
- * Marque une histoire comme lue, et fait entrer son vocabulaire dans la
- * file de révision.
- *
- * Lire un mot en contexte est le moment où il s'ancre : c'est le seul
- * endroit de l'app où il a un sens plutôt qu'une traduction. Sans ce
- * rattachement, on pouvait lire les vingt-et-une histoires sans qu'un
- * seul mot soit programmé pour revenir.
- *
- * Les mots entrent en boîte 1, pas 0 : ils ont été rencontrés, pas appris.
- * Un mot déjà suivi n'est pas touché — une lecture ne doit pas effacer un
- * historique de révision plus avancé.
- */
-export const toggleStory = (
+/** Marque une histoire comme lue. Ses mots rejoignent les révisions : c'est en
+ *  contexte qu'un mot prend un sens, et pas seulement une traduction. */
+export const readStory = (
   state: ProgressState,
   storyId: string,
   vocabIds: string[] = [],
 ): ProgressState => {
-  const done = state.stories.includes(storyId);
-  const stories = done
-    ? state.stories.filter((s) => s !== storyId)
-    : [...state.stories, storyId];
-
-  const srs = { ...state.srs };
-  if (!done) {
-    const today = dayKey();
-    for (const id of vocabIds) {
-      const key = srsKey('vocab', id);
-      if (srs[key]) continue;
-      srs[key] = {
-        box: 1,
-        due: addDays(today, BOX_INTERVALS[1]),
-        seen: 1,
-        correct: 0,
-        lapses: 0,
-        lastAt: today,
-      };
-    }
-  }
-
-  return withActivity({ ...state, stories, srs }, done ? 0 : XP.story);
+  if (state.stories.includes(storyId)) return state;
+  return withActivity(
+    { ...state, stories: [...state.stories, storyId], srs: meetWords(state.srs, vocabIds) },
+    XP.story,
+  );
 };
 
 /* ─── Lectures dérivées ────────────────────────────────────────────────── */
@@ -355,12 +412,8 @@ export const toggleStory = (
 /** Seuil de validation d'une leçon : 80 % de bonnes réponses. */
 export const LESSON_PASS_RATIO = 0.8;
 
-export const isLessonPassed = (result: LessonResult | undefined, total?: number): boolean => {
-  if (!result) return false;
-  const max = total ?? result.total;
-  if (!max) return false;
-  return result.bestScore / max >= LESSON_PASS_RATIO;
-};
+export const isLessonPassed = (result: LessonResult | undefined): boolean =>
+  Boolean(result?.total) && result!.bestScore / result!.total >= LESSON_PASS_RATIO;
 
 export const passedLessonIds = (state: ProgressState): string[] =>
   Object.entries(state.lessons)
@@ -397,9 +450,6 @@ export const longestStreak = (state: ProgressState): number => {
 };
 
 export const activeDays = (state: ProgressState): number => Object.keys(state.days).length;
-
-export const daysSinceStart = (state: ProgressState): number =>
-  daysBetween(state.startDate, dayKey()) + 1;
 
 /** Les `count` derniers jours, du plus ancien au plus récent. */
 export const activityCalendar = (
@@ -443,22 +493,6 @@ export const masteryBreakdown = (
   return out;
 };
 
-/** Items d'un domaine considérés comme acquis (boîte maximale). */
-export const masteredIds = (state: ProgressState, domain: SrsDomain): string[] => {
-  const prefix = `${domain}:`;
-  return Object.entries(state.srs)
-    .filter(([key, item]) => key.startsWith(prefix) && item.box >= MAX_BOX)
-    .map(([key]) => key.slice(prefix.length));
-};
-
-/** Items déjà rencontrés, quel que soit leur niveau. */
-export const seenIds = (state: ProgressState, domain: SrsDomain): string[] => {
-  const prefix = `${domain}:`;
-  return Object.keys(state.srs)
-    .filter((key) => key.startsWith(prefix))
-    .map((key) => key.slice(prefix.length));
-};
-
 /**
  * File de révision : d'abord les items dus (le plus en retard en tête),
  * puis les nouveautés, pour que l'étudiant revoie avant d'apprendre.
@@ -486,10 +520,11 @@ export const buildReviewQueue = <T extends { id: string }>(
   return [...due.map((d) => d.item), ...fresh.slice(0, newPerSession)];
 };
 
-export const dueCount = (state: ProgressState, domain: SrsDomain, ids: string[]): number => {
+/** Nombre d'items à revoir aujourd'hui, parmi `ids` ou dans tout le domaine. */
+export const dueCount = (state: ProgressState, domain: SrsDomain, ids?: string[]): number => {
   const today = dayKey();
-  return ids.filter((id) => {
-    const srs = state.srs[srsKey(domain, id)];
-    return srs ? srs.due <= today : false;
-  }).length;
+  const keys = ids
+    ? ids.map((id) => srsKey(domain, id))
+    : Object.keys(state.srs).filter((key) => key.startsWith(`${domain}:`));
+  return keys.filter((key) => state.srs[key] && state.srs[key].due <= today).length;
 };

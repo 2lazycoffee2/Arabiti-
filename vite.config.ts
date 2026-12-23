@@ -8,18 +8,31 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
-        // Les 6 Mo d'audio ne sont pas préchargés : ce serait imposer un gros
-        // téléchargement à l'installation. Ils sont mis en cache au fil de
-        // l'écoute, et restent donc disponibles hors ligne une fois entendus.
+        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        // L'audio pèse plusieurs dizaines de Mo : l'imposer à l'installation
+        // serait absurde. Chaque clip est gardé à sa première écoute, et reste
+        // disponible hors ligne ensuite.
         runtimeCaching: [
           {
             urlPattern: /\/audio\/.*\.mp3$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'arabiti-audio',
-              expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 180 },
+              expiration: { maxEntries: 3000, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+              // Safari ne demande un son que par tranches : sans cela, la
+              // réponse gardée en cache ne se lirait pas.
+              rangeRequests: true,
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'arabiti-polices',
+              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
@@ -28,27 +41,18 @@ export default defineConfig({
       manifest: {
         name: 'Arabiti',
         short_name: 'Arabiti',
-        description: "Apprenez l'arabe de manière interactive",
-        theme_color: '#6366f1',
-        background_color: '#0f172a',
+        description: 'Apprendre l’arabe standard, de la première lettre au niveau B1.',
+        lang: 'fr',
+        theme_color: '#3a63a3',
+        background_color: '#f5f2ec',
         display: 'standalone',
-        orientation: 'portrait',
         icons: [
-          {
-            src: 'favicon.svg',
-            sizes: '192x192',
-            type: 'image/svg+xml'
-          },
-          {
-            src: 'favicon.svg',
-            sizes: '512x512',
-            type: 'image/svg+xml'
-          }
-        ]
-      }
-    })
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+    }),
   ],
   base: '/Arabiti-/', // doit correspondre au nom du dépôt GitHub Pages
 })
-
-

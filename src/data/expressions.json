@@ -1,282 +1,281 @@
 [
-  {
-    "id": "exp1",
-    "arabic": "إِنْ شَاءَ اللَّهُ",
-    "transliteration": "in shāʾ Allāh",
-    "translation": "Si Dieu le veut",
-    "context": "Utilisée pour tout projet ou espoir futur. Exprime qu'on espère que quelque chose se réalisera.",
-    "example": "هَلْ سَتَأْتِي غَدًا؟ إِنْ شَاءَ اللَّهُ.",
-    "category": "Religieux",
-    "exampleTranslation": "Tu viendras demain ? Si Dieu le veut."
-  },
-  {
-    "id": "exp2",
-    "arabic": "الحَمْدُ لِلَّه",
-    "transliteration": "al-ḥamdu lillāh",
-    "translation": "Dieu soit loué / Dieu merci",
-    "context": "Réponse à 'Comment ça va ?' ou pour exprimer la gratitude. Très courante dans les conversations.",
-    "example": "كَيْفَ حَالُكَ؟ الحَمْدُ لِلَّهِ، بِخَيْرٍ.",
-    "category": "Religieux",
-    "exampleTranslation": "Comment vas-tu ? Dieu merci, je vais bien."
-  },
-  {
-    "id": "exp3",
-    "arabic": "مَاشِي الحَال",
-    "transliteration": "māshī al-ḥāl",
-    "translation": "Ça va, ça roule",
-    "context": "Expression informelle pour dire que tout va à peu près bien. Très répandue au Maghreb comme au Proche-Orient.",
-    "example": "كَيْفَ الأَحْوَالُ؟ مَاشِي الحَال.",
-    "category": "Dialectal",
-    "exampleTranslation": "Comment ça va ? Ça roule, rien de spécial."
-  },
-  {
-    "id": "exp4",
-    "arabic": "يَلَّا",
-    "transliteration": "yallā",
-    "translation": "Allez ! / Vite ! / Allez-y !",
-    "context": "Expression polyvalente : encouragement, impatience, pour partir. Extrêmement courante dans tout le monde arabe.",
-    "example": "يَلَّا بِنَا، سَنَتَأَخَّرُ!",
-    "category": "Dialectal",
-    "exampleTranslation": "Allez, on y va, on va être en retard !"
-  },
-  {
-    "id": "exp5",
-    "arabic": "بِالتَّوْفِيق",
-    "transliteration": "bi-t-tawfīq",
-    "translation": "Bonne chance ! / Je te souhaite le succès !",
-    "context": "Utilisée pour souhaiter bonne chance avant un examen, entretien, compétition, etc.",
-    "example": "بِالتَّوْفِيقِ فِي الاِمْتِحَانِ!",
-    "category": "Souhaits",
-    "exampleTranslation": "Bonne chance pour l'examen !"
-  },
-  {
-    "id": "exp6",
-    "arabic": "مِنَ الآخِر",
-    "transliteration": "min al-ākhir",
-    "translation": "Pour aller droit au but / En résumé",
-    "context": "Signifie littéralement 'depuis la fin'. Utilisé pour dire qu'on va être direct ou résumer quelque chose.",
-    "example": "مِنَ الآخِرِ، هَلْ تَأْتِي أَمْ لَا؟",
-    "category": "Dialectal",
-    "exampleTranslation": "Pour aller droit au but : tu viens ou non ?"
-  },
-  {
-    "id": "exp7",
-    "arabic": "عَلَى طُول",
-    "transliteration": "ʾAlā ṭūl",
-    "translation": "Tout de suite / Toujours / Constamment",
-    "context": "Selon le contexte : 'tout de suite' (Proche-Orient) ou 'toujours, constamment' (Maghreb).",
-    "example": "هُوَ عَلَى طُولٍ يَشْتَكِي.",
-    "category": "Dialectal",
-    "exampleTranslation": "Il se plaint tout le temps."
-  },
-  {
-    "id": "exp8",
-    "arabic": "خَلِّي بَالَك",
-    "transliteration": "khallī bālak",
-    "translation": "Fais attention ! / Prends garde !",
-    "context": "Avertissement bienveillant. Peut aussi signifier 'prends soin de toi' selon le ton.",
-    "example": "خَلِّي بَالَكَ مِنَ السَّيَّارَاتِ!",
-    "category": "Dialectal",
-    "exampleTranslation": "Fais attention aux voitures !"
-  },
-  {
-    "id": "exp9",
-    "arabic": "حَبِيبِي / حَبِيبَتِي",
-    "transliteration": "ḥabībī / Ḥabībatī",
-    "translation": "Mon chéri / Ma chérie (terme d'affection général)",
-    "context": "Peut s'utiliser entre amis, membres de la famille, partenaires. Très courant, pas nécessairement romantique.",
-    "example": "يَلَّا حَبِيبِي، هَيَّا بِنَا!",
-    "category": "Affection",
-    "exampleTranslation": "Allez mon ami, on y va !"
-  },
-  {
-    "id": "exp10",
-    "arabic": "اِبْنُ الحَلَال",
-    "transliteration": "ibn al-ḥalāl",
-    "translation": "Homme honnête / Quelqu'un de bien",
-    "context": "Compliment sincère pour qualifier quelqu'un de droit, généreux et de confiance.",
-    "example": "جَارِي اِبْنُ الحَلَالِ.",
-    "category": "Compliments",
-    "exampleTranslation": "Mon voisin est quelqu’un de bien."
-  },
-  {
-    "id": "exp11",
-    "arabic": "مَا فِي شَيء",
-    "transliteration": "mā fī shayʾ",
-    "translation": "Il n'y a rien / Ce n'est rien / Pas de problème",
-    "context": "Réponse courante pour dire que ce n'est pas grave ou qu'il n'y a pas de problème. Dialecte levantin et du Golfe.",
-    "example": "آسِفٌ! مَا فِي شَيْء.",
-    "category": "Dialectal",
-    "exampleTranslation": "Désolé ! Ce n’est rien."
-  },
-  {
-    "id": "exp12",
-    "arabic": "رَبِّي يُسَهِّل",
-    "transliteration": "rabbī yusahhil",
-    "translation": "Que Dieu facilite (les choses)",
-    "context": "Encouragement adressé à quelqu'un qui traverse une période difficile, l'équivalent de « courage, ça va aller ».",
-    "example": "رَبِّي يُسَهِّلْ عَلَيْكَ.",
-    "category": "Souhaits",
-    "exampleTranslation": "Que Dieu te facilite les choses."
-  },
-  {
-    "id": "exp13",
-    "arabic": "بَيْنَ نَارَيْن",
-    "transliteration": "bayna nārayn",
-    "translation": "Être entre deux feux / Entre le marteau et l'enclume",
-    "context": "Être coincé entre deux situations difficiles ou deux choix tout aussi pénibles.",
-    "example": "أَنَا بَيْنَ نَارَيْنِ: أَتْرُكُ عَمَلِي أَمْ أَبْقَى؟",
-    "category": "Proverbes",
-    "exampleTranslation": "Je suis entre deux feux : je quitte mon travail ou je reste ?"
-  },
-  {
-    "id": "exp14",
-    "arabic": "اِضْرِبِ الحَدِيدَ وَهُوَ حَامٍ",
-    "transliteration": "iḍribi l-ḥadīda wa-huwa ḥāmin",
-    "translation": "Il faut battre le fer tant qu'il est chaud",
-    "context": "Il faut agir immédiatement pendant que l'opportunité est là ou que l'intérêt est vif.",
-    "example": "اِضْرِبِ الحَدِيدَ وَهُوَ حَامٍ، اِتَّصِلْ بِهِ الآنَ!",
-    "category": "Proverbes",
-    "exampleTranslation": "Bats le fer tant qu’il est chaud : appelle-le maintenant !"
-  },
-  {
-    "id": "exp15",
-    "arabic": "عُصْفُورٌ فِي اليَدِ خَيْرٌ مِنْ عَشَرَةٍ عَلَى الشَّجَرَة",
-    "transliteration": "ʿUṣfūrun fī al-yad khayrun min ʿasharatin ʿalā ash-shajara",
-    "translation": "Un tiens vaut mieux que deux tu l'auras",
-    "context": "Mieux vaut une petite certitude qu'une grande incertitude. Traduction littérale : 'Un oiseau dans la main vaut mieux que dix sur l'arbre'.",
-    "example": "خُذْ هَذَا العَرْضَ، فَعُصْفُورٌ فِي اليَدِ خَيْرٌ.",
-    "category": "Proverbes",
-    "exampleTranslation": "Accepte cette offre : un tiens vaut mieux que deux tu l’auras."
-  },
-  {
-    "id": "exp16",
-    "arabic": "رُبَّ ضَارَّةٍ نَافِعَة",
-    "transliteration": "rubba ḍārratin nāfiʿa",
-    "translation": "À quelque chose malheur est bon",
-    "context": "Une situation difficile peut déboucher sur quelque chose de positif. Traduction littérale : 'Souvent un malheur apporte un bienfait'.",
-    "example": "فَقَدْتُ مِحْفَظَتِي لَكِنِّي وَجَدْتُ عَمَلًا جَدِيدًا.",
-    "category": "Proverbes",
-    "exampleTranslation": "J’ai perdu mon portefeuille mais j’ai trouvé un nouveau travail."
-  },
-  {
-    "id": "exp17",
-    "arabic": "يَدٌ وَاحِدَةٌ لَا تُصَفِّق",
-    "transliteration": "yadun wāḥidatun lā tuṣaffiq",
-    "translation": "L'union fait la force / Seul on ne peut rien faire",
-    "context": "Souligne l'importance de la coopération et du travail d'équipe. Litt : 'Une seule main ne peut applaudir'.",
-    "example": "نَحْنُ بِحَاجَةٍ إِلَى مُسَاعَدَتِكَ، فَيَدٌ وَاحِدَةٌ لَا تُصَفِّقُ.",
-    "category": "Proverbes",
-    "exampleTranslation": "Nous avons besoin de ton aide : seul, on ne peut rien faire."
-  },
-  {
-    "id": "exp18",
-    "arabic": "الوَقْتُ كَالسَّيْف",
-    "transliteration": "al-waqtu ka-as-sayf",
-    "translation": "Le temps est une épée",
-    "context": "Proverbe célèbre : 'Le temps est une épée, si tu ne le coupes pas, il te coupe'. Pour souligner l'urgence et la valeur du temps.",
-    "example": "اُدْرُسْ جَيِّدًا، فَالوَقْتُ كَالسَّيْفِ.",
-    "category": "Proverbes",
-    "exampleTranslation": "Étudie bien : le temps est une épée."
-  },
-  {
-    "id": "exp19",
-    "arabic": "مَبْرُوك",
-    "transliteration": "mabrūk",
-    "translation": "Félicitations !",
-    "context": "Utilisée pour féliciter quelqu'un pour un mariage, une naissance, une promotion ou toute réussite.",
-    "example": "نَجَحْتُ فِي الاِمْتِحَانِ! مَبْرُوك!",
-    "category": "Souhaits",
-    "exampleTranslation": "J’ai réussi l’examen ! Félicitations !"
-  },
-  {
-    "id": "exp20",
-    "arabic": "لَا بَأْس",
-    "transliteration": "lā baʾs",
-    "translation": "Pas de mal / Ce n'est rien",
-    "context": "Pour rassurer quelqu'un ou dire que tout va bien après un petit incident ou une maladie.",
-    "example": "عُذْرًا عَلَى التَّأْخِيرِ. لَا بَأْس.",
-    "category": "Politesse",
-    "exampleTranslation": "Désolé pour le retard. Ce n’est rien."
-  },
-  {
-    "id": "exp21",
-    "arabic": "فِي أَمَانِ اللَّه",
-    "transliteration": "fī amāni Allāh",
-    "translation": "Sous la protection de Dieu / Au revoir",
-    "context": "Une manière pieuse et chaleureuse de dire au revoir à quelqu'un qui part.",
-    "example": "أَنَا ذَاهِبٌ الآنَ. فِي أَمَانِ اللَّهِ!",
-    "category": "Salutations",
-    "exampleTranslation": "Je pars maintenant. Que Dieu te garde !"
-  },
-  {
-    "id": "exp22",
-    "arabic": "تَشَرَّفْنَا",
-    "transliteration": "tasharrafnā",
-    "translation": "Enchanté(e) / Nous sommes honorés",
-    "context": "Expression de politesse utilisée lors des présentations initiales.",
-    "example": "أَنَا أَحْمَدُ. تَشَرَّفْنَا يَا أَحْمَدُ.",
-    "category": "Politesse",
-    "exampleTranslation": "Je suis Ahmed. — Enchanté, Ahmed."
-  },
-  {
-    "id": "exp23",
-    "arabic": "بِالصِّحَّةِ وَالعَافِيَة",
-    "transliteration": "bi-ṣ-ṣiḥḥati wal-ʾāfiyya",
-    "translation": "Bon appétit / À votre santé",
-    "context": "Souhaité avant un repas ou lorsqu'on voit quelqu'un manger ou boire.",
-    "example": "هَذَا الطَّعَامُ لَذِيذٌ! بِالصِّحَّةِ وَالعَافِيَة!",
-    "category": "Politesse",
-    "exampleTranslation": "Ce plat est délicieux ! — Bon appétit !"
-  },
-  {
-    "id": "exp24",
-    "arabic": "لَوْ سَمَحْتَ",
-    "transliteration": "law samaḥta",
-    "translation": "S’il te plaît / Excusez-moi",
-    "context": "Formule de politesse pour aborder quelqu'un ou demander un service. Au féminin : لَوْ سَمَحْتِ.",
-    "example": "لَوْ سَمَحْتَ، أَيْنَ المَحَطَّةُ؟",
-    "category": "Politesse",
-    "exampleTranslation": "Excusez-moi, où est la gare ?"
-  },
-  {
-    "id": "exp25",
-    "arabic": "مَعَ السَّلَامَة",
-    "transliteration": "maʿa as-salāma",
-    "translation": "Au revoir / Allez avec la paix",
-    "context": "La formule de départ la plus standard et polyvalente en arabe.",
-    "example": "يَوْمٌ سَعِيدٌ! مَعَ السَّلَامَة.",
-    "category": "Salutations",
-    "exampleTranslation": "Bonne journée ! — Au revoir."
-  },
-  {
-    "id": "exp26",
-    "arabic": "هَنِيئًا لَكَ",
-    "transliteration": "hanīʾan laka",
-    "translation": "Profites-en bien / Bon appétit",
-    "context": "Utilisé pour féliciter quelqu'un qui profite de quelque chose de plaisant (repas, repos, etc.).",
-    "example": "هَذِهِ قَهْوَةٌ مُمْتَازَةٌ! هَنِيئًا لَكَ!",
-    "category": "Politesse",
-    "exampleTranslation": "Ce café est excellent ! — Profites-en bien !"
-  },
-  {
-    "id": "exp27",
-    "arabic": "أَهْلًا وَسَهْلًا",
-    "transliteration": "ahlan wa sahlan",
-    "translation": "Bienvenue !",
-    "context": "La formule d'accueil par excellence pour souhaiter la bienvenue à un invité.",
-    "example": "أَهْلًا وَسَهْلًا يَا ضَيْفِي!",
-    "category": "Salutations",
-    "exampleTranslation": "Bienvenue, cher invité !"
-  },
-  {
-    "id": "exp28",
-    "arabic": "شُكْرًا جَزِيلًا",
-    "transliteration": "shukran jazīlan",
-    "translation": "Merci beaucoup !",
-    "context": "Pour exprimer une gratitude plus profonde que le simple 'Shukran'.",
-    "example": "شُكْرًا جَزِيلًا عَلَى مُسَاعَدَتِكَ.",
-    "category": "Politesse",
-    "exampleTranslation": "Merci beaucoup pour ton aide."
-  }
+ {
+  "id": "exp1",
+  "arabic": "إِنْ شَاءَ اللَّهُ",
+  "translation": "Si Dieu le veut",
+  "category": "Foi",
+  "context": "Accompagne tout projet ou tout espoir : on souhaite que la chose se réalise.",
+  "example": "هَلْ سَتَأْتِي غَدًا؟ إِنْ شَاءَ اللَّهُ.",
+  "exampleTranslation": "Tu viendras demain ? Si Dieu le veut."
+ },
+ {
+  "id": "exp2",
+  "arabic": "الحَمْدُ لِلَّه",
+  "translation": "Dieu soit loué, Dieu merci",
+  "category": "Foi",
+  "context": "Réponse à « Comment ça va ? » ou pour exprimer la gratitude. Très courante dans les conversations.",
+  "example": "كَيْفَ حَالُكَ؟ الحَمْدُ لِلَّهِ، بِخَيْرٍ.",
+  "exampleTranslation": "Comment vas-tu ? Dieu merci, je vais bien."
+ },
+ {
+  "id": "exp5",
+  "arabic": "بِالتَّوْفِيق",
+  "translation": "Bonne chance !, Je te souhaite le succès !",
+  "category": "Vœux",
+  "context": "Utilisée pour souhaiter bonne chance avant un examen, entretien, compétition, etc.",
+  "example": "بِالتَّوْفِيقِ فِي الاِمْتِحَانِ!",
+  "exampleTranslation": "Bonne chance pour l’examen !"
+ },
+ {
+  "id": "exp9",
+  "arabic": "حَبِيبِي / حَبِيبَتِي",
+  "translation": "Mon chéri, Ma chérie (terme d’affection général)",
+  "category": "Au quotidien",
+  "context": "Peut s’utiliser entre amis, membres de la famille, partenaires. Très courant, pas nécessairement romantique.",
+  "example": "يَا حَبِيبِي، هَيَّا بِنَا!",
+  "exampleTranslation": "Allez mon cher, on y va !"
+ },
+ {
+  "id": "exp10",
+  "arabic": "اِبْنُ الحَلَال",
+  "translation": "Homme honnête, Quelqu’un de bien",
+  "category": "Vœux",
+  "context": "Compliment sincère pour qualifier quelqu’un de droit, généreux et de confiance.",
+  "example": "جَارِي اِبْنُ الحَلَالِ.",
+  "exampleTranslation": "Mon voisin est quelqu’un de bien."
+ },
+ {
+  "id": "exp13",
+  "arabic": "بَيْنَ نَارَيْن",
+  "translation": "Être entre deux feux, Entre le marteau et l’enclume",
+  "category": "Proverbes",
+  "context": "Être coincé entre deux situations difficiles ou deux choix tout aussi pénibles.",
+  "example": "أَنَا بَيْنَ نَارَيْنِ: أَتْرُكُ عَمَلِي أَمْ أَبْقَى؟",
+  "exampleTranslation": "Je suis entre deux feux : je quitte mon travail ou je reste ?"
+ },
+ {
+  "id": "exp14",
+  "arabic": "اِضْرِبِ الحَدِيدَ وَهُوَ حَامٍ",
+  "translation": "Il faut battre le fer tant qu’il est chaud",
+  "category": "Proverbes",
+  "context": "Il faut agir immédiatement pendant que l’opportunité est là ou que l’intérêt est vif.",
+  "example": "اِضْرِبِ الحَدِيدَ وَهُوَ حَامٍ، اِتَّصِلْ بِهِ الآنَ!",
+  "exampleTranslation": "Bats le fer tant qu’il est chaud : appelle-le maintenant !"
+ },
+ {
+  "id": "exp15",
+  "arabic": "عُصْفُورٌ فِي اليَدِ خَيْرٌ مِنْ عَشَرَةٍ عَلَى الشَّجَرَة",
+  "translation": "Un tiens vaut mieux que deux tu l’auras",
+  "category": "Proverbes",
+  "context": "Mieux vaut une petite certitude qu’une grande incertitude. Mot à mot : « Un oiseau dans la main vaut mieux que dix sur l’arbre ».",
+  "example": "خُذْ هَذَا العَرْضَ، فَعُصْفُورٌ فِي اليَدِ خَيْرٌ.",
+  "exampleTranslation": "Accepte cette offre : un tiens vaut mieux que deux tu l’auras."
+ },
+ {
+  "id": "exp16",
+  "arabic": "رُبَّ ضَارَّةٍ نَافِعَة",
+  "translation": "À quelque chose malheur est bon",
+  "category": "Proverbes",
+  "context": "Une situation difficile peut déboucher sur quelque chose de positif. Mot à mot : « Souvent un malheur apporte un bienfait ».",
+  "example": "فَقَدْتُ مِحْفَظَتِي لَكِنِّي وَجَدْتُ عَمَلًا جَدِيدًا.",
+  "exampleTranslation": "J’ai perdu mon portefeuille mais j’ai trouvé un nouveau travail."
+ },
+ {
+  "id": "exp17",
+  "arabic": "يَدٌ وَاحِدَةٌ لَا تُصَفِّق",
+  "translation": "L’union fait la force, Seul on ne peut rien faire",
+  "category": "Proverbes",
+  "context": "Souligne l’importance de la coopération et du travail d’équipe. Mot à mot : « Une seule main ne peut applaudir ».",
+  "example": "نَحْنُ بِحَاجَةٍ إِلَى مُسَاعَدَتِكَ، فَيَدٌ وَاحِدَةٌ لَا تُصَفِّقُ.",
+  "exampleTranslation": "Nous avons besoin de ton aide : seul, on ne peut rien faire."
+ },
+ {
+  "id": "exp18",
+  "arabic": "الوَقْتُ كَالسَّيْف",
+  "translation": "Le temps est une épée",
+  "category": "Proverbes",
+  "context": "Proverbe célèbre : « Le temps est une épée, si tu ne le coupes pas, il te coupe ». Pour souligner l’urgence et la valeur du temps.",
+  "example": "اُدْرُسْ جَيِّدًا، فَالوَقْتُ كَالسَّيْفِ.",
+  "exampleTranslation": "Étudie bien : le temps est une épée."
+ },
+ {
+  "id": "exp19",
+  "arabic": "مَبْرُوك",
+  "translation": "Félicitations !",
+  "category": "Vœux",
+  "context": "Utilisée pour féliciter quelqu’un pour un mariage, une naissance, une promotion ou toute réussite.",
+  "example": "نَجَحْتُ فِي الاِمْتِحَانِ! مَبْرُوك!",
+  "exampleTranslation": "J’ai réussi l’examen ! Félicitations !"
+ },
+ {
+  "id": "exp20",
+  "arabic": "لَا بَأْس",
+  "translation": "Pas de mal, Ce n’est rien",
+  "category": "Politesse",
+  "context": "Pour rassurer quelqu’un ou dire que tout va bien après un petit incident ou une maladie.",
+  "example": "عُذْرًا عَلَى التَّأْخِيرِ. لَا بَأْس.",
+  "exampleTranslation": "Désolé pour le retard. Ce n’est rien."
+ },
+ {
+  "id": "exp21",
+  "arabic": "فِي أَمَانِ اللَّه",
+  "translation": "Sous la protection de Dieu, Au revoir",
+  "category": "Politesse",
+  "context": "Une manière pieuse et chaleureuse de dire au revoir à quelqu’un qui part.",
+  "example": "أَنَا ذَاهِبٌ الآنَ. فِي أَمَانِ اللَّهِ!",
+  "exampleTranslation": "Je pars maintenant. Que Dieu te garde !"
+ },
+ {
+  "id": "exp22",
+  "arabic": "تَشَرَّفْنَا",
+  "translation": "Enchanté(e), Nous sommes honorés",
+  "category": "Politesse",
+  "context": "Expression de politesse utilisée lors des présentations initiales.",
+  "example": "أَنَا أَحْمَدُ. تَشَرَّفْنَا يَا أَحْمَدُ.",
+  "exampleTranslation": "Je suis Ahmed. — Enchanté, Ahmed."
+ },
+ {
+  "id": "exp23",
+  "arabic": "بِالصِّحَّةِ وَالعَافِيَة",
+  "translation": "Bon appétit, À votre santé",
+  "category": "Politesse",
+  "context": "Souhaité avant un repas ou lorsqu’on voit quelqu’un manger ou boire.",
+  "example": "هَذَا الطَّعَامُ لَذِيذٌ! بِالصِّحَّةِ وَالعَافِيَة!",
+  "exampleTranslation": "Ce plat est délicieux ! — Bon appétit !"
+ },
+ {
+  "id": "exp24",
+  "arabic": "لَوْ سَمَحْتَ",
+  "translation": "S’il te plaît, Excusez-moi",
+  "category": "Politesse",
+  "context": "Formule de politesse pour aborder quelqu’un ou demander un service. Au féminin : لَوْ سَمَحْتِ.",
+  "example": "لَوْ سَمَحْتَ، أَيْنَ المَحَطَّةُ؟",
+  "exampleTranslation": "Excusez-moi, où est la gare ?"
+ },
+ {
+  "id": "exp25",
+  "arabic": "مَعَ السَّلَامَة",
+  "translation": "Au revoir, Allez avec la paix",
+  "category": "Politesse",
+  "context": "La formule de départ la plus standard et polyvalente en arabe.",
+  "example": "يَوْمٌ سَعِيدٌ! مَعَ السَّلَامَة.",
+  "exampleTranslation": "Bonne journée ! — Au revoir."
+ },
+ {
+  "id": "exp26",
+  "arabic": "هَنِيئًا لَكَ",
+  "translation": "Profites-en bien, Bon appétit",
+  "category": "Politesse",
+  "context": "Utilisé pour féliciter quelqu’un qui profite de quelque chose de plaisant (repas, repos, etc.).",
+  "example": "هَذِهِ قَهْوَةٌ مُمْتَازَةٌ! هَنِيئًا لَكَ!",
+  "exampleTranslation": "Ce café est excellent ! — Profites-en bien !"
+ },
+ {
+  "id": "exp27",
+  "arabic": "أَهْلًا وَسَهْلًا",
+  "translation": "Bienvenue !",
+  "category": "Politesse",
+  "context": "La formule d’accueil par excellence pour souhaiter la bienvenue à un invité.",
+  "example": "أَهْلًا وَسَهْلًا يَا ضَيْفِي!",
+  "exampleTranslation": "Bienvenue, cher invité !"
+ },
+ {
+  "id": "exp28",
+  "arabic": "شُكْرًا جَزِيلًا",
+  "translation": "Merci beaucoup !",
+  "category": "Politesse",
+  "context": "Pour exprimer une gratitude plus profonde que le simple « شُكْرًا ».",
+  "example": "شُكْرًا جَزِيلًا عَلَى مُسَاعَدَتِكَ.",
+  "exampleTranslation": "Merci beaucoup pour ton aide."
+ },
+ {
+  "id": "exp29",
+  "arabic": "عَلَى مَا يُرَامُ",
+  "translation": "Au mieux, très bien",
+  "category": "Au quotidien",
+  "context": "Pour dire que tout se passe comme on le souhaite.",
+  "example": "كُلُّ شَيْءٍ عَلَى مَا يُرَامُ، شُكْرًا.",
+  "exampleTranslation": "Tout va pour le mieux, merci."
+ },
+ {
+  "id": "exp30",
+  "arabic": "هَيَّا بِنَا",
+  "translation": "Allons-y",
+  "category": "Au quotidien",
+  "context": "Pour entraîner quelqu’un avec soi. L’équivalent soutenu de « on y va ».",
+  "example": "هَيَّا بِنَا، سَنَتَأَخَّرُ!",
+  "exampleTranslation": "Allons-y, nous allons être en retard !"
+ },
+ {
+  "id": "exp31",
+  "arabic": "عَلَى كُلِّ حَالٍ",
+  "translation": "En tout cas",
+  "category": "Au quotidien",
+  "context": "Pour conclure ou changer de sujet.",
+  "example": "عَلَى كُلِّ حَالٍ، سَأَتَّصِلُ بِكَ غَدًا.",
+  "exampleTranslation": "En tout cas, je t’appelle demain."
+ },
+ {
+  "id": "exp32",
+  "arabic": "مِنْ حِينٍ إِلَى آخَرَ",
+  "translation": "De temps en temps",
+  "category": "Au quotidien",
+  "context": "Pour une action qui revient sans régularité.",
+  "example": "أَزُورُ جَدَّتِي مِنْ حِينٍ إِلَى آخَرَ.",
+  "exampleTranslation": "Je rends visite à ma grand-mère de temps en temps."
+ },
+ {
+  "id": "exp33",
+  "arabic": "وَجْهًا لِوَجْهٍ",
+  "translation": "Face à face",
+  "category": "Au quotidien",
+  "context": "Comme en français, au sens propre et au sens figuré.",
+  "example": "أُفَضِّلُ أَنْ نَتَكَلَّمَ وَجْهًا لِوَجْهٍ.",
+  "exampleTranslation": "Je préfère que nous parlions face à face."
+ },
+ {
+  "id": "exp34",
+  "arabic": "رَأْسًا عَلَى عَقِبٍ",
+  "translation": "Sens dessus dessous",
+  "category": "Au quotidien",
+  "context": "Mot à mot : « tête sur talon ». Pour un bouleversement complet.",
+  "example": "هَذَا الخَبَرُ غَيَّرَ حَيَاتِي رَأْسًا عَلَى عَقِبٍ.",
+  "exampleTranslation": "Cette nouvelle a mis ma vie sens dessus dessous."
+ },
+ {
+  "id": "exp35",
+  "arabic": "الصَّبْرُ مِفْتَاحُ الفَرَجِ",
+  "translation": "La patience finit par payer",
+  "category": "Proverbes",
+  "context": "Mot à mot : « la patience est la clé du soulagement ». L’un des proverbes les plus cités.",
+  "example": "لَا تَقْلَقْ، فَالصَّبْرُ مِفْتَاحُ الفَرَجِ.",
+  "exampleTranslation": "Ne t’inquiète pas, la patience finit par payer."
+ },
+ {
+  "id": "exp36",
+  "arabic": "مَنْ جَدَّ وَجَدَ",
+  "translation": "Qui se donne du mal réussit",
+  "category": "Proverbes",
+  "context": "Trois mots, une rime, et la forme conditionnelle en مَنْ.",
+  "example": "دَرَسَتْ كَثِيرًا وَنَجَحَتْ: مَنْ جَدَّ وَجَدَ.",
+  "exampleTranslation": "Elle a beaucoup étudié et elle a réussi : qui se donne du mal réussit."
+ },
+ {
+  "id": "exp37",
+  "arabic": "خَيْرُ الكَلَامِ مَا قَلَّ وَدَلَّ",
+  "translation": "Les paroles les plus courtes sont les meilleures",
+  "category": "Proverbes",
+  "context": "Mot à mot : « la meilleure parole est celle qui est brève et qui dit bien ».",
+  "example": "كَانَ خِطَابُهُ قَصِيرًا، وَخَيْرُ الكَلَامِ مَا قَلَّ وَدَلَّ.",
+  "exampleTranslation": "Son discours était court, et les paroles les plus courtes sont les meilleures."
+ },
+ {
+  "id": "exp38",
+  "arabic": "فِي العَجَلَةِ النَّدَامَةُ",
+  "translation": "Qui se presse le regrette",
+  "category": "Proverbes",
+  "context": "Seconde moitié d’un proverbe dont la première dit : « dans la lenteur, le salut ».",
+  "example": "فَكِّرْ جَيِّدًا قَبْلَ أَنْ تُقَرِّرَ، فَفِي العَجَلَةِ النَّدَامَةُ.",
+  "exampleTranslation": "Réfléchis bien avant de décider : qui se presse le regrette."
+ }
 ]

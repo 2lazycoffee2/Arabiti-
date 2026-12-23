@@ -1,1316 +1,1901 @@
 [
-  {
-    "id": "s0",
-    "title": "سِنَّاء وَالقِطُّ الْجَائِعُ - Senna et le chat affamé",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "هَذِهِ سِنَّاءُ.",
-        "romanization": "Hādhihi Sennā’u.",
-        "translation": "Ceci est Senna."
-      },
-      {
-        "arabic": "لِسِنَّاءَ قِطٌّ صَغِيرٌ جِدًّا.",
-        "romanization": "Li-Sennā’a qiṭṭun ṣaghīrun jiddan.",
-        "translation": "Senna a un tout petit chat."
-      },
-      {
-        "arabic": "اسْمُ الْقِطِّ: مِشْمِيشْ.",
-        "romanization": "Ism al-qiṭṭi: Mishmīsh.",
-        "translation": "Le nom du chat : Mishmish."
-      },
-      {
-        "arabic": "مِشْمِيشْ يُحِبُّ الْأَكْلَ كَثِيرًا!",
-        "romanization": "Mishmīsh yuḥibb al-akla kathīran!",
-        "translation": "Mishmish adore beaucoup manger !"
-      },
-      {
-        "arabic": "فِي الصَّبَاحِ، يَأْكُلُ مِشْمِيشْ سَمَكَةً.",
-        "romanization": "Fī aṣ-ṣabāḥ, ya’kul Mishmīsh samakatan.",
-        "translation": "Le matin, Mishmish mange un poisson."
-      },
-      {
-        "arabic": "فِي الْمَسَاءِ، يَأْكُلُ مِشْمِيشْ دَجَاجَةً.",
-        "romanization": "Fī al-masā’i, ya’kul Mishmīsh dajājatan.",
-        "translation": "Le soir, Mishmish mange un poulet."
-      },
-      {
-        "arabic": "يَوْمًا مَا، مِشْمِيشْ يَرَى فَأْرَةً صَغِيرَةً.",
-        "romanization": "Yawman mā, Mishmīsh yarā fa’rata ṣaghīratan.",
-        "translation": "Un jour, Mishmish voit une petite souris."
-      },
-      {
-        "arabic": "الْفَأْرَةُ تَقُولُ: 'أَنَا صَدِيقُكَ!'.",
-        "romanization": "Al-fa’ratu taqūlu: 'Anā ṣadīquka!'.",
-        "translation": "La souris dit : 'Je suis ton ami !'"
-      },
-      {
-        "arabic": "مِشْمِيشْ يَقُولُ: 'أَنْتَ طَعَامِي؟'.",
-        "romanization": "Mishmīsh yaqūlu: 'Anta ṭa‘āmī?'.",
-        "translation": "Mishmish dit : 'Tu es mon repas ?'"
-      },
-      {
-        "arabic": "الْفَأْرَةُ تَضْحَكُ وَتَهْرُبُ سَرِيعًا!",
-        "romanization": "Al-fa’ratu taḍḥaku wa-tahribu sarī‘an!",
-        "translation": "La souris rit et s'enfuit rapidement !"
-      },
-      {
-        "arabic": "مِشْمِيشْ يَنَامُ وَيَحْلُمُ بِالْفَأْرَةِ.",
-        "romanization": "Mishmīsh yanāmu wa-yaḥlumu bi-l-fa’rati.",
-        "translation": "Mishmish dort et rêve de la souris."
-      },
-      {
-        "arabic": "سِنَّاءُ تَضْحَكُ: 'مِشْمِيشْ قِطٌّ لَطِيفٌ!'.",
-        "romanization": "Sennā’u taḍḥaku: 'Mishmīsh qiṭṭun laṭīfun!'.",
-        "translation": "Senna rit : 'Mishmish est un chat mignon !'"
-      }
-    ]
-  },
-  {
-    "id": "s1",
-    "title": "طَارِق الطَّالِب - La journée de Tariq (L'étudiant)",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "هَذَا طَارِق.",
-        "romanization": "Hādha Ṭāriq.",
-        "translation": "C'est Tariq."
-      },
-      {
-        "arabic": "طَارِقٌ طَالِبٌ فِي الْجَامِعَةِ يَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ.",
-        "romanization": "Ṭāriq ṭālib fī al-jāmi‘ati yadrus al-lughat al-‘arabiyya.",
-        "translation": "Tariq est étudiant à l'université, il étudie la langue arabe."
-      },
-      {
-        "arabic": "يَسْتَيْقِظُ طَارِق مُبَكِّرًا كُلَّ يَوْمٍ فِي السَّاعَةِ السَّابِعَةِ.",
-        "romanization": "Yastayqiẓ Ṭāriq mubakkiran kulla yawm fī as-sā‘at as-sābi‘a.",
-        "translation": "Tariq se réveille tôt tous les jours à sept heures."
-      },
-      {
-        "arabic": "يُحِبُّ طَارِق شُرْبَ الْقَهْوَةِ مَعَ الْحَلِيبِ فِي الصَّبَاحِ، وَيَقْرَأُ الْأَخْبَارَ.",
-        "romanization": "Yuḥibb Ṭāriq shurb al-qahwati ma‘a al-ḥalīb fī aṣ-ṣabāḥ, wa-yaqra’ al-’akhbār.",
-        "translation": "Tariq aime boire du café au lait le matin, et il lit les actualités."
-      },
-      {
-        "arabic": "ثُمَّ يَذْهَبُ إِلَى مَكْتَبَةِ الْجَامِعَةِ بِحَافِلَتِهِ الْمُفَضَّلَةِ.",
-        "romanization": "Thumma yadhhab 'ilā maktabat al-jāmi‘ati bi-ḥāfilatih al-mufaḍḍala.",
-        "translation": "Ensuite, il va à la bibliothèque de l'université avec son bus préféré."
-      },
-      {
-        "arabic": "هُنَاكَ، يَلْتَقِي بِأَصْدِقَائِهِ وَيَتَحَدَّثُونَ كَثِيرًا.",
-        "romanization": "Hunāka, yaltaqī bi-’aṣdiqā’ih wa-yataḥaddathūna kathīran.",
-        "translation": "Là-bas, il rencontre ses amis et ils discutent beaucoup."
-      }
-    ]
-  },
-  {
-    "id": "s2",
-    "title": "سَارَة وَسُوق مُرَّاكُش - Sarah et le marché de Marrakech",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "فِي الصَّيْفِ الْمَاضِي، سَافَرَتْ سَارَةُ وَصَدِيقَتُهَا إِلَى الْمَغْرِبِ لِقَضَاءِ الْعُطْلَةِ.",
-        "romanization": "Fī aṣ-ṣayf al-māḍī, sāfarat Sāra wa-ṣadīqatuhā 'ilā al-Maghrib li-qaḍā’ al-‘uṭla.",
-        "translation": "L'été dernier, Sarah et son amie ont voyagé au Maroc pour passer les vacances."
-      },
-      {
-        "arabic": "زَارَتْ مَدِينَةَ مُرَّاكُشَ الْجَمِيلَةَ وَالْقَدِيمَةَ وَتَجَوَّلَتْ فِي شَوَارِعِهَا الضَّيِّقَةِ.",
-        "romanization": "Zārat madīnat Murrākush al-jamīla wa-al-qadīma wa-tajawwalat fī shawāri‘ihā aḍ-ḍayyiqa.",
-        "translation": "Elle a visité la belle et ancienne ville de Marrakech et s'est promenée dans ses rues étroites."
-      },
-      {
-        "arabic": "كَانَتْ دَرَجَةُ الْحَرَارَةِ مُرْتَفِعَةً جِدًّا، لَكِنَّ الْأَجْوَاءَ كَانَتْ مُدْهِشَةً.",
-        "romanization": "Kānat darajat al-ḥarāra murtafi‘atan jiddan, lākinna al-’ajwā’ kānat mudhisha.",
-        "translation": "La température était très élevée, mais l'atmosphère était étonnante."
-      },
-      {
-        "arabic": "ذَهَبَتْ إِلَى السُّوقِ الْكَبِيرِ، الْمَعْرُوفِ بِاسْمِ 'الْمَدِينَةَ'.",
-        "romanization": "Dhahabat 'ilā as-sūq al-kabīr, al-ma‘rūf bi-ism 'al-madīna'.",
-        "translation": "Elle est allée au grand marché, connu sous le nom de 'La Médina'."
-      },
-      {
-        "arabic": "تَحَدَّثَتْ مَعَ بَائِعِ التَّوَابِلِ وَاشْتَرَتِ الزَّعْفَرَانَ وَالْكَمُّونَ.",
-        "romanization": "Taḥaddathat ma‘a bā’i‘ at-tawābil wa-ishtarati az-za‘farān wa-al-kammūn.",
-        "translation": "Elle a discuté avec le vendeur d'épices et a acheté du safran et du cumin."
-      },
-      {
-        "arabic": "كَانَتْ تَجْرِبَةً رَائِعَةً لَنْ تَنْسَاهَا أَبَدًا، وَالنَّاسُ هُنَاكَ كُرَمَاءُ جِدًّا.",
-        "romanization": "Kānat tajribatan rā’i‘atan lan tansāhā ’abadan, wa-an-nās hunāka kuramā’ jiddan.",
-        "translation": "C'était une expérience merveilleuse qu'elle n'oubliera jamais, et les gens y sont très généreux."
-      }
-    ]
-  },
-  {
-    "id": "s3",
-    "title": "مكتب البريد - À la poste",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "أُرِيدُ إِرْسَالَ رِسَالَةٍ إِلَى فَرَنْسَا.",
-        "romanization": "’Urīd ’irsāl risāla 'ilā Faransā.",
-        "translation": "Je veux envoyer une lettre en France."
-      },
-      {
-        "arabic": "أَيْنَ هُوَ مَكْتَبُ الْبَرِيدِ مِنْ فَضْلِكَ؟",
-        "romanization": "’Ayna huwa maktab al-barīd min faḍlik?",
-        "translation": "Où est le bureau de poste s'il vous plaît ?"
-      },
-      {
-        "arabic": "إِنَّهُ فِي نِهَايَةِ هَذَا الشَّارِعِ، عَلَى الْيَمِينِ.",
-        "romanization": "’Innahu fī nihāyat hādha ash-shāri‘, ‘alā al-yamīn.",
-        "translation": "Il se trouve à la fin de cette rue, sur la droite."
-      },
-      {
-        "arabic": "أُرِيدُ شِرَاءَ طَوَابِعَ بَرِيدِيَّةٍ أَيْضًا.",
-        "romanization": "’Urīd shirā’ ṭawābi‘ barīdiyya ’ayḍan.",
-        "translation": "Je veux acheter des timbres postaux aussi."
-      },
-      {
-        "arabic": "كَمْ يُكَلِّفُ إِرْسَالُ هَذَا الطَّرْدِ؟",
-        "romanization": "Kam yukallif ’irsāl hādha aṭ-ṭard?",
-        "translation": "Combien coûte l'envoi de ce colis ?"
-      },
-      {
-        "arabic": "شُكْرًا جَزِيلًا لِمُسَاعَدَتِكَ، يَوْمًا سَعِيدًا.",
-        "romanization": "Shukran jazīlan li-musā‘adatik, yawman sa‘īdan.",
-        "translation": "Merci beaucoup pour votre aide, passez une bonne journée."
-      }
-    ]
-  },
-  {
-    "id": "s4",
-    "title": "الصحراء الكبرى - Le Grand Sahara",
-    "difficulty": "Avancé",
-    "segments": [
-      {
-        "arabic": "الصَّحْرَاءُ لَيْسَتْ فَقَطْ رِمَالًا فَارِغَةً وَلَا حَيَاةَ فِيهَا.",
-        "romanization": "Aṣ-ṣaḥrā’ laysat faqaṭ rimālan fārighatan wa-lā ḥayāta fīhā.",
-        "translation": "Le désert n'est pas seulement du sable vide sans vie."
-      },
-      {
-        "arabic": "إِنَّهَا أَدَاةٌ تُعَلِّمُنَا الصَّبْرَ وَالْهُدُوءَ فِي عَالَمٍ سَرِيعٍ وَمَلِيءٍ بِالضَّوْضَاءِ.",
-        "romanization": "’Innahā ’adāt tu‘allimunā aṣ-ṣabr wa-al-hudū’ fī ‘ālamin sarī‘in wa-malī’in bi-aḍ-ḍawḍā’.",
-        "translation": "C'est un outil qui nous enseigne la patience et le calme dans un monde rapide et bruyant."
-      },
-      {
-        "arabic": "فِي اللَّيْلِ، النُّجُومُ تُضِيءُ السَّمَاءَ كَالْمَصَابِيحِ الْقَوِيَّةِ فِي الظَّلَامِ الْحَالِكِ.",
-        "romanization": "Fī al-layl, an-nujūm tuḍī’ as-samā’ ka-al-maṣābīḥ al-qawiyya fī aẓ-ẓalām al-ḥālik.",
-        "translation": "La nuit, les étoiles illuminent le ciel comme de puissantes lampes dans l'obscurité totale."
-      },
-      {
-        "arabic": "يَجْلِسُ الْبَدْوُ حَوْلَ النَّارِ يَتَبَادَلُونَ الْقِصَصَ وَالْأَشْعَارَ الْقَدِيمَةَ وَيَشْرَبُونَ الشَّايَ بِالنَّعْنَاعِ.",
-        "romanization": "Yajlis al-badw ḥawla an-nār yatabādalūn al-qiṣaṣ wa-al-’ash‘ār al-qadīma wa-yashrabūn ash-shāy bi-an-na‘nā‘.",
-        "translation": "Les bédouins s'assoient autour du feu, échangeant contes et poésies anciennes, et boivent du thé à la menthe."
-      },
-      {
-        "arabic": "إِدْرَاكُ عَظَمَةِ الْخَالِقِ يَتَجَلَّى بِوُضُوحٍ فِي هَذَا الصَّمْتِ الْعَظِيمِ.",
-        "romanization": "’Idrāk ‘aẓamat al-khāliq yatajallā bi-wuḍūḥin fī hādha aṣ-ṣamt al-‘aẓīm.",
-        "translation": "La réalisation de la grandeur du Créateur se manifeste clairement dans ce silence grandiose."
-      }
-    ]
-  },
-  {
-    "id": "s5",
-    "title": "فصل الشتاء والثلج - L'Hiver et la Neige",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "جَاءَ فَصْلُ الشِّتَاءِ أَخِيرًا وَتَغَيَّرَ لَوْنُ الْجِبَالِ.",
-        "romanization": "Jā’a faṣl ash-shitā’ ’akhīran wa-taghayyara lawn al-jibāl.",
-        "translation": "La saison d'hiver est enfin arrivée et la couleur des montagnes a changé."
-      },
-      {
-        "arabic": "سَقَطَ الثَّلْجُ طَوَالَ اللَّيْلِ وَغَطَّى الْأَشْجَارَ وَالْبُيُوتَ.",
-        "romanization": "Saqaṭa ath-thalj ṭawāla al-layl wa-ghaṭṭā al-’ashjār wa-al-buyūt.",
-        "translation": "La neige est tombée toute la nuit et a couvert les arbres et les maisons."
-      },
-      {
-        "arabic": "فِي الصَّبَاحِ، خَرَجَ الْأَطْفَالُ لِلَّعِبِ وَبِنَاءِ رَجُلِ الثَّلْجِ.",
-        "romanization": "Fī aṣ-ṣabāḥ, kharaja al-’aṭfāl li-al-la‘ib wa-binā’ rajul ath-thalj.",
-        "translation": "Le matin, les enfants sont sortis pour jouer et construire un bonhomme de neige."
-      },
-      {
-        "arabic": "الْجَوُّ بَارِدٌ جِدًّا وَنَحْتَاجُ لِمَلَابِسَ صُوفِيَّةٍ سَمِيكَةٍ.",
-        "romanization": "Al-jaww bārid jiddan wa-naḥtāj li-malābis ṣūfiyya samīka.",
-        "translation": "Le temps est très froid et nous avons besoin de vêtements en laine épais."
-      },
-      {
-        "arabic": "الْأُمُّ أَعَدَّتْ حِسَاءً سَاخِنًا لِجَمِيعِ أَفْرَادِ الْأُسْرَةِ لِتَدْفِئَتِهِمْ.",
-        "romanization": "Al-’umm ’a‘addat ḥisā’an sākhinan li-jamī‘ ’afrād al-’usra li-tadfi’atihim.",
-        "translation": "La mère a préparé une soupe chaude pour tous les membres de la famille afin de les réchauffer."
-      }
-    ]
-  },
-  {
-    "id": "s6",
-    "title": "عائلة أحمد - La famille d'Ahmed",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "عَائِلَةُ أَحْمَدَ صَغِيرَةٌ وَسَعِيدَةٌ.",
-        "romanization": "‘Ā’ilat ’Aḥmad ṣaghīra wa-sa‘īda.",
-        "translation": "La famille d'Ahmed est petite et heureuse."
-      },
-      {
-        "arabic": "وَالِدُهُ يَعْمَلُ طَبِيبًا فِي الْمُسْتَشْفَى الْكَبِيرِ.",
-        "romanization": "Wāliduhu ya‘mal ṭabīban fī al-mustashfā al-kabīr.",
-        "translation": "Son père travaille comme médecin dans le grand hôpital."
-      },
-      {
-        "arabic": "وَوَالِدَتُهُ مُعَلِّمَةٌ فِي مَدْرَسَةٍ ابْتِدَائِيَّةٍ.",
-        "romanization": "Wa-wālidatuhu mu‘allima fī madrasa ibtidā’iyya.",
-        "translation": "Et sa mère est enseignante dans une école primaire."
-      },
-      {
-        "arabic": "لَدَيْهِ أُخْتٌ وَاحِدَةٌ اسْمُهَا مَرْيَمُ.",
-        "romanization": "Ladayhi ’ukht wāḥida ismuhā Maryamu.",
-        "translation": "Il a une seule sœur qui s'appelle Maryam."
-      },
-      {
-        "arabic": "فِي يَوْمِ الْأَحَدِ، تَذْهَبُ الْعَائِلَةُ إِلَى الْحَدِيقَةِ.",
-        "romanization": "Fī yawm al-’aḥad, tadhhab al-‘ā’ila 'ilā al-ḥadīqa.",
-        "translation": "Le dimanche, la famille va au parc."
-      }
-    ]
-  },
-  {
-    "id": "s7",
-    "title": "القطة السوداء الفضولية - Le chat noir curieux",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "لَدَيْنَا قِطَّةٌ سَوْدَاءُ صَغِيرَةٌ، عُيُونُهَا خَضْرَاءُ.",
-        "romanization": "Ladaynā qiṭṭa sawdā’ ṣaghīra, ‘uyūnuhā khaḍrā’.",
-        "translation": "Nous avons un petit chat noir, ses yeux sont verts."
-      },
-      {
-        "arabic": "الْقِطَّةُ تُحِبُّ اللَّعِبَ بِكُرَةِ الصُّوفِ طَوَالَ الْيَوْمِ.",
-        "romanization": "Al-qiṭṭa tuḥibb al-la‘ib bi-kurat aṣ-ṣūf ṭawāla al-yawm.",
-        "translation": "Le chat aime jouer avec une pelote de laine toute la journée."
-      },
-      {
-        "arabic": "فِي اللَّيْلِ، تَجْلِسُ قُرْبَ النَّافِذَةِ وَتَنْظُرُ إِلَى الْقَمَرِ.",
-        "romanization": "Fī al-layl, tajlis qurba an-nāfidha wa-tanẓur 'ilā al-qamar.",
-        "translation": "La nuit, il s'assoit près de la fenêtre et regarde la lune."
-      },
-      {
-        "arabic": "تَنَامُ الْقِطَّةُ كَثِيرًا وَتُحِبُّ النَّوْمَ عَلَى سَرِيرِي.",
-        "romanization": "Tanām al-qiṭṭa kathīran wa-tuḥibb an-nawm ‘alā sarīrī.",
-        "translation": "Le chat dort beaucoup et aime dormir sur mon lit."
-      }
-    ]
-  },
-  {
-    "id": "s8",
-    "title": "زيارة المطعم التقليدي - Visite du restaurant traditionnel",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "مَسَاءَ أَمْسِ، ذَهَبْتُ أَنَا وَزُمَلائِي فِي الْعَمَلِ إِلَى مَطْعَمٍ لُبْنَانِيٍّ تَقْلِيدِيٍّ.",
-        "romanization": "Masā’a ’amsi, dhahabtu ’ana wa-zumalā’ī fī al-‘amali ’ilā maṭ‘amin lubnāniyyin taqlīdiyyin.",
-        "translation": "Hier soir, mes collègues de travail et moi sommes allés dans un restaurant libanais traditionnel."
-      },
-      {
-        "arabic": "كَانَ الْمَكَانُ مُزَيَّنًا بِأَضْوَاءٍ خَافِتَةٍ وَمُوسِيقَى كِلاسِيكِيَّةٍ هَادِئَةٍ.",
-        "romanization": "Kāna al-makānu muzayyanan bi-’aḍwā’in khāfitatin wa-mūsīqā kilāsīkiyyatin hādi’atin.",
-        "translation": "L'endroit était décoré avec des lumières tamisées et une musique classique calme."
-      },
-      {
-        "arabic": "طَلَبْنَا الْحُمُّصَ، التَّبُّولَةَ، وَالْكَثِيرَ مِنَ الْمَشْوِيَّاتِ اللَّذِيذَةِ.",
-        "romanization": "Ṭalabnā al-ḥummuṣa, at-tabbūlata, wa-al-kathīra min al-mashwiyyāti al-ladhīdhati.",
-        "translation": "Nous avons commandé du houmous, du taboulé et beaucoup de délicieuses grillades."
-      },
-      {
-        "arabic": "الْمَطْعَمُ كَانَ مُزْدَحِمًا، لَكِنَّ الْخِدْمَةَ كَانَتْ سَرِيعَةً وَمُمْتَازَةً.",
-        "romanization": "Al-maṭ‘amu kāna muzdaḥiman, lākinna al-khidmata kānat sarī‘atan wa-mumtāzatan.",
-        "translation": "Le restaurant était bondé, mais le service était rapide et excellent."
-      },
-      {
-        "arabic": "فِي النِّهَايَةِ، شَرِبْنَا الْقَهْوَةَ الْعَرَبِيَّةَ مَعَ الْحَلَوِيَّاتِ.",
-        "romanization": "Fī an-nihāyati, sharibnā al-qahwata al-‘arabiyyata ma‘a al-ḥalawiyyāti.",
-        "translation": "À la fin, nous avons bu du café arabe avec des pâtisseries."
-      }
-    ]
-  },
-  {
-    "id": "s9",
-    "title": "رحلة بالقطار السريع - Un voyage en train à grande vitesse",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "رَكِبْتُ الْقِطَارَ السَّرِيعَ مِنَ الْعَاصِمَةِ مُتَوَجِّهًا إِلَى مَدِينَةٍ سَاحِلِيَّةٍ.",
-        "romanization": "Rakibtu al-qiṭār as-sarī‘ min al-‘āṣima mutawajjihan 'ilā madīna sāḥiliyya.",
-        "translation": "J'ai pris le train à grande vitesse de la capitale en direction d'une ville côtière."
-      },
-      {
-        "arabic": "كَانَتِ الْمَنَاظِرُ تَتَغَيَّرُ بِسُرْعَةٍ مِنَ الْجِبَالِ الْمُرْتَفِعَةِ إِلَى الْحُقُولِ الْخَضْرَاءِ.",
-        "romanization": "Kānati al-manāẓir tataghayyar bi-sur‘atin min al-jibāl al-murtafi‘a 'ilā al-ḥuqūl al-khaḍrā’.",
-        "translation": "Les paysages changeaient rapidement, passant des hautes montagnes aux champs verts."
-      },
-      {
-        "arabic": "جَلَسْتُ بِقُرْبِ النَّافِذَةِ أَقْرَأُ كِتَابًا مُمْتِعًا عَنِ التَّارِيخِ الْقَدِيمِ.",
-        "romanization": "Jalastu bi-qurbi an-nāfidha ’aqra’ kitāban mumti‘an ‘an at-tārīkh al-qadīm.",
-        "translation": "Je me suis assis près de la fenêtre en lisant un livre intéressant sur l'histoire ancienne."
-      },
-      {
-        "arabic": "الْقِطَارُ يُوَفِّرُ خِدْمَةَ الْإِنْتِرْنِتِ الْمَجَّانِيَّةَ، مِمَّا سَمَحَ لِي بِإِنْجَازِ بَعْضِ الْعَمَلِ.",
-        "romanization": "Al-qiṭār yuwaffir khidmat al-’intirnit al-majjāniyya, mimmā samaḥa lī bi-’injāz ba‘ḍ al-‘amal.",
-        "translation": "Le train propose une connexion Internet gratuite, ce qui m'a permis d'avancer dans mon travail."
-      },
-      {
-        "arabic": "وَصَلْنَا فِي الْمَوْعِدِ الْمُحَدَّدِ تَمَامًا دُونَ أَيِّ تَأْخِيرٍ.",
-        "romanization": "Waṣalnā fī al-maw‘id al-muḥaddad tamāman dūna ’ayyi ta’khīr.",
-        "translation": "Nous sommes arrivés exactement à l'heure prévue, sans aucun retard."
-      }
-    ]
-  },
-  {
-    "id": "s10",
-    "title": "اكتشاف الفضاء - L'exploration spatiale",
-    "difficulty": "Avancé",
-    "segments": [
-      {
-        "arabic": "لَطَالَمَا نَظَرَ الْإِنْسَانُ إِلَى النُّجُومِ مُتَسَائِلًا عَمَّا يُوجَدُ خَلْفَ غِلَافِنَا الْجَوِّيِّ.",
-        "romanization": "Laṭālamā naẓara al-’insān 'ilā an-nujūm mutasā’ilan ‘ammā yūjad khalfa ghilāfinā al-jawwiyy.",
-        "translation": "L'Homme a longtemps regardé les étoiles en se demandant ce qu'il y a au-delà de notre atmosphère."
-      },
-      {
-        "arabic": "بِفَضْلِ التِّكْنُولُوجْيَا الْحَدِيثَةِ وَأَجْهِزَةِ التِّلِسْكُوبِ الْمُتَطَوِّرَةِ، بَدَأْنَا نَكْتَشِفُ الْكَوَاكِبَ الْبَعِيدَةَ.",
-        "romanization": "Bi-faḍli at-tiknūlūjyā al-ḥadītha wa-’ajhizat at-tiliskūb al-mutaṭawwira, bada’nā naktashif al-kawākib al-ba‘īda.",
-        "translation": "Grâce aux technologies modernes et aux télescopes avancés, nous avons commencé à découvrir des planètes lointaines."
-      },
-      {
-        "arabic": "إِرْسَالُ رُوبُوتَاتٍ إِلَى الْمِرِّيخِ شَكَّلَ قَفْزَةً نَوْعِيَّةً فِي فَهْمِنَا لِلنِّظَامِ الشَّمْسِيِّ.",
-        "romanization": "’Irsāl rūbūtāt 'ilā al-Mirrīkh shakkala qafzatan naw‘iyyatan fī fahminā li-an-niẓām ash-shamsiyy.",
-        "translation": "L'envoi de robots sur Mars a constitué un bond qualitatif dans notre compréhension du système solaire."
-      },
-      {
-        "arabic": "وَمَعَ ذَلِكَ، لَا يَزَالُ الْكَوْنُ الْوَاسِعُ يُخَبِّئُ أَسْرَارًا لَا تُعَدُّ وَلَا تُحْصَى.",
-        "romanization": "Wa-ma‘a dhālika, lā yazāl al-kawn al-wāsi‘ yukhabbi’ ’asrāran lā tu‘addu wa-lā tuḥṣā.",
-        "translation": "Cependant, le vaste univers recèle encore d'innombrables secrets."
-      },
-      {
-        "arabic": "رُبَّمَا فِي الْمُسْتَقْبَلِ الْقَرِيبِ، سَنَتَمَكَّنُ مِنَ السَّفَرِ عَبْرَ الْمَجَرَّاتِ وَالْعَيْشِ فِي مُسْتَعْمَرَاتٍ فَضَائِيَّةٍ.",
-        "romanization": "Rubbamā fī al-mustaqbal al-qarīb, sanatamakkanu min as-safar ‘abra al-majarrāt wa-al-‘aysh fī musta‘marāt faḍā’iyya.",
-        "translation": "Peut-être que dans un avenir proche, nous pourrons voyager à travers les galaxies et vivre dans des colonies spatiales."
-      }
-    ]
-  },
-  {
-    "id": "s11",
-    "title": "أهمية القراءة - L'importance de la lecture",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "الْقِرَاءَةُ غِذَاءُ الْعَقْلِ وَالرُّوحِ، وَهِيَ نَافِذَةٌ تُطِلُّ بِنَا عَلَى عَوَالِمَ مَجْهُولَةٍ.",
-        "romanization": "Al-qirā’a ghadhā’ al-‘aql wa-ar-rūḥ, wa-hiya nāfidhatun tuṭillu binā ‘alā ‘awālima majhūla.",
-        "translation": "La lecture est la nourriture de l'esprit et de l'âme, et c'est une fenêtre qui donne sur des mondes inconnus."
-      },
-      {
-        "arabic": "كُلُّ كِتَابٍ تَقْرَؤُهُ يُضِيفُ إِلَى عُمْرِكَ تَجْرِبَةً جَدِيدَةً وَحَيَاةً أُخْرَى.",
-        "romanization": "Kullu kitābin taqra’uhu yuḍīfu 'ilā ‘umrik tajribatan jadīdatan wa-ḥayātan ’ukhrā.",
-        "translation": "Chaque livre que vous lisez ajoute à votre vie une nouvelle expérience et une autre vie."
-      },
-      {
-        "arabic": "الْكُتُبُ تَزِيدُ مِنْ مُفْرَدَاتِنَا وَتُسَاعِدُنَا عَلَى التَّعْبِيرِ عَنْ أَفْكَارِنَا بِوُضُوحٍ أَفْضَلَ.",
-        "romanization": "Al-kutub tazīdu min mufradātinā wa-tusā‘idunā ‘alā at-ta‘bīr ‘an ’afkārinā bi-wuḍūḥin ’afḍal.",
-        "translation": "Les livres augmentent notre vocabulaire et nous aident à exprimer nos idées plus clairement."
-      },
-      {
-        "arabic": "مِنَ الْأَفْضَلِ تَخْصِيصُ نِصْفِ سَاعَةٍ عَلَى الْأَقَلِّ يَوْمِيًّا لِلْقِرَاءَةِ الْحُرَّةِ.",
-        "romanization": "Min al-’afḍal takhṣīṣ niṣfi sā‘atin ‘alā al-’aqalli yawmiyyan li-al-qirā’a al-ḥurra.",
-        "translation": "Il est préférable de consacrer au moins une demi-heure par jour à la lecture libre."
-      },
-      {
-        "arabic": "الشُّعُوبُ الَّتِي تَقْرَأُ هِيَ الشُّعُوبُ الَّتِي تَقُودُ التَّطَوُّرَ وَالِابْتِكَارَ.",
-        "romanization": "Ash-shu‘ūb allatī taqra’ hiya ash-shu‘ūb allatī taqūdu at-taṭawwur wa-al-ibtikār.",
-        "translation": "Les peuples qui lisent sont ceux qui mènent le développement et l'innovation."
-      }
-    ]
-  },
-  {
-    "id": "s12",
-    "title": "المكتبة القديمة في المدينة - L'ancienne bibliothèque de la ville",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "يُوجَدُ فِي وَسَطِ مَدِينَتِنَا مَكْتَبَةٌ قَدِيمَةٌ مَبْنِيَّةٌ مِنَ الْحَجَرِ الْأَبْيَضِ.",
-        "romanization": "Yūjadu fī wasaṭi madīnatinā maktabatun qadīmatun mabniyyatun min al-ḥajar al-’abyaḍ.",
-        "translation": "Au centre de notre ville se trouve une ancienne bibliothèque construite en pierre blanche."
-      },
-      {
-        "arabic": "تَأَسَّسَتْ هَذِهِ الْمَكْتَبَةُ قَبْلَ أَكْثَرَ مِنْ مِائَةِ عَامٍ، وَتَحْتَوِي عَلَى مَخْطُوطَاتٍ نَادِرَةٍ.",
-        "romanization": "Ta’assasat hādhihi al-maktaba qabla ’akthara min mi’ati ‘ām, wa-taḥtawī ‘alā makhṭūṭāt nādira.",
-        "translation": "Cette bibliothèque a été fondée il y a plus de cent ans et contient des manuscrits rares."
-      },
-      {
-        "arabic": "رَائِحَةُ الْوَرَقِ الْقَدِيمِ وَالْهُدُوءُ التَّامُّ يَجْعَلَانِ الْمَكَانَ سَاحِرًا لِلِاسْتِكْشَافِ.",
-        "romanization": "Rā’iḥat al-waraq al-qadīm wa-al-hudū’ at-tāmm yaj‘alāni al-makān sāḥiran li-l-istikshāf.",
-        "translation": "L'odeur du vieux papier et le calme absolu rendent l'endroit magique à explorer."
-      },
-      {
-        "arabic": "يَأْتِي الْبَاحِثُونَ وَالطُّلَّابُ مِنْ كُلِّ مَكَانٍ لِلْبَحْثِ فِي أَدْرَاجِهَا الْخَشَبِيَّةِ الْعَتِيقَةِ.",
-        "romanization": "Ya’tī al-bāḥithūn wa-aṭ-ṭullāb min kulli makān li-al-baḥth fī ’adrājihā al-khashabiyya al-‘atīqa.",
-        "translation": "Des chercheurs et des étudiants viennent de partout pour fouiller dans ses tiroirs en bois antiques."
-      }
-    ]
-  },
-  {
-    "id": "s13",
-    "title": "الرياضة والصحة - Le sport et la santé",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "ممارسة الرياضة مفيدة جداً لصحة الجسم والعقل.",
-        "romanization": "Mumārasat ar-riyāḍa mufīdatun jiddan li-ṣiḥḥat al-jism wa-al-‘aql.",
-        "translation": "La pratique du sport est très bénéfique pour la santé du corps et de l'esprit."
-      },
-      {
-        "arabic": "ينصح الأطباء بالمشي لمدة نصف ساعة كل يوم في الهواء الطلق.",
-        "romanization": "Yanṣaḥu al-aṭibbā’ bi-al-mashī li-muddat niṣf sā‘a kulla yawm fī al-hawā’ aṭ-ṭalaq.",
-        "translation": "Les médecins recommandent de marcher une demi-heure chaque jour en plein air."
-      },
-      {
-        "arabic": "الرياضة تقوي القلب العضلات وتساعد على النوم المريح.",
-        "romanization": "Ar-riyāḍa tuqawwī al-qalb wa-al-‘aḍalāt wa-tusā‘idu ‘alā an-nawm al-murīḥ.",
-        "translation": "Le sport renforce le cœur, les muscles et aide à dormir confortablement."
-      },
-      {
-        "arabic": "الماء مهم جداً، ويجب شرب الكثير منه أثناء التمرين وبعده.",
-        "romanization": "Al-mā’ muhimmun jiddan, wa-yajibu shurb al-kathīr minhu athnā’ at-tamrīn wa-ba‘dahu.",
-        "translation": "L'eau est très importante, et il faut en boire beaucoup pendant et après l'exercice."
-      },
-      {
-        "arabic": "العقل السليم في الجسم السليم.",
-        "romanization": "Al-‘aql as-salīm fī al-jism as-salīm.",
-        "translation": "Un esprit sain dans un corps sain."
-      }
-    ]
-  },
-  {
-    "id": "s14",
-    "title": "حلم بناء طائرة - Le rêve de construire un avion",
-    "difficulty": "Avancé",
-    "segments": [
-      {
-        "arabic": "كَانَ الشَّابُّ يَحْلُمُ مُنْذُ طُفُولَتِهِ بِتَصْمِيمِ طَائِرَتِهِ الْخَاصَّةِ وَالطَّيَرَانِ بِهَا.",
-        "romanization": "Kāna ash-shābb yaḥlumu mundhu ṭufūlatihi bi-taṣmīm ṭā’iratih al-khāṣṣa wa-aṭ-ṭayarān bihā.",
-        "translation": "Le jeune homme rêvait depuis son enfance de concevoir son propre avion et de le piloter."
-      },
-      {
-        "arabic": "قَضَى سَنَوَاتٍ فِي دِرَاسَةِ الدِّينَامِيكَا الْهَوَائِيَّةِ وَالْفِيزْيَاءِ لِفَهْمِ آَلِيَّاتِ الرَّفْعِ.",
-        "romanization": "Qaḍā sanawātin fī dirāsat ad-dīnāmīkā al-hawā’iyya wa-al-fīzyā’ li-fahmi ’āliyyāt ar-raf‘.",
-        "translation": "Il a passé des années à étudier l'aérodynamique et la physique pour comprendre les mécanismes de portance."
-      },
-      {
-        "arabic": "اسْتَخْدَمَ مَوَادَّ خَفِيفَةَ الْوَزْنِ مِثْلَ أَلْيَافِ الْكَرْبُونِ لِصِنَاعَةِ الْهَيْكَلِ الْخَارِجِيِّ.",
-        "romanization": "Istakhdama mawādda khafīfat al-wazn mithla ’alyāf al-karbūn li-ṣinā‘at al-haykal al-khārijiyy.",
-        "translation": "Il a utilisé des matériaux légers comme la fibre de carbone pour fabriquer l'ossature."
-      },
-      {
-        "arabic": "التَّجَارِبُ الْأُولَى كَانَتْ مُحْبِطَةً، وَشَهِدَتِ الْعَدِيدَ مِنَ الْأَعْطَالِ وَالْمَشَاكِلِ الْفَنِّيَّةِ.",
-        "romanization": "At-tajārib al-’ūlā kānat muḥbiṭa, wa-shahidati al-‘adīda min al-’a‘ṭāl wa-al-mashākil al-fanniyya.",
-        "translation": "Les premières expériences étaient frustrantes et ont connu de nombreuses pannes et problèmes techniques."
-      },
-      {
-        "arabic": "لَكِنْ بِالْإِصْرَارِ وَالْمُثَابَرَةِ، نَجَحَتِ الطَّائِرَةُ أَخِيرًا فِي التَّحْلِيقِ عَالِيًا فِي سَمَاءِ الْمَدِينَةِ.",
-        "romanization": "Lākin bi-al-’iṣrār wa-al-muthābara, najaḥati aṭ-ṭā’iratu ’akhīran fī at-taḥlīq ‘āliyan fī samā’ al-madīna.",
-        "translation": "Mais avec la persévérance et l'acharnement, l'avion a finalement réussi à s'envoler haut dans le ciel de la ville."
-      }
-    ]
-  },
-  {
-    "id": "s15",
-    "title": "اختراع الكتابة في بلاد الرافدين - L'invention de l'écriture en Mésopotamie",
-    "difficulty": "Avancé",
-    "segments": [
-      {
-        "arabic": "شَهِدَتْ بِلَادُ الرَّافِدَيْنِ قَفْزَةً حَضَارِيَّةً كُبْرَى عَبْرَ اخْتِرَاعِ الْكِتَابَةِ الْمِسْمَارِيَّةِ.",
-        "romanization": "Shahidat bilād ar-rāfidayn qafzatan ḥaḍāriyyatan kubrā ‘abra ikhtirā‘ al-kitāba al-mismāriyya.",
-        "translation": "La Mésopotamie a connu un grand bond civilisationnel grâce à l'invention de l'écriture cunéiforme."
-      },
-      {
-        "arabic": "فِي الْبِدَايَةِ، كَانَتِ الْكِتَابَةُ مُجَرَّدَ نُقُوشٍ تَصْوِيرِيَّةٍ تُسْتَخْدَمُ لِتَسْجِيلِ الْمُعَامَلَاتِ الزِّرَاعِيَّةِ وَالتِّجَارِيَّةِ.",
-        "romanization": "Fī al-bidāya, kānati al-kitāba mujarrada nuqūshin taṣwīriyyatin tustakhdamu li-tasjīl al-mu‘āmalāt az-zirā‘iyya wa-at-tijāriyya.",
-        "translation": "Au début, l'écriture n'était que des inscriptions pictographiques utilisées pour enregistrer les transactions agricoles et commerciales."
-      },
-      {
-        "arabic": "مَعَ مُرُورِ الزَّمَنِ، تَطَوَّرَتِ الرُّمُوزُ لِتُشِيرَ لِمَقَاطِعَ صَوْتِيَّةٍ مُجَرَّدَةٍ، مِمَّا أَتَاحَ تَدْوِينَ الْقَوَانِينِ وَالْقَصَائِدِ.",
-        "romanization": "Ma‘a murūri az-zaman, taṭawwarati ar-rumūzu li-tushīra li-maqāṭi‘a ṣawtiyyatin mujarradatin, mimmā ’atāḥa tadwīn al-qawānīn wa-al-qaṣā’id.",
-        "translation": "Avec le temps, les symboles ont évolué pour désigner des syllabes phonétiques abstraites, permettant de noter les lois et les poèmes."
-      },
-      {
-        "arabic": "أَشْهَرُ الْأَعْمَالِ الَّتِي وَصَلَتْنَا هِيَ مَلْحَمَةُ جِلْجَامِشَ، وَهِيَ أَوَّلُ نَصٍّ أَدَبِيٍّ مَلْحَمِيٍّ مُسَجَّلٍ فِي التَّارِيخِ.",
-        "romanization": "’Ashharu al-’a‘māl allatī waṣalatnā hiya malḥamatu jiljāmisha, wa-hiya ’awwalu naṣṣin ’adabiyyin malḥamiyyin musajjalin fī at-tārīkh.",
-        "translation": "L'une des œuvres les plus célèbres qui nous soit parvenue est l'épopée de Gilgamesh, le premier texte littéraire épique consigné dans l'histoire."
-      },
-      {
-        "arabic": "بِفَضْلِ هَذِهِ الْأَلْوَاحِ الطِّينِيَّةِ الْمُجَفَّفَةِ، اسْتَطَعْنَا فَكَّ شَفَرَاتِ الْحَضَارَاتِ الْقَدِيمَةِ وَفَهْمَ كَيْفِيَّةِ عَيْشِهِمْ.",
-        "romanization": "Bi-faḍli hādhihi al-’alwāḥ aṭ-ṭīniyya al-mujaffafa, istaṭa‘nā fakka shafarāt al-ḥaḍārāt al-qadīma wa-fahma kayfiyyati ‘ayshihim.",
-        "translation": "Grâce à ces tablettes d'argile séchées, nous avons pu décrypter les civilisations antiques et comprendre comment elles vivaient."
-      }
-    ]
-  },
-  {
-    "id": "s16",
-    "title": "يَوْمٌ عَلَى الشَّاطِئِ - Une journée à la plage",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "الْيَوْمُ الْجَوُّ مِثَالِيٌّ لِلذَّهَابِ إِلَى الشَّاطِئِ.",
-        "romanization": "Al-yawmu al-jawwu mithāliyyun li-adh-dhahābi 'ilā ash-shāṭi’.",
-        "translation": "Aujourd'hui, le temps est idéal pour aller à la plage."
-      },
-      {
-        "arabic": "الشَّمْسُ مُشْرِقَةٌ وَالْبَحْرُ هَادِئٌ وَأَزْرَقُ.",
-        "romanization": "Ash-shamsu mushriqatun wa-al-baḥru hādi’un wa-’azraqu.",
-        "translation": "Le soleil brille et la mer est calme et bleue."
-      },
-      {
-        "arabic": "أَحْمَدُ يَلْعَبُ بِالرَّمْلِ وَيَبْنِي قَلْعَةً كَبِيرَةً.",
-        "romanization": "’Aḥmadu yal‘abu bi-ar-ramli wa-yabnī qal‘atan kabīratan.",
-        "translation": "Ahmed joue avec le sable et construit un grand château."
-      },
-      {
-        "arabic": "نَحْنُ نَسْبَحُ فِي الْمَاءِ الْبَارِدِ وَنَشْعُرُ بِالسَّعَادَةِ.",
-        "romanization": "Naḥnu nasbaḥu fī al-mā’i al-bāridi wa-nash‘uru bi-as-sa‘āda.",
-        "translation": "Nous nageons dans l'eau fraîche et nous nous sentons heureux."
-      }
-    ]
-  },
-  {
-    "id": "s17",
-    "title": "رِحْلَةٌ إِلَى الْمَتْحَفِ - Voyage au musée",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "أَيْنَ يَقَعُ الْمَتْحَفُ الْوَطَنِيُّ مِنْ فَضْلِكَ؟",
-        "romanization": "’Ayna yaqa‘u al-matḥafu al-waṭaniyyu min faḍlik?",
-        "translation": "Où se trouve le musée national s'il vous plaît ?"
-      },
-      {
-        "arabic": "إِنَّهُ قَرِيبٌ جِدًّا، اِذْهَبْ عَلَى طُولِ ثُمَّ خُذْ أَوَّلَ شَارِعٍ يَمِينًا.",
-        "romanization": "’Innahu qarībun jiddan, idhhab ‘alā ṭūlin thumma khudh ’awwala shāri‘in yamīnan.",
-        "translation": "C'est tout près, allez tout droit puis prenez la première rue à droite."
-      },
-      {
-        "arabic": "هَلِ الْمَتْحَفُ مَفْتُوحٌ الْيَوْمَ؟",
-        "romanization": "Hal al-matḥafu maftūḥun al-yawm?",
-        "translation": "Le musée est-il ouvert aujourd'hui ?"
-      },
-      {
-        "arabic": "نَعَمْ، هُوَ مَفْتُوحٌ مِنْ تَمَامِ السَّاعَةِ التَّاسِعَةِ صَبَاحًا.",
-        "romanization": "Na‘am, huwa maftūḥun min tamāmi as-sā‘at at-tāsi‘a ṣabāḥan.",
-        "translation": "Oui, il est ouvert à partir de neuf heures pile du matin."
-      }
-    ]
-  },
-  {
-    "id": "s18",
-    "title": "الْفُطُورُ الْعَرَبِيُّ - Le petit-déjeuner arabe",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "يُعْتَبَرُ الْفُطُورُ أَهَمَّ وَجْبَةٍ فِي الْيَوْمِ لَدَى الْعَرَبِ.",
-        "romanization": "Yu‘tabaru al-fuṭūru ’ahamma wajbatin fī al-yawmi ladā al-‘Arab.",
-        "translation": "Le petit-déjeuner est considéré comme le repas le plus important de la journée chez les Arabes."
-      },
-      {
-        "arabic": "تَجْتَمِعُ الْعَائِلَةُ حَوْلَ مَائِدَةٍ مَلِيئَةٍ بِالْأَطْبَاقِ الشَّهِيَّةِ.",
-        "romanization": "Tajtami‘u al-‘ā’ilatu ḥawla mā’idatin malī’atin bi-al-’aṭbāqi ash-shahiyya.",
-        "translation": "La famille se réunit autour d'une table remplie de plats délicieux."
-      },
-      {
-        "arabic": "نَأْكُلُ الزَّيْتُونَ، وَالزَّعْتَرَ مَعَ زَيْتِ الزَّيْتُونِ، وَالْأَجْبَانَ الْمُخْتَلِفَةَ.",
-        "romanization": "Na’kulu az-zaytūna, wa-az-za‘tara ma‘a zayti az-zaytūni, wa-al-’ajbāna al-mukhtalifa.",
-        "translation": "Nous mangeons des olives, du thym (zaatar) avec de l'huile d'olive, et différents fromages."
-      },
-      {
-        "arabic": "لَا نَنْسَى طَبَقَ الْفُولِ الْمُدَمَّسِ وَالْخُبْزَ السَّاخِنَ وَالشَّايَ بِالنَّعْنَاعِ.",
-        "romanization": "Lā nansā ṭabaqa al-fūli al-mudammasi wa-al-khubza as-sākhina wa-ash-shāya bi-an-na‘nā‘.",
-        "translation": "Nous n'oublions pas le plat de fèves (foul mudammas), le pain chaud et le thé à la menthe."
-      }
-    ]
-  },
-  {
-    "id": "s19",
-    "title": "لِقَاءٌ بَعْدَ غِيَابٍ - Une rencontre après une absence",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "تَقَابَلَ الصَّدِيقَانِ فِي الْمَطَارِ بَعْدَ سَنَوَاتٍ طَوِيلَةٍ مِنَ الْغِيَابِ.",
-        "romanization": "Taqābala aṣ-ṣadīqāni fī al-maṭāri ba‘da sanawātin ṭawīlatin min al-ghiyāb.",
-        "translation": "Les deux amis se sont rencontrés à l'aéroport après de longues années d'absence."
-      },
-      {
-        "arabic": "كَمْ تَغَيَّرْتَ يَا خَالِدُ ! لَمْ أَرَكَ مُنْذُ أَيَّامِ الدِّرَاسَةِ.",
-        "romanization": "Kam taghayyarta yā Khālidu ! Lam ’araka mundhu ’ayyāmi ad-dirāsa.",
-        "translation": "Comme tu as changé Khaled ! Je ne t'ai pas vu depuis l'époque des études."
-      },
-      {
-        "arabic": "أَنَا سَعِيدٌ جِدًّا بِرُؤْيَتِكَ، هَلْ سَتَبْقَى هُنَا طَوِيلًا؟",
-        "romanization": "’Anā sa‘īdun jiddan bi-ru’yatik, hal satabqā hunā ṭawīlan?",
-        "translation": "Je suis très heureux de te voir, vas-tu rester ici longtemps ?"
-      },
-      {
-        "arabic": "نَعَمْ، جِئْتُ لِزِيَارَةِ أَهْلِي وَسَأَقْضِي شَهْرًا كَامِلًا.",
-        "romanization": "Na‘am, ji’tu li-ziyārati ’ahlī wa-sa-’aqḍī shahran kāmilan.",
-        "translation": "Oui, je suis venu rendre visite à ma famille et je passerai un mois entier."
-      }
-    ]
-  },
-  {
-    "id": "s20",
-    "title": "كَرَمُ الضِّيَافَةِ الْعَرَبِيَّةِ - L'hospitalité arabe",
-    "difficulty": "Avancé",
-    "segments": [
-      {
-        "arabic": "يُعَدُّ الْكَرَمُ رُكْنًا أَسَاسِيًّا فِي الثَّقَافَةِ وَالتَّقَالِيدِ الْعَرَبِيَّةِ الْأَصِيلَةِ.",
-        "romanization": "Yu‘addu al-karamu ruknan ’asāsiyyan fī ath-thaqāfati wa-at-taqālīdi al-‘arabiyyati al-’aṣīla.",
-        "translation": "La générosité est considérée comme un pilier fondamental de la culture et des traditions arabes authentiques."
-      },
-      {
-        "arabic": "عِنْدَمَا يَصِلُ الضَّيْفُ، يُسْتَقْبَلُ بِأَحْسَنِ الْكَلَامِ وَيُقَدَّمُ لَهُ الْبُخُورُ وَالْقَهْوَةُ وَالتَّمْرُ.",
-        "romanization": "‘Indamā yaṣilu aḍ-ḍayfu, yustaqbalu bi-’aḥsani al-kalāmi wa-yuqaddamu lahu al-bukhūru wa-al-qahwatu wa-at-tamru.",
-        "translation": "Quand l'invité arrive, il est accueilli avec les meilleures paroles et on lui offre de l'encens, du café et des dattes."
-      },
-      {
-        "arabic": "لَا يَسْأَلُ الْمُضِيفُ ضَيْفَهُ عَنْ حَاجَتِهِ أَوْ مُدَّةِ إِقَامَتِهِ إِلَّا بَعْدَ ثَلَاثَةِ أَيَّامٍ.",
-        "romanization": "Lā yas’alu al-muḍīfu ḍayfahu ‘an ḥājatih ’aw muddati ’iqāmatih ’illā ba‘da thalāthati ’ayyām.",
-        "translation": "L'hôte ne demande pas à son invité son besoin ou la durée de son séjour avant trois jours."
-      },
-      {
-        "arabic": "هَذَا الْكَرَمُ لَيْسَ مُجَرَّدَ تَوْفِيرِ الطَّعَامِ، بَلْ هُوَ تَعْبِيرٌ عَنِ الِاحْتِرَامِ وَالْمَحَبَّةِ.",
-        "romanization": "Hādha al-karamu laysa mujarrada tawfīri aṭ-ṭa‘ām, bal huwa ta‘bīrun ‘an al-iḥtirāmi wa-al-maḥabba.",
-        "translation": "Cette générosité n'est pas seulement le fait de fournir de la nourriture, mais c'est une expression de respect et d'affection."
-      }
-    ]
-  },
-  {
-    "title": "يَوْمٌ فِي السُّوقِ - Une journée au marché",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "ذَهَبَ أَحْمَدُ إِلَى السُّوقِ فِي الصَّبَاحِ.",
-        "translation": "Ahmed est allé au marché le matin.",
-        "romanization": "dhahaba ʾaḥmadu ʾilā as-sūqi fī aṣ-ṣabāḥi."
-      },
-      {
-        "arabic": "السُّوقُ كَبِيرٌ وَقَرِيبٌ مِنَ البَيْتِ.",
-        "translation": "Le marché est grand et proche de la maison.",
-        "romanization": "as-sūqu kabīrun waqarībun mina al-bayti."
-      },
-      {
-        "arabic": "اشْتَرَى أَحْمَدُ خُبْزًا وَلَحْمًا وَسَمَكًا.",
-        "translation": "Ahmed a acheté du pain, de la viande et du poisson.",
-        "romanization": "ishtarā ʾaḥmadu khubzan walaḥman wasamakan."
-      },
-      {
-        "arabic": "ثُمَّ اشْتَرَى تُفَّاحًا وَمَوْزًا وَعِنَبًا.",
-        "translation": "Puis il a acheté des pommes, des bananes et du raisin.",
-        "romanization": "thumma ishtarā tuffāḥan wamawzan waʿinaban."
-      },
-      {
-        "arabic": "سَأَلَ البَائِعَ: كَمْ هَذَا؟",
-        "translation": "Il a demandé au vendeur : combien coûte ceci ?",
-        "romanization": "saʾala al-bāʾiʿa: kam hādhā?"
-      },
-      {
-        "arabic": "أَجَابَ البَائِعُ: عِشْرُونَ دِرْهَمًا.",
-        "translation": "Le vendeur a répondu : vingt dirhams.",
-        "romanization": "ʾajāba al-bāʾiʿu: ʿishrūna dirhaman."
-      },
-      {
-        "arabic": "دَفَعَ أَحْمَدُ النُّقُودَ وَشَكَرَ البَائِعَ.",
-        "translation": "Ahmed a payé l'argent et a remercié le vendeur.",
-        "romanization": "dafaʿa ʾaḥmadu an-nuqūda washakara al-bāʾiʿa."
-      },
-      {
-        "arabic": "حَمَلَ الحَقِيبَةَ وَرَجَعَ إِلَى البَيْتِ.",
-        "translation": "Il a porté le sac et est revenu à la maison.",
-        "romanization": "ḥamala al-ḥaqībata warajaʿa ʾilā al-bayti."
-      },
-      {
-        "arabic": "فِي البَيْتِ طَبَخَتِ الأُمُّ السَّمَكَ.",
-        "translation": "À la maison, la mère a cuisiné le poisson.",
-        "romanization": "fī al-bayti ṭabakhati al-ʾummu as-samaka."
-      },
-      {
-        "arabic": "أَكَلَتِ العَائِلَةُ الغَدَاءَ وَشَرِبَتِ الشَّايَ.",
-        "translation": "La famille a mangé le déjeuner et bu le thé.",
-        "romanization": "ʾakalati al-ʿāʾilatu al-ghadāʾa washaribati ash-shāya."
-      }
+ {
+  "id": "s28",
+  "level": "A1",
+  "title": "Ma famille",
+  "arabicTitle": "عَائِلَتِي",
+  "segments": [
+   {
+    "arabic": "أَبِي رَجُلٌ طَوِيلٌ، وَشَعْرُهُ أَسْوَدُ.",
+    "translation": "Mon père est un homme grand et ses cheveux sont noirs."
+   },
+   {
+    "arabic": "هُوَ مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ.",
+    "translation": "Il est ingénieur dans une grande entreprise."
+   },
+   {
+    "arabic": "أُمِّي طَبِيبَةٌ فِي مُسْتَشْفَى المَدِينَةِ.",
+    "translation": "Ma mère est médecin à l’hôpital de la ville."
+   },
+   {
+    "arabic": "عِنْدِي أَخٌ وَاحِدٌ، اسْمُهُ سَمِيرٌ.",
+    "translation": "J’ai un seul frère, il s’appelle Samir."
+   },
+   {
+    "arabic": "هُوَ طَالِبٌ فِي الجَامِعَةِ.",
+    "translation": "Il est étudiant à l’université."
+   },
+   {
+    "arabic": "جَدِّي وَجَدَّتِي فِي قَرْيَةٍ صَغِيرَةٍ، بَعِيدَةٍ عَنِ المَدِينَةِ.",
+    "translation": "Mon grand-père et ma grand-mère sont dans un petit village, loin de la ville."
+   },
+   {
+    "arabic": "بَيْتُهُمَا قَدِيمٌ وَجَمِيلٌ.",
+    "translation": "Leur maison est ancienne et belle."
+   },
+   {
+    "arabic": "أُحِبُّ عَائِلَتِي كَثِيرًا.",
+    "translation": "J’aime beaucoup ma famille."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Quel est le métier de la mère ?",
+    "options": [
+     "Médecin",
+     "Ingénieure",
+     "Étudiante"
     ],
-    "id": "s21"
-  },
-  {
-    "title": "فِي المَدْرَسَةِ - À l'école",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "اسْمِي سَارَةُ وَأَنَا طَالِبَةٌ.",
-        "translation": "Je m'appelle Sara et je suis étudiante.",
-        "romanization": "ismī sāratu waʾanā ṭālibatun."
-      },
-      {
-        "arabic": "أَذْهَبُ إِلَى المَدْرَسَةِ كُلَّ يَوْمٍ.",
-        "translation": "Je vais à l'école chaque jour.",
-        "romanization": "ʾadhhabu ʾilā al-madrasati kulla yawmin."
-      },
-      {
-        "arabic": "المَدْرَسَةُ بَعِيدَةٌ، فَأَرْكَبُ الحَافِلَةَ.",
-        "translation": "L'école est loin, alors je prends le bus.",
-        "romanization": "al-madrasatu baʿīdatun, faʾarkabu al-ḥāfilata."
-      },
-      {
-        "arabic": "فِي الفَصْلِ كُرْسِيٌّ وَطَاوِلَةٌ وَسَبُّورَةٌ.",
-        "translation": "Dans la classe il y a une chaise, une table et un tableau.",
-        "romanization": "fī al-faṣli kursiyyun waṭāwilatun wasabbūratun."
-      },
-      {
-        "arabic": "المُعَلِّمُ رَجُلٌ طَوِيلٌ وَصَوْتُهُ قَوِيٌّ.",
-        "translation": "L'enseignant est un homme grand et sa voix est forte.",
-        "romanization": "al-muʿallimu rajulun ṭawīlun waṣawtuhu qawiyyun."
-      },
-      {
-        "arabic": "يَشْرَحُ الدَّرْسَ وَنَحْنُ نَسْمَعُ.",
-        "translation": "Il explique la leçon et nous écoutons.",
-        "romanization": "yashraḥu ad-darsa wanaḥnu nasmaʿu."
-      },
-      {
-        "arabic": "أَكْتُبُ فِي الدَّفْتَرِ بِالقَلَمِ.",
-        "translation": "J'écris dans le cahier avec le stylo.",
-        "romanization": "ʾaktubu fī ad-daftari bi-l-qalami."
-      },
-      {
-        "arabic": "الدَّرْسُ سَهْلٌ لَكِنَّ الوَاجِبَ صَعْبٌ.",
-        "translation": "La leçon est facile mais le devoir est difficile.",
-        "romanization": "ad-darsu sahlun lākin al-wājiba ṣaʿbun."
-      },
-      {
-        "arabic": "سَأَلْتُ المُعَلِّمَ وَأَجَابَ بِصَبْرٍ.",
-        "translation": "J'ai demandé à l'enseignant et il a répondu avec patience.",
-        "romanization": "saʾaltu al-muʿallima waʾajāba biṣabrin."
-      },
-      {
-        "arabic": "فَهِمْتُ الدَّرْسَ وَفَرِحْتُ كَثِيرًا.",
-        "translation": "J'ai compris la leçon et je me suis beaucoup réjouie.",
-        "romanization": "fahimtu ad-darsa wafariḥtu kathīran."
-      }
+    "answer": "Médecin"
+   },
+   {
+    "type": "qcm",
+    "question": "Où vivent les grands-parents ?",
+    "options": [
+     "Dans un petit village",
+     "Dans la même ville",
+     "Près de l’université"
     ],
-    "id": "s22"
-  },
-  {
-    "title": "عِنْدَ الطَّبِيبِ - Chez le médecin",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "شَعَرَ يُوسُفُ بِأَلَمٍ فِي رَأْسِهِ.",
-        "translation": "Youssef a ressenti une douleur à la tête.",
-        "romanization": "shaʿara yūsufu biʾalamin fī raʾsihi."
-      },
-      {
-        "arabic": "كَانَ مَرِيضًا وَعِنْدَهُ حُمَّى.",
-        "translation": "Il était malade et avait de la fièvre.",
-        "romanization": "kāna marīḍan waʿindahu ḥummā."
-      },
-      {
-        "arabic": "ذَهَبَ إِلَى المُسْتَشْفَى مَعَ أُمِّهِ.",
-        "translation": "Il est allé à l'hôpital avec sa mère.",
-        "romanization": "dhahaba ʾilā al-mustashfā maʿa ʾummihi."
-      },
-      {
-        "arabic": "انْتَظَرَ سَاعَةً أَمَامَ البَابِ.",
-        "translation": "Il a attendu une heure devant la porte.",
-        "romanization": "intaẓara sāʿatan ʾamāma al-bābi."
-      },
-      {
-        "arabic": "سَأَلَهُ الطَّبِيبُ: أَيْنَ الأَلَمُ؟",
-        "translation": "Le médecin lui a demandé : où est la douleur ?",
-        "romanization": "saʾalahu aṭ-ṭabību: ʾayna al-ʾalamu?"
-      },
-      {
-        "arabic": "قَالَ يُوسُفُ: فِي رَأْسِي وَبَطْنِي.",
-        "translation": "Youssef a dit : dans ma tête et mon ventre.",
-        "romanization": "qāla yūsufu: fī raʾsī wabaṭnī."
-      },
-      {
-        "arabic": "نَظَرَ الطَّبِيبُ إِلَى عَيْنَيْهِ وَلِسَانِهِ.",
-        "translation": "Le médecin a regardé ses yeux et sa langue.",
-        "romanization": "naẓara aṭ-ṭabību ʾilā ʿaynayhi walisānihi."
-      },
-      {
-        "arabic": "كَتَبَ لَهُ دَوَاءً وَقَالَ: اشْرَبْ مَاءً كَثِيرًا.",
-        "translation": "Il lui a écrit un médicament et a dit : bois beaucoup d'eau.",
-        "romanization": "kataba lahu dawāʾan waqāla: ishrab māʾan kathīran."
-      },
-      {
-        "arabic": "نَامَ يُوسُفُ يَوْمَيْنِ فِي سَرِيرِهِ.",
-        "translation": "Youssef a dormi deux jours dans son lit.",
-        "romanization": "nāma yūsufu yawmayni fī sarīrihi."
-      },
-      {
-        "arabic": "بَعْدَ أُسْبُوعٍ أَصْبَحَ قَوِيًّا وَرَجَعَ إِلَى المَدْرَسَةِ.",
-        "translation": "Après une semaine il est devenu fort et est retourné à l'école.",
-        "romanization": "baʿda ʾusbūʿin ʾaṣbaḥa qawiyyan warajaʿa ʾilā al-madrasati."
-      }
+    "answer": "Dans un petit village"
+   }
+  ]
+ },
+ {
+  "id": "s0",
+  "level": "A1",
+  "title": "Sana et son chat",
+  "arabicTitle": "سَنَاءُ وَقِطُّهَا",
+  "segments": [
+   {
+    "arabic": "هَذِهِ سَنَاءُ.",
+    "translation": "Voici Sana."
+   },
+   {
+    "arabic": "عِنْدَهَا قِطٌّ صَغِيرٌ.",
+    "translation": "Elle a un petit chat."
+   },
+   {
+    "arabic": "اسْمُ القِطِّ مِشْمِش.",
+    "translation": "Le chat s’appelle Michmich."
+   },
+   {
+    "arabic": "مِشْمِش يُحِبُّ الأَكْلَ كَثِيرًا!",
+    "translation": "Michmich adore manger !"
+   },
+   {
+    "arabic": "فِي الصَّبَاحِ، يَأْكُلُ السَّمَكَ.",
+    "translation": "Le matin, il mange du poisson."
+   },
+   {
+    "arabic": "فِي المَسَاءِ، يَأْكُلُ الدَّجَاجَ.",
+    "translation": "Le soir, il mange du poulet."
+   },
+   {
+    "arabic": "الآنَ، مِشْمِش أَمَامَ فَأْرٍ صَغِيرٍ.",
+    "translation": "Maintenant, Michmich est devant une petite souris."
+   },
+   {
+    "arabic": "يَقُولُ الفَأْرُ: «أَنَا صَدِيقُكَ!»",
+    "translation": "La souris dit : « Je suis ton ami ! »"
+   },
+   {
+    "arabic": "يَقُولُ مِشْمِش: «صَدِيقِي أَوْ عَشَائِي؟»",
+    "translation": "Michmich dit : « Mon ami ou mon dîner ? »"
+   },
+   {
+    "arabic": "يَضْحَكُ الفَأْرُ وَيَخْرُجُ بِسُرْعَةٍ.",
+    "translation": "La souris rit et sort en vitesse."
+   },
+   {
+    "arabic": "مِشْمِش يَنَامُ جَائِعًا.",
+    "translation": "Michmich s’endort affamé."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Que mange le chat le soir ?",
+    "options": [
+     "Du poulet",
+     "Du poisson",
+     "Une souris"
     ],
-    "id": "s23"
-  },
-  {
-    "title": "رِحْلَةٌ إِلَى المَطَارِ - Un trajet vers l'aéroport",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "قَرَّرَتْ لَيْلَى أَنْ تُسَافِرَ إِلَى بَلَدٍ بَعِيدٍ.",
-        "translation": "Leïla a décidé de voyager vers un pays lointain.",
-        "romanization": "qarrarat laylā ʾan tusāfira ʾilā baladin baʿīdin."
-      },
-      {
-        "arabic": "اشْتَرَتْ تَذْكِرَةً وَأَخَذَتْ جَوَازَ سَفَرِهَا.",
-        "translation": "Elle a acheté un billet et a pris son passeport.",
-        "romanization": "ishtarat tadhkiratan waʾakhadhat jawāza safarihā."
-      },
-      {
-        "arabic": "مَلَأَتْ حَقِيبَتَهَا بِقَمِيصٍ وَبَنْطَالٍ وَحِذَاءٍ.",
-        "translation": "Elle a rempli sa valise d'une chemise, d'un pantalon et de chaussures.",
-        "romanization": "malaʾat ḥaqībatahā biqamīṣin wabanṭālin waḥidhāʾin."
-      },
-      {
-        "arabic": "فِي الصَّبَاحِ رَكِبَتْ سَيَّارَةً إِلَى المَطَارِ.",
-        "translation": "Le matin elle a pris une voiture vers l'aéroport.",
-        "romanization": "fī aṣ-ṣabāḥi rakibat sayyāratan ʾilā al-maṭāri."
-      },
-      {
-        "arabic": "كَانَ الطَّرِيقُ طَوِيلًا وَالسَّائِقُ بَطِيئًا.",
-        "translation": "La route était longue et le chauffeur lent.",
-        "romanization": "kāna aṭ-ṭarīqu ṭawīlan wa-s-sāʾiqu baṭīʾan."
-      },
-      {
-        "arabic": "وَصَلَتْ إِلَى المَطَارِ قَبْلَ سَاعَةٍ وَاحِدَةٍ.",
-        "translation": "Elle est arrivée à l'aéroport une heure avant.",
-        "romanization": "waṣalat ʾilā al-maṭāri qabla sāʿatin wāḥidatin."
-      },
-      {
-        "arabic": "وَضَعَتْ أَمْتِعَتَهَا وَانْتَظَرَتِ الطَّائِرَةَ.",
-        "translation": "Elle a posé ses bagages et a attendu l'avion.",
-        "romanization": "waḍaʿat ʾamtiʿatahā wāntaẓarati aṭ-ṭāʾirata."
-      },
-      {
-        "arabic": "نَظَرَتْ مِنَ النَّافِذَةِ إِلَى السَّمَاءِ الزَّرْقَاءِ.",
-        "translation": "Elle a regardé par la fenêtre le ciel bleu.",
-        "romanization": "naẓarat mina an-nāfidhati ʾilā as-samāʾi az-zarqāʾi."
-      },
-      {
-        "arabic": "طَارَتِ الطَّائِرَةُ فَوْقَ الجِبَالِ وَالبَحْرِ.",
-        "translation": "L'avion a volé au-dessus des montagnes et de la mer.",
-        "romanization": "ṭārati aṭ-ṭāʾiratu fawqa al-jibāli wa-l-baḥri."
-      },
-      {
-        "arabic": "شَعَرَتْ لَيْلَى بِالفَرَحِ وَالخَوْفِ مَعًا.",
-        "translation": "Leïla a ressenti de la joie et de la peur en même temps.",
-        "romanization": "shaʿarat laylā bi-l-faraḥi wa-l-khawfi maʿan."
-      }
+    "answer": "Du poulet"
+   },
+   {
+    "type": "qcm",
+    "question": "Comment finit l’histoire pour le chat ?",
+    "options": [
+     "Il dort sans avoir mangé la souris.",
+     "Il mange la souris.",
+     "Il sort de la maison."
     ],
-    "id": "s24"
-  },
-  {
-    "title": "بَيْتُنَا الجَدِيدُ - Notre nouvelle maison",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "سَكَنَّا فِي بَيْتٍ جَدِيدٍ فِي قَرْيَةٍ صَغِيرَةٍ.",
-        "translation": "Nous avons habité dans une nouvelle maison dans un petit village.",
-        "romanization": "sakannā fī baytin jadīdin fī qaryatin ṣaghīratin."
-      },
-      {
-        "arabic": "البَيْتُ قَرِيبٌ مِنَ المَسْجِدِ وَالمَدْرَسَةِ.",
-        "translation": "La maison est proche de la mosquée et de l'école.",
-        "romanization": "al-baytu qarībun mina al-masjidi wa-l-madrasati."
-      },
-      {
-        "arabic": "فِيهِ أَرْبَعُ غُرَفٍ وَمَطْبَخٌ وَحَمَّامٌ.",
-        "translation": "Elle a quatre chambres, une cuisine et une salle de bain.",
-        "romanization": "fīhi ʾarbaʿu ghurafin wamaṭbakhun waḥammāmun."
-      },
-      {
-        "arabic": "فِي غُرْفَتِي سَرِيرٌ وَخِزَانَةٌ وَمَكْتَبٌ.",
-        "translation": "Dans ma chambre il y a un lit, une armoire et un bureau.",
-        "romanization": "fī ghurfatī sarīrun wakhizānatun wamaktabun."
-      },
-      {
-        "arabic": "فَوْقَ المَكْتَبِ مِصْبَاحٌ وَكُتُبٌ كَثِيرَةٌ.",
-        "translation": "Sur le bureau il y a une lampe et beaucoup de livres.",
-        "romanization": "fawqa al-maktabi miṣbāḥun wakutubun kathīratun."
-      },
-      {
-        "arabic": "خَلْفَ البَيْتِ حَدِيقَةٌ فِيهَا شَجَرَةٌ كَبِيرَةٌ.",
-        "translation": "Derrière la maison il y a un jardin avec un grand arbre.",
-        "romanization": "khalfa al-bayti ḥadīqatun fīhā shajaratun kabīratun."
-      },
-      {
-        "arabic": "تَحْتَ الشَّجَرَةِ كُرْسِيٌّ وَطَاوِلَةٌ صَغِيرَةٌ.",
-        "translation": "Sous l'arbre il y a une chaise et une petite table.",
-        "romanization": "taḥta ash-shajarati kursiyyun waṭāwilatun ṣaghīratun."
-      },
-      {
-        "arabic": "أَجْلِسُ هُنَاكَ فِي المَسَاءِ وَأَقْرَأُ.",
-        "translation": "Je m'assois là-bas le soir et je lis.",
-        "romanization": "ʾajlisu hunāka fī al-masāʾi waʾaqraʾu."
-      },
-      {
-        "arabic": "جَارُنَا رَجُلٌ طَيِّبٌ وَزَوْجَتُهُ مُعَلِّمَةٌ.",
-        "translation": "Notre voisin est un homme bon et sa femme est enseignante.",
-        "romanization": "jārunā rajulun ṭayyibun wazawjatuhu muʿallimatun."
-      },
-      {
-        "arabic": "أُحِبُّ بَيْتَنَا الجَدِيدَ جِدًّا.",
-        "translation": "J'aime beaucoup notre nouvelle maison.",
-        "romanization": "ʾuḥibbu baytanā al-jadīda jiddan."
-      }
+    "answer": "Il dort sans avoir mangé la souris."
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "level": "A1",
+  "title": "La famille d’Ahmed",
+  "arabicTitle": "عَائِلَةُ أَحْمَدَ",
+  "segments": [
+   {
+    "arabic": "عَائِلَةُ أَحْمَدَ صَغِيرَةٌ وَسَعِيدَةٌ.",
+    "translation": "La famille d’Ahmed est petite et heureuse."
+   },
+   {
+    "arabic": "وَالِدُهُ طَبِيبٌ فِي المُسْتَشْفَى الكَبِيرِ.",
+    "translation": "Son père est médecin au grand hôpital."
+   },
+   {
+    "arabic": "وَالِدَتُهُ مُعَلِّمَةٌ فِي مَدْرَسَةٍ قَرِيبَةٍ مِنَ البَيْتِ.",
+    "translation": "Sa mère est enseignante dans une école proche de la maison."
+   },
+   {
+    "arabic": "عِنْدَهُ أُخْتٌ وَاحِدَةٌ، اسْمُهَا مَرْيَمُ.",
+    "translation": "Il a une seule sœur, elle s’appelle Maryam."
+   },
+   {
+    "arabic": "عُمْرُهَا عَشْرُ سَنَوَاتٍ.",
+    "translation": "Elle a dix ans."
+   },
+   {
+    "arabic": "يَوْمَ الأَحَدِ، تَذْهَبُ العَائِلَةُ إِلَى الحَدِيقَةِ.",
+    "translation": "Le dimanche, la famille va au jardin public."
+   },
+   {
+    "arabic": "يَلْعَبُ أَحْمَدُ مَعَ أُخْتِهِ، وَيَشْرَبُ وَالِدَاهُ الشَّايَ.",
+    "translation": "Ahmed joue avec sa sœur, et ses parents boivent du thé."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Combien Ahmed a-t-il de sœurs ?",
+    "options": [
+     "Une",
+     "Deux",
+     "Aucune"
     ],
-    "id": "s25"
-  },
-  {
-    "title": "فِي المَطْعَمِ - Au restaurant",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "دَعَا كَرِيمٌ صَدِيقَهُ إِلَى المَطْعَمِ.",
-        "translation": "Karim a invité son ami au restaurant.",
-        "romanization": "daʿā karīmun ṣadīqahu ʾilā al-maṭʿami."
-      },
-      {
-        "arabic": "جَلَسَا عَلَى طَاوِلَةٍ قُرْبَ النَّافِذَةِ.",
-        "translation": "Ils se sont assis à une table près de la fenêtre.",
-        "romanization": "jalasā ʿalā ṭāwilatin qurba an-nāfidhati."
-      },
-      {
-        "arabic": "طَلَبَ كَرِيمٌ دَجَاجًا وَأَرُزًّا وَخُضَارًا.",
-        "translation": "Karim a commandé du poulet, du riz et des légumes.",
-        "romanization": "ṭalaba karīmun dajājan waʾaruzzan wakhuḍāran."
-      },
-      {
-        "arabic": "وَطَلَبَ صَدِيقُهُ سَمَكًا وَسَلَطَةً.",
-        "translation": "Et son ami a commandé du poisson et une salade.",
-        "romanization": "waṭalaba ṣadīquhu samakan wasalaṭatan."
-      },
-      {
-        "arabic": "وَضَعَ النَّادِلُ الصُّحُونَ وَالمَلَاعِقَ وَالسَّكَاكِينَ.",
-        "translation": "Le serveur a posé les assiettes, les cuillères et les couteaux.",
-        "romanization": "waḍaʿa an-nādilu aṣ-ṣuḥūna wa-l-malāʿiqa wa-s-sakākīna."
-      },
-      {
-        "arabic": "كَانَ الطَّعَامُ حَارًّا وَلَذِيذًا جِدًّا.",
-        "translation": "La nourriture était chaude et très délicieuse.",
-        "romanization": "kāna aṭ-ṭaʿāmu ḥārran waladhīdhan jiddan."
-      },
-      {
-        "arabic": "شَرِبَا عَصِيرَ البُرْتُقَالِ ثُمَّ القَهْوَةَ.",
-        "translation": "Ils ont bu du jus d'orange puis du café.",
-        "romanization": "sharibā ʿaṣīra al-burtuqāli thumma al-qahwata."
-      },
-      {
-        "arabic": "تَكَلَّمَا عَنِ العَمَلِ وَالسَّفَرِ وَالعَائِلَةِ.",
-        "translation": "Ils ont parlé du travail, du voyage et de la famille.",
-        "romanization": "takallamā ʿani al-ʿamali wa-s-safari wa-l-ʿāʾilati."
-      },
-      {
-        "arabic": "ضَحِكَا كَثِيرًا وَنَسِيَا الوَقْتَ.",
-        "translation": "Ils ont beaucoup ri et ont oublié l'heure.",
-        "romanization": "ḍaḥikā kathīran wanasiyā al-waqta."
-      },
-      {
-        "arabic": "دَفَعَ كَرِيمٌ الحِسَابَ وَخَرَجَا مَعًا.",
-        "translation": "Karim a payé l'addition et ils sont sortis ensemble.",
-        "romanization": "dafaʿa karīmun al-ḥisāba wakharajā maʿan."
-      }
+    "answer": "Une"
+   },
+   {
+    "type": "qcm",
+    "question": "Que fait la famille le dimanche ?",
+    "options": [
+     "Elle va au jardin public.",
+     "Elle va à l’école.",
+     "Elle reste à la maison."
     ],
-    "id": "s26"
-  },
-  {
-    "title": "فُصُولُ السَّنَةِ - Les saisons de l'année",
-    "difficulty": "Intermédiaire",
-    "segments": [
-      {
-        "arabic": "فِي السَّنَةِ أَرْبَعَةُ فُصُولٍ وَاثْنَا عَشَرَ شَهْرًا.",
-        "translation": "Dans l'année il y a quatre saisons et douze mois.",
-        "romanization": "fī as-sanati ʾarbaʿatu fuṣūlin wāthnā ʿashara shahran."
-      },
-      {
-        "arabic": "فِي الشِّتَاءِ يَنْزِلُ المَطَرُ وَأَحْيَانًا الثَّلْجُ.",
-        "translation": "En hiver la pluie tombe et parfois la neige.",
-        "romanization": "fī ash-shitāʾi yanzilu al-maṭaru waʾaḥyānan ath-thalju."
-      },
-      {
-        "arabic": "الطَّقْسُ بَارِدٌ وَالسَّمَاءُ مَلِيئَةٌ بِالغَيْمِ.",
-        "translation": "Le temps est froid et le ciel est plein de nuages.",
-        "romanization": "aṭ-ṭaqsu bāridun wa-s-samāʾu malīʾatun bi-l-ghaymi."
-      },
-      {
-        "arabic": "نَلْبَسُ مِعْطَفًا وَقُبَّعَةً عِنْدَ الخُرُوجِ.",
-        "translation": "Nous portons un manteau et un chapeau en sortant.",
-        "romanization": "nalbasu miʿṭafan waqubbaʿatan ʿinda al-khurūji."
-      },
-      {
-        "arabic": "فِي الرَّبِيعِ تَظْهَرُ الزُّهُورُ فِي الحَدَائِقِ.",
-        "translation": "Au printemps les fleurs apparaissent dans les jardins.",
-        "romanization": "fī ar-rabīʿi taẓharu az-zuhūru fī al-ḥadāʾiqi."
-      },
-      {
-        "arabic": "الطُّيُورُ تَرْجِعُ وَالنَّحْلُ يَعْمَلُ.",
-        "translation": "Les oiseaux reviennent et les abeilles travaillent.",
-        "romanization": "aṭ-ṭuyūru tarjiʿu wa-n-naḥlu yaʿmalu."
-      },
-      {
-        "arabic": "فِي الصَّيْفِ الحَرُّ شَدِيدٌ وَالشَّمْسُ قَوِيَّةٌ.",
-        "translation": "En été la chaleur est intense et le soleil est fort.",
-        "romanization": "fī aṣ-ṣayfi al-ḥarru shadīdun wa-sh-shamsu qawiyyatun."
-      },
-      {
-        "arabic": "نَذْهَبُ إِلَى الشَّاطِئِ وَنَسْبَحُ فِي البَحْرِ.",
-        "translation": "Nous allons à la plage et nous nageons dans la mer.",
-        "romanization": "nadhhabu ʾilā ash-shāṭiʾi wanasbaḥu fī al-baḥri."
-      },
-      {
-        "arabic": "فِي الخَرِيفِ تَسْقُطُ أَوْرَاقُ الشَّجَرِ.",
-        "translation": "En automne les feuilles des arbres tombent.",
-        "romanization": "fī al-kharīfi tasquṭu ʾawrāqu ash-shajari."
-      },
-      {
-        "arabic": "يَصِيرُ اللَّيْلُ طَوِيلًا وَالنَّهَارُ قَصِيرًا.",
-        "translation": "La nuit devient longue et le jour court.",
-        "romanization": "yaṣīru al-llaylu ṭawīlan wa-n-nahāru qaṣīran."
-      }
+    "answer": "Elle va au jardin public."
+   }
+  ]
+ },
+ {
+  "id": "s22",
+  "level": "A1",
+  "title": "À l’école",
+  "arabicTitle": "فِي المَدْرَسَةِ",
+  "segments": [
+   {
+    "arabic": "اسْمِي سَارَةُ، وَأَنَا تِلْمِيذَةٌ.",
+    "translation": "Je m’appelle Sara et je suis élève."
+   },
+   {
+    "arabic": "أَذْهَبُ إِلَى المَدْرَسَةِ كُلَّ يَوْمٍ.",
+    "translation": "Je vais à l’école tous les jours."
+   },
+   {
+    "arabic": "المَدْرَسَةُ بَعِيدَةٌ، فَأَرْكَبُ الحَافِلَةَ.",
+    "translation": "L’école est loin, alors je prends le bus."
+   },
+   {
+    "arabic": "فِي الفَصْلِ طَاوِلَاتٌ وَكَرَاسِيُّ وَسَبُّورَةٌ.",
+    "translation": "Dans la classe, il y a des tables, des chaises et un tableau."
+   },
+   {
+    "arabic": "المُعَلِّمُ رَجُلٌ لَطِيفٌ.",
+    "translation": "Le maître est un homme gentil."
+   },
+   {
+    "arabic": "يَكْتُبُ عَلَى السَّبُّورَةِ، وَنَحْنُ نَكْتُبُ فِي الدَّفْتَرِ.",
+    "translation": "Il écrit au tableau, et nous écrivons dans le cahier."
+   },
+   {
+    "arabic": "اليَوْمَ، الدَّرْسُ سَهْلٌ.",
+    "translation": "Aujourd’hui, la leçon est facile."
+   },
+   {
+    "arabic": "أَفْهَمُ كُلَّ شَيْءٍ، وَأَنَا سَعِيدَةٌ.",
+    "translation": "Je comprends tout, et je suis contente."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Comment Sara va-t-elle à l’école ?",
+    "options": [
+     "En bus",
+     "À pied",
+     "En voiture"
     ],
-    "id": "s27"
-  },
-  {
-    "title": "عَائِلَتِي - Ma famille",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "أَبِي رَجُلٌ طَوِيلٌ وَشَعْرُهُ أَسْوَدُ.",
-        "translation": "Mon père est un homme grand et ses cheveux sont noirs.",
-        "romanization": "ʾabī rajulun ṭawīlun washaʿruhu ʾaswadu."
-      },
-      {
-        "arabic": "هُوَ مُهَنْدِسٌ وَيَعْمَلُ فِي مَصْنَعٍ كَبِيرٍ.",
-        "translation": "Il est ingénieur et travaille dans une grande usine.",
-        "romanization": "huwa muhandisun wayaʿmalu fī maṣnaʿin kabīrin."
-      },
-      {
-        "arabic": "أُمِّي طَبِيبَةٌ فِي مُسْتَشْفَى المَدِينَةِ.",
-        "translation": "Ma mère est médecin à l'hôpital de la ville.",
-        "romanization": "ʾummī ṭabībatun fī mustashfā al-madīnati."
-      },
-      {
-        "arabic": "لِي أَخٌ وَاحِدٌ وَأُخْتَانِ صَغِيرَتَانِ.",
-        "translation": "J'ai un frère et deux petites sœurs.",
-        "romanization": "lī ʾakhun wāḥidun waʾukhtāni ṣaghīratāni."
-      },
-      {
-        "arabic": "أَخِي طَالِبٌ فِي الجَامِعَةِ وَيُحِبُّ العِلْمَ.",
-        "translation": "Mon frère est étudiant à l'université et aime la science.",
-        "romanization": "ʾakhī ṭālibun fī al-jāmiʿati wayuḥibbu al-ʿilma."
-      },
-      {
-        "arabic": "جَدِّي شَيْخٌ وَجَدَّتِي امْرَأَةٌ طَيِّبَةٌ.",
-        "translation": "Mon grand-père est un vieil homme et ma grand-mère une femme bonne.",
-        "romanization": "jaddī shaykhun wajaddatī imraʾatun ṭayyibatun."
-      },
-      {
-        "arabic": "يَسْكُنَانِ فِي مَزْرَعَةٍ بَعِيدَةٍ عَنِ المَدِينَةِ.",
-        "translation": "Ils habitent dans une ferme loin de la ville.",
-        "romanization": "yaskunāni fī mazraʿatin baʿīdatin ʿani al-madīnati."
-      },
-      {
-        "arabic": "عَمِّي فَلَّاحٌ وَعَمَّتِي مُعَلِّمَةٌ.",
-        "translation": "Mon oncle paternel est agriculteur et ma tante enseignante.",
-        "romanization": "ʿammī fallāḥun waʿammatī muʿallimatun."
-      },
-      {
-        "arabic": "نَزُورُهُمْ كُلَّ شَهْرٍ وَنَأْكُلُ مَعًا.",
-        "translation": "Nous leur rendons visite chaque mois et mangeons ensemble.",
-        "romanization": "nazūruhum kulla shahrin wanaʾkulu maʿan."
-      },
-      {
-        "arabic": "أُحِبُّ عَائِلَتِي وَأَشْعُرُ بِالأَمَلِ مَعَهُمْ.",
-        "translation": "J'aime ma famille et je ressens de l'espoir avec eux.",
-        "romanization": "ʾuḥibbu ʿāʾilatī waʾashʿuru bi-l-ʾamali maʿahum."
-      }
+    "answer": "En bus"
+   },
+   {
+    "type": "qcm",
+    "question": "Comment est la leçon ce jour-là ?",
+    "options": [
+     "Facile",
+     "Difficile",
+     "Longue"
     ],
-    "id": "s28"
-  },
-  {
-    "title": "يَوْمِي - Ma journée",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "أَقُومُ مِنَ السَّرِيرِ فِي السَّاعَةِ السَّادِسَةِ.",
-        "translation": "Je me lève du lit à six heures.",
-        "romanization": "ʾaqūmu mina as-sarīri fī as-sāʿati as-sādisati."
-      },
-      {
-        "arabic": "أَغْسِلُ وَجْهِي وَيَدَيَّ بِالمَاءِ وَالصَّابُونِ.",
-        "translation": "Je lave mon visage et mes mains avec l'eau et le savon.",
-        "romanization": "ʾaghsilu wajhī wayadayya bi-l-māʾi wa-ṣ-ṣābūni."
-      },
-      {
-        "arabic": "أَنْظُرُ فِي المِرْآةِ وَأَلْبَسُ قَمِيصِي.",
-        "translation": "Je regarde dans le miroir et j'enfile ma chemise.",
-        "romanization": "ʾanẓuru fī al-mirʾāti waʾalbasu qamīṣī."
-      },
-      {
-        "arabic": "آكُلُ الفُطُورَ: خُبْزٌ وَجُبْنٌ وَبَيْضٌ.",
-        "translation": "Je mange le petit-déjeuner : du pain, du fromage et des œufs.",
-        "romanization": "ʾākulu al-fuṭūra: khubzun wajubnun wabayḍun."
-      },
-      {
-        "arabic": "أَشْرَبُ الحَلِيبَ ثُمَّ آخُذُ حَقِيبَتِي.",
-        "translation": "Je bois le lait puis je prends mon sac.",
-        "romanization": "ʾashrabu al-ḥalība thumma ʾākhudhu ḥaqībatī."
-      },
-      {
-        "arabic": "أَخْرُجُ مِنَ البَابِ وَأَمْشِي فِي الشَّارِعِ.",
-        "translation": "Je sors par la porte et je marche dans la rue.",
-        "romanization": "ʾakhruju mina al-bābi waʾamshī fī ash-shāriʿi."
-      },
-      {
-        "arabic": "فِي المَسَاءِ أَرْجِعُ وَأَجْلِسُ عَلَى الكُرْسِيِّ.",
-        "translation": "Le soir je reviens et je m'assois sur la chaise.",
-        "romanization": "fī al-masāʾi ʾarjiʿu waʾajlisu ʿalā al-kursiyyi."
-      },
-      {
-        "arabic": "أَقْرَأُ جَرِيدَةً أَوْ أَنْظُرُ إِلَى هَاتِفِي.",
-        "translation": "Je lis un journal ou je regarde mon téléphone.",
-        "romanization": "ʾaqraʾu jarīdatan ʾaw ʾanẓuru ʾilā hātifī."
-      },
-      {
-        "arabic": "أَتَكَلَّمُ مَعَ أُمِّي عَنْ يَوْمِي.",
-        "translation": "Je parle avec ma mère de ma journée.",
-        "romanization": "ʾatakallamu maʿa ʾummī ʿan yawmī."
-      },
-      {
-        "arabic": "فِي اللَّيْلِ أَنَامُ بَاكِرًا لِأَنِّي مُتْعَبٌ.",
-        "translation": "La nuit je dors tôt parce que je suis fatigué.",
-        "romanization": "fī al-llayli ʾanāmu bākiran liʾannī mutʿabun."
-      }
+    "answer": "Facile"
+   }
+  ]
+ },
+ {
+  "id": "s25",
+  "level": "A1",
+  "title": "Notre nouvelle maison",
+  "arabicTitle": "بَيْتُنَا الجَدِيدُ",
+  "segments": [
+   {
+    "arabic": "نَسْكُنُ الآنَ فِي بَيْتٍ جَدِيدٍ.",
+    "translation": "Nous habitons maintenant dans une nouvelle maison."
+   },
+   {
+    "arabic": "البَيْتُ قَرِيبٌ مِنَ المَسْجِدِ وَالمَدْرَسَةِ.",
+    "translation": "La maison est proche de la mosquée et de l’école."
+   },
+   {
+    "arabic": "فِيهِ أَرْبَعُ غُرَفٍ وَمَطْبَخٌ وَحَمَّامٌ.",
+    "translation": "Elle a quatre pièces, une cuisine et une salle de bains."
+   },
+   {
+    "arabic": "فِي غُرْفَتِي سَرِيرٌ وَمَكْتَبٌ.",
+    "translation": "Dans ma chambre, il y a un lit et un bureau."
+   },
+   {
+    "arabic": "عَلَى المَكْتَبِ مِصْبَاحٌ وَكُتُبٌ كَثِيرَةٌ.",
+    "translation": "Sur le bureau, il y a une lampe et beaucoup de livres."
+   },
+   {
+    "arabic": "خَلْفَ البَيْتِ حَدِيقَةٌ، وَفِيهَا شَجَرَةٌ كَبِيرَةٌ.",
+    "translation": "Derrière la maison, il y a un jardin avec un grand arbre."
+   },
+   {
+    "arabic": "تَحْتَ الشَّجَرَةِ كُرْسِيٌّ.",
+    "translation": "Sous l’arbre, il y a une chaise."
+   },
+   {
+    "arabic": "أَجْلِسُ هُنَاكَ فِي المَسَاءِ وَأَقْرَأُ.",
+    "translation": "Je m’assois là le soir et je lis."
+   },
+   {
+    "arabic": "أُحِبُّ بَيْتَنَا الجَدِيدَ جِدًّا.",
+    "translation": "J’aime beaucoup notre nouvelle maison."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Où se trouve le jardin ?",
+    "options": [
+     "Derrière la maison",
+     "Devant la maison",
+     "Près de l’école"
     ],
-    "id": "s29"
-  },
-  {
-    "title": "الحَيَوَانَاتُ فِي القَرْيَةِ - Les animaux du village",
-    "difficulty": "Débutant",
-    "segments": [
-      {
-        "arabic": "فِي القَرْيَةِ حَيَوَانَاتٌ كَثِيرَةٌ.",
-        "translation": "Dans le village il y a beaucoup d'animaux.",
-        "romanization": "fī al-qaryati ḥayawānātun kathīratun."
-      },
-      {
-        "arabic": "عِنْدَ الفَلَّاحِ بَقَرَةٌ وَخَرُوفٌ وَحِصَانٌ.",
-        "translation": "L'agriculteur a une vache, un mouton et un cheval.",
-        "romanization": "ʿinda al-fallāḥi baqaratun wakharūfun waḥiṣānun."
-      },
-      {
-        "arabic": "الحِصَانُ قَوِيٌّ وَسَرِيعٌ وَيَجْرِي كَثِيرًا.",
-        "translation": "Le cheval est fort et rapide et court beaucoup.",
-        "romanization": "al-ḥiṣānu qawiyyun wasarīʿun wayajrī kathīran."
-      },
-      {
-        "arabic": "الكَلْبُ يَحْرُسُ البَيْتَ فِي اللَّيْلِ.",
-        "translation": "Le chien garde la maison la nuit.",
-        "romanization": "al-kalbu yaḥrusu al-bayta fī al-llayli."
-      },
-      {
-        "arabic": "القِطُّ الصَّغِيرُ يَنَامُ تَحْتَ الطَّاوِلَةِ.",
-        "translation": "Le petit chat dort sous la table.",
-        "romanization": "al-qiṭṭu aṣ-ṣaghīru yanāmu taḥta aṭ-ṭāwilati."
-      },
-      {
-        "arabic": "فِي السَّمَاءِ طَيْرٌ أَبْيَضُ يَطِيرُ بَعِيدًا.",
-        "translation": "Dans le ciel un oiseau blanc vole au loin.",
-        "romanization": "fī as-samāʾi ṭayrun ʾabyaḍu yaṭīru baʿīdan."
-      },
-      {
-        "arabic": "خَافَ الفَأْرُ مِنَ القِطِّ وَدَخَلَ الجِدَارَ.",
-        "translation": "La souris a eu peur du chat et est entrée dans le mur.",
-        "romanization": "khāfa al-faʾru mina al-qiṭṭi wadakhala al-jidāra."
-      },
-      {
-        "arabic": "النَّحْلَةُ تَعْمَلُ فَوْقَ الزَّهْرَةِ.",
-        "translation": "L'abeille travaille sur la fleur.",
-        "romanization": "an-naḥlatu taʿmalu fawqa az-zahrati."
-      },
-      {
-        "arabic": "الأَسَدُ لَا يَسْكُنُ هُنَا، هُوَ بَعِيدٌ جِدًّا.",
-        "translation": "Le lion n'habite pas ici, il est très loin.",
-        "romanization": "al-ʾasadu lā yaskunu hunā, huwa baʿīdun jiddan."
-      },
-      {
-        "arabic": "الجَمَلُ يَمْشِي بَطِيئًا وَيَحْمِلُ أَمْتِعَةً ثَقِيلَةً.",
-        "translation": "Le chameau marche lentement et porte de lourds bagages.",
-        "romanization": "al-jamalu yamshī baṭīʾan wayaḥmilu ʾamtiʿatan thaqīlatan."
-      }
+    "answer": "Derrière la maison"
+   },
+   {
+    "type": "qcm",
+    "question": "Que fait le narrateur sous l’arbre ?",
+    "options": [
+     "Il lit.",
+     "Il dort.",
+     "Il écrit."
     ],
-    "id": "s30"
-  },
-  {
-    "title": "مُشْكِلَةٌ وَحَلٌّ - Un problème et une solution",
-    "difficulty": "Avancé",
-    "segments": [
-      {
-        "arabic": "كَانَتْ فِي المَدِينَةِ مُشْكِلَةٌ كَبِيرَةٌ.",
-        "translation": "Il y avait un grand problème dans la ville.",
-        "romanization": "kānat fī al-madīnati mushkilatun kabīratun."
-      },
-      {
-        "arabic": "الطَّرِيقُ القَدِيمُ ضَيِّقٌ وَالسَّيَّارَاتُ كَثِيرَةٌ.",
-        "translation": "La vieille route est étroite et les voitures nombreuses.",
-        "romanization": "aṭ-ṭarīqu al-qadīmu ḍayyiqun wa-s-sayyārātu kathīratun."
-      },
-      {
-        "arabic": "اجْتَمَعَ النَّاسُ فِي المَيْدَانِ وَتَكَلَّمُوا.",
-        "translation": "Les gens se sont réunis sur la place et ont parlé.",
-        "romanization": "ijtamaʿa an-nāsu fī al-maydāni watakallamū."
-      },
-      {
-        "arabic": "اعْتَقَدَ بَعْضُهُمْ أَنَّ الحُكُومَةَ لَا تَسْمَعُ.",
-        "translation": "Certains croyaient que le gouvernement n'écoutait pas.",
-        "romanization": "iʿtaqada baʿḍuhum ʾanna al-ḥukūmata lā tasmaʿu."
-      },
-      {
-        "arabic": "قَالَ رَجُلٌ: لِكُلِّ مُشْكِلَةٍ حَلٌّ.",
-        "translation": "Un homme a dit : chaque problème a une solution.",
-        "romanization": "qāla rajulun: likulli mushkilatin ḥallun."
-      },
-      {
-        "arabic": "شَرَحَ المُهَنْدِسُ فِكْرَتَهُ وَرَسَمَ خَرِيطَةً.",
-        "translation": "L'ingénieur a expliqué son idée et dessiné une carte.",
-        "romanization": "sharaḥa al-muhandisu fikratahu warasama kharīṭatan."
-      },
-      {
-        "arabic": "قَرَّرُوا أَنْ يَبْنُوا جِسْرًا جَدِيدًا.",
-        "translation": "Ils ont décidé de construire un nouveau pont.",
-        "romanization": "qarrarū ʾan yabnū jisran jadīdan."
-      },
-      {
-        "arabic": "اسْتَمَرَّ العَمَلُ سَنَةً كَامِلَةً.",
-        "translation": "Le travail a duré une année entière.",
-        "romanization": "istamarra al-ʿamalu sanatan kāmilatan."
-      },
-      {
-        "arabic": "فِي النِّهَايَةِ ظَهَرَتِ النَّتِيجَةُ وَنَجَحُوا.",
-        "translation": "À la fin le résultat est apparu et ils ont réussi.",
-        "romanization": "fī an-nihāyati ẓaharati an-natījatu wanajaḥū."
-      },
-      {
-        "arabic": "صَارَتِ المَدِينَةُ أَفْضَلَ وَعَادَ السَّلَامُ.",
-        "translation": "La ville est devenue meilleure et la paix est revenue.",
-        "romanization": "ṣārati al-madīnatu ʾafḍala waʿāda as-salāmu."
-      }
+    "answer": "Il lit."
+   }
+  ]
+ },
+ {
+  "id": "s30",
+  "level": "A1",
+  "title": "Les animaux du village",
+  "arabicTitle": "الحَيَوَانَاتُ فِي القَرْيَةِ",
+  "segments": [
+   {
+    "arabic": "فِي القَرْيَةِ حَيَوَانَاتٌ كَثِيرَةٌ.",
+    "translation": "Dans le village, il y a beaucoup d’animaux."
+   },
+   {
+    "arabic": "عِنْدَ الفَلَّاحِ بَقَرَةٌ وَخَرُوفٌ وَحِصَانٌ.",
+    "translation": "L’agriculteur a une vache, un mouton et un cheval."
+   },
+   {
+    "arabic": "الحِصَانُ قَوِيٌّ وَسَرِيعٌ.",
+    "translation": "Le cheval est fort et rapide."
+   },
+   {
+    "arabic": "الكَلْبُ أَمَامَ البَابِ، لَا يَنَامُ فِي اللَّيْلِ.",
+    "translation": "Le chien est devant la porte, il ne dort pas la nuit."
+   },
+   {
+    "arabic": "القِطُّ الصَّغِيرُ يَنَامُ تَحْتَ الطَّاوِلَةِ.",
+    "translation": "Le petit chat dort sous la table."
+   },
+   {
+    "arabic": "عَلَى الشَّجَرَةِ طَائِرٌ أَبْيَضُ.",
+    "translation": "Sur l’arbre, il y a un oiseau blanc."
+   },
+   {
+    "arabic": "الجَمَلُ يَمْشِي بِبُطْءٍ، وَيَشْرَبُ مَاءً كَثِيرًا.",
+    "translation": "Le chameau marche lentement et boit beaucoup d’eau."
+   },
+   {
+    "arabic": "وَالأَسَدُ؟ لَا، الأَسَدُ لَا يَسْكُنُ هُنَا!",
+    "translation": "Et le lion ? Non, le lion n’habite pas ici !"
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Quel animal ne dort pas la nuit ?",
+    "options": [
+     "Le chien",
+     "Le chat",
+     "Le cheval"
     ],
-    "id": "s31"
-  }
+    "answer": "Le chien"
+   },
+   {
+    "type": "qcm",
+    "question": "Quel animal n’y a-t-il pas dans ce village ?",
+    "options": [
+     "Un lion",
+     "Un chameau",
+     "Un mouton"
+    ],
+    "answer": "Un lion"
+   }
+  ]
+ },
+ {
+  "id": "s1",
+  "level": "A1",
+  "title": "La journée de Tariq",
+  "arabicTitle": "يَوْمُ طَارِقٍ",
+  "segments": [
+   {
+    "arabic": "هَذَا طَارِقٌ.",
+    "translation": "Voici Tariq."
+   },
+   {
+    "arabic": "طَارِقٌ طَالِبٌ، يَدْرُسُ اللُّغَةَ العَرَبِيَّةَ فِي الجَامِعَةِ.",
+    "translation": "Tariq est étudiant, il étudie la langue arabe à l’université."
+   },
+   {
+    "arabic": "يَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ.",
+    "translation": "Il se réveille à sept heures."
+   },
+   {
+    "arabic": "يَشْرَبُ القَهْوَةَ مَعَ الحَلِيبِ، ثُمَّ يَخْرُجُ مِنَ البَيْتِ.",
+    "translation": "Il boit du café au lait, puis il sort de la maison."
+   },
+   {
+    "arabic": "يَذْهَبُ إِلَى الجَامِعَةِ بِالحَافِلَةِ.",
+    "translation": "Il va à l’université en bus."
+   },
+   {
+    "arabic": "بَعْدَ الدَّرْسِ، يَذْهَبُ إِلَى المَكْتَبَةِ مَعَ أَصْدِقَائِهِ.",
+    "translation": "Après le cours, il va à la bibliothèque avec ses amis."
+   },
+   {
+    "arabic": "يَرْجِعُ إِلَى البَيْتِ فِي السَّاعَةِ السَّادِسَةِ.",
+    "translation": "Il rentre à la maison à six heures."
+   },
+   {
+    "arabic": "فِي المَسَاءِ، يُشَاهِدُ فِيلْمًا أَوْ يَقْرَأُ كِتَابًا.",
+    "translation": "Le soir, il regarde un film ou lit un livre."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "À quelle heure Tariq se réveille-t-il ?",
+    "options": [
+     "À sept heures",
+     "À six heures",
+     "À huit heures"
+    ],
+    "answer": "À sept heures"
+   },
+   {
+    "type": "qcm",
+    "question": "Où va-t-il après le cours ?",
+    "options": [
+     "À la bibliothèque",
+     "Au café",
+     "Directement chez lui"
+    ],
+    "answer": "À la bibliothèque"
+   }
+  ]
+ },
+ {
+  "id": "s29",
+  "level": "A1",
+  "title": "Ma journée",
+  "arabicTitle": "يَوْمِي",
+  "segments": [
+   {
+    "arabic": "أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ.",
+    "translation": "Je me réveille à six heures."
+   },
+   {
+    "arabic": "أَغْسِلُ وَجْهِي، ثُمَّ أَلْبَسُ قَمِيصِي.",
+    "translation": "Je me lave le visage, puis je mets ma chemise."
+   },
+   {
+    "arabic": "آكُلُ الفَطُورَ: خُبْزٌ وَجُبْنٌ وَبَيْضٌ.",
+    "translation": "Je prends le petit-déjeuner : du pain, du fromage et des œufs."
+   },
+   {
+    "arabic": "أَشْرَبُ الحَلِيبَ، ثُمَّ آخُذُ حَقِيبَتِي.",
+    "translation": "Je bois du lait, puis je prends mon sac."
+   },
+   {
+    "arabic": "أَعْمَلُ فِي مَكْتَبٍ قَرِيبٍ مِنْ بَيْتِي.",
+    "translation": "Je travaille dans un bureau proche de chez moi."
+   },
+   {
+    "arabic": "فِي المَسَاءِ، أَرْجِعُ وَأَجْلِسُ مَعَ عَائِلَتِي.",
+    "translation": "Le soir, je rentre et je m’assois avec ma famille."
+   },
+   {
+    "arabic": "أَتَكَلَّمُ مَعَ أُمِّي، وَأَقْرَأُ قَلِيلًا.",
+    "translation": "Je parle avec ma mère et je lis un peu."
+   },
+   {
+    "arabic": "أَنَا مُتْعَبٌ، فَأَنَامُ فِي السَّاعَةِ العَاشِرَةِ.",
+    "translation": "Je suis fatigué, alors je dors à dix heures."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Que prend le narrateur au petit-déjeuner ?",
+    "options": [
+     "Du pain, du fromage et des œufs",
+     "Seulement du café",
+     "Des fruits et du pain"
+    ],
+    "answer": "Du pain, du fromage et des œufs"
+   },
+   {
+    "type": "qcm",
+    "question": "Pourquoi se couche-t-il à dix heures ?",
+    "options": [
+     "Il est fatigué.",
+     "Il est malade.",
+     "Il travaille la nuit."
+    ],
+    "answer": "Il est fatigué."
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "level": "A1",
+  "title": "La chatte noire",
+  "arabicTitle": "القِطَّةُ السَّوْدَاءُ",
+  "segments": [
+   {
+    "arabic": "عِنْدَنَا قِطَّةٌ سَوْدَاءُ صَغِيرَةٌ، وَعُيُونُهَا خَضْرَاءُ.",
+    "translation": "Nous avons une petite chatte noire aux yeux verts."
+   },
+   {
+    "arabic": "القِطَّةُ تُحِبُّ اللَّعِبَ بِالكُرَةِ.",
+    "translation": "La chatte aime jouer à la balle."
+   },
+   {
+    "arabic": "فِي اللَّيْلِ، تَجْلِسُ أَمَامَ النَّافِذَةِ وَتَنْظُرُ إِلَى القَمَرِ.",
+    "translation": "La nuit, elle s’assoit devant la fenêtre et regarde la lune."
+   },
+   {
+    "arabic": "فِي النَّهَارِ، تَنَامُ كَثِيرًا.",
+    "translation": "Le jour, elle dort beaucoup."
+   },
+   {
+    "arabic": "أَيْنَ تَنَامُ؟ عَلَى سَرِيرِي!",
+    "translation": "Où dort-elle ? Sur mon lit !"
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "De quelle couleur sont les yeux de la chatte ?",
+    "options": [
+     "Verts",
+     "Noirs",
+     "Bleus"
+    ],
+    "answer": "Verts"
+   },
+   {
+    "type": "qcm",
+    "question": "Que fait-elle la nuit ?",
+    "options": [
+     "Elle regarde la lune.",
+     "Elle dort.",
+     "Elle joue dans le jardin."
+    ],
+    "answer": "Elle regarde la lune."
+   }
+  ]
+ },
+ {
+  "id": "s16",
+  "level": "A1",
+  "title": "Une journée à la plage",
+  "arabicTitle": "يَوْمٌ عَلَى الشَّاطِئِ",
+  "segments": [
+   {
+    "arabic": "اليَوْمَ، الجَوُّ جَمِيلٌ.",
+    "translation": "Aujourd’hui, il fait beau."
+   },
+   {
+    "arabic": "نَحْنُ عَلَى الشَّاطِئِ مَعَ أَصْدِقَائِنَا.",
+    "translation": "Nous sommes à la plage avec nos amis."
+   },
+   {
+    "arabic": "البَحْرُ هَادِئٌ وَأَزْرَقُ.",
+    "translation": "La mer est calme et bleue."
+   },
+   {
+    "arabic": "أَحْمَدُ يَلْعَبُ عَلَى الرَّمْلِ، وَسَارَةُ تَقْرَأُ كِتَابًا.",
+    "translation": "Ahmed joue sur le sable et Sara lit un livre."
+   },
+   {
+    "arabic": "الأَوْلَادُ يَلْعَبُونَ بِالكُرَةِ.",
+    "translation": "Les enfants jouent au ballon."
+   },
+   {
+    "arabic": "المَاءُ بَارِدٌ، لَكِنَّنَا نُحِبُّ السِّبَاحَةَ.",
+    "translation": "L’eau est froide, mais nous aimons nager."
+   },
+   {
+    "arabic": "فِي المَسَاءِ، نَأْكُلُ السَّمَكَ فِي مَطْعَمٍ صَغِيرٍ.",
+    "translation": "Le soir, nous mangeons du poisson dans un petit restaurant."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Que fait Sara ?",
+    "options": [
+     "Elle lit.",
+     "Elle nage.",
+     "Elle joue au ballon."
+    ],
+    "answer": "Elle lit."
+   },
+   {
+    "type": "qcm",
+    "question": "Comment est l’eau ?",
+    "options": [
+     "Froide",
+     "Chaude",
+     "Sale"
+    ],
+    "answer": "Froide"
+   }
+  ]
+ },
+ {
+  "id": "s21",
+  "level": "A2",
+  "title": "Une journée au marché",
+  "arabicTitle": "يَوْمٌ فِي السُّوقِ",
+  "segments": [
+   {
+    "arabic": "ذَهَبَ أَحْمَدُ إِلَى السُّوقِ فِي الصَّبَاحِ.",
+    "translation": "Ahmed est allé au marché le matin."
+   },
+   {
+    "arabic": "كَانَ السُّوقُ كَبِيرًا وَقَرِيبًا مِنَ البَيْتِ.",
+    "translation": "Le marché était grand et proche de la maison."
+   },
+   {
+    "arabic": "اشْتَرَى خُبْزًا وَلَحْمًا وَسَمَكًا.",
+    "translation": "Il a acheté du pain, de la viande et du poisson."
+   },
+   {
+    "arabic": "ثُمَّ اشْتَرَى تُفَّاحًا وَمَوْزًا وَعِنَبًا.",
+    "translation": "Puis il a acheté des pommes, des bananes et du raisin."
+   },
+   {
+    "arabic": "سَأَلَ البَائِعَ: «بِكَمِ العِنَبُ؟»",
+    "translation": "Il a demandé au vendeur : « À combien est le raisin ? »"
+   },
+   {
+    "arabic": "أَجَابَ البَائِعُ: «الكِيلُو بِعِشْرِينَ دِرْهَمًا.»",
+    "translation": "Le vendeur a répondu : « Vingt dirhams le kilo. »"
+   },
+   {
+    "arabic": "دَفَعَ أَحْمَدُ الثَّمَنَ وَشَكَرَ البَائِعَ.",
+    "translation": "Ahmed a payé le prix et a remercié le vendeur."
+   },
+   {
+    "arabic": "حَمَلَ الحَقِيبَةَ وَرَجَعَ إِلَى البَيْتِ.",
+    "translation": "Il a porté le sac et il est rentré à la maison."
+   },
+   {
+    "arabic": "طَبَخَتِ الأُمُّ السَّمَكَ، وَأَكَلَتِ العَائِلَةُ مَعًا.",
+    "translation": "La mère a cuisiné le poisson et la famille a mangé ensemble."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Combien coûte le kilo de raisin ?",
+    "options": [
+     "Vingt dirhams",
+     "Dix dirhams",
+     "Trente dirhams"
+    ],
+    "answer": "Vingt dirhams"
+   },
+   {
+    "type": "qcm",
+    "question": "Qui a cuisiné ?",
+    "options": [
+     "La mère",
+     "Ahmed",
+     "Le vendeur"
+    ],
+    "answer": "La mère"
+   }
+  ]
+ },
+ {
+  "id": "s23",
+  "level": "A2",
+  "title": "Chez le médecin",
+  "arabicTitle": "عِنْدَ الطَّبِيبِ",
+  "segments": [
+   {
+    "arabic": "شَعَرَ يُوسُفُ بِأَلَمٍ فِي رَأْسِهِ.",
+    "translation": "Youssef a ressenti une douleur à la tête."
+   },
+   {
+    "arabic": "كَانَ مَرِيضًا، وَكَانَتْ عِنْدَهُ حُمَّى.",
+    "translation": "Il était malade et il avait de la fièvre."
+   },
+   {
+    "arabic": "ذَهَبَ إِلَى الطَّبِيبِ مَعَ أُمِّهِ، وَانْتَظَرَ سَاعَةً.",
+    "translation": "Il est allé chez le médecin avec sa mère et il a attendu une heure."
+   },
+   {
+    "arabic": "سَأَلَهُ الطَّبِيبُ: «أَيْنَ تَشْعُرُ بِالأَلَمِ؟»",
+    "translation": "Le médecin lui a demandé : « Où ressens-tu la douleur ? »"
+   },
+   {
+    "arabic": "قَالَ يُوسُفُ: «فِي رَأْسِي وَبَطْنِي.»",
+    "translation": "Youssef a dit : « À la tête et au ventre. »"
+   },
+   {
+    "arabic": "فَحَصَهُ الطَّبِيبُ، وَكَتَبَ لَهُ وَصْفَةً.",
+    "translation": "Le médecin l’a examiné et lui a fait une ordonnance."
+   },
+   {
+    "arabic": "قَالَ لَهُ: «اِشْرَبْ مَاءً كَثِيرًا، وَلَا تَخْرُجْ مِنَ البَيْتِ.»",
+    "translation": "Il lui a dit : « Bois beaucoup d’eau et ne sors pas de la maison. »"
+   },
+   {
+    "arabic": "بَقِيَ يُوسُفُ يَوْمَيْنِ فِي سَرِيرِهِ.",
+    "translation": "Youssef est resté deux jours au lit."
+   },
+   {
+    "arabic": "بَعْدَ أُسْبُوعٍ، رَجَعَ إِلَى المَدْرَسَةِ.",
+    "translation": "Une semaine plus tard, il est retourné à l’école."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Quels sont les symptômes de Youssef ?",
+    "options": [
+     "Fièvre, mal de tête et mal de ventre",
+     "Toux et mal de gorge",
+     "Fatigue seulement"
+    ],
+    "answer": "Fièvre, mal de tête et mal de ventre"
+   },
+   {
+    "type": "qcm",
+    "question": "Que lui conseille le médecin ?",
+    "options": [
+     "De boire beaucoup et de rester chez lui",
+     "De retourner vite à l’école",
+     "D’aller à l’hôpital"
+    ],
+    "answer": "De boire beaucoup et de rester chez lui"
+   }
+  ]
+ },
+ {
+  "id": "s24",
+  "level": "A2",
+  "title": "Le voyage de Leïla",
+  "arabicTitle": "رِحْلَةُ لَيْلَى",
+  "segments": [
+   {
+    "arabic": "أَرَادَتْ لَيْلَى أَنْ تُسَافِرَ إِلَى بَلَدٍ بَعِيدٍ.",
+    "translation": "Leïla voulait voyager dans un pays lointain."
+   },
+   {
+    "arabic": "اشْتَرَتْ تَذْكِرَةً، وَوَضَعَتْ جَوَازَ سَفَرِهَا فِي حَقِيبَتِهَا.",
+    "translation": "Elle a acheté un billet et a mis son passeport dans son sac."
+   },
+   {
+    "arabic": "أَخَذَتْ مَلَابِسَ كَثِيرَةً، لِأَنَّ الجَوَّ هُنَاكَ بَارِدٌ.",
+    "translation": "Elle a pris beaucoup de vêtements, parce qu’il fait froid là-bas."
+   },
+   {
+    "arabic": "فِي الصَّبَاحِ، رَكِبَتْ سَيَّارَةَ أُجْرَةٍ إِلَى المَطَارِ.",
+    "translation": "Le matin, elle a pris un taxi pour l’aéroport."
+   },
+   {
+    "arabic": "كَانَ الطَّرِيقُ طَوِيلًا، فَوَصَلَتْ مُتَأَخِّرَةً.",
+    "translation": "Le trajet était long, elle est donc arrivée en retard."
+   },
+   {
+    "arabic": "قَالَتْ لِلْمُوَظَّفِ: «هَلْ أَقْلَعَتِ الطَّائِرَةُ؟»",
+    "translation": "Elle a dit à l’employé : « L’avion a-t-il décollé ? »"
+   },
+   {
+    "arabic": "قَالَ لَهَا: «لَا، سَتُقْلِعُ بَعْدَ نِصْفِ سَاعَةٍ.»",
+    "translation": "Il lui a dit : « Non, il décollera dans une demi-heure. »"
+   },
+   {
+    "arabic": "جَلَسَتْ لَيْلَى قُرْبَ النَّافِذَةِ، وَنَظَرَتْ إِلَى الجِبَالِ وَالبَحْرِ.",
+    "translation": "Leïla s’est assise près du hublot et a regardé les montagnes et la mer."
+   },
+   {
+    "arabic": "كَانَتْ خَائِفَةً وَسَعِيدَةً فِي الوَقْتِ نَفْسِهِ.",
+    "translation": "Elle avait peur et elle était heureuse en même temps."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Pourquoi Leïla emporte-t-elle beaucoup de vêtements ?",
+    "options": [
+     "Il fait froid là où elle va.",
+     "Elle part pour longtemps.",
+     "Elle a une grande valise."
+    ],
+    "answer": "Il fait froid là où elle va."
+   },
+   {
+    "type": "qcm",
+    "question": "L’avion est-il parti sans elle ?",
+    "options": [
+     "Non, il décolle une demi-heure plus tard.",
+     "Oui, elle est arrivée trop tard.",
+     "Oui, mais elle en prend un autre."
+    ],
+    "answer": "Non, il décolle une demi-heure plus tard."
+   }
+  ]
+ },
+ {
+  "id": "s26",
+  "level": "A2",
+  "title": "Au restaurant",
+  "arabicTitle": "فِي المَطْعَمِ",
+  "segments": [
+   {
+    "arabic": "دَعَا كَرِيمٌ صَدِيقَهُ إِلَى المَطْعَمِ.",
+    "translation": "Karim a invité son ami au restaurant."
+   },
+   {
+    "arabic": "جَلَسَا إِلَى طَاوِلَةٍ قُرْبَ النَّافِذَةِ.",
+    "translation": "Ils se sont assis à une table près de la fenêtre."
+   },
+   {
+    "arabic": "طَلَبَ كَرِيمٌ دَجَاجًا وَأَرُزًّا وَخُضَرًا.",
+    "translation": "Karim a commandé du poulet, du riz et des légumes."
+   },
+   {
+    "arabic": "أَمَّا صَدِيقُهُ فَطَلَبَ سَمَكًا وَسَلَطَةً.",
+    "translation": "Son ami, lui, a commandé du poisson et une salade."
+   },
+   {
+    "arabic": "وَضَعَ النَّادِلُ الصُّحُونَ عَلَى الطَّاوِلَةِ وَقَالَ: «شَهِيَّةً طَيِّبَةً!»",
+    "translation": "Le serveur a posé les assiettes sur la table et a dit : « Bon appétit ! »"
+   },
+   {
+    "arabic": "كَانَ الطَّعَامُ لَذِيذًا جِدًّا.",
+    "translation": "La nourriture était délicieuse."
+   },
+   {
+    "arabic": "شَرِبَا عَصِيرَ البُرْتُقَالِ، ثُمَّ القَهْوَةَ.",
+    "translation": "Ils ont bu du jus d’orange, puis du café."
+   },
+   {
+    "arabic": "تَكَلَّمَا عَنِ العَمَلِ وَالسَّفَرِ، وَضَحِكَا كَثِيرًا.",
+    "translation": "Ils ont parlé du travail et de voyages, et ils ont beaucoup ri."
+   },
+   {
+    "arabic": "دَفَعَ كَرِيمٌ الحِسَابَ، وَخَرَجَا مَعًا.",
+    "translation": "Karim a payé l’addition et ils sont sortis ensemble."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Qu’a commandé l’ami de Karim ?",
+    "options": [
+     "Du poisson et une salade",
+     "Du poulet et du riz",
+     "Du couscous"
+    ],
+    "answer": "Du poisson et une salade"
+   },
+   {
+    "type": "qcm",
+    "question": "Qui a payé ?",
+    "options": [
+     "Karim",
+     "Son ami",
+     "Chacun sa part"
+    ],
+    "answer": "Karim"
+   }
+  ]
+ },
+ {
+  "id": "s27",
+  "level": "A2",
+  "title": "Les saisons de l’année",
+  "arabicTitle": "فُصُولُ السَّنَةِ",
+  "segments": [
+   {
+    "arabic": "فِي السَّنَةِ أَرْبَعَةُ فُصُولٍ وَاثْنَا عَشَرَ شَهْرًا.",
+    "translation": "Dans l’année, il y a quatre saisons et douze mois."
+   },
+   {
+    "arabic": "فِي الشِّتَاءِ، يَنْزِلُ المَطَرُ، وَأَحْيَانًا الثَّلْجُ.",
+    "translation": "En hiver, la pluie tombe, et parfois la neige."
+   },
+   {
+    "arabic": "الجَوُّ بَارِدٌ، وَالسَّمَاءُ غَائِمَةٌ.",
+    "translation": "Il fait froid et le ciel est nuageux."
+   },
+   {
+    "arabic": "نَلْبَسُ المِعْطَفَ وَالقُبَّعَةَ قَبْلَ الخُرُوجِ.",
+    "translation": "Nous mettons le manteau et le bonnet avant de sortir."
+   },
+   {
+    "arabic": "فِي الرَّبِيعِ، تَظْهَرُ الزُّهُورُ فِي الحَدَائِقِ، وَتَرْجِعُ الطُّيُورُ.",
+    "translation": "Au printemps, les fleurs apparaissent dans les jardins et les oiseaux reviennent."
+   },
+   {
+    "arabic": "فِي الصَّيْفِ، الشَّمْسُ قَوِيَّةٌ وَالجَوُّ حَارٌّ جِدًّا.",
+    "translation": "En été, le soleil est fort et il fait très chaud."
+   },
+   {
+    "arabic": "نَذْهَبُ إِلَى الشَّاطِئِ وَنَسْبَحُ فِي البَحْرِ.",
+    "translation": "Nous allons à la plage et nous nageons dans la mer."
+   },
+   {
+    "arabic": "فِي الخَرِيفِ، تَسْقُطُ أَوْرَاقُ الأَشْجَارِ.",
+    "translation": "En automne, les feuilles des arbres tombent."
+   },
+   {
+    "arabic": "يُصْبِحُ اللَّيْلُ أَطْوَلَ مِنَ النَّهَارِ.",
+    "translation": "La nuit devient plus longue que le jour."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Quand les oiseaux reviennent-ils ?",
+    "options": [
+     "Au printemps",
+     "En été",
+     "En automne"
+    ],
+    "answer": "Au printemps"
+   },
+   {
+    "type": "qcm",
+    "question": "Que se passe-t-il en automne ?",
+    "options": [
+     "Les nuits deviennent plus longues que les jours.",
+     "Il fait très chaud.",
+     "La neige tombe."
+    ],
+    "answer": "Les nuits deviennent plus longues que les jours."
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "level": "A2",
+  "title": "À la poste",
+  "arabicTitle": "فِي مَكْتَبِ البَرِيدِ",
+  "segments": [
+   {
+    "arabic": "كُنْتُ أُرِيدُ أَنْ أُرْسِلَ هَدِيَّةً إِلَى فَرَنْسَا.",
+    "translation": "Je voulais envoyer un cadeau en France."
+   },
+   {
+    "arabic": "سَأَلْتُ امْرَأَةً فِي الشَّارِعِ: «أَيْنَ مَكْتَبُ البَرِيدِ مِنْ فَضْلِكِ؟»",
+    "translation": "J’ai demandé à une femme dans la rue : « Où est le bureau de poste, s’il vous plaît ? »"
+   },
+   {
+    "arabic": "قَالَتْ: «هُوَ فِي نِهَايَةِ هَذَا الشَّارِعِ، عَلَى اليَمِينِ.»",
+    "translation": "Elle a dit : « Il est au bout de cette rue, à droite. »"
+   },
+   {
+    "arabic": "كَانَ المَكْتَبُ مُزْدَحِمًا، فَانْتَظَرْتُ رُبْعَ سَاعَةٍ.",
+    "translation": "Il y avait du monde au bureau, alors j’ai attendu un quart d’heure."
+   },
+   {
+    "arabic": "قُلْتُ لِلْمُوَظَّفِ: «كَمْ يُكَلِّفُ إِرْسَالُ هَذِهِ العُلْبَةِ؟»",
+    "translation": "J’ai dit à l’employé : « Combien coûte l’envoi de cette boîte ? »"
+   },
+   {
+    "arabic": "قَالَ: «مِئَةٌ وَخَمْسُونَ دِرْهَمًا، وَتَصِلُ بَعْدَ أُسْبُوعٍ.»",
+    "translation": "Il a dit : « Cent cinquante dirhams, et elle arrive dans une semaine. »"
+   },
+   {
+    "arabic": "اشْتَرَيْتُ طَوَابِعَ أَيْضًا، ثُمَّ خَرَجْتُ.",
+    "translation": "J’ai aussi acheté des timbres, puis je suis sorti."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Où se trouve la poste ?",
+    "options": [
+     "Au bout de la rue, à droite",
+     "Au bout de la rue, à gauche",
+     "En face du marché"
+    ],
+    "answer": "Au bout de la rue, à droite"
+   },
+   {
+    "type": "qcm",
+    "question": "Quand le colis arrivera-t-il ?",
+    "options": [
+     "Une semaine plus tard",
+     "Le lendemain",
+     "Un mois plus tard"
+    ],
+    "answer": "Une semaine plus tard"
+   }
+  ]
+ },
+ {
+  "id": "s17",
+  "level": "A2",
+  "title": "Le chemin du musée",
+  "arabicTitle": "الطَّرِيقُ إِلَى المَتْحَفِ",
+  "segments": [
+   {
+    "arabic": "أَيْنَ المَتْحَفُ الوَطَنِيُّ مِنْ فَضْلِكَ؟",
+    "translation": "Où est le musée national, s’il vous plaît ?",
+    "turn": true
+   },
+   {
+    "arabic": "هُوَ قَرِيبٌ جِدًّا. اِمْشِ إِلَى الأَمَامِ، ثُمَّ خُذِ الشَّارِعَ الأَوَّلَ عَلَى اليَسَارِ.",
+    "translation": "Il est tout près. Marchez tout droit, puis prenez la première rue à gauche.",
+    "turn": true
+   },
+   {
+    "arabic": "هَلْ هُوَ مَفْتُوحٌ اليَوْمَ؟",
+    "translation": "Est-il ouvert aujourd’hui ?",
+    "turn": true
+   },
+   {
+    "arabic": "نَعَمْ، يَفْتَحُ فِي السَّاعَةِ التَّاسِعَةِ وَيُغْلِقُ فِي السَّاعَةِ السَّادِسَةِ.",
+    "translation": "Oui, il ouvre à neuf heures et ferme à six heures.",
+    "turn": true
+   },
+   {
+    "arabic": "وَكَمْ ثَمَنُ التَّذْكِرَةِ؟",
+    "translation": "Et combien coûte le billet ?",
+    "turn": true
+   },
+   {
+    "arabic": "خَمْسُونَ دِرْهَمًا، لَكِنَّهُ مَجَّانِيٌّ لِلطُّلَّابِ يَوْمَ الجُمُعَةِ.",
+    "translation": "Cinquante dirhams, mais il est gratuit pour les étudiants le vendredi.",
+    "turn": true
+   },
+   {
+    "arabic": "مُمْتَازٌ! أَنَا طَالِبٌ، وَاليَوْمُ جُمُعَةٌ!",
+    "translation": "Parfait ! Je suis étudiant, et on est vendredi !",
+    "turn": true
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Combien le visiteur va-t-il payer ?",
+    "options": [
+     "Rien",
+     "Cinquante dirhams",
+     "Vingt-cinq dirhams"
+    ],
+    "answer": "Rien"
+   },
+   {
+    "type": "qcm",
+    "question": "Où faut-il tourner ?",
+    "options": [
+     "À gauche, à la première rue",
+     "À droite, à la première rue",
+     "À gauche, à la deuxième rue"
+    ],
+    "answer": "À gauche, à la première rue"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "level": "A2",
+  "title": "Sarah à Marrakech",
+  "arabicTitle": "سَارَةُ فِي مَرَّاكُشَ",
+  "segments": [
+   {
+    "arabic": "فِي الصَّيْفِ المَاضِي، سَافَرَتْ سَارَةُ مَعَ صَدِيقَتِهَا إِلَى المَغْرِبِ.",
+    "translation": "L’été dernier, Sarah a voyagé au Maroc avec son amie."
+   },
+   {
+    "arabic": "زَارَتَا مَدِينَةَ مَرَّاكُشَ، وَمَشَتَا فِي شَوَارِعِهَا الضَّيِّقَةِ.",
+    "translation": "Elles ont visité la ville de Marrakech et ont marché dans ses rues étroites."
+   },
+   {
+    "arabic": "كَانَتِ الحَرَارَةُ عَالِيَةً، لَكِنَّ المَدِينَةَ كَانَتْ رَائِعَةً.",
+    "translation": "La chaleur était élevée, mais la ville était magnifique."
+   },
+   {
+    "arabic": "فِي السُّوقِ الكَبِيرِ، تَكَلَّمَتْ سَارَةُ مَعَ بَائِعِ التَّوَابِلِ.",
+    "translation": "Au grand marché, Sarah a parlé avec le vendeur d’épices."
+   },
+   {
+    "arabic": "اشْتَرَتِ الزَّعْفَرَانَ وَالكَمُّونَ لِأُمِّهَا.",
+    "translation": "Elle a acheté du safran et du cumin pour sa mère."
+   },
+   {
+    "arabic": "قَالَ لَهَا البَائِعُ: «لُغَتُكِ العَرَبِيَّةُ مُمْتَازَةٌ!»",
+    "translation": "Le vendeur lui a dit : « Ton arabe est excellent ! »"
+   },
+   {
+    "arabic": "كَانَتْ سَارَةُ فَخُورَةً جِدًّا، وَلَنْ تَنْسَى هَذِهِ الرِّحْلَةَ أَبَدًا.",
+    "translation": "Sarah était très fière, et elle n’oubliera jamais ce voyage."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Pour qui Sarah a-t-elle acheté des épices ?",
+    "options": [
+     "Pour sa mère",
+     "Pour son amie",
+     "Pour elle-même"
+    ],
+    "answer": "Pour sa mère"
+   },
+   {
+    "type": "qcm",
+    "question": "Pourquoi est-elle fière ?",
+    "options": [
+     "On l’a félicitée pour son arabe.",
+     "Elle a obtenu un bon prix.",
+     "Elle connaît bien la ville."
+    ],
+    "answer": "On l’a félicitée pour son arabe."
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "level": "A2",
+  "title": "L’hiver et la neige",
+  "arabicTitle": "الشِّتَاءُ وَالثَّلْجُ",
+  "segments": [
+   {
+    "arabic": "وَصَلَ الشِّتَاءُ أَخِيرًا، وَأَصْبَحَتِ الجِبَالُ بَيْضَاءَ.",
+    "translation": "L’hiver est enfin arrivé et les montagnes sont devenues blanches."
+   },
+   {
+    "arabic": "نَزَلَ الثَّلْجُ طُولَ اللَّيْلِ عَلَى الأَشْجَارِ وَالبُيُوتِ.",
+    "translation": "La neige est tombée toute la nuit sur les arbres et les maisons."
+   },
+   {
+    "arabic": "فِي الصَّبَاحِ، خَرَجَ الأَطْفَالُ لِيَلْعَبُوا.",
+    "translation": "Le matin, les enfants sont sortis pour jouer."
+   },
+   {
+    "arabic": "صَنَعُوا رَجُلًا كَبِيرًا مِنَ الثَّلْجِ، وَوَضَعُوا قُبَّعَةً عَلَى رَأْسِهِ.",
+    "translation": "Ils ont fait un grand bonhomme de neige et lui ont mis un chapeau sur la tête."
+   },
+   {
+    "arabic": "كَانَ الجَوُّ بَارِدًا جِدًّا، فَرَجَعُوا بَعْدَ سَاعَةٍ.",
+    "translation": "Il faisait très froid, ils sont donc rentrés au bout d’une heure."
+   },
+   {
+    "arabic": "أَعَدَّتْ أُمُّهُمْ حَسَاءً سَاخِنًا لِلْجَمِيعِ.",
+    "translation": "Leur mère a préparé une soupe bien chaude pour tout le monde."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Quand la neige est-elle tombée ?",
+    "options": [
+     "Pendant la nuit",
+     "Le matin",
+     "L’après-midi"
+    ],
+    "answer": "Pendant la nuit"
+   },
+   {
+    "type": "qcm",
+    "question": "Pourquoi les enfants sont-ils rentrés ?",
+    "options": [
+     "Il faisait trop froid.",
+     "Leur mère les a appelés.",
+     "La neige avait fondu."
+    ],
+    "answer": "Il faisait trop froid."
+   }
+  ]
+ },
+ {
+  "id": "s18",
+  "level": "A2",
+  "title": "Le petit-déjeuner arabe",
+  "arabicTitle": "الفَطُورُ العَرَبِيُّ",
+  "segments": [
+   {
+    "arabic": "الفَطُورُ وَجْبَةٌ مُهِمَّةٌ جِدًّا عِنْدَ العَرَبِ.",
+    "translation": "Le petit-déjeuner est un repas très important chez les Arabes."
+   },
+   {
+    "arabic": "يَوْمَ الجُمُعَةِ، تَجْلِسُ العَائِلَةُ كُلُّهَا حَوْلَ المَائِدَةِ.",
+    "translation": "Le vendredi, toute la famille s’assoit autour de la table."
+   },
+   {
+    "arabic": "نَأْكُلُ الزَّيْتُونَ وَالجُبْنَ وَالبَيْضَ.",
+    "translation": "Nous mangeons des olives, du fromage et des œufs."
+   },
+   {
+    "arabic": "فِي لُبْنَانَ، يُحِبُّونَ الزَّعْتَرَ مَعَ زَيْتِ الزَّيْتُونِ.",
+    "translation": "Au Liban, on aime le zaatar avec de l’huile d’olive."
+   },
+   {
+    "arabic": "فِي مِصْرَ، أَشْهَرُ طَبَقٍ هُوَ الفُولُ.",
+    "translation": "En Égypte, le plat le plus célèbre, ce sont les fèves."
+   },
+   {
+    "arabic": "أَمَّا فِي المَغْرِبِ، فَنَشْرَبُ الشَّايَ بِالنَّعْنَاعِ مَعَ الخُبْزِ وَالعَسَلِ.",
+    "translation": "Au Maroc, quant à nous, nous buvons du thé à la menthe avec du pain et du miel."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Dans quel pays les fèves sont-elles le plat le plus connu ?",
+    "options": [
+     "En Égypte",
+     "Au Liban",
+     "Au Maroc"
+    ],
+    "answer": "En Égypte"
+   },
+   {
+    "type": "qcm",
+    "question": "Que mange-t-on au Maroc avec le thé ?",
+    "options": [
+     "Du pain et du miel",
+     "Des olives et des œufs",
+     "Du zaatar"
+    ],
+    "answer": "Du pain et du miel"
+   }
+  ]
+ },
+ {
+  "id": "s19",
+  "level": "A2",
+  "title": "Une rencontre à l’aéroport",
+  "arabicTitle": "لِقَاءٌ فِي المَطَارِ",
+  "segments": [
+   {
+    "arabic": "خَالِدٌ؟ هَلْ أَنْتَ خَالِدٌ؟",
+    "translation": "Khaled ? Est-ce que tu es Khaled ?",
+    "turn": true
+   },
+   {
+    "arabic": "نَعَمْ! يُوسُفُ! لَمْ أَرَكَ مُنْذُ عَشْرِ سَنَوَاتٍ!",
+    "translation": "Oui ! Youssef ! Je ne t’ai pas vu depuis dix ans !",
+    "turn": true
+   },
+   {
+    "arabic": "أَنَا سَعِيدٌ جِدًّا بِلِقَائِكَ. أَيْنَ تَسْكُنُ الآنَ؟",
+    "translation": "Je suis très heureux de te rencontrer. Où habites-tu maintenant ?",
+    "turn": true
+   },
+   {
+    "arabic": "أَسْكُنُ فِي كَنَدَا مَعَ زَوْجَتِي وَأَوْلَادِي. وَأَنْتَ؟",
+    "translation": "J’habite au Canada avec ma femme et mes enfants. Et toi ?",
+    "turn": true
+   },
+   {
+    "arabic": "مَا زِلْتُ فِي الرِّبَاطِ. أَعْمَلُ مُدَرِّسًا.",
+    "translation": "Je suis toujours à Rabat. Je travaille comme professeur.",
+    "turn": true
+   },
+   {
+    "arabic": "جِئْتُ لِأَزُورَ أُمِّي، وَسَأَبْقَى شَهْرًا كَامِلًا.",
+    "translation": "Je suis venu rendre visite à ma mère, et je resterai un mois entier.",
+    "turn": true
+   },
+   {
+    "arabic": "إِذَنْ يَجِبُ أَنْ تَأْتِيَ إِلَى بَيْتِي!",
+    "translation": "Alors il faut que tu viennes chez moi !",
+    "turn": true
+   },
+   {
+    "arabic": "بِكُلِّ سُرُورٍ. سَأَتَّصِلُ بِكَ غَدًا.",
+    "translation": "Avec plaisir. Je t’appellerai demain.",
+    "turn": true
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Pourquoi Khaled est-il venu ?",
+    "options": [
+     "Pour voir sa mère",
+     "Pour son travail",
+     "Pour retrouver Youssef"
+    ],
+    "answer": "Pour voir sa mère"
+   },
+   {
+    "type": "qcm",
+    "question": "Combien de temps va-t-il rester ?",
+    "options": [
+     "Un mois",
+     "Une semaine",
+     "Dix ans"
+    ],
+    "answer": "Un mois"
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "level": "A2",
+  "title": "Le sport et la santé",
+  "arabicTitle": "الرِّيَاضَةُ وَالصِّحَّةُ",
+  "segments": [
+   {
+    "arabic": "الرِّيَاضَةُ مُفِيدَةٌ جِدًّا لِلصِّحَّةِ.",
+    "translation": "Le sport est très utile pour la santé."
+   },
+   {
+    "arabic": "يَقُولُ الأَطِبَّاءُ إِنَّهُ يَجِبُ أَنْ نَمْشِيَ نِصْفَ سَاعَةٍ كُلَّ يَوْمٍ.",
+    "translation": "Les médecins disent qu’il faut marcher une demi-heure chaque jour."
+   },
+   {
+    "arabic": "المَشْيُ يُقَوِّي القَلْبَ، وَيُسَاعِدُ عَلَى النَّوْمِ.",
+    "translation": "La marche renforce le cœur et aide à dormir."
+   },
+   {
+    "arabic": "لَا تَحْتَاجُ إِلَى مَالٍ كَثِيرٍ لِتَلْعَبَ الرِّيَاضَةَ.",
+    "translation": "Tu n’as pas besoin de beaucoup d’argent pour faire du sport."
+   },
+   {
+    "arabic": "يُمْكِنُكَ أَنْ تَرْكُضَ فِي الحَدِيقَةِ أَوْ تَسْبَحَ فِي البَحْرِ.",
+    "translation": "Tu peux courir au parc ou nager dans la mer."
+   },
+   {
+    "arabic": "وَلَا تَنْسَ أَنْ تَشْرَبَ المَاءَ!",
+    "translation": "Et n’oublie pas de boire de l’eau !"
+   },
+   {
+    "arabic": "العَقْلُ السَّلِيمُ فِي الجِسْمِ السَّلِيمِ.",
+    "translation": "Un esprit sain dans un corps sain."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Combien de temps faut-il marcher par jour, selon les médecins ?",
+    "options": [
+     "Une demi-heure",
+     "Une heure",
+     "Dix minutes"
+    ],
+    "answer": "Une demi-heure"
+   },
+   {
+    "type": "qcm",
+    "question": "Quel est le bienfait cité pour la nuit ?",
+    "options": [
+     "On dort mieux.",
+     "On rêve moins.",
+     "On se réveille tôt."
+    ],
+    "answer": "On dort mieux."
+   }
+  ]
+ },
+ {
+  "id": "s8",
+  "level": "B1",
+  "title": "Un restaurant inoubliable",
+  "arabicTitle": "مَطْعَمٌ لَا يُنْسَى",
+  "segments": [
+   {
+    "arabic": "مَسَاءَ أَمْسِ، ذَهَبْتُ مَعَ زُمَلَائِي إِلَى مَطْعَمٍ لُبْنَانِيٍّ تَقْلِيدِيٍّ.",
+    "translation": "Hier soir, je suis allé avec mes collègues dans un restaurant libanais traditionnel."
+   },
+   {
+    "arabic": "كَانَ المَكَانُ هَادِئًا، وَالمُوسِيقَى جَمِيلَةً.",
+    "translation": "L’endroit était calme et la musique belle."
+   },
+   {
+    "arabic": "طَلَبْنَا الحِمَّصَ وَالتَّبُّولَةَ وَاللَّحْمَ المَشْوِيَّ.",
+    "translation": "Nous avons commandé du houmous, du taboulé et de la viande grillée."
+   },
+   {
+    "arabic": "مَعَ أَنَّ المَطْعَمَ كَانَ مُزْدَحِمًا، كَانَتِ الخِدْمَةُ سَرِيعَةً.",
+    "translation": "Bien que le restaurant fût bondé, le service était rapide."
+   },
+   {
+    "arabic": "عِنْدَمَا أَرَدْنَا أَنْ نَدْفَعَ الحِسَابَ، قَالَ لَنَا صَاحِبُ المَطْعَمِ إِنَّ العَشَاءَ هَدِيَّةٌ.",
+    "translation": "Quand nous avons voulu payer l’addition, le patron du restaurant nous a dit que le dîner était offert."
+   },
+   {
+    "arabic": "كَانَ يَحْتَفِلُ بِزَوَاجِ ابْنَتِهِ، فَدَعَا كُلَّ الزَّبَائِنِ!",
+    "translation": "Il fêtait le mariage de sa fille, et il a donc invité tous les clients !"
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Pourquoi les clients n’ont-ils rien payé ?",
+    "options": [
+     "Le patron fêtait le mariage de sa fille.",
+     "Le service avait été trop lent.",
+     "Un collègue avait déjà payé."
+    ],
+    "answer": "Le patron fêtait le mariage de sa fille."
+   },
+   {
+    "type": "qcm",
+    "question": "Comment était le service ?",
+    "options": [
+     "Rapide malgré le monde",
+     "Lent à cause du monde",
+     "Rapide parce qu’il n’y avait personne"
+    ],
+    "answer": "Rapide malgré le monde"
+   }
+  ]
+ },
+ {
+  "id": "s9",
+  "level": "B1",
+  "title": "Un voyage en train à grande vitesse",
+  "arabicTitle": "رِحْلَةٌ بِالقِطَارِ السَّرِيعِ",
+  "segments": [
+   {
+    "arabic": "رَكِبْتُ القِطَارَ السَّرِيعَ مِنَ الدَّارِ البَيْضَاءِ إِلَى طَنْجَةَ.",
+    "translation": "J’ai pris le train à grande vitesse de Casablanca à Tanger."
+   },
+   {
+    "arabic": "كَانَتِ الرِّحْلَةُ تَسْتَغْرِقُ خَمْسَ سَاعَاتٍ فِي المَاضِي، وَأَصْبَحَتِ الآنَ تَسْتَغْرِقُ سَاعَتَيْنِ.",
+    "translation": "Le trajet durait cinq heures autrefois, et il n’en dure plus que deux aujourd’hui."
+   },
+   {
+    "arabic": "جَلَسْتُ بِجَانِبِ النَّافِذَةِ وَأَنَا أَقْرَأُ رِوَايَةً مُمْتِعَةً.",
+    "translation": "Je me suis assis à côté de la fenêtre en lisant un roman passionnant."
+   },
+   {
+    "arabic": "كُلَّمَا رَفَعْتُ رَأْسِي رَأَيْتُ مَنْظَرًا جَدِيدًا: حُقُولٌ خَضْرَاءُ، ثُمَّ البَحْرُ.",
+    "translation": "Chaque fois que je levais la tête, je voyais un nouveau paysage : des champs verts, puis la mer."
+   },
+   {
+    "arabic": "وَصَلْنَا فِي المَوْعِدِ المُحَدَّدِ، دُونَ أَيِّ تَأْخِيرٍ.",
+    "translation": "Nous sommes arrivés à l’heure prévue, sans aucun retard."
+   },
+   {
+    "arabic": "لَوْ كَانَتْ كُلُّ القِطَارَاتِ هَكَذَا، لَبِعْتُ سَيَّارَتِي!",
+    "translation": "Si tous les trains étaient comme ça, je vendrais ma voiture !"
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Combien de temps dure le trajet aujourd’hui ?",
+    "options": [
+     "Deux heures",
+     "Cinq heures",
+     "Trois heures"
+    ],
+    "answer": "Deux heures"
+   },
+   {
+    "type": "qcm",
+    "question": "Que ferait l’auteur si tous les trains étaient ainsi ?",
+    "options": [
+     "Il vendrait sa voiture.",
+     "Il voyagerait en avion.",
+     "Il habiterait à Tanger."
+    ],
+    "answer": "Il vendrait sa voiture."
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "level": "B1",
+  "title": "La vieille bibliothèque",
+  "arabicTitle": "المَكْتَبَةُ القَدِيمَةُ",
+  "segments": [
+   {
+    "arabic": "فِي وَسَطِ مَدِينَتِنَا مَكْتَبَةٌ قَدِيمَةٌ بُنِيَتْ قَبْلَ مِئَةِ عَامٍ.",
+    "translation": "Au centre de notre ville se trouve une vieille bibliothèque, construite il y a cent ans."
+   },
+   {
+    "arabic": "فِيهَا مَخْطُوطَاتٌ نَادِرَةٌ لَا تُوجَدُ فِي أَيِّ مَكَانٍ آخَرَ.",
+    "translation": "Elle contient des manuscrits rares qu’on ne trouve nulle part ailleurs."
+   },
+   {
+    "arabic": "يَأْتِي إِلَيْهَا البَاحِثُونَ مِنْ كُلِّ البُلْدَانِ.",
+    "translation": "Des chercheurs de tous les pays y viennent."
+   },
+   {
+    "arabic": "قَبْلَ سَنَةٍ، أَرَادَتِ البَلَدِيَّةُ أَنْ تُغْلِقَهَا لِأَنَّ إِصْلَاحَهَا يُكَلِّفُ كَثِيرًا.",
+    "translation": "Il y a un an, la municipalité a voulu la fermer parce que sa réparation coûte cher."
+   },
+   {
+    "arabic": "لَكِنَّ السُّكَّانَ رَفَضُوا، وَجَمَعُوا المَالَ بِأَنْفُسِهِمْ.",
+    "translation": "Mais les habitants ont refusé et ont réuni l’argent eux-mêmes."
+   },
+   {
+    "arabic": "اليَوْمَ، المَكْتَبَةُ مَفْتُوحَةٌ لِلْجَمِيعِ، وَفِيهَا قَاعَةٌ جَدِيدَةٌ لِلأَطْفَالِ.",
+    "translation": "Aujourd’hui, la bibliothèque est ouverte à tous et possède une nouvelle salle pour les enfants."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Pourquoi la municipalité voulait-elle fermer la bibliothèque ?",
+    "options": [
+     "Les réparations coûtaient trop cher.",
+     "Personne n’y allait.",
+     "Les manuscrits avaient disparu."
+    ],
+    "answer": "Les réparations coûtaient trop cher."
+   },
+   {
+    "type": "qcm",
+    "question": "Qui l’a sauvée ?",
+    "options": [
+     "Les habitants",
+     "Des chercheurs étrangers",
+     "L’État"
+    ],
+    "answer": "Les habitants"
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "level": "B1",
+  "title": "Pourquoi lit-on ?",
+  "arabicTitle": "لِمَاذَا نَقْرَأُ؟",
+  "segments": [
+   {
+    "arabic": "يَقُولُ بَعْضُ النَّاسِ إِنَّ القِرَاءَةَ مُمِلَّةٌ، وَإِنَّ الأَفْلَامَ أَفْضَلُ مِنَ الكُتُبِ.",
+    "translation": "Certaines personnes disent que la lecture est ennuyeuse et que les films valent mieux que les livres."
+   },
+   {
+    "arabic": "أَنَا لَا أُوَافِقُهُمْ عَلَى هَذَا الرَّأْيِ.",
+    "translation": "Je ne suis pas d’accord avec cette opinion."
+   },
+   {
+    "arabic": "عِنْدَمَا نَقْرَأُ، نَتَخَيَّلُ الأَمَاكِنَ وَالشَّخْصِيَّاتِ كَمَا نُرِيدُ.",
+    "translation": "Quand nous lisons, nous imaginons les lieux et les personnages comme nous voulons."
+   },
+   {
+    "arabic": "كَمَا أَنَّ الكُتُبَ تُسَاعِدُنَا عَلَى تَعَلُّمِ كَلِمَاتٍ جَدِيدَةٍ.",
+    "translation": "De plus, les livres nous aident à apprendre de nouveaux mots."
+   },
+   {
+    "arabic": "صَحِيحٌ أَنَّ القِرَاءَةَ تَحْتَاجُ إِلَى وَقْتٍ، لَكِنَّ عَشْرَ دَقَائِقَ فِي اليَوْمِ تَكْفِي.",
+    "translation": "Il est vrai que la lecture demande du temps, mais dix minutes par jour suffisent."
+   },
+   {
+    "arabic": "وَفِي النِّهَايَةِ، مَنْ يَقْرَأْ كِتَابًا يَعِشْ حَيَاةً ثَانِيَةً.",
+    "translation": "Et au bout du compte, qui lit un livre vit une seconde vie."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Que pense l’auteur de ceux qui préfèrent les films ?",
+    "options": [
+     "Il n’est pas d’accord avec eux.",
+     "Il leur donne raison.",
+     "Il trouve la question sans importance."
+    ],
+    "answer": "Il n’est pas d’accord avec eux."
+   },
+   {
+    "type": "qcm",
+    "question": "Combien de temps de lecture conseille-t-il ?",
+    "options": [
+     "Dix minutes par jour",
+     "Une heure par semaine",
+     "Une demi-heure par jour"
+    ],
+    "answer": "Dix minutes par jour"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "level": "B1",
+  "title": "Une nuit dans le désert",
+  "arabicTitle": "لَيْلَةٌ فِي الصَّحْرَاءِ",
+  "segments": [
+   {
+    "arabic": "كُنْتُ أَظُنُّ أَنَّ الصَّحْرَاءَ مَكَانٌ فَارِغٌ لَا حَيَاةَ فِيهِ.",
+    "translation": "Je croyais que le désert était un endroit vide, sans vie."
+   },
+   {
+    "arabic": "لَكِنَّنِي غَيَّرْتُ رَأْيِي بَعْدَ أَنْ قَضَيْتُ لَيْلَةً هُنَاكَ.",
+    "translation": "Mais j’ai changé d’avis après y avoir passé une nuit."
+   },
+   {
+    "arabic": "بَعْدَ غُرُوبِ الشَّمْسِ، جَلَسْنَا حَوْلَ النَّارِ مَعَ البَدْوِ.",
+    "translation": "Après le coucher du soleil, nous nous sommes assis autour du feu avec les Bédouins."
+   },
+   {
+    "arabic": "شَرِبْنَا الشَّايَ، وَاسْتَمَعْنَا إِلَى قِصَصٍ قَدِيمَةٍ.",
+    "translation": "Nous avons bu du thé et écouté des histoires anciennes."
+   },
+   {
+    "arabic": "لَمْ أَرَ فِي حَيَاتِي سَمَاءً مَلِيئَةً بِالنُّجُومِ كَتِلْكَ السَّمَاءِ.",
+    "translation": "Je n’avais jamais vu de ma vie un ciel plein d’étoiles comme celui-là."
+   },
+   {
+    "arabic": "الصَّحْرَاءُ تُعَلِّمُنَا الصَّبْرَ وَالهُدُوءَ فِي عَالَمٍ سَرِيعٍ.",
+    "translation": "Le désert nous apprend la patience et le calme dans un monde pressé."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Que pensait l’auteur du désert avant ce voyage ?",
+    "options": [
+     "Qu’il était vide et sans vie",
+     "Qu’il était dangereux",
+     "Qu’il était beau"
+    ],
+    "answer": "Qu’il était vide et sans vie"
+   },
+   {
+    "type": "qcm",
+    "question": "Qu’est-ce qui l’a le plus marqué ?",
+    "options": [
+     "Le ciel étoilé",
+     "Le goût du thé",
+     "Le froid de la nuit"
+    ],
+    "answer": "Le ciel étoilé"
+   }
+  ]
+ },
+ {
+  "id": "s20",
+  "level": "B1",
+  "title": "L’hospitalité arabe",
+  "arabicTitle": "الضِّيَافَةُ العَرَبِيَّةُ",
+  "segments": [
+   {
+    "arabic": "يُعْتَبَرُ الكَرَمُ مِنْ أَهَمِّ القِيَمِ فِي الثَّقَافَةِ العَرَبِيَّةِ.",
+    "translation": "La générosité est considérée comme l’une des valeurs les plus importantes de la culture arabe."
+   },
+   {
+    "arabic": "عِنْدَمَا يَصِلُ الضَّيْفُ، يُسْتَقْبَلُ بِكَلَامٍ جَمِيلٍ، ثُمَّ تُقَدَّمُ لَهُ القَهْوَةُ وَالتَّمْرُ.",
+    "translation": "Quand l’invité arrive, on l’accueille avec de belles paroles, puis on lui sert du café et des dattes."
+   },
+   {
+    "arabic": "فِي المَاضِي، لَمْ يَكُنْ أَحَدٌ يَسْأَلُ الضَّيْفَ عَنْ سَبَبِ زِيَارَتِهِ قَبْلَ ثَلَاثَةِ أَيَّامٍ.",
+    "translation": "Autrefois, personne ne demandait à l’invité la raison de sa visite avant trois jours."
+   },
+   {
+    "arabic": "كَانَتِ الصَّحْرَاءُ خَطِيرَةً، وَكَانَ المُسَافِرُ يَحْتَاجُ إِلَى المُسَاعَدَةِ.",
+    "translation": "Le désert était dangereux, et le voyageur avait besoin d’aide."
+   },
+   {
+    "arabic": "تَغَيَّرَتِ الحَيَاةُ كَثِيرًا، وَلَكِنَّ هَذِهِ العَادَةَ مَا زَالَتْ مَوْجُودَةً.",
+    "translation": "La vie a beaucoup changé, mais cette coutume existe toujours."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Au bout de combien de temps demandait-on à l’invité pourquoi il venait ?",
+    "options": [
+     "Trois jours",
+     "Trois heures",
+     "Une semaine"
+    ],
+    "answer": "Trois jours"
+   },
+   {
+    "type": "qcm",
+    "question": "D’où vient cette coutume, selon le texte ?",
+    "options": [
+     "Des dangers du désert pour les voyageurs",
+     "D’une loi ancienne",
+     "Du commerce du café"
+    ],
+    "answer": "Des dangers du désert pour les voyageurs"
+   }
+  ]
+ },
+ {
+  "id": "s14",
+  "level": "B1",
+  "title": "Le rêve de voler",
+  "arabicTitle": "حُلْمُ الطَّيَرَانِ",
+  "segments": [
+   {
+    "arabic": "كَانَ سَمِيرٌ يَحْلُمُ مُنْذُ طُفُولَتِهِ بِأَنْ يَصْنَعَ طَائِرَةً.",
+    "translation": "Depuis son enfance, Samir rêvait de fabriquer un avion."
+   },
+   {
+    "arabic": "كَانَ أَصْدِقَاؤُهُ يَضْحَكُونَ مِنْهُ، لَكِنَّهُ لَمْ يَهْتَمَّ بِكَلَامِهِمْ.",
+    "translation": "Ses amis se moquaient de lui, mais il ne se souciait pas de ce qu’ils disaient."
+   },
+   {
+    "arabic": "دَرَسَ الهَنْدَسَةَ سَنَوَاتٍ طَوِيلَةً، وَعَمِلَ لَيْلًا وَنَهَارًا.",
+    "translation": "Il a étudié l’ingénierie pendant de longues années et travaillé jour et nuit."
+   },
+   {
+    "arabic": "فَشِلَتِ التَّجْرِبَةُ الأُولَى، ثُمَّ فَشِلَتِ الثَّانِيَةُ.",
+    "translation": "Le premier essai a échoué, puis le deuxième a échoué."
+   },
+   {
+    "arabic": "لَوِ اسْتَسْلَمَ بَعْدَ ذَلِكَ، لَمَا سَمِعَ بِهِ أَحَدٌ.",
+    "translation": "S’il avait abandonné après cela, personne n’aurait entendu parler de lui."
+   },
+   {
+    "arabic": "لَكِنَّ طَائِرَتَهُ الصَّغِيرَةَ حَلَّقَتْ أَخِيرًا فَوْقَ المَدِينَةِ، وَالجَمِيعُ يَنْظُرُونَ إِلَيْهَا.",
+    "translation": "Mais son petit avion a fini par voler au-dessus de la ville, sous les yeux de tous."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Combien d’essais ont échoué ?",
+    "options": [
+     "Deux",
+     "Un seul",
+     "Aucun"
+    ],
+    "answer": "Deux"
+   },
+   {
+    "type": "qcm",
+    "question": "Comment réagissaient ses amis ?",
+    "options": [
+     "Ils se moquaient de lui.",
+     "Ils l’aidaient.",
+     "Ils ne le savaient pas."
+    ],
+    "answer": "Ils se moquaient de lui."
+   }
+  ]
+ },
+ {
+  "id": "s15",
+  "level": "B1",
+  "title": "Comment l’écriture a-t-elle commencé ?",
+  "arabicTitle": "كَيْفَ بَدَأَتِ الكِتَابَةُ؟",
+  "segments": [
+   {
+    "arabic": "ظَهَرَتِ الكِتَابَةُ فِي العِرَاقِ قَبْلَ أَكْثَرَ مِنْ خَمْسَةِ آلَافِ سَنَةٍ.",
+    "translation": "L’écriture est apparue en Irak il y a plus de cinq mille ans."
+   },
+   {
+    "arabic": "فِي البِدَايَةِ، كَانَ النَّاسُ يَرْسُمُونَ صُوَرًا بَسِيطَةً عَلَى أَلْوَاحٍ مِنَ الطِّينِ.",
+    "translation": "Au début, les gens dessinaient des images simples sur des tablettes d’argile."
+   },
+   {
+    "arabic": "كَانُوا يَسْتَعْمِلُونَهَا لِتَسْجِيلِ الحَيَوَانَاتِ وَالبَضَائِعِ.",
+    "translation": "Ils les utilisaient pour enregistrer les animaux et les marchandises."
+   },
+   {
+    "arabic": "ثُمَّ تَطَوَّرَتْ هَذِهِ الصُّوَرُ، وَأَصْبَحَتْ رُمُوزًا تُمَثِّلُ أَصْوَاتًا.",
+    "translation": "Puis ces images ont évolué et sont devenues des symboles représentant des sons."
+   },
+   {
+    "arabic": "بِفَضْلِ ذَلِكَ، اسْتَطَاعَ النَّاسُ أَنْ يَكْتُبُوا القَوَانِينَ وَالقَصَائِدَ.",
+    "translation": "Grâce à cela, les gens ont pu écrire les lois et les poèmes."
+   },
+   {
+    "arabic": "وَمَا زِلْنَا نَقْرَأُ بَعْضَ هَذِهِ النُّصُوصِ حَتَّى اليَوْمِ.",
+    "translation": "Et nous lisons encore certains de ces textes aujourd’hui."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "À quoi servaient les premiers signes écrits ?",
+    "options": [
+     "À noter des animaux et des marchandises",
+     "À écrire des poèmes",
+     "À envoyer des lettres"
+    ],
+    "answer": "À noter des animaux et des marchandises"
+   },
+   {
+    "type": "qcm",
+    "question": "Comment les images ont-elles évolué ?",
+    "options": [
+     "Elles ont fini par représenter des sons.",
+     "Elles sont devenues plus réalistes.",
+     "Elles ont disparu."
+    ],
+    "answer": "Elles ont fini par représenter des sons."
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "level": "B1",
+  "title": "Vivrons-nous sur Mars ?",
+  "arabicTitle": "هَلْ سَنَعِيشُ عَلَى المِرِّيخِ؟",
+  "segments": [
+   {
+    "arabic": "مُنْذُ القَدِيمِ، يَنْظُرُ الإِنْسَانُ إِلَى النُّجُومِ وَيَطْرَحُ الأَسْئِلَةَ.",
+    "translation": "Depuis toujours, l’être humain regarde les étoiles et se pose des questions."
+   },
+   {
+    "arabic": "بِفَضْلِ التِّكْنُولُوجْيَا، اكْتَشَفْنَا كَوَاكِبَ بَعِيدَةً جِدًّا.",
+    "translation": "Grâce à la technologie, nous avons découvert des planètes très lointaines."
+   },
+   {
+    "arabic": "أُرْسِلَتْ أَجْهِزَةٌ إِلَى المِرِّيخِ، وَأَكَّدَتْ أَنَّ المَاءَ كَانَ مَوْجُودًا هُنَاكَ.",
+    "translation": "Des appareils ont été envoyés sur Mars et ont confirmé que l’eau y a existé."
+   },
+   {
+    "arabic": "يَعْتَقِدُ بَعْضُ العُلَمَاءِ أَنَّ الإِنْسَانَ سَيَسْكُنُ هَذَا الكَوْكَبَ يَوْمًا مَا.",
+    "translation": "Certains scientifiques pensent que l’être humain habitera un jour cette planète."
+   },
+   {
+    "arabic": "أَمَّا آخَرُونَ فَيَقُولُونَ إِنَّهُ مِنَ الأَفْضَلِ أَنْ نَحْمِيَ كَوْكَبَنَا أَوَّلًا.",
+    "translation": "D’autres, en revanche, disent qu’il vaut mieux protéger d’abord notre planète."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Qu’ont confirmé les appareils envoyés sur Mars ?",
+    "options": [
+     "Qu’il y a eu de l’eau",
+     "Qu’il y a de la vie",
+     "Qu’on peut y respirer"
+    ],
+    "answer": "Qu’il y a eu de l’eau"
+   },
+   {
+    "type": "qcm",
+    "question": "Sur quoi les scientifiques sont-ils partagés ?",
+    "options": [
+     "Sur le projet d’aller vivre sur Mars",
+     "Sur l’existence de planètes lointaines",
+     "Sur l’utilité de la technologie"
+    ],
+    "answer": "Sur le projet d’aller vivre sur Mars"
+   }
+  ]
+ },
+ {
+  "id": "s31",
+  "level": "B1",
+  "title": "Le nouveau pont",
+  "arabicTitle": "الجِسْرُ الجَدِيدُ",
+  "segments": [
+   {
+    "arabic": "كَانَتِ المَدِينَةُ تُعَانِي مِنْ مُشْكِلَةٍ كَبِيرَةٍ: الِازْدِحَامُ.",
+    "translation": "La ville souffrait d’un grand problème : les embouteillages."
+   },
+   {
+    "arabic": "كَانَ الطَّرِيقُ القَدِيمُ ضَيِّقًا، وَكَانَ عَدَدُ السَّيَّارَاتِ يَزِيدُ كُلَّ سَنَةٍ.",
+    "translation": "L’ancienne route était étroite, et le nombre de voitures augmentait chaque année."
+   },
+   {
+    "arabic": "اجْتَمَعَ السُّكَّانُ وَنَاقَشُوا الحُلُولَ.",
+    "translation": "Les habitants se sont réunis et ont discuté des solutions."
+   },
+   {
+    "arabic": "اِقْتَرَحَ بَعْضُهُمْ أَنْ يُمْنَعَ دُخُولُ السَّيَّارَاتِ إِلَى المَرْكَزِ.",
+    "translation": "Certains ont proposé d’interdire l’entrée des voitures dans le centre."
+   },
+   {
+    "arabic": "وَاقْتَرَحَتْ مُهَنْدِسَةٌ شَابَّةٌ بِنَاءَ جِسْرٍ لِلْمُشَاةِ وَالدَّرَّاجَاتِ.",
+    "translation": "Et une jeune ingénieure a proposé de construire un pont pour les piétons et les vélos."
+   },
+   {
+    "arabic": "لَمْ يُوَافِقِ الجَمِيعُ فِي البِدَايَةِ، لَكِنَّ المَشْرُوعَ نَجَحَ.",
+    "translation": "Tout le monde n’était pas d’accord au début, mais le projet a réussi."
+   },
+   {
+    "arabic": "اليَوْمَ، يَذْهَبُ أَكْثَرُ مِنْ نِصْفِ السُّكَّانِ إِلَى العَمَلِ دُونَ سَيَّارَةٍ.",
+    "translation": "Aujourd’hui, plus de la moitié des habitants vont au travail sans voiture."
+   }
+  ],
+  "questions": [
+   {
+    "type": "qcm",
+    "question": "Qui a eu l’idée du pont ?",
+    "options": [
+     "Une jeune ingénieure",
+     "Le maire",
+     "Un groupe de cyclistes"
+    ],
+    "answer": "Une jeune ingénieure"
+   },
+   {
+    "type": "qcm",
+    "question": "Quel est le résultat aujourd’hui ?",
+    "options": [
+     "Plus de la moitié des habitants se passent de voiture.",
+     "Les voitures sont interdites partout.",
+     "Le pont est réservé aux voitures."
+    ],
+    "answer": "Plus de la moitié des habitants se passent de voiture."
+   }
+  ]
+ }
 ]

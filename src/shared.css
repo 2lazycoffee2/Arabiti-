@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Éléments partagés par plusieurs pages.
+
+   Chaque page se charge à part, avec sa propre feuille. Ce qui sert à deux
+   d'entre elles vit ici, sinon il manque quand on arrive directement.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Listes de leçons, d'histoires, d'examens ──────────────────────── */
+.unit__head { margin-bottom: var(--sp-3); }
+.unit__head h2 { font-size: 1.2rem; margin: 0; }
+.unit__head p { margin: .15rem 0 0; font-size: .92rem; color: var(--pk-text-secondary); }
+
+.unit__list { list-style: none; border: 1px solid var(--pk-border); border-radius: var(--r-lg); overflow: hidden; background: var(--pk-surface-solid); }
+.unit__list li + li { border-top: 1px solid var(--pk-border); }
+
+.lesson-row, .exam-row {
+  display: flex; align-items: center; gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4); min-height: 64px;
+  transition: background var(--t-fast);
+}
+.lesson-row:hover { background: var(--pk-primary-wash); }
+.lesson-row:focus-visible { outline-offset: -2px; }
+
+.lesson-row__num {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  border: 1px solid var(--pk-border-strong);
+  font-size: .84rem; font-weight: 600; color: var(--pk-text-secondary);
+}
+.lesson-row.is-next .lesson-row__num { border-color: var(--pk-primary); background: var(--pk-primary); color: #fff; }
+.lesson-row.is-done .lesson-row__num { border-color: transparent; background: color-mix(in srgb, var(--c-ok) 18%, transparent); color: var(--c-ok); }
+
+.lesson-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.45; }
+.lesson-row__text strong { font-weight: 600; }
+.lesson-row__text span { font-size: .88rem; color: var(--pk-text-secondary); }
+.lesson-row__score { font-size: .82rem; color: var(--pk-text-secondary); white-space: nowrap; }
+.lesson-row__go { flex-shrink: 0; color: var(--pk-text-secondary); opacity: .6; }
+
+/* ═══ Page de leçon ════════════════════════════════════════════════════ */
+
+.lesson { display: flex; flex-direction: column; gap: var(--sp-5); max-width: 760px; margin-inline: auto; padding-bottom: var(--sp-6); }
+
+.lesson-head__crumb { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; color: var(--pk-text-secondary); padding: .3rem 0; }
+.lesson-head__crumb:hover { color: var(--pk-text-primary); }
+.lesson-head__title { margin: var(--sp-1) 0 0; font-size: clamp(1.6rem, 5vw, 2.1rem); }
+.lesson-head__desc { margin: .4rem 0 0; color: var(--pk-text-secondary); font-size: 1.05rem; }
+.lesson-head__done { display: inline-flex; align-items: center; gap: .25rem; margin-inline-start: .7rem; color: var(--c-ok); font-size: .9rem; white-space: nowrap; }
+
+.lesson-end { display: grid; gap: var(--sp-3); justify-items: center; text-align: center; padding: var(--sp-6) 0 var(--sp-3); border-top: 1px solid var(--pk-border); }
+.lesson-end p { margin: 0; color: var(--pk-text-secondary); }
+
+.lesson-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); padding-top: var(--sp-5); border-top: 1px solid var(--pk-border); }
+.lesson-nav a { display: grid; padding: var(--sp-2) 0; line-height: 1.4; }
+.lesson-nav a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.lesson-nav span { font-size: .84rem; color: var(--pk-text-secondary); }
+.lesson-nav strong { font-weight: 600; font-size: .96rem; }
+.lesson-nav__next { text-align: end; }
+
+/* ─── Contrôles ─────────────────────────────────────────────────────── */
+.search { position: relative; flex: 1; min-width: 220px; }
+.search svg { position: absolute; inset-inline-start: .8rem; top: 50%; translate: 0 -50%; color: var(--pk-text-secondary); }
+.search .field { padding-inline-start: 2.4rem; }
+.search .field { min-height: 42px; padding-block: 0; }
+
+.switch { display: flex; align-items: flex-start; gap: var(--sp-3); cursor: pointer; padding: var(--sp-2) 0; }
+.switch input { width: 1.15rem; height: 1.15rem; margin-top: .25rem; accent-color: var(--pk-primary); }
+.switch small { display: block; font-size: .86rem; color: var(--pk-text-secondary); }
+
+.back { align-self: flex-start; display: inline-flex; align-items: center; gap: .25rem; color: var(--pk-text-secondary); font-size: .92rem; padding: .4rem 0; }
+.back:hover { color: var(--pk-text-primary); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+@media (max-width: 600px) {
+  .lesson-row { gap: var(--sp-3); padding-inline: var(--sp-3); }
+  .lesson-row__score { display: none; }
+}

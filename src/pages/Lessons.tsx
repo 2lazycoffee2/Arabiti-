@@ -1,168 +1,118 @@
-import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
-import lessonsData from '../data/lessons.json';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Check, ChevronRight, GraduationCap } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
-import { ChevronDown, ChevronUp, CheckCircle, Circle, RotateCcw, Lock } from 'lucide-react';
-import { EXERCISE_LABEL, exerciseType } from '../types/lesson';
-import type { Lesson } from '../types/lesson';
+import { COURSE, LESSONS, LEVEL_INFO, isLevel, lessonsOf } from '../data/course';
+import { LEVELS } from '../types/lesson';
+import type { Level } from '../types/lesson';
+import { currentLevel } from '../utils/path';
 import './Lessons.css';
 
 /* ──────────────────────────────────────────────────────────────────────────
-   Parcours.
-
-   Les cartes affichaient toutes le même bloc gris, sans indiquer où l'on en
-   était ni ce que la leçon contenait. Elles montrent désormais le score, le
-   nombre d'exercices et les types qu'on y rencontrera.
+   Le parcours : trois niveaux du CECRL, découpés en unités, et un examen au
+   bout de chacun. Un seul niveau à l'écran à la fois.
 ────────────────────────────────────────────────────────────────────────── */
-
-const lessons = lessonsData as Lesson[];
-
-const CATEGORIES = [
-  { key: 'Débutant', title: 'Débutant', description: 'Lire, écrire, et les premières règles d’accord.' },
-  { key: 'Intermédiaire', title: 'Intermédiaire', description: 'Annexion, nombres, conjugaison, négation, pluriels.' },
-  { key: 'Conversation', title: 'Conversation', description: 'Le vocabulaire thématique du quotidien.' },
-  { key: 'Avancé', title: 'Avancé', description: 'Relatives, passif, conditionnel, bilan.' },
-];
-
-/**
- * Numéro de leçon, extrait de l'identifiant, pour l'ordre d'affichage.
- *
- * Un identifiant hors convention renvoyait 0 et passait donc *devant* la
- * leçon 1 — c'est ainsi que les leçons d'écoute se sont retrouvées en tête
- * du parcours débutant. Un intrus se range maintenant en fin de liste, où
- * il se remarque, et `check:data` refuse le cas.
- */
-const lessonNumber = (id: string) => {
-  const n = id.match(/-l(\d+)$/)?.[1];
-  return n ? Number(n) : Number.POSITIVE_INFINITY;
-};
 
 const Lessons = () => {
   const { completedLessons, progress } = useAppContext();
-  const [open, setOpen] = useState<string[]>(['Débutant']);
+  const [params, setParams] = useSearchParams();
+  const done = useMemo(() => new Set(completedLessons), [completedLessons]);
 
-  const toggle = (key: string) =>
-    setOpen((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  const asked = params.get('niveau')?.toUpperCase() ?? '';
+  const [fallback] = useState<Level>(() => currentLevel(progress));
+  const level = isLevel(asked) ? asked : fallback;
 
-  const byCategory = useMemo(() => {
-    const map: Record<string, Lesson[]> = {};
-    for (const cat of CATEGORIES) {
-      map[cat.key] = lessons
-        .filter((l) => l.category === cat.key)
-        .sort((a, b) => lessonNumber(a.id) - lessonNumber(b.id));
-    }
-    return map;
-  }, []);
-
-  const totalDone = completedLessons.length;
+  const units = COURSE.find((c) => c.level === level)!.units;
+  const refs = lessonsOf(level);
+  const passed = refs.filter((l) => done.has(l.id)).length;
+  const next = refs.find((l) => !done.has(l.id));
+  const exam = progress.exams[level];
 
   return (
-    <div className="animate-fade-in stack stack--6" style={{ paddingBottom: 'var(--sp-7)' }}>
+    <div className="animate-fade-in course">
       <header className="page-head">
         <div>
-          <h1 className="page-head__title text-gradient">Parcours d’apprentissage</h1>
+          <h1 className="page-head__title">Cours</h1>
           <p className="page-head__sub">
-            {lessons.length} leçons, de l’alphabet au conditionnel · {totalDone} validée{totalDone > 1 ? 's' : ''}
+            {LESSONS.length} leçons d’arabe standard, de la première lettre au niveau B1.
           </p>
         </div>
       </header>
 
-      <div className="stack stack--4">
-        {CATEGORIES.map((cat) => {
-          const list = byCategory[cat.key];
-          if (!list.length) return null;
-
-          const done = list.filter((l) => completedLessons.includes(l.id)).length;
-          const isOpen = open.includes(cat.key);
-          const pct = Math.round((done / list.length) * 100);
-          const complete = done === list.length;
-
+      <nav className="level-tabs" role="tablist" aria-label="Niveaux">
+        {LEVELS.map((lv) => {
+          const list = lessonsOf(lv);
+          const count = list.filter((l) => done.has(l.id)).length;
           return (
-            <section key={cat.key} className="glass-panel level" aria-label={`Niveau ${cat.title}`}>
-              <button
-                className="level__head"
-                onClick={() => toggle(cat.key)}
-                aria-expanded={isOpen}
-              >
-                <div className="level__info">
-                  <div className="level__title">
-                    <h2>Niveau {cat.title}</h2>
-                    {complete && <CheckCircle size={18} color="var(--c-ok)" />}
-                  </div>
-                  <p className="muted level__desc">{cat.description}</p>
-                  <div className="level__meter">
-                    <div className="progress-track" style={{ height: '6px' }}>
-                      <div
-                        className="progress-fill"
-                        style={{ width: `${pct}%`, background: complete ? 'var(--c-ok)' : 'var(--pk-primary)' }}
-                      />
-                    </div>
-                    <span className="muted tabular level__count">{done} / {list.length}</span>
-                  </div>
-                </div>
-                {isOpen ? <ChevronUp size={22} /> : <ChevronDown size={22} />}
-              </button>
-
-              {isOpen && (
-                <div className="animate-fade-in lesson-grid">
-                  {list.map((lesson, i) => {
-                    const isDone = completedLessons.includes(lesson.id);
-                    const result = progress.lessons[lesson.id];
-                    const tried = Boolean(result);
-                    // Les types présents donnent une idée de l'effort demandé.
-                    const kinds = [...new Set((lesson.exercises ?? []).map(exerciseType))];
-
-                    return (
-                      <Link
-                        key={lesson.id}
-                        to={`/lessons/${lesson.id}`}
-                        className={`lesson-card ${isDone ? 'is-done' : tried ? 'is-started' : ''}`}
-                      >
-                        <div className="lesson-card__top">
-                          <span className="lesson-card__num">{i + 1}</span>
-                          <span className="lesson-card__state">
-                            {isDone ? <CheckCircle size={17} color="var(--c-ok)" />
-                              : tried ? <RotateCcw size={16} color="var(--c-warn)" />
-                                : <Circle size={16} />}
-                          </span>
-                        </div>
-
-                        <h3 className="lesson-card__title">
-                          {lesson.title.replace(/^Leçon\s*\d+\s*:\s*/, '')}
-                        </h3>
-                        <p className="lesson-card__desc muted">{lesson.description}</p>
-
-                        <div className="lesson-card__foot">
-                          <span className="muted">
-                            {lesson.exercises?.length ?? 0} exercices
-                          </span>
-                          {tried && (
-                            <span className={isDone ? 'lesson-card__score is-done' : 'lesson-card__score'}>
-                              {result.bestScore} / {result.total}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="lesson-card__kinds">
-                          {kinds.map((k) => (
-                            <span key={k} className="lesson-card__kind" title={EXERCISE_LABEL[k]}>
-                              {EXERCISE_LABEL[k]}
-                            </span>
-                          ))}
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
+            <button
+              key={lv}
+              role="tab"
+              aria-selected={lv === level}
+              onClick={() => setParams({ niveau: lv }, { replace: true })}
+            >
+              <strong>{lv}</strong>
+              <span>{LEVEL_INFO[lv].name}</span>
+              <em className="tabular">{count} / {list.length}</em>
+            </button>
           );
         })}
+      </nav>
+
+      <div className="course__goal">
+        <p>{LEVEL_INFO[level].goal}</p>
+        {next && (
+          <Link to={`/lessons/${next.id}`} className="btn btn--primary">
+            {passed === 0 ? 'Commencer' : 'Continuer'} <ChevronRight size={17} />
+          </Link>
+        )}
       </div>
 
-      <p className="muted" style={{ fontSize: '0.86rem', display: 'flex', gap: 'var(--sp-2)', alignItems: 'center' }}>
-        <Lock size={14} /> Aucune leçon n’est verrouillée : l’ordre est conseillé, pas imposé.
-      </p>
+      {units.map((unit) => (
+        <section key={unit.id} className="unit" aria-labelledby={`unit-${unit.id}`}>
+          <div className="unit__head">
+            <h2 id={`unit-${unit.id}`}>{unit.title}</h2>
+            <p>{unit.description}</p>
+          </div>
+          <ol className="unit__list">
+            {unit.lessons.map((lesson) => {
+              const ref = refs.find((r) => r.id === lesson.id)!;
+              const result = progress.lessons[lesson.id];
+              const ok = done.has(lesson.id);
+              return (
+                <li key={lesson.id}>
+                  <Link
+                    to={`/lessons/${lesson.id}`}
+                    className={`lesson-row ${ok ? 'is-done' : ''} ${next?.id === lesson.id ? 'is-next' : ''}`}
+                  >
+                    <span className="lesson-row__num tabular">{ok ? <Check size={16} aria-label="Validée" /> : ref.number}</span>
+                    <span className="lesson-row__text">
+                      <strong>{lesson.title}</strong>
+                      <span>{lesson.description}</span>
+                    </span>
+                    {result && (
+                      <span className="lesson-row__score tabular">{result.bestScore} / {result.total}</span>
+                    )}
+                    <ChevronRight size={17} className="lesson-row__go" aria-hidden="true" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+
+      <Link to={`/examen/${level.toLowerCase()}`} className={`exam-row ${exam?.passedAt ? 'is-done' : ''}`}>
+        <GraduationCap size={26} strokeWidth={1.6} aria-hidden="true" />
+        <span className="lesson-row__text">
+          <strong>Examen {level}</strong>
+          <span>
+            {exam?.passedAt ? `Réussi avec ${exam.best}\u202F%`
+              : exam ? `Meilleur résultat\u00A0: ${exam.best}\u202F%. Il faut 60\u202F% pour réussir.`
+                : 'Écoute, lecture, langue et écriture. Accessible dès maintenant, même sans avoir fait les leçons.'}
+          </span>
+        </span>
+        <ChevronRight size={17} className="lesson-row__go" aria-hidden="true" />
+      </Link>
     </div>
   );
 };

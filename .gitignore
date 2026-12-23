@@ -25,3 +25,6 @@ dist-ssr
 
 # Environnement de synthèse vocale (voix de 61 Mo, non versionnée)
 .venv/
+
+# Python
+__pycache__/

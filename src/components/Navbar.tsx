@@ -1,22 +1,14 @@
 import { Link, useLocation } from 'react-router-dom';
+import { Book, BookOpen, Brain, Flame, GraduationCap, Edit3, Moon, Sun, Type, User } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import { isDarkTheme } from '../utils/theme';
 import { currentStreak } from '../utils/progress';
-import {
-  Languages, Book, BookOpen, Brain, Type, Edit3,
-  Sun, Moon, User, Eye, EyeOff, Flame, Zap,
-} from 'lucide-react';
 import './Navbar.css';
 
 /* ──────────────────────────────────────────────────────────────────────────
-   Navigation.
-
-   Trois changements d'usage :
-   - la barre mobile ne porte plus six entrées serrées : le profil remonte
-     dans l'en-tête, ce qui laisse respirer les cinq sections d'étude ;
-   - les réglages de lecture deviennent deux icônes compactes au lieu de deux
-     boutons pleine largeur qui mangeaient la colonne ;
-   - la série et les XP sont visibles en permanence, pas seulement au profil.
+   Navigation : colonne sur grand écran, barre haute dans une fenêtre
+   scindée, barre basse sur téléphone. Les réglages de lecture restent à un
+   geste, puisqu'on en change en cours de lecture.
 ────────────────────────────────────────────────────────────────────────── */
 
 const SECTIONS = [
@@ -27,110 +19,95 @@ const SECTIONS = [
   { path: '/stories', icon: BookOpen, label: 'Histoires' },
 ];
 
+/** La lettre ʿayn, celle qui ouvre le mot « arabe » : عَرَبِيّ. */
+const Logo = () => (
+  <svg viewBox="0 0 28 28" className="logo-mark" aria-hidden="true">
+    <rect width="28" height="28" rx="6" fill="var(--pk-primary)" />
+    <path fill="#fffdf9" transform="translate(4.2 4.2) scale(.7)" d="M14.59 26Q12.18 26 10.41 25.13Q8.65 24.27 7.69 22.66Q6.73 21.05 6.73 18.89Q6.73 15.55 9.05 13.04Q8.06 12.58 7.3 11.82Q6.55 11.06 6.18 10.23Q5.8 9.39 5.8 8.62Q5.8 7.69 6.16 6.62Q6.52 5.56 7.15 4.58Q7.78 3.61 8.56 2.96Q9.7 2 10.97 2Q12.05 2 13.23 2.71Q14.4 3.42 15.67 4.88L15.02 6.11Q14.09 5.74 13.29 5.57Q12.48 5.4 11.77 5.4Q10.69 5.4 9.84 5.63Q8.99 5.87 8 6.39Q8.09 8.06 9.13 9.18Q10.16 10.29 11.93 10.72Q13.29 9.92 14.77 9.25Q16.26 8.59 17.93 8.03Q18.27 8.53 18.27 9.61Q18.27 10.26 18.01 10.77Q17.74 11.28 17.15 11.68Q16.91 11.87 16.35 12.13Q15.79 12.39 14.96 12.73Q12.27 13.78 10.94 14.65Q9.61 15.52 8.96 16.54Q8.65 17.03 8.48 17.59Q8.31 18.14 8.31 18.7Q8.31 20.46 9.93 21.45Q11.56 22.44 14.65 22.44Q15.27 22.44 15.92 22.4Q16.57 22.35 17.25 22.26Q17.9 22.16 19.04 21.93Q20.19 21.7 21.79 21.33L22.2 22.63Q19.54 24.27 17.54 25.13Q15.55 26 14.59 26Z" />
+  </svg>
+);
+
 const Navbar = () => {
   const {
     theme, toggleLightDark, userName, progress,
-    showTashkeel, setShowTashkeel,
-    showRomanization, setShowRomanization,
+    showTashkeel, setShowTashkeel, showRomanization, setShowRomanization,
   } = useAppContext();
   const { pathname } = useLocation();
-
   const dark = isDarkTheme(theme);
   const streak = currentStreak(progress);
-  const isActive = (path: string) => pathname === path || pathname.startsWith(path + '/');
+  const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
-  const readingToggles = (
+  const link = (path: string, label: string, Icon: typeof Book, extra = '') => (
+    <Link
+      key={path}
+      to={path}
+      className={`nav-link ${extra} ${isActive(path) ? 'active' : ''}`}
+      aria-current={isActive(path) ? 'page' : undefined}
+    >
+      <Icon size={20} aria-hidden="true" />
+      <span>{label}</span>
+    </Link>
+  );
+
+  const toggles = (
     <>
       <button
+        type="button"
         className={`icon-toggle ${showTashkeel ? 'is-on' : ''}`}
         onClick={() => setShowTashkeel(!showTashkeel)}
         aria-pressed={showTashkeel}
-        title={showTashkeel ? 'Masquer les voyelles (tachkīl)' : 'Afficher les voyelles (tachkīl)'}
+        title={showTashkeel ? 'Masquer les voyelles' : 'Afficher les voyelles'}
       >
-        {showTashkeel ? <Eye size={17} /> : <EyeOff size={17} />}
-        <span className="icon-toggle__tag">َ</span>
+        <b lang="ar" aria-hidden="true">{'◌َ'}</b>
+        <span>Voyelles</span>
       </button>
       <button
+        type="button"
         className={`icon-toggle ${showRomanization ? 'is-on' : ''}`}
         onClick={() => setShowRomanization(!showRomanization)}
         aria-pressed={showRomanization}
-        title={showRomanization ? 'Masquer la romanisation' : 'Afficher la romanisation'}
+        title={showRomanization ? 'Masquer les lettres latines' : 'Afficher la prononciation en lettres latines'}
       >
-        <span className="icon-toggle__tag icon-toggle__tag--latin">aā</span>
+        <b aria-hidden="true">abc</b>
+        <span>Latin</span>
       </button>
       <button
+        type="button"
         className="icon-toggle"
         onClick={toggleLightDark}
         title={dark ? 'Passer en clair' : 'Passer en sombre'}
         aria-label={dark ? 'Passer en clair' : 'Passer en sombre'}
       >
-        {dark ? <Sun size={17} /> : <Moon size={17} />}
+        {dark ? <Sun size={18} /> : <Moon size={18} />}
       </button>
     </>
   );
 
   return (
     <>
-      {/* ── En-tête mobile ─────────────────────────────────────────────── */}
       <header className="mobile-header">
-        <Link to="/" className="nav-logo">
-          <Languages className="logo-icon" />
-          <span className="logo-text">Arabiti</span>
-        </Link>
+        <Link to="/" className="nav-logo"><Logo /> <span className="logo-text">Arabiti</span></Link>
         <div className="mobile-header__actions">
-          {readingToggles}
-          <Link
-            to="/profile"
-            className={`icon-toggle ${isActive('/profile') ? 'is-on' : ''}`}
-            title={userName ? `Profil de ${userName}` : 'Profil'}
-            aria-label="Profil"
-          >
-            <User size={17} />
+          {toggles}
+          <Link to="/profile" className={`icon-toggle ${isActive('/profile') ? 'is-on' : ''}`} aria-label="Profil" title="Profil">
+            <User size={18} />
           </Link>
         </div>
       </header>
 
-      {/* ── Barre latérale (bureau) / barre basse (mobile) ─────────────── */}
       <nav className="navbar" aria-label="Navigation principale">
         <div className="navbar-container">
-          <Link to="/" className="nav-logo desktop-only">
-            <Languages className="logo-icon" />
-            <span className="logo-text">Arabiti</span>
-          </Link>
-
+          <Link to="/" className="nav-logo desktop-only"><Logo /> <span className="logo-text">Arabiti</span></Link>
           <div className="nav-links">
-            {SECTIONS.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`nav-link ${isActive(item.path) ? 'active' : ''}`}
-                aria-current={isActive(item.path) ? 'page' : undefined}
-              >
-                <item.icon size={21} />
-                <span>{item.label}</span>
-              </Link>
-            ))}
-            <Link
-              to="/profile"
-              className={`nav-link desktop-only ${isActive('/profile') ? 'active' : ''}`}
-              aria-current={isActive('/profile') ? 'page' : undefined}
-            >
-              <User size={21} />
-              <span>{userName || 'Profil'}</span>
-            </Link>
+            {SECTIONS.map((s) => link(s.path, s.label, s.icon))}
+            {link('/examen', 'Examens', GraduationCap, 'not-on-phone')}
+            {link('/profile', userName || 'Profil', User, 'desktop-only')}
           </div>
-
           <div className="nav-foot desktop-only">
-            {/* Deux chiffres suffisent à savoir où l'on en est. */}
-            <div className="nav-stats">
-              <span className="nav-stat" title={`${streak} jour${streak > 1 ? 's' : ''} d’affilée`}>
-                <Flame size={14} /> {streak}
-              </span>
-              <span className="nav-stat" title={`${progress.xp} XP cumulés`}>
-                <Zap size={14} /> {progress.xp}
-              </span>
-            </div>
-            <div className="nav-toggles">{readingToggles}</div>
+            {streak > 1 && (
+              <p className="nav-streak"><Flame size={16} aria-hidden="true" /> {streak} jours d’affilée</p>
+            )}
+            <div className="nav-toggles">{toggles}</div>
           </div>
         </div>
       </nav>

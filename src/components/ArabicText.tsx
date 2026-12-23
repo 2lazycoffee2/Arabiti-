@@ -1,10 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { displayArabic, transliterateArabic } from '../utils/arabic';
+import { useVowels } from './vowels';
+import { parseRich } from '../utils/richText';
+import type { RichToken } from '../utils/richText';
+import { Diacritic } from './Diacritic';
 
 /* Un seul endroit décide comment l'arabe s'affiche : voyelles masquées ou
-   non, romanisation affichée ou non. Avant, six fichiers rejouaient chacun
-   leur propre version de ces règles, avec des regex légèrement différentes. */
+   non, romanisation affichée ou non. */
 
 type ArabicTextProps = {
   children: string;
@@ -36,69 +39,54 @@ export const ArabicText = ({
   block,
   style,
 }: ArabicTextProps) => {
-  const { showTashkeel, showRomanization } = useAppContext();
+  const { showRomanization } = useAppContext();
+  const vowels = useVowels();
   const text = children ?? '';
   const withRoman = !noRoman && (forceRoman || showRomanization);
   const roman = withRoman ? transliterateArabic(text) : '';
 
   return (
-    <span
-      style={{
-        display: 'inline-flex',
-        flexDirection: block ? 'column' : 'row',
-        alignItems: block ? 'center' : 'baseline',
-        gap: block ? '0.15rem' : '0.45rem',
-        flexWrap: 'wrap',
-        verticalAlign: 'middle',
-        ...style,
-      }}
-    >
-      <span className="arabic-text" style={{ fontSize: size, color, lineHeight: 1.7 }}>
-        {displayArabic(text, showTashkeel)}
+    <span className={block ? 'ar ar--block' : 'ar'} style={style}>
+      <span className="arabic-text" lang="ar" style={{ fontSize: size, color }}>
+        {displayArabic(text, vowels)}
       </span>
-      {withRoman && roman && (
-        <span className="roman-text">{roman}</span>
-      )}
+      {roman && <span className="roman-text">{roman}</span>}
     </span>
   );
 };
 
-/* ─── Texte mélangé français / arabe ──────────────────────────────────── */
+/* ─── Texte mêlant français, arabe et mise en forme ───────────────────── */
 
-// `g` est volontairement absent : une regex avec ce flag conserve un
-// `lastIndex` entre deux appels à `.test()`, ce qui faisait alterner
-// vrai/faux de façon imprévisible dans l'ancien code des leçons.
-const ARABIC_RUN = /[؀-ۿݐ-ݿ]/;
-const SPLIT_RUNS = /([؀-ۿݐ-ݿ][؀-ۿݐ-ݿ\s،؛؟]*)/g;
+const render = (tokens: RichToken[], size: string, markSize: 'sm' | 'md'): ReactNode =>
+  tokens.map((token, i) => {
+    switch (token.kind) {
+      case 'arabic': return <ArabicText key={i} size={size}>{token.value}</ArabicText>;
+      case 'mark': return <Diacritic key={i} mark={token.value} size={markSize} />;
+      case 'strong': return <strong key={i}>{render(token.children, size, markSize)}</strong>;
+      case 'em': return <em key={i}>{render(token.children, size, markSize)}</em>;
+      default: return <span key={i}>{token.value}</span>;
+    }
+  });
 
 /**
- * Découpe une chaîne mêlant français et arabe, et rend chaque passage arabe
- * avec sa romanisation. Utilisé pour les intitulés d'exercices et le corps
- * des leçons, où les deux langues se croisent dans la même phrase.
+ * Affiche une consigne, une explication ou un fragment de leçon : l'arabe y
+ * prend sa police et sa romanisation, les signes isolés leur cercle porteur,
+ * `**gras**` et `*italique*` leur mise en forme.
  */
 export const MixedText = ({
   children,
-  size = '1.25rem',
+  size = '1.25em',
+  markSize = 'sm',
 }: {
   children: ReactNode;
   size?: string;
+  markSize?: 'sm' | 'md';
 }): ReactNode => {
-  if (typeof children === 'number') return children;
-  if (typeof children !== 'string') {
-    if (Array.isArray(children)) {
-      return children.map((child, i) => (
-        <MixedText key={i} size={size}>{child as ReactNode}</MixedText>
-      ));
-    }
-    return children;
+  if (typeof children === 'string') return render(parseRich(children), size, markSize);
+  if (Array.isArray(children)) {
+    return children.map((child, i) => (
+      <MixedText key={i} size={size} markSize={markSize}>{child as ReactNode}</MixedText>
+    ));
   }
-
-  const parts = children.split(SPLIT_RUNS).filter((p) => p !== '' && p !== undefined);
-  return parts.map((part, i) =>
-    ARABIC_RUN.test(part) ? (
-      <ArabicText key={i} size={size}>{part.trimEnd()}</ArabicText>
-    ) : (
-      <span key={i}>{part}</span>
-    ),
-  );
+  return children;
 };

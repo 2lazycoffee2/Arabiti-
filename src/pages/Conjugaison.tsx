@@ -1,655 +1,286 @@
-import { useState, useCallback, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { Glyph } from '../components/glyphNames';
+import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
-import rawConjugations from '../data/conjugations.json';
-import { ArrowLeft, BookOpen, Brain, Check, CheckCircle, ChevronLeft, ChevronRight, Edit3, Lightbulb, RotateCcw, XCircle } from 'lucide-react';
-import { ArabicText } from '../components/ArabicText';
+import { ArabicText, MixedText } from '../components/ArabicText';
 import SpeakButton from '../components/SpeakButton';
+import { ExerciseRunner } from '../components/ExerciseRunner';
+import { VowelContext } from '../components/vowels';
+import { PERSON_INFO, TENSE_INFO, VERBS, describeVerb } from '../data/verbs';
+import type { Verb } from '../data/verbs';
+import { LEVELS } from '../types/lesson';
+import type { Exercise, Level } from '../types/lesson';
+import { conjugate } from '../utils/conjugate';
+import type { Tense } from '../utils/conjugate';
+import { stripTashkeel, transliterateArabic } from '../utils/arabic';
+import { currentLevel } from '../utils/path';
 import { buildReviewQueue, dueCount } from '../utils/progress';
+import { shuffled } from '../utils/shuffle';
+import './Conjugaison.css';
 
-/* ──────────────────────────────────────────────────────────────────────────
-   Conjugaison.
-
-   Changements par rapport à la version précédente :
-   - les données séparent l'arabe du français, au lieu d'une chaîne
-     « كَتَبْتُ - j'ai écrit » qu'il fallait découper sur « - » ;
-   - le quiz se termine par un écran de résultat et enregistre le score, au
-     lieu de revenir au menu sans rien dire ;
-   - les niveaux sont des étiquettes des données ; « Difficile » ne reprenait
-     pas tous les verbes, niveaux faciles compris ;
-   - l'ordre des flashcards suit les révisions dues, pas l'ordre du fichier.
-────────────────────────────────────────────────────────────────────────── */
-
-type Form = { ar: string; fr: string };
-type Persons = Record<string, Form>;
-type TenseForms = { singular: Persons; dual?: Persons; plural?: Persons };
-
-type Verb = {
-  id: string;
-  arabic: string;
-  present: string;
-  root: string;
-  translation: string;
-  type: string;
-  typeLabel: string;
-  level: 'easy' | 'medium' | 'hard';
-  note?: string;
-  conjugations: {
-    past: TenseForms;
-    present: TenseForms;
-    future: TenseForms;
-    imperative?: TenseForms;
-  };
-};
-
-const verbs = rawConjugations as Verb[];
-
-/* Vert / orange / rouge faisait lire « danger » là où il faut comprendre
-   « plus exigeant ». Le niveau se dit par un compteur de barres, comme une
-   force de signal : trois états d'une même échelle, pas trois alertes. */
-const LEVELS = {
-  easy: { label: 'Facile', description: 'Verbes sains de forme I', rank: 1, questions: 10 },
-  medium: { label: 'Intermédiaire', description: 'Verbes creux, assimilés, à hamza', rank: 2, questions: 15 },
-  hard: { label: 'Difficile', description: 'Redoublés, formes dérivées, impératif', rank: 3, questions: 20 },
-} as const;
-
-/** Trois barres dont `rank` sont pleines. */
-const LevelBars = ({ rank }: { rank: number }) => (
-  <span className="level-bars" aria-hidden="true">
-    {[1, 2, 3].map((i) => (
-      <i key={i} className={i <= rank ? 'is-on' : undefined} />
-    ))}
-  </span>
-);
-
-type Difficulty = keyof typeof LEVELS;
-
-const TENSES = {
-  past: { label: 'Passé', glyph: 'past', hint: 'الماضي' },
-  present: { label: 'Présent', glyph: 'present', hint: 'المضارع' },
-  future: { label: 'Futur', glyph: 'future', hint: 'سـ + المضارع' },
-  imperative: { label: 'Impératif', glyph: 'imperative', hint: 'الأمر' },
-} as const;
-
-type Tense = keyof typeof TENSES;
-
-const PERSONS: Record<string, { pronoun: string; phonetic: string; translation: string }> = {
-  '1st': { pronoun: 'أَنَا', phonetic: 'ʾanā', translation: 'je' },
-  '2nd_m': { pronoun: 'أَنْتَ', phonetic: 'ʾanta', translation: 'tu (m)' },
-  '2nd_f': { pronoun: 'أَنْتِ', phonetic: 'ʾanti', translation: 'tu (f)' },
-  '3rd_m': { pronoun: 'هُوَ', phonetic: 'huwa', translation: 'il' },
-  '3rd_f': { pronoun: 'هِيَ', phonetic: 'hiya', translation: 'elle' },
-  '2nd_dual': { pronoun: 'أَنْتُمَا', phonetic: 'ʾantumā', translation: 'vous deux' },
-  '3rd_m_dual': { pronoun: 'هُمَا', phonetic: 'humā', translation: 'eux deux' },
-  '3rd_f_dual': { pronoun: 'هُمَا', phonetic: 'humā', translation: 'elles deux' },
-  '1st_pl': { pronoun: 'نَحْنُ', phonetic: 'naḥnu', translation: 'nous' },
-  '2nd_m_pl': { pronoun: 'أَنْتُمْ', phonetic: 'ʾantum', translation: 'vous (m)' },
-  '2nd_f_pl': { pronoun: 'أَنْتُنَّ', phonetic: 'ʾantunna', translation: 'vous (f)' },
-  '3rd_m_pl': { pronoun: 'هُمْ', phonetic: 'hum', translation: 'ils' },
-  '3rd_f_pl': { pronoun: 'هُنَّ', phonetic: 'hunna', translation: 'elles' },
-};
-
-const NUMBER_LABEL = { singular: 'Singulier', dual: 'Duel', plural: 'Pluriel' } as const;
-type NumberKey = keyof typeof NUMBER_LABEL;
-
-/** Clé de `PERSONS` pour un couple nombre + personne. */
-const personKey = (num: NumberKey, person: string) =>
-  num === 'singular' ? person : num === 'dual' ? `${person}_dual` : `${person}_pl`;
-
-/** Toutes les cases d'un temps donné, à plat. */
-function flatten(verb: Verb, tense: Tense) {
-  const forms = verb.conjugations[tense];
-  if (!forms) return [];
-  return (['singular', 'dual', 'plural'] as const).flatMap((num) => {
-    const group = forms[num];
-    if (!group) return [];
-    return Object.entries(group).map(([person, form]) => ({
-      num: num as NumberKey,
-      person,
-      key: personKey(num, person),
-      form,
-    }));
-  });
-}
-
-const availableTenses = (verb: Verb): Tense[] =>
-  (['past', 'present', 'future', 'imperative'] as Tense[]).filter((t) => verb.conjugations[t]);
-
-/* Niveau « Difficile » : le libellé promettait des verbes complexes, mais le
-   filtre renvoyait l'ensemble du corpus, verbes faciles inclus. */
-const verbsFor = (level: Difficulty) => verbs.filter((v) => v.level === level);
-
-function shuffle<T>(items: T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-type Mode = 'menu' | 'flashcard' | 'quiz' | 'result';
-
-type Question = {
-  verb: Verb;
-  tense: Tense;
-  num: NumberKey;
-  person: string;
-  key: string;
-  answer: string;
-  options: string[];
-};
-
-/** Distracteurs : d'autres personnes du même verbe au même temps. */
-function makeQuestion(level: Difficulty): Question | null {
-  const pool = verbsFor(level);
-  if (!pool.length) return null;
-  const verb = pool[Math.floor(Math.random() * pool.length)];
-  const tenses = availableTenses(verb);
-  const tense = tenses[Math.floor(Math.random() * tenses.length)];
-  const cells = flatten(verb, tense).filter((c) => c.form.ar);
-  if (cells.length < 2) return null;
-
-  const target = cells[Math.floor(Math.random() * cells.length)];
-  const distractors = shuffle(
-    cells.filter((c) => c.form.ar !== target.form.ar).map((c) => c.form.ar),
-  );
-  const options = shuffle([target.form.ar, ...Array.from(new Set(distractors)).slice(0, 3)]);
-
-  return {
-    verb, tense, num: target.num, person: target.person, key: target.key,
-    answer: target.form.ar, options,
-  };
-}
+const TENSES = Object.keys(TENSE_INFO) as Tense[];
 
 const Conjugaison = () => {
-  const { progress, review, setKnown, submitQuiz } = useAppContext();
-
-  const [mode, setMode] = useState<Mode>('menu');
-  const [difficulty, setDifficulty] = useState<Difficulty>('easy');
-
-  /* ── Quiz ──────────────────────────────────────────────────────────── */
-  const [question, setQuestion] = useState<Question | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [step, setStep] = useState(1);
-  const [score, setScore] = useState(0);
-
-  /* ── Flashcards ────────────────────────────────────────────────────── */
-  const [deck, setDeck] = useState<Verb[]>([]);
-  const [cardIndex, setCardIndex] = useState(0);
-  const [flipped, setFlipped] = useState<Set<string>>(new Set());
-  const [tense, setTense] = useState<Tense>('past');
-
-  const verbIds = useMemo(() => verbs.map((v) => v.id), []);
-  const due = dueCount(progress, 'verb', verbIds);
-
-  const startQuiz = useCallback((level: Difficulty) => {
-    setDifficulty(level);
-    setScore(0);
-    setStep(1);
-    setPicked(null);
-    setQuestion(makeQuestion(level));
-    setMode('quiz');
-  }, []);
-
-  const startFlashcards = useCallback((level: Difficulty) => {
-    const pool = verbsFor(level);
-    // Les verbes à revoir passent devant, les nouveaux suivent.
-    const ordered = buildReviewQueue(progress, 'verb', pool, pool.length);
-    setDifficulty(level);
-    setDeck(ordered.length ? ordered : pool);
-    setCardIndex(0);
-    setFlipped(new Set());
-    setTense('past');
-    setMode('flashcard');
-  }, [progress]);
-
-  const answer = (option: string) => {
-    if (picked !== null || !question) return;
-    setPicked(option);
-    const correct = option === question.answer;
-    if (correct) setScore((s) => s + 1);
-    review('verb', question.verb.id, correct);
-  };
-
-  const nextQuestion = () => {
-    const total = LEVELS[difficulty].questions;
-    if (step < total) {
-      setStep(step + 1);
-      setPicked(null);
-      setQuestion(makeQuestion(difficulty));
-    } else {
-      submitQuiz({ kind: 'conjugaison', level: difficulty, score, total });
-      setMode('result');
-    }
-  };
-
-  const card = deck[cardIndex];
-  // Tous les verbes n'ont pas d'impératif : le temps effectif est dérivé du
-  // verbe courant plutôt que corrigé après coup par un effet.
-  const shownTense: Tense = card && card.conjugations[tense] ? tense : 'past';
-
-  /* ═══ Menu ═══════════════════════════════════════════════════════════ */
-  if (mode === 'menu') {
-    return (
-      <div className="animate-fade-in" style={{ maxWidth: '920px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <Link to="/" className="action-btn" style={{ borderRadius: '50%', width: '40px', height: '40px', justifyContent: 'center', flexShrink: 0 }}>
-            <ArrowLeft size={20} />
-          </Link>
+  const [view, setView] = useState<'tables' | 'train'>('tables');
+  return (
+    <VowelContext.Provider value="always">
+      <div className="animate-fade-in conj">
+        <header className="page-head">
           <div>
-            <h1 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: 'clamp(1.4rem, 5vw, 2rem)' }}>
-              <Edit3 size={26} style={{ color: 'var(--pk-primary)' }} />
-              Conjugaison
-            </h1>
-            <p style={{ color: 'var(--pk-text-secondary)', margin: '0.3rem 0 0' }}>
-              {verbs.length} verbes · passé, présent, futur et impératif
+            <h1 className="page-head__title">Conjugaison</h1>
+            <p className="page-head__sub">
+              {VERBS.length} verbes courants, avec leurs deux négations&nbsp;: لَمْ pour le passé, لَنْ pour le futur.
             </p>
           </div>
-        </div>
+          <div className="segmented" role="tablist" aria-label="Affichage">
+            <button role="tab" aria-selected={view === 'tables'} onClick={() => setView('tables')}>Tableaux</button>
+            <button role="tab" aria-selected={view === 'train'} onClick={() => setView('train')}>S’entraîner</button>
+          </div>
+        </header>
+        {view === 'tables' ? <Tables /> : <Training />}
+      </div>
+    </VowelContext.Provider>
+  );
+};
 
-        {due > 0 && (
-          <div className="glass-panel" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', borderLeft: '4px solid var(--pk-accent)' }}>
-            <Lightbulb size={20} style={{ color: 'var(--pk-accent)', flexShrink: 0 }} />
-            <span style={{ fontSize: '0.95rem' }}>
-              <strong>{due} verbe{due > 1 ? 's' : ''}</strong> à revoir aujourd'hui — les flashcards les placent en premier.
-            </span>
+/* ─── Tableaux ─────────────────────────────────────────────────────────── */
+
+const plain = (s: string) => stripTashkeel(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[أإآ]/g, 'ا');
+
+const Tables = () => {
+  const { progress } = useAppContext();
+  const [level, setLevel] = useState<Level>(() => currentLevel(progress));
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const q = plain(query.trim());
+  const list = q
+    ? VERBS.filter((v) => [v.past, v.present, v.french.infinitive].some((s) => plain(s).includes(q)))
+    : VERBS.filter((v) => v.level === level);
+  const verb = list.find((v) => v.id === selected) ?? list[0];
+
+  return (
+    <div className="conj__layout">
+      <aside className="conj__index">
+        <label className="search">
+          <Search size={17} aria-hidden="true" />
+          <span className="sr-only">Chercher un verbe</span>
+          <input className="field" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Chercher un verbe" />
+        </label>
+        {!q && (
+          <div className="segmented" role="tablist" aria-label="Niveau">
+            {LEVELS.map((lv) => (
+              <button key={lv} role="tab" aria-selected={lv === level} onClick={() => { setLevel(lv); setSelected(null); }}>{lv}</button>
+            ))}
           </div>
         )}
+        <ul>
+          {list.map((v) => (
+            <li key={v.id}>
+              <button type="button" aria-pressed={v.id === verb?.id} className={v.id === verb?.id ? 'is-on' : ''} onClick={() => setSelected(v.id)}>
+                <span>{v.french.infinitive}</span>
+                <ArabicText size="1.2rem" noRoman>{v.past}</ArabicText>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {!list.length && <p className="muted">Aucun verbe ne correspond.</p>}
+      </aside>
+      {verb && <VerbSheet key={verb.id} verb={verb} />}
+    </div>
+  );
+};
 
-        {/* Un choix à la fois : le niveau, puis l'activité. L'ancienne grille
-            posait six boutons d'un coup, et répétait la description des
-            niveaux dans un encadré séparé juste en dessous. */}
-        <section className="pick">
-          <h2 className="pick__title">1. Choisissez un niveau</h2>
-          <div className="pick__levels">
-            {(Object.keys(LEVELS) as Difficulty[]).map((level) => {
-              const on = difficulty === level;
+/** « il a écrit », « il n'écrira pas »… : le sens du temps affiché. */
+const gloss = ({ french }: Verb, tense: Tense): string => {
+  const vowel = (s: string) => /^[aeiouyhéèêâîïô]/i.test(s);
+  const no = (s: string) => (vowel(s) ? `n’${s}` : `ne ${s}`);
+  switch (tense) {
+    case 'past': return `il ${french.past}`;
+    case 'present': return `il ${french.present}`;
+    case 'future': return `il ${french.future}`;
+    case 'command': return `${french.command}\u202F!`;
+    case 'notFuture': return `il ${no(french.future)} pas`;
+    case 'notPast': {
+      // « il s'est levé » → « il ne s'est pas levé » : la négation entoure l'auxiliaire.
+      const [first, ...rest] = french.past.split(' ');
+      return `il ${no(first)} pas ${rest.join(' ')}`.trim();
+    }
+  }
+};
+
+const VerbSheet = ({ verb }: { verb: Verb }) => {
+  const { showRomanization } = useAppContext();
+  const [tense, setTense] = useState<Tense>('past');
+  const [hidden, setHidden] = useState(false);
+  const [shown, setShown] = useState<Set<string>>(new Set());
+  const tenses = TENSES.filter((t) => t !== 'command' || verb.imperative !== 'none');
+  const cells = conjugate(verb, tense);
+  const groups = (['Singulier', 'Pluriel', 'Duel'] as const)
+    .map((name) => ({ name, rows: cells.filter((c) => PERSON_INFO[c.person].group === name) }))
+    .filter((g) => g.rows.length);
+
+  const reveal = (id: string) => setShown((s) => new Set(s).add(id));
+  const pick = (t: Tense) => { setTense(t); setShown(new Set()); };
+
+  return (
+    <article className="verb">
+      <header className="verb__head">
+        <div className="verb__title">
+          <ArabicText size="2.6rem" noRoman>{verb.past}</ArabicText>
+          <SpeakButton text={verb.past} withSlow label={verb.french.infinitive} />
+        </div>
+        <h2>{verb.french.infinitive}</h2>
+        <p className="muted">
+          <MixedText>{`${describeVerb(verb)}. Racine ${verb.root.join(' ')}. Au présent\u00A0: ${verb.present}.`}</MixedText>
+        </p>
+        {verb.note && <p className="verb__note"><MixedText>{verb.note}</MixedText></p>}
+      </header>
+
+      <nav className="chips" role="tablist" aria-label="Temps">
+        {tenses.map((t) => (
+          <button key={t} role="tab" className="chip" aria-selected={t === tense} aria-pressed={t === tense} onClick={() => pick(t)}>{TENSE_INFO[t].label}</button>
+        ))}
+      </nav>
+
+      <p className="verb__rule">
+        <strong>{gloss(verb, tense)}</strong>
+        <span><MixedText>{TENSE_INFO[tense].rule}</MixedText></span>
+      </p>
+
+      <table className="verb__table">
+        <caption className="sr-only">{verb.french.infinitive}, {TENSE_INFO[tense].label.toLowerCase()}</caption>
+        {groups.map(({ name, rows }) => (
+          <tbody key={name}>
+            <tr><th colSpan={3} scope="rowgroup">{name}</th></tr>
+            {rows.map(({ person, form }) => {
+              const covered = hidden && !shown.has(person);
               return (
-                <button
-                  key={level}
-                  onClick={() => setDifficulty(level)}
-                  aria-pressed={on}
-                  className={`level-card${on ? ' is-on' : ''}`}
-                >
-                  <span className="level-card__head">
-                    <LevelBars rank={LEVELS[level].rank} />
-                    <strong>{LEVELS[level].label}</strong>
-                  </span>
-                  <span className="level-card__desc">{LEVELS[level].description}</span>
-                  <span className="level-card__count">{verbsFor(level).length} verbes</span>
-                </button>
+                <tr key={person}>
+                  <td>{PERSON_INFO[person].french}</td>
+                  <td><ArabicText size="1.2rem" noRoman>{PERSON_INFO[person].arabic}</ArabicText></td>
+                  <td>
+                    {covered ? (
+                      <button type="button" className="ex-link" onClick={() => reveal(person)}>voir</button>
+                    ) : (
+                      <>
+                        <ArabicText size="1.45rem" noRoman>{form}</ArabicText>
+                        {showRomanization && <span className="roman-text">{transliterateArabic(form)}</span>}
+                      </>
+                    )}
+                  </td>
+                </tr>
               );
             })}
-          </div>
+          </tbody>
+        ))}
+      </table>
 
-          <h2 className="pick__title">2. Comment réviser&nbsp;?</h2>
-          <div className="pick__modes">
-            <button onClick={() => startFlashcards(difficulty)} className="mode-card">
-              <BookOpen size={22} />
-              <span>
-                <strong>Flash Cards</strong>
-                <em>Parcourir les tableaux, retourner les cartes, marquer les verbes acquis.</em>
-              </span>
-            </button>
-            <button onClick={() => startQuiz(difficulty)} className="mode-card">
-              <Brain size={22} />
-              <span>
-                <strong>Quiz — {LEVELS[difficulty].questions} questions</strong>
-                <em>Retrouver la bonne forme parmi quatre propositions du même verbe.</em>
-              </span>
-            </button>
-          </div>
-        </section>
+      <label className="switch">
+        <input type="checkbox" checked={hidden} onChange={(e) => { setHidden(e.target.checked); setShown(new Set()); }} />
+        <span>Cacher les formes<small>Récitez, puis touchez «&nbsp;voir&nbsp;» pour vérifier.</small></span>
+      </label>
+    </article>
+  );
+};
 
-      </div>
-    );
+/* ─── Entraînement ─────────────────────────────────────────────────────── */
+
+const QUESTIONS = 10;
+
+/** Temps abordés à chaque niveau du cours. */
+const TENSES_BY_LEVEL: Record<Level, Tense[]> = {
+  A1: ['present'],
+  A2: ['past', 'present', 'future', 'command'],
+  B1: ['past', 'present', 'notPast', 'notFuture', 'command'],
+};
+
+function makeQuestion(verb: Verb, tense: Tense, writing: boolean, seed: number): Exercise {
+  const cells = shuffled(conjugate(verb, tense).filter((c) => PERSON_INFO[c.person].group !== 'Duel'), seed);
+  const [target, ...others] = cells;
+  const { arabic, french } = PERSON_INFO[target.person];
+  const question = `**${TENSE_INFO[tense].label}** du verbe ${verb.past}, «\u00A0${verb.french.infinitive}\u00A0», avec ${arabic}, «\u00A0${french}\u00A0»`;
+  const explanation = TENSE_INFO[tense].rule;
+  if (writing) {
+    return { type: 'transform', question: 'Écrivez la forme demandée.', instruction: `${TENSE_INFO[tense].label}, avec «\u00A0${french}\u00A0» (${arabic})`, source: verb.past, meaning: verb.french.infinitive, answer: target.form, explanation };
   }
+  const wrong = [...new Set(others.map((c) => c.form))].filter((f) => f !== target.form).slice(0, 3);
+  return { type: 'qcm', question, options: [target.form, ...wrong], answer: target.form, explanation };
+}
 
-  /* ═══ Résultat de quiz ═══════════════════════════════════════════════ */
-  if (mode === 'result') {
-    const total = LEVELS[difficulty].questions;
-    const ratio = score / total;
-    const color = ratio >= 0.8 ? '#10b981' : ratio >= 0.5 ? '#f59e0b' : '#ef4444';
+const Training = () => {
+  const { progress, review, submitQuiz } = useAppContext();
+  const [level, setLevel] = useState<Level>(() => currentLevel(progress));
+  const [tenses, setTenses] = useState<Tense[]>(() => TENSES_BY_LEVEL[currentLevel(progress)]);
+  const [writing, setWriting] = useState(false);
+  const [run, setRun] = useState<{ key: number; verbs: Verb[]; exercises: Exercise[] } | null>(null);
+  const [score, setScore] = useState<number | null>(null);
+
+  // Un élève de B1 révise aussi les verbes des niveaux précédents.
+  const pool = useMemo(() => VERBS.filter((v) => LEVELS.indexOf(v.level) <= LEVELS.indexOf(level)), [level]);
+  const due = dueCount(progress, 'verb', pool.map((v) => v.id));
+
+  const start = () => {
+    const seed = Math.floor(Math.random() * 1e6);
+    const first = buildReviewQueue(progress, 'verb', pool, 0).slice(0, QUESTIONS);
+    const rest = shuffled(pool.filter((v) => !first.includes(v)), seed);
+    const verbs = [...first, ...rest].slice(0, QUESTIONS);
+    const exercises = verbs.map((v, i) => {
+      const usable = tenses.filter((t) => t !== 'command' || v.imperative !== 'none');
+      const tense = usable.length ? usable[(seed + i) % usable.length] : 'present';
+      return makeQuestion(v, tense, writing, seed + i);
+    });
+    setScore(null);
+    setRun({ key: seed, verbs, exercises });
+  };
+
+  const toggle = (t: Tense) =>
+    setTenses((list) => (list.includes(t) ? (list.length > 1 ? list.filter((x) => x !== t) : list) : [...list, t]));
+
+  if (run && score === null) {
     return (
-      <div className="animate-fade-in" style={{ maxWidth: '520px', margin: '0 auto', textAlign: 'center', paddingTop: '2rem' }}>
-        <div
-          style={{
-            width: '140px', height: '140px', borderRadius: '50%', margin: '0 auto 1.5rem', position: 'relative',
-            background: `conic-gradient(${color} ${ratio * 360}deg, var(--pk-surface-solid) 0deg)`,
+      <div className="panel">
+        <ExerciseRunner
+          key={run.key}
+          exercises={run.exercises}
+          attemptKey={run.key % 1000}
+          onAnswered={(i, correct) => review('verb', run.verbs[i].id, correct)}
+          onFinish={(s) => {
+            setScore(s);
+            submitQuiz({ kind: 'conjugaison', level, score: s, total: run.exercises.length });
           }}
-        >
-          <div
-            style={{
-              position: 'absolute', inset: '11px', borderRadius: '50%', background: 'var(--pk-background)',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-            }}
-          >
-            <span style={{ fontSize: '2.1rem', fontWeight: 800, color }}>{Math.round(ratio * 100)}%</span>
-            <span style={{ fontSize: '0.85rem', color: 'var(--pk-text-secondary)' }}>{score} / {total}</span>
-          </div>
-        </div>
-        <h2 style={{ fontSize: '1.7rem', marginBottom: '0.5rem' }}>
-          {ratio === 1 ? 'Sans faute' : ratio >= 0.8 ? 'Très bon score' : 'À retravailler'}
-        </h2>
-        <p style={{ color: 'var(--pk-text-secondary)', marginBottom: '2rem' }}>
-          Quiz {LEVELS[difficulty].label.toLowerCase()} terminé. Les verbes où vous
-          avez hésité reviendront en priorité dans les flashcards.
-        </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-          <button onClick={() => startQuiz(difficulty)} className="bg-gradient-primary" style={{ padding: '0.95rem', borderRadius: '12px', color: 'white', fontWeight: 'bold' }}>
-            Refaire ce quiz
-          </button>
-          <button onClick={() => startFlashcards(difficulty)} className="action-btn" style={{ padding: '0.95rem', borderRadius: '12px', justifyContent: 'center' }}>
-            Revoir les tableaux
-          </button>
-          <button onClick={() => setMode('menu')} style={{ padding: '0.95rem', borderRadius: '12px', border: '1px solid var(--pk-border)', color: 'var(--pk-text-secondary)' }}>
-            Retour au menu
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  /* ═══ Flashcards ═════════════════════════════════════════════════════ */
-  if (mode === 'flashcard' && card) {
-    const mastered = progress.srs[`verb:${card.id}`]?.box === 4;
-    const cells = flatten(card, shownTense);
-
-    return (
-      <div className="animate-fade-in" style={{ maxWidth: '860px', margin: '0 auto' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <button onClick={() => setMode('menu')} className="action-btn" style={{ borderRadius: '50%', width: '40px', height: '40px', justifyContent: 'center', flexShrink: 0 }}>
-              <ArrowLeft size={20} />
-            </button>
-            <div>
-              <h1 style={{ margin: 0, fontSize: '1.3rem' }}>Flash Cards</h1>
-              <span style={{ color: 'var(--pk-text-secondary)', fontSize: '0.85rem' }}>
-                {LEVELS[difficulty].label} · {cardIndex + 1} / {deck.length}
-              </span>
-            </div>
-          </div>
-
-          <button
-            onClick={() => setKnown('verb', card.id, !mastered)}
-            style={{
-              padding: '0.5rem 1rem', borderRadius: '20px', fontWeight: 'bold', fontSize: '0.9rem',
-              border: `2px solid ${mastered ? '#10b981' : 'var(--pk-border)'}`,
-              background: mastered ? 'rgba(16, 185, 129, 0.1)' : 'transparent',
-              color: mastered ? '#10b981' : 'var(--pk-text-secondary)',
-            }}
-          >
-            {mastered ? <><Check size={14} /> Acquis</> : 'Marquer acquis'}
-          </button>
-        </div>
-
-        {/* Fiche d'identité du verbe */}
-        <div className="glass-panel" style={{ padding: '1.8rem', marginBottom: '1.5rem', textAlign: 'center', border: '2px solid var(--pk-primary)' }}>
-          <ArabicText size="3.2rem" color="var(--pk-primary)" block>{card.arabic}</ArabicText>
-          <div className="row" style={{ justifyContent: 'center', marginTop: '0.5rem' }}>
-            <SpeakButton text={card.arabic} withSlow label={card.translation} />
-            <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>{card.translation}</div>
-          </div>
-          <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', marginTop: '1rem', flexWrap: 'wrap' }}>
-            <Chip>Racine {card.root}</Chip>
-            <Chip>{card.typeLabel}</Chip>
-            <Chip>Inaccompli <ArabicText size="1.1rem" noRoman>{card.present}</ArabicText></Chip>
-          </div>
-          {card.note && (
-            <p style={{ color: 'var(--pk-text-secondary)', fontSize: '0.88rem', marginTop: '1rem', lineHeight: 1.6, textAlign: 'left', display: 'flex', gap: '0.5rem' }}>
-              <Lightbulb size={16} style={{ color: 'var(--pk-locked)', flexShrink: 0, marginTop: '0.2rem' }} />
-              <span>{card.note}</span>
-            </p>
-          )}
-        </div>
-
-        {/* Sélecteur de temps */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-          {availableTenses(card).map((t) => (
-            <button
-              key={t}
-              onClick={() => { setTense(t); setFlipped(new Set()); }}
-              style={{
-                padding: '0.55rem 1rem', borderRadius: '20px', fontWeight: 600, fontSize: '0.9rem',
-                background: shownTense === t ? 'var(--pk-primary)' : 'var(--pk-surface)',
-                color: shownTense === t ? 'white' : 'var(--pk-text-secondary)',
-                border: shownTense === t ? 'none' : '1px solid var(--pk-border)',
-              }}
-            >
-              <Glyph name={TENSES[t].glyph} size={16} /> {TENSES[t].label}
-            </button>
-          ))}
-        </div>
-
-        {/* Grille de conjugaison */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '0.8rem' }}>
-          {cells.map(({ num, person, key, form }) => {
-            const id = `${shownTense}-${num}-${person}`;
-            const isFlipped = flipped.has(id);
-            const info = PERSONS[key];
-            return (
-              <button
-                key={id}
-                onClick={() =>
-                  setFlipped((prev) => {
-                    const next = new Set(prev);
-                    if (next.has(id)) next.delete(id); else next.add(id);
-                    return next;
-                  })
-                }
-                style={{
-                  minHeight: '150px', borderRadius: '12px', padding: '0.9rem',
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                  gap: '0.3rem', textAlign: 'center',
-                  border: `2px solid ${isFlipped ? '#10b981' : 'var(--pk-primary)'}`,
-                  background: isFlipped ? 'rgba(16,185,129,0.08)' : 'var(--pk-surface)',
-                  transition: 'border-color 0.25s, background 0.25s',
-                }}
-              >
-                {isFlipped ? (
-                  <>
-                    <ArabicText size="1.7rem" color="#10b981" block>{form.ar}</ArabicText>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--pk-text-secondary)', marginTop: '0.3rem' }}>
-                      {form.fr}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span style={{ fontSize: '0.7rem', color: 'var(--pk-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                      {NUMBER_LABEL[num]}
-                    </span>
-                    <ArabicText size="1.4rem" color="var(--pk-primary)" noRoman>{info?.pronoun ?? '?'}</ArabicText>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--pk-text-secondary)' }}>
-                      {info?.phonetic} — {info?.translation}
-                    </span>
-                    <span style={{ fontSize: '0.68rem', color: 'var(--pk-text-secondary)', opacity: 0.6, marginTop: '0.3rem' }}>
-                      cliquer pour révéler
-                    </span>
-                  </>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Navigation */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.7rem', marginTop: '2rem', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => { setCardIndex((cardIndex - 1 + deck.length) % deck.length); setFlipped(new Set()); }}
-            className="action-btn"
-            style={{ width: 'auto', padding: '0.9rem 1.4rem', borderRadius: '10px' }}
-          >
-            <ChevronLeft size={18} /> Précédent
-          </button>
-          <button
-            onClick={() => setFlipped(flipped.size ? new Set() : new Set(cells.map((c) => `${shownTense}-${c.num}-${c.person}`)))}
-            className="action-btn"
-            style={{ width: 'auto', padding: '0.9rem 1.2rem', borderRadius: '10px' }}
-            title={flipped.size ? 'Tout masquer' : 'Tout révéler'}
-          >
-            <RotateCcw size={18} /> {flipped.size ? 'Masquer' : 'Tout révéler'}
-          </button>
-          <button
-            onClick={() => { setCardIndex((cardIndex + 1) % deck.length); setFlipped(new Set()); }}
-            className="bg-gradient-primary"
-            style={{ padding: '0.9rem 1.4rem', borderRadius: '10px', color: 'white', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-          >
-            Suivant <ChevronRight size={18} />
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  /* ═══ Quiz ═══════════════════════════════════════════════════════════ */
-  if (mode === 'quiz' && question) {
-    const total = LEVELS[difficulty].questions;
-    const info = PERSONS[question.key];
-    const tenseInfo = TENSES[question.tense];
-    const correct = picked === question.answer;
-
-    return (
-      <div className="animate-fade-in" style={{ maxWidth: '700px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button onClick={() => setMode('menu')} className="action-btn" style={{ borderRadius: '50%', width: '40px', height: '40px', justifyContent: 'center', flexShrink: 0 }}>
-            <ArrowLeft size={20} />
-          </button>
-          <h1 style={{ margin: 0, fontSize: '1.3rem' }}>Quiz — {LEVELS[difficulty].label}</h1>
-        </div>
-
-        <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
-            <span style={{ color: 'var(--pk-text-secondary)' }}>Question {step} / {total}</span>
-            <span style={{ fontWeight: 600, color: 'var(--pk-primary-ink)' }}>Score {score}</span>
-          </div>
-          <div className="progress-track" style={{ height: '6px' }}>
-            <div className="progress-fill" style={{ width: `${(step / total) * 100}%`, background: 'var(--pk-primary)' }} />
-          </div>
-        </div>
-
-        {/* Énoncé */}
-        <div className="glass-panel" style={{ padding: '1.5rem' }}>
-          <div style={{ textAlign: 'center', padding: '1.2rem', background: 'var(--pk-surface-solid)', borderRadius: '12px', marginBottom: '1.2rem' }}>
-            <div style={{ fontSize: '0.8rem', color: 'var(--pk-text-secondary)', marginBottom: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Verbe à conjuguer
-            </div>
-            <ArabicText size="2.6rem" color="var(--pk-primary)" block>{question.verb.arabic}</ArabicText>
-            <div className="row" style={{ justifyContent: 'center', marginTop: '0.4rem' }}>
-              <SpeakButton text={question.verb.arabic} size="sm" label={question.verb.translation} />
-            </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 700, marginTop: '0.4rem' }}>{question.verb.translation}</div>
-          </div>
-
-          <div
-            style={{
-              padding: '1.2rem', borderRadius: '12px', textAlign: 'center',
-              border: '2px solid var(--pk-primary)',
-              background: `var(--pk-primary-wash)`,
-            }}
-          >
-            <div style={{ fontSize: '1.05rem', marginBottom: '0.8rem' }}>
-              <Glyph name={tenseInfo.glyph} size={16} /> Conjuguez au <strong>{tenseInfo.label.toLowerCase()}</strong>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
-              <ArabicText size="1.5rem" color="var(--pk-primary)">{info?.pronoun ?? ''}</ArabicText>
-              <span style={{ color: 'var(--pk-text-secondary)' }}>→ « {info?.translation} »</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Propositions */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-          {question.options.map((option) => {
-            const state = picked === null
-              ? 'idle'
-              : option === question.answer
-                ? 'right'
-                : option === picked ? 'wrong' : 'idle';
-            return (
-              <button
-                key={option}
-                disabled={picked !== null}
-                onClick={() => answer(option)}
-                style={{
-                  padding: '1.1rem', borderRadius: '12px', textAlign: 'center',
-                  border: state === 'right' ? '2px solid #10b981'
-                    : state === 'wrong' ? '2px solid #ef4444'
-                      : '1px solid var(--pk-border)',
-                  background: state === 'right' ? 'rgba(16,185,129,0.12)'
-                    : state === 'wrong' ? 'rgba(239,68,68,0.12)'
-                      : 'var(--pk-surface-solid)',
-                  opacity: picked !== null && state === 'idle' ? 0.5 : 1,
-                  transition: 'all 0.15s',
-                }}
-              >
-                <ArabicText size="1.9rem" block>{option}</ArabicText>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Correction */}
-        {picked !== null && (
-          <div
-            className="animate-fade-in"
-            style={{
-              padding: '1.2rem', borderRadius: '12px',
-              background: correct ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
-              border: `1px solid ${correct ? 'rgba(16,185,129,0.35)' : 'rgba(239,68,68,0.35)'}`,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.7rem' }}>
-              {correct ? <CheckCircle size={20} color="#10b981" /> : <XCircle size={20} color="#ef4444" />}
-              <strong style={{ color: correct ? '#10b981' : '#ef4444' }}>
-                {correct ? 'Correct' : 'Pas la bonne forme'}
-              </strong>
-            </div>
-            <div style={{ color: 'var(--pk-text-secondary)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-              <ArabicText size="1.4rem">{question.answer}</ArabicText>
-              {' — '}
-              {flatten(question.verb, question.tense).find((c) => c.form.ar === question.answer)?.form.fr}
-            </div>
-          </div>
-        )}
-
-        {picked !== null && (
-          <button
-            onClick={nextQuestion}
-            className="bg-gradient-primary"
-            style={{ padding: '1rem', borderRadius: '12px', color: 'white', fontWeight: 'bold', fontSize: '1.05rem' }}
-          >
-            {step < total ? 'Question suivante →' : 'Voir mon résultat'}
-          </button>
-        )}
+          onQuit={() => setRun(null)}
+        />
       </div>
     );
   }
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '4rem', color: 'var(--pk-text-secondary)' }}>
-      Aucun verbe disponible pour ce niveau.{' '}
-      <button onClick={() => setMode('menu')} style={{ color: 'var(--pk-primary)', textDecoration: 'underline' }}>
-        Retour au menu
-      </button>
-    </div>
+    <section className="panel conj__setup">
+      <h2>{score === null ? 'Dix questions' : `${score} sur ${run!.exercises.length}`}</h2>
+      <p className="muted">
+        {score !== null
+          ? 'Les verbes manqués reviendront en premier à la prochaine série.'
+          : due > 0
+            ? `${due} verbe${due > 1 ? 's' : ''} à revoir aujourd’hui\u00A0: ${due > 1 ? 'ils passent' : 'il passe'} en premier.`
+            : 'Choisissez un niveau et les temps à travailler.'}
+      </p>
+      <div className="segmented" role="tablist" aria-label="Niveau">
+        {LEVELS.map((lv) => (
+          <button key={lv} role="tab" aria-selected={lv === level} onClick={() => { setLevel(lv); setTenses(TENSES_BY_LEVEL[lv]); }}>{lv}</button>
+        ))}
+      </div>
+      <div className="chips" role="group" aria-label="Temps à travailler">
+        {TENSES.map((t) => (
+          <button key={t} type="button" className="chip" aria-pressed={tenses.includes(t)} onClick={() => toggle(t)}>{TENSE_INFO[t].label}</button>
+        ))}
+      </div>
+      <label className="switch">
+        <input type="checkbox" checked={writing} onChange={(e) => setWriting(e.target.checked)} />
+        <span>Écrire les réponses<small>Au lieu de choisir parmi quatre formes.</small></span>
+      </label>
+      <button type="button" className="btn btn--primary btn--lg" onClick={start}>{score === null ? 'Commencer' : 'Nouvelle série'}</button>
+    </section>
   );
 };
-
-/* ─── Briques ──────────────────────────────────────────────────────────── */
-
-const Chip = ({ children }: { children: React.ReactNode }) => (
-  <span
-    style={{
-      background: 'var(--pk-surface-solid)', padding: '0.3rem 0.8rem', borderRadius: '15px',
-      fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-      border: '1px solid var(--pk-border)',
-    }}
-  >
-    {children}
-  </span>
-);
-
 
 export default Conjugaison;

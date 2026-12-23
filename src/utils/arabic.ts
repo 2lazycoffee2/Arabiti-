@@ -29,10 +29,6 @@ const TATWEEL = 'ـ';
 const DIACRITIC_CLASS = '[ؐ-ًؚ-ٰٟۖ-ۭ]';
 const TASHKEEL_RE = new RegExp(DIACRITIC_CLASS, 'gu');
 const ONE_DIACRITIC_RE = new RegExp(`^${DIACRITIC_CLASS}$`, 'u');
-const ARABIC_RE = /[؀-ۿ]/;
-
-/** Détecte la présence d'au moins une lettre arabe. */
-export const hasArabic = (text: string): boolean => ARABIC_RE.test(text);
 
 /**
  * Retire tous les diacritiques (le tatwīl décoratif est conservé) et
@@ -139,6 +135,9 @@ const FIXED_SPELLINGS: Record<string, string> = {
   'هؤلاء': 'hāʾulāʾi',
   'أولئك': 'ʾulāʾika',
   'الرحمن': 'ar-raḥmān',
+  // Les relatifs commencent comme un nom défini, sans en être un.
+  'الذي': 'alladhī', 'التي': 'allatī', 'الذين': 'alladhīna',
+  'اللذان': 'alladhāni', 'اللتان': 'allatāni', 'اللواتي': 'allawātī',
 };
 
 /** Découpe un mot en unités « consonne + signes ». */
@@ -234,7 +233,7 @@ function romanizeWord(word: string): string {
   else if (
     units.length >= 3 &&
     first.c === LAM && first.vowel === 'i' &&
-    units[1].c === LAM && units[1].vowel === null && !units[1].shadda
+    units[1].c === LAM && !units[1].vowel && !units[1].shadda
   ) {
     out.push('li-');
     i = writeArticle(1, '');
@@ -254,6 +253,8 @@ function romanizeWord(word: string): string {
       if (u.vowel) {
         // اُكْتُبْ : l'alif prothétique porte sa propre voyelle.
         out.push(u.vowel);
+      } else if (i === 1 && PROCLITICS[first.c] && units[2]?.vowel === '') {
+        // وَانْتَظَرَ → wantaẓara : l'alif de liaison est muet après « et ».
       } else if (lengthenLast(out, 'a', 'ā')) {
         // بَاب → bāb
       } else if (!out.length) {

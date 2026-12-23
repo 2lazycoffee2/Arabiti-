@@ -1,35 +1,31 @@
 #!/usr/bin/env node
 /* ──────────────────────────────────────────────────────────────────────────
-   Vérification du contenu pédagogique : `npm run check:data`
+   Vérification du contenu : `npm run check:data`
 
-   Ce script attrape les erreurs qui s'étaient accumulées dans les données et
-   qui ne se voient pas à la compilation :
-   - caractères cyrilliques ou perso-arabes au milieu de l'arabe ;
-   - mots de vocabulaire présents deux fois ;
-   - réponse d'exercice absente de ses propres options ;
-   - traduction française avec un mot dupliqué (« tu vas vas ») ;
-   - prononciations ambiguës dans les jeux de l'alphabet.
+   Attrape ce que la compilation ne voit pas : une réponse absente de ses
+   propres choix, un diacritique impossible, un examen dont une version est
+   plus longue que l'autre, un texte de leçon jamais utilisé, un mot en
+   double, un lien vers une leçon qui n'existe plus.
 ────────────────────────────────────────────────────────────────────────── */
 
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { collectTexts } from './audio-texts.mjs';
+import { conjugateCommand, conjugatePast, conjugatePresent } from '../src/utils/conjugate.ts';
+import { compareArabic } from '../src/utils/arabicCompare.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (name) => JSON.parse(readFileSync(join(root, 'src/data', `${name}.json`), 'utf8'));
 
 const problems = [];
-const fail = (msg) => problems.push(msg);
+const fail = (where, what) => problems.push(`${where} : ${what}`);
 
-/* ─── 1. Jeux de caractères ────────────────────────────────────────────── */
-
-// Cyrillique, grec, et variantes perso-arabes : invisibles à l'œil, mais elles
-// cassent la recherche, la comparaison de chaînes et parfois le rendu.
-const FORBIDDEN = [
-  [/[Ѐ-ӿ]/, 'caractère cyrillique'],
-  [/[Ͱ-Ͽ]/, 'caractère grec'],
-  [/[کیہھچپگ]/, 'lettre perso-arabe (ک ی ہ ھ چ پ گ)'],
-];
+const LEVELS = ['A1', 'A2', 'B1'];
+const ARABIC = /[\u0621-\u064A]/;
+const LATIN = /[a-zA-Z]/;
+const bare = (s) => s.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+const twice = (list) => list.filter((x, i) => list.indexOf(x) !== i);
 
 const walk = (value, path, visit) => {
   if (typeof value === 'string') visit(value, path);
@@ -39,317 +35,236 @@ const walk = (value, path, visit) => {
   }
 };
 
-const DATA_FILES = ['lessons', 'vocabulary', 'conjugations', 'expressions', 'stories', 'alphabet', 'synonyms'];
-for (const name of DATA_FILES) {
-  walk(load(name), name, (text, path) => {
-    for (const [re, label] of FORBIDDEN) {
+/* ─── Écriture arabe : signes impossibles, caractères étrangers ────────── */
+
+const V = '[\u064E\u064F\u0650]';
+const T = '[\u064B\u064C\u064D]';
+const SPELLING = [
+  [/[\u0400-\u04FF\u0370-\u03FF]/, 'caractère cyrillique ou grec'],
+  [/[کیہھچپگ]/, 'lettre perso-arabe'],
+  [/[\u200E\u200F\u202A-\u202E]/, 'marque de direction invisible'],
+  [/\u0651\u0652|\u0652\u0651/, 'shadda et sukūn sur la même lettre'],
+  [new RegExp(`\u0652${V}|${V}\u0652|\u0652\u0652`), 'sukūn et voyelle sur la même lettre'],
+  [new RegExp(`${V}${V}`), 'deux voyelles de suite'],
+  [new RegExp(`${T}${T}|${T}${V}|${V}${T}`), 'tanwīn et voyelle cumulés'],
+  [new RegExp(`\u064B(?![\u0627\u0649\u0629\\s])[\u0621-\u064A]|[\u064C\u064D][\u0621-\u064A]`), 'tanwīn au milieu d’un mot'],
+  [/(?<![\p{L}\p{M}\u0640\u25CC])\p{M}(?=[\u0621-\u064A])/u, 'signe posé avant sa lettre'],
+];
+
+const FILES = [
+  'course', 'vocabulary', 'expressions', 'synonyms', 'stories', 'alphabet', 'verbs',
+  ...LEVELS.flatMap((l) => [`lessons/${l.toLowerCase()}`, `exams/${l.toLowerCase()}`]),
+];
+const sources = Object.fromEntries(FILES.map((name) => [name, load(name)]));
+
+for (const [name, content] of Object.entries(sources)) {
+  walk(content, name, (text, path) => {
+    if (text !== text.normalize('NFC')) fail(path, 'texte non normalisé (NFC)');
+    for (const [re, label] of SPELLING) {
       const hit = re.exec(text);
-      if (hit) fail(`${path} : ${label} « ${hit[0]} » dans « ${text.slice(0, 60)}… »`);
+      if (hit) fail(path, `${label}, « ${text.slice(Math.max(0, hit.index - 15), hit.index + 15)} »`);
     }
   });
 }
 
-/* ─── 2. Vocabulaire ───────────────────────────────────────────────────── */
+/* ─── Exercices, communs aux leçons, aux examens et aux histoires ──────── */
 
-/* Un exercice d'écoute sans clip est injouable : on vérifie donc que le son
-   existe, avec le même hachage que l'application et le générateur. */
-const manifest = JSON.parse(readFileSync(join(root, 'src', 'data', 'audio-manifest.json'), 'utf8'));
-const clips = new Set(manifest.clips ?? []);
+let exercises = 0;
+const kinds = {};
+
+function checkExercise(ex, where, { choices }) {
+  exercises += 1;
+  kinds[ex.type] = (kinds[ex.type] ?? 0) + 1;
+  if (!ex.question) fail(where, 'consigne manquante');
+
+  if (['qcm', 'fill', 'listen'].includes(ex.type)) {
+    if (!ex.options?.includes(ex.answer)) fail(where, 'la bonne réponse n’est pas proposée');
+    if (twice(ex.options ?? []).length) fail(where, 'réponse proposée deux fois');
+    if ((ex.options ?? []).length < 2 || (choices && ex.options.length !== choices)) fail(where, `${ex.options?.length} réponses proposées`);
+  }
+  if (ex.type === 'fill' && ex.sentence?.split('___').length !== 2) fail(where, 'la phrase doit avoir un seul blanc');
+  if (ex.type === 'listen' && !ARABIC.test(ex.audio ?? '')) fail(where, 'rien à écouter');
+  if (ex.type === 'match') {
+    const [left, right] = [ex.pairs.map((p) => p[0]), ex.pairs.map((p) => p[1])];
+    if (ex.pairs.length < 3 || twice(left).length || twice(right).length) fail(where, 'paires ambiguës ou trop peu nombreuses');
+  }
+  if (ex.type === 'order') {
+    const pool = [...ex.tokens];
+    for (const t of ex.answer) {
+      const i = pool.indexOf(t);
+      if (i < 0) fail(where, `« ${t} » manque parmi les mots proposés`);
+      else pool.splice(i, 1);
+    }
+  }
+  if (ex.type === 'build' && ([...bare(ex.word)].length > 8 || !ex.meaning)) fail(where, 'mot trop long ou sens absent');
+  if (['write', 'transform', 'dictation'].includes(ex.type) && !ARABIC.test(ex.answer ?? '')) fail(where, 'réponse arabe manquante');
+  // Les voyelles étant facultatives, recopier l'énoncé suffirait à avoir juste.
+  if (ex.type === 'transform' && bare(ex.source) === bare(ex.answer)) fail(where, 'la réponse ne diffère de l’énoncé que par ses voyelles');
+}
+
+/* ─── Cours ────────────────────────────────────────────────────────────── */
+
+const lessonIds = [];
+for (const { level, units } of sources.course) {
+  const summary = units.flatMap((u) => u.lessons);
+  const lessons = sources[`lessons/${level.toLowerCase()}`];
+  lessonIds.push(...lessons.map((l) => l.id));
+  if (summary.map((l) => l.id).join() !== lessons.map((l) => l.id).join()) fail(`course ${level}`, 'le sommaire ne correspond pas aux leçons');
+
+  lessons.forEach((lesson, i) => {
+    const expected = `${level.toLowerCase()}-${String(i + 1).padStart(2, '0')}`;
+    if (lesson.id !== expected) fail(lesson.id, `rang attendu : ${expected}`);
+    const card = summary[i];
+    if (card?.title !== lesson.title || card?.exercises !== lesson.exercises.length) fail(lesson.id, 'le sommaire est périmé');
+    if (!lesson.content.includes('## ')) fail(lesson.id, 'cours sans section');
+    if (lesson.exercises.length < 5) fail(lesson.id, `${lesson.exercises.length} exercices seulement`);
+
+    const used = new Set();
+    lesson.exercises.forEach((ex, n) => {
+      const where = `${lesson.id} exercice ${n + 1}`;
+      checkExercise(ex, where, {});
+      if (!ex.explanation) fail(where, 'explication manquante');
+      if (ex.text) used.add(ex.text);
+      if (ex.text && !lesson.texts?.[ex.text]) fail(where, `texte « ${ex.text} » absent`);
+    });
+    for (const key of Object.keys(lesson.texts ?? {})) if (!used.has(key)) fail(lesson.id, `texte « ${key} » jamais utilisé`);
+  });
+}
+
+/* ─── Examens ──────────────────────────────────────────────────────────── */
+
+const facts = readFileSync(join(root, 'src/data/exams.ts'), 'utf8');
+for (const level of LEVELS) {
+  const exam = sources[`exams/${level.toLowerCase()}`];
+  let questions = 0;
+  for (const section of exam.sections) {
+    for (const slot of section.slots) {
+      const where = `examen ${level} ${section.id} ${slot.lesson}`;
+      if (!lessonIds.includes(slot.lesson)) fail(where, 'leçon inconnue');
+      const sizes = slot.variants.map((v) => v.exercises.length);
+      if (sizes.length < 2 || new Set(sizes).size !== 1) fail(where, 'versions absentes ou de longueurs différentes');
+      questions += sizes[0];
+      slot.variants.forEach((v, i) => v.exercises.forEach((ex) => {
+        checkExercise(ex, `${where} version ${i + 1}`, { choices: ['qcm', 'fill', 'listen'].includes(ex.type) ? 3 : undefined });
+        if (!ex.explanation) fail(where, 'explication manquante');
+      }));
+    }
+  }
+  if (!facts.includes(`${level}: { questions: ${questions}, minutes: ${exam.minutes} }`)) {
+    fail('data/exams.ts', `${level} compte ${questions} questions en ${exam.minutes} minutes`);
+  }
+}
+
+/* ─── Lexique ──────────────────────────────────────────────────────────── */
+
+const words = sources.vocabulary;
+const themes = new Set([...readFileSync(join(root, 'src/data/themes.ts'), 'utf8').matchAll(/id: '([^']+)'/g)].map((m) => m[1]));
+for (const id of twice(words.map((w) => w.id))) fail(`lexique ${id}`, 'identifiant en double');
+for (const w of words) {
+  const where = `lexique ${w.id} ${w.arabic}`;
+  if (!LEVELS.includes(w.level)) fail(where, `niveau « ${w.level} »`);
+  if (!themes.has(w.category)) fail(where, `thème « ${w.category} »`);
+  if (!w.translation || w.translation !== w.translation.trim()) fail(where, 'traduction absente ou mal bornée');
+  for (const form of [w.arabic, w.plural, w.present].filter(Boolean)) {
+    if (LATIN.test(form)) fail(where, 'lettres latines');
+    if (!/[\u064B-\u0652]/.test(form)) fail(where, 'mot sans voyelles');
+  }
+}
+const seen = new Map();
+for (const w of words) {
+  const key = `${w.arabic}|${w.present ? 'verbe' : 'nom'}`;
+  if (seen.has(key)) fail(`lexique ${w.id}`, `« ${w.arabic} » déjà présent (${seen.get(key)})`);
+  seen.set(key, w.id);
+}
+// Partir du français suppose qu'une traduction ne désigne qu'un seul mot.
+for (const t of new Set(twice(words.map((w) => w.translation.toLowerCase())))) fail('lexique', `deux mots se traduisent « ${t} »`);
+
+/* ─── Liens entre les contenus ─────────────────────────────────────────── */
+
+const wordIds = new Set(words.map((w) => w.id));
+const lexicon = load('lexicon');
+for (const [id, list] of Object.entries({ ...lexicon.lessons, ...lexicon.stories })) {
+  for (const w of list) if (!wordIds.has(w)) fail(`lexicon ${id}`, `mot ${w} inconnu : relancez build:lexicon`);
+}
+for (const id of lessonIds) if (!lexicon.lessons[id]) fail(`lexicon ${id}`, 'leçon absente : relancez build:lexicon');
+
+for (const s of sources.stories) {
+  if (!LEVELS.includes(s.level)) fail(`histoire ${s.id}`, `niveau « ${s.level} »`);
+  if (s.segments.some((g) => !ARABIC.test(g.arabic) || !g.translation)) fail(`histoire ${s.id}`, 'phrase incomplète');
+  if (s.segments.some((g) => !/[\u064B-\u0652]/.test(g.arabic))) fail(`histoire ${s.id}`, 'phrase sans voyelles');
+  if (s.questions.length < 2) fail(`histoire ${s.id}`, 'deux questions attendues');
+  s.questions.forEach((q, i) => checkExercise(q, `histoire ${s.id} question ${i + 1}`, { choices: 3 }));
+}
+
+for (const e of sources.expressions) if (!e.context || !e.example || !e.exampleTranslation) fail(`expression ${e.id}`, 'fiche incomplète');
+for (const v of twice(sources.verbs.map((x) => x.id))) fail(`verbe ${v}`, 'identifiant en double');
+
+const letters = sources.alphabet.filter((l) => l.category === 'lettres');
+if (letters.length !== 29) fail('alphabet', `${letters.length} lettres au lieu de 28 et la hamza`);
+// Le son sert de réponse dans les jeux : deux lettres ne peuvent pas partager le même.
+for (const sound of twice(letters.map((l) => l.sound))) fail('alphabet', `son « ${sound} » donné à deux lettres`);
+
+/* ─── Moteur de conjugaison : les cas délicats ─────────────────────────── */
+
+const byId = Object.fromEntries(sources.verbs.map((v) => [v.id, { ...v, root: [...v.root], vowels: v.vowels && [...v.vowels] }]));
+const FORMS = [
+  ['past', 'qaraʾ', '3mp', 'قَرَؤُوا'], ['past', 'qaraʾ', '3md', 'قَرَآ'], ['past', 'raʾa', '3mp', 'رَأَوْا'],
+  ['past', 'raʾa', '3fs', 'رَأَتْ'], ['past', 'qal', '1s', 'قُلْتُ'], ['past', 'nam', '1p', 'نِمْنَا'],
+  ['past', 'ja', '1s', 'جِئْتُ'], ['past', 'ja', '3mp', 'جَاؤُوا'], ['past', 'nasiya', '3fs', 'نَسِيَتْ'],
+  ['past', 'nasiya', '3mp', 'نَسُوا'], ['past', 'daʿa', '1s', 'دَعَوْتُ'], ['past', 'daʿa', '3mp', 'دَعَوْا'],
+  ['past', 'marr', '1s', 'مَرَرْتُ'], ['past', 'ahabb', '1s', 'أَحْبَبْتُ'], ['past', 'istataʿ', '1s', 'اِسْتَطَعْتُ'],
+  ['past', 'ishtara', '1p', 'اِشْتَرَيْنَا'], ['past', 'intaha', '3fs', 'اِنْتَهَتْ'], ['past', 'ihtamm', '1s', 'اِهْتَمَمْتُ'],
+  ['indicative', 'akal', '1s', 'آكُلُ'], ['indicative', 'wasal', '1s', 'أَصِلُ'], ['indicative', 'daʿa', '3mp', 'يَدْعُونَ'],
+  ['indicative', 'nasiya', '2fs', 'تَنْسَيْنَ'], ['indicative', 'raʾa', '3ms', 'يَرَى'], ['indicative', 'arad', '1s', 'أُرِيدُ'],
+  ['indicative', 'aʿta', '3mp', 'يُعْطُونَ'], ['indicative', 'ihtamm', '3ms', 'يَهْتَمُّ'], ['indicative', 'ja', '2fs', 'تَجِيئِينَ'],
+  ['jussive', 'qal', '3ms', 'يَقُلْ'], ['jussive', 'raʾa', '1s', 'أَرَ'], ['jussive', 'daʿa', '3ms', 'يَدْعُ'],
+  ['jussive', 'marr', '3ms', 'يَمُرَّ'], ['jussive', 'katab', '3mp', 'يَكْتُبُوا'], ['subjunctive', 'masha', '3ms', 'يَمْشِيَ'],
+  ['command', 'akal', '2ms', 'كُلْ'], ['command', 'katab', '2fs', 'اُكْتُبِي'], ['command', 'jalas', '2ms', 'اِجْلِسْ'],
+  ['command', 'wadaʿ', '2ms', 'ضَعْ'], ['command', 'ajab', '2ms', 'أَجِبْ'], ['command', 'masha', '2ms', 'اِمْشِ'],
+];
+for (const [mood, id, person, expected] of FORMS) {
+  const verb = byId[id];
+  if (!verb) { fail('conjugaison', `verbe « ${id} » absent`); continue; }
+  const got = mood === 'past' ? conjugatePast(verb, person)
+    : mood === 'command' ? conjugateCommand(verb, person)
+      : conjugatePresent(verb, person, mood);
+  if (got !== expected.normalize('NFC')) fail(`conjugaison ${id} ${mood} ${person}`, `« ${got} » au lieu de « ${expected} »`);
+}
+
+/* ─── Correction des réponses écrites ──────────────────────────────────── */
+
+const WRITTEN = [
+  ['كِتَابٌ جَدِيدٌ', 'كتاب جديد', true], ['كَيْفَ حَالُكَ؟', 'كيف حالك', true], ['أَنَا', 'انا', true],
+  ['مَدْرَسَة', 'مدرسه', false], ['بَيْت', 'بنت', false], ['لَا، شُكْرًا', 'لا شكرا', true],
+];
+for (const [expected, given, accepted] of WRITTEN) {
+  if (compareArabic(given, expected).accepted !== accepted) fail('correction', `« ${given} » pour « ${expected} » devrait être ${accepted ? 'accepté' : 'refusé'}`);
+}
+
+/* ─── Audio ────────────────────────────────────────────────────────────── */
+
+const manifest = load('audio-manifest');
 const hash = (text) => {
   let h = 0x811c9dc5;
   for (const c of text.normalize('NFC')) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
   return h.toString(36);
 };
-
-const vocab = load('vocabulary');
-let recyclage = '';
-const avertissements = [];
-const avertir = (m) => avertissements.push(m);
-const seenWord = new Map();
-const LEVELS = new Set(['débutant', 'intermédiaire', 'avancé']);
-
-for (const w of vocab) {
-  if (seenWord.has(w.arabic)) {
-    fail(`vocabulaire : « ${w.arabic} » apparaît deux fois (${seenWord.get(w.arabic)} et ${w.id})`);
-  }
-  seenWord.set(w.arabic, w.id);
-
-  for (const field of ['arabic', 'transliteration', 'translation', 'category', 'level']) {
-    if (!w[field]) fail(`vocabulaire ${w.id} : champ « ${field} » manquant`);
-  }
-  if (w.level && !LEVELS.has(w.level)) fail(`vocabulaire ${w.id} : niveau « ${w.level} » inconnu`);
-  if (/[a-zA-Z]/.test(w.arabic)) fail(`vocabulaire ${w.id} : lettres latines dans le champ arabe`);
-  // Un mot sans voyelles ne peut être ni lu par un débutant ni translittéré :
-  // « لا » donnait « l » parce que le moteur ne voyait qu'un lām isolé.
-  if (!/[\u064B-\u0652]/.test(w.arabic)) fail(`vocabulaire ${w.id} « ${w.arabic} » : mot non vocalisé`);
-  // Forme de citation pausale, comme dans un dictionnaire : le tanwīn final
-  // appartient à la phrase, pas au mot isolé.
-  if (/[\u064B-\u064D]$/.test(w.arabic)) fail(`vocabulaire ${w.id} « ${w.arabic} » : tanwīn final, citer en forme pausale`);
-  if (w.translation !== w.translation.trim()) fail(`vocabulaire ${w.id} : espace superflue`);
-}
-
-const vocabIds = vocab.map((w) => w.id);
-if (new Set(vocabIds).size !== vocabIds.length) fail('vocabulaire : identifiants en double');
-
-/* ─── 3. Exercices ─────────────────────────────────────────────────────── */
-
-const lessons = load('lessons');
-let exerciseCount = 0;
-
-for (const lesson of lessons) {
-  if (!lesson.exercises?.length) { fail(`${lesson.id} : aucun exercice`); continue; }
-
-  lesson.exercises.forEach((ex, i) => {
-    exerciseCount++;
-    const where = `${lesson.id}[${i + 1}]`;
-    const type = ex.type ?? 'qcm';
-
-    if (!ex.question) fail(`${where} : consigne manquante`);
-    if (!ex.explanation) fail(`${where} : explication manquante`);
-
-    if (type === 'qcm' || type === 'fill') {
-      if (!Array.isArray(ex.options) || ex.options.length < 2) {
-        fail(`${where} : au moins deux options attendues`);
-      } else {
-        if (!ex.options.includes(ex.answer)) {
-          fail(`${where} : la réponse n'est pas dans les options`);
-        }
-        if (new Set(ex.options).size !== ex.options.length) fail(`${where} : options en double`);
-      }
-      if (type === 'fill' && !ex.sentence?.includes('___')) {
-        fail(`${where} : la phrase à trou ne contient pas « ___ »`);
-      }
-    } else if (type === 'order') {
-      const tokens = [...(ex.tokens ?? [])].sort().join('|');
-      const answer = [...(ex.answer ?? [])].sort().join('|');
-      if (tokens !== answer) fail(`${where} : jetons et réponse ne correspondent pas`);
-    } else if (type === 'match') {
-      if (!Array.isArray(ex.pairs) || ex.pairs.length < 3) fail(`${where} : trois paires minimum`);
-      else {
-        const fr = ex.pairs.map((p) => p[1]);
-        if (new Set(fr).size !== fr.length) fail(`${where} : deux paires ont la même traduction`);
-      }
-    } else if (type === 'build') {
-      if (!/[\u0621-\u064A]/.test(ex.word ?? '')) fail(`${where} : mot arabe manquant`);
-      if (!ex.meaning) fail(`${where} : sens du mot manquant`);
-      // La construction doit rester faisable : au-delà de 7 tuiles, l'exercice
-      // devient du rangement plutôt que de l'orthographe.
-      if (ex.word && [...ex.word.replace(/[\u064B-\u0652\u0670]/g, '')].length > 7) {
-        fail(`${where} : mot trop long pour une construction par lettres`);
-      }
-    } else if (type === 'write') {
-      if (!/[\u0621-\u064A]/.test(ex.answer ?? '')) fail(`${where} : réponse arabe manquante`);
-      if (!ex.prompt) fail(`${where} : invite en français manquante`);
-    } else if (type === 'listen') {
-      if (!/[\u0621-\u064A]/.test(ex.audio ?? '')) fail(`${where} : phrase arabe à jouer manquante`);
-      if (!Array.isArray(ex.options) || ex.options.length < 3) fail(`${where} : au moins trois propositions`);
-      if (!ex.options?.includes(ex.answer)) fail(`${where} : la réponse n'est pas dans les propositions`);
-      // Sans clip, l'exercice est injouable : c'est le seul type dont tout
-      // dépend d'un fichier produit hors de l'application.
-      if (!clips.has(hash(ex.audio ?? ''))) fail(`${where} : aucun clip audio pour « ${ex.audio} »`);
-    } else if (type === 'transform') {
-      if (!/[\u0621-\u064A]/.test(ex.source ?? '')) fail(`${where} : forme de départ manquante`);
-      if (!/[\u0621-\u064A]/.test(ex.answer ?? '')) fail(`${where} : forme attendue manquante`);
-      if (!ex.instruction) fail(`${where} : consigne de transformation manquante`);
-      if (ex.source === ex.answer) fail(`${where} : la réponse est identique au départ`);
-    } else {
-      fail(`${where} : type « ${type} » inconnu`);
-    }
-  });
-}
-
-/* ─── 4. Conjugaisons ──────────────────────────────────────────────────── */
-
-const verbs = load('conjugations');
-const REFLEXIVE = new Set(['nous', 'vous', 'me', 'te', 'se']);
-let formCount = 0;
-
-for (const verb of verbs) {
-  for (const field of ['arabic', 'root', 'translation', 'type', 'typeLabel', 'level']) {
-    if (!verb[field]) fail(`verbe ${verb.id} : champ « ${field} » manquant`);
-  }
-  for (const [tense, numbers] of Object.entries(verb.conjugations)) {
-    for (const [number, persons] of Object.entries(numbers)) {
-      for (const [person, form] of Object.entries(persons)) {
-        formCount++;
-        const where = `${verb.id}.${tense}.${number}.${person}`;
-        if (!form.ar || !/[؀-ۿ]/.test(form.ar)) fail(`${where} : forme arabe manquante`);
-        if (!form.fr) fail(`${where} : traduction manquante`);
-        if (form.ar?.includes(' - ')) fail(`${where} : arabe et français encore dans le même champ`);
-        // Repère les traductions abîmées par un chercher-remplacer.
-        const dup = /\b(\w+)\s+\1\b/.exec(form.fr ?? '');
-        if (dup && !REFLEXIVE.has(dup[1])) fail(`${where} : mot répété — « ${form.fr} »`);
-      }
-    }
-  }
-}
-
-/* ─── 5. Expressions ───────────────────────────────────────────────────── */
-
-for (const e of load('expressions')) {
-  for (const field of ['arabic', 'transliteration', 'translation', 'context', 'category']) {
-    if (!e[field]) fail(`expression ${e.id} : champ « ${field} » manquant`);
-  }
-  if (e.example && !e.exampleTranslation) {
-    fail(`expression ${e.id} : exemple sans traduction`);
-  }
-}
-
-/* ─── 6. Alphabet ──────────────────────────────────────────────────────── */
-
-const alphabet = load('alphabet');
-const coreLetters = alphabet.filter((l) => l.category === 'Lettres');
-const realLetters = coreLetters.filter((l) => l.id !== 'hamza');
-if (realLetters.length !== 28) {
-  fail(`alphabet : ${realLetters.length} lettres hors hamza, 28 attendues`);
-}
-
-// Les jeux proposent la prononciation comme réponse : deux lettres partageant
-// la même rendraient plusieurs options correctes simultanément.
-const seenSound = new Map();
-for (const l of coreLetters) {
-  if (seenSound.has(l.pronunciation)) {
-    fail(`alphabet : prononciation « ${l.pronunciation} » partagée par ${seenSound.get(l.pronunciation)} et ${l.id}`);
-  }
-  seenSound.set(l.pronunciation, l.id);
-}
-for (const l of alphabet) {
-  if (!l.transliteration) fail(`alphabet ${l.id} : translittération manquante`);
-  if (l.pronunciation !== l.pronunciation.trim()) fail(`alphabet ${l.id} : espace superflue`);
-}
-
-/* ─── 7. Synonymes ─────────────────────────────────────────────────────── */
-
-for (const g of load('synonyms')) {
-  const n = g.words?.length ?? 0;
-  if (n < 2) fail(`synonymes ${g.id} : au moins deux mots attendus`);
-  if (g.transliterations?.length !== n) fail(`synonymes ${g.id} : translittérations incomplètes`);
-  if (g.translations?.length !== n) fail(`synonymes ${g.id} : traductions incomplètes`);
-  if (!g.theme) fail(`synonymes ${g.id} : thème manquant`);
-}
-
-/* ─── 8. Histoires ─────────────────────────────────────────────────────── */
-
-for (const s of load('stories')) {
-  if (!s.segments?.length) fail(`histoire ${s.id} : aucun segment`);
-  s.segments?.forEach((seg, i) => {
-    if (!seg.arabic) fail(`histoire ${s.id}[${i}] : texte arabe manquant`);
-    if (!seg.translation) fail(`histoire ${s.id}[${i}] : traduction manquante`);
-  });
-}
-
-/* ─── 8. Séquences de diacritiques impossibles ─────────────────────────── */
-
-// Beaucoup d'erreurs de saisie arabe sont invisibles à l'écran mais illégales
-// dans le système vocalique : une lettre ne peut pas porter à la fois une
-// shadda et un sukūn, ni deux voyelles.
-const FATHA = '\u064E', DAMMA = '\u064F', KASRA = '\u0650';
-const SUKUN = '\u0652', SHADDA = '\u0651';
-const FATHATAN = '\u064B', DAMMATAN = '\u064C', KASRATAN = '\u064D';
-const HARAKA = `[${FATHA}${DAMMA}${KASRA}]`;
-const TANWEEN = `[${FATHATAN}${DAMMATAN}${KASRATAN}]`;
-const DIAC_RANGE = '\u0610-\u061A\u064B-\u065F\u0670';
-const LETTER_RANGE = '\u0621-\u063A\u0641-\u064A';
-
-const DIACRITIC_RULES = [
-  [new RegExp(`${SHADDA}${SUKUN}|${SUKUN}${SHADDA}`), 'shadda et sukūn sur la même lettre'],
-  [new RegExp(`${SUKUN}${HARAKA}|${HARAKA}${SUKUN}`), 'sukūn et voyelle sur la même lettre'],
-  [new RegExp(`${SUKUN}${SUKUN}`), 'deux sukūn de suite'],
-  [new RegExp(`${HARAKA}${HARAKA}`), 'deux voyelles de suite'],
-  [new RegExp(`${TANWEEN}${TANWEEN}|${TANWEEN}${HARAKA}|${HARAKA}${TANWEEN}`), 'tanwīn et voyelle cumulés'],
-  // Le tanwīn fatḥa s'écrit normalement devant un alif muet : كِتَابًا.
-  [new RegExp(`${FATHATAN}(?![\u0627\u0649\u0629])[${LETTER_RANGE}]|[${DAMMATAN}${KASRATAN}][${LETTER_RANGE}]`), 'tanwīn suivi d’une lettre'],
-  [new RegExp(`^[${DIAC_RANGE}]`), 'commence par un diacritique'],
+const spoken = collectTexts();
+const missing = [
+  ...spoken.clips.filter((t) => !manifest.clips.includes(hash(t))),
+  ...spoken.dialogues.filter((t) => !(manifest.dialogues ?? []).includes(hash(t))),
 ];
+if (missing.length) fail('audio', `${missing.length} texte(s) sans clip, dont « ${missing[0].slice(0, 60)} » : lancez build:audio`);
 
-// عمرو garde un wāw muet pour ne pas se confondre avec عُمَر : exception reçue.
-const SPELLING_EXCEPTIONS = ['عَمْرٍو', 'عَمْرٌو', 'عَمْرو'];
-
-const seenSequence = new Set();
-for (const name of DATA_FILES) {
-  walk(load(name), name, (text, path) => {
-    if (text !== text.normalize('NFC')) {
-      fail(`${path} : chaîne non normalisée en NFC (deux encodages possibles du même mot)`);
-    }
-    if (text.includes('___')) return; // fragments de phrases à trou
-    for (const word of text.split(/[^\u0621-\u0652\u0670\u0671]+/)) {
-      if (word.length < 2) continue;
-      // Le mot peut porter un proclitique : وَعَمْرٍو compte aussi.
-      if (SPELLING_EXCEPTIONS.some((w) => word.endsWith(w))) continue;
-      for (const [re, label] of DIACRITIC_RULES) {
-        const key = `${path}|${word}|${label}`;
-        if (re.test(word) && !seenSequence.has(key)) {
-          seenSequence.add(key);
-          fail(`${path} : « ${word} » — ${label}`);
-        }
-      }
-    }
-  });
-}
-
-/* ─── Rapport ──────────────────────────────────────────────────────────── */
+/* ─── Bilan ────────────────────────────────────────────────────────────── */
 
 if (problems.length) {
-  console.error(`\n❌ ${problems.length} problème(s) :\n`);
-  problems.forEach((p) => console.error('   • ' + p));
+  console.error(`✘ ${problems.length} problème(s)\n`);
+  for (const p of problems.slice(0, 60)) console.error(`  • ${p}`);
+  if (problems.length > 60) console.error(`  … et ${problems.length - 60} autres`);
   process.exit(1);
 }
-
+const production = ['write', 'transform', 'dictation', 'order', 'build'].reduce((n, k) => n + (kinds[k] ?? 0), 0);
 console.log('✔ Contenu vérifié');
-console.log(`   ${lessons.length} leçons · ${exerciseCount} exercices (tous expliqués)`);
-/* L'ordre d'affichage se lit dans l'identifiant : un intrus se glissait
-   silencieusement en tête de son niveau. */
-for (const l of lessons) {
-  if (!/-l\d+$/.test(l.id)) fail(`leçon ${l.id} : identifiant hors convention « …-l<numéro> »`);
-}
-
-/* ─── Recyclage du vocabulaire ───────────────────────────────────────────
-   Un mot vu une seule fois n'est pas appris, il est croisé. Ce contrôle
-   n'échoue pas — il mesure, parce que le recyclage se corrige en écrivant
-   des textes, pas en changeant du code. Il donne le chiffre à suivre.
-   ───────────────────────────────────────────────────────────────────── */
-{
-  const squelette = (m) => m.normalize('NFC')
-    .replace(/[\u064B-\u0652\u0640]/g, '')
-    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
-    .replace(/[^\u0621-\u064A]/g, '');
-
-  const parForme = new Map(vocab.map((w) => [squelette(w.arabic), w.id]));
-  const vues = new Map();
-
-  for (const histoire of load('stories')) {
-    for (const seg of histoire.segments ?? []) {
-      for (const brut of (seg.arabic ?? '').split(/\s+/)) {
-        const f = squelette(brut);
-        if (f.length < 2) continue;
-        // L'alef de l'accusatif subsiste une fois les voyelles ôtées
-        // (دَجَاجًا → دجاجا) : sans lui, presque aucun complément ne
-        // rejoignait sa fiche.
-        const sansArticle = f.replace(/^(?:[وفبكل]?ال|لل)/, '');
-        const candidats = [
-          f, sansArticle, f.replace(/^[وفبكلس]/, ''),
-          f.replace(/ا$/, ''), sansArticle.replace(/ا$/, ''),
-        ];
-        const id = candidats.map((c) => parForme.get(c)).find(Boolean);
-        if (id) vues.set(id, (vues.get(id) ?? 0) + 1);
-      }
-    }
-  }
-
-  const rencontres = vues.size;
-  const rares = [...vues.values()].filter((n) => n < 3).length;
-  const part = rencontres ? Math.round((rares / rencontres) * 100) : 0;
-  recyclage = `${rencontres}/${vocab.length} mots en contexte, ${part} % vus moins de 3 fois`;
-  if (part > 60) {
-    avertir(`recyclage faible : ${part} % des mots des histoires sont vus moins de 3 fois`);
-  }
-}
-
-if (avertissements.length) {
-  console.log('');
-  for (const a of avertissements) console.log(`⚠  ${a}`);
-  console.log('');
-}
-console.log(`   ${vocab.length} mots · ${verbs.length} verbes · ${formCount} formes conjuguées`);
-console.log(`   recyclage : ${recyclage}`);
-console.log(`   ${alphabet.length} entrées d'alphabet · ${load('expressions').length} expressions · ${load('stories').length} histoires`);
+console.log(`  ${lessonIds.length} leçons, 3 examens, ${sources.stories.length} histoires, ${exercises} exercices dont ${Math.round((production / exercises) * 100)} % de production`);
+console.log(`  ${words.length} mots (${LEVELS.map((l) => `${l} ${words.filter((w) => w.level === l).length}`).join(', ')}), ${sources.verbs.length} verbes`);

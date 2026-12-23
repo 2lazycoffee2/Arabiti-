@@ -1,0 +1,47 @@
+.alphabet { display: flex; flex-direction: column; gap: var(--sp-5); padding-bottom: var(--sp-6); }
+.alphabet .page-head a { text-decoration: underline; text-underline-offset: 3px; }
+.alphabet__intro { margin: 0; font-size: .95rem; }
+.alphabet .arabic-text { color: var(--pk-text-primary); line-height: 1.6; }
+
+.alphabet__layout { display: grid; grid-template-columns: minmax(300px, 360px) 1fr; gap: var(--sp-5); align-items: start; }
+
+.letter { position: sticky; top: var(--sp-5); display: grid; gap: var(--sp-3); }
+.letter p { margin: 0; }
+.letter__glyph { display: grid; place-items: center; min-height: 9rem; }
+.letter__name { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.letter__name h2 { margin: 0; font-size: 1.5rem; }
+.letter__sound { display: flex; justify-content: space-between; gap: var(--sp-3); font-weight: 600; }
+.letter__sound span { font-weight: 400; color: var(--pk-text-secondary); }
+.letter__double { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); color: var(--pk-text-secondary); }
+.letter__note { font-size: .9rem; color: var(--pk-text-secondary); }
+.letter__forms { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; border-block: 1px solid var(--pk-border); padding: var(--sp-2) 0; margin: 0; }
+.letter__forms dd { margin: 0; }
+.letter__forms dt { font-size: .76rem; color: var(--pk-text-secondary); }
+.letter__example { display: flex; align-items: center; gap: var(--sp-3); }
+.letter__example > span:last-child { color: var(--pk-text-secondary); }
+
+.letters { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--sp-2); }
+.letters--wide { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.letters button {
+  position: relative; width: 100%; min-height: 104px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  border: 1px solid var(--pk-border); border-radius: var(--r-md);
+  background: var(--pk-surface-solid); color: var(--pk-text-secondary); font-size: .84rem;
+  transition: border-color var(--t-fast);
+}
+.letters button:hover { border-color: var(--pk-border-strong); }
+.letters button.is-on { border-color: var(--pk-primary); background: var(--pk-primary-wash); }
+.letters button i { position: absolute; top: .5rem; inset-inline-end: .5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--c-ok); }
+
+.game { display: grid; gap: var(--sp-4); max-width: 560px; width: 100%; margin-inline: auto; }
+.game__card { display: grid; gap: var(--sp-4); }
+.game__question { margin: 0; text-align: center; font-weight: 600; }
+.game__prompt { display: grid; place-items: center; min-height: 9rem; }
+.game__prompt strong { font-size: 1.7rem; }
+.game__score { text-align: center; font-size: .9rem; margin: 0; }
+
+@media (max-width: 860px) {
+  .alphabet__layout { grid-template-columns: 1fr; }
+  .letter { position: static; }
+  .letter__glyph { min-height: 7.5rem; }
+}

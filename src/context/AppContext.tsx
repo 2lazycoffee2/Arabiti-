@@ -1,10 +1,11 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
-import { STORY_LEXICON } from '../utils/storyLexicon';
+import LEXICON from '../data/lexicon.json';
 import type { ReactNode } from 'react';
 import { safeGetItem, safeSetItem, safeGetJSON } from '../utils/storage';
 import { THEME_PAIRS } from '../utils/theme';
 import type { Theme } from '../utils/theme';
-import type { ProgressState, SrsDomain, QuizRun } from '../utils/progress';
+import type { ExamAttempt, ProgressState, SrsDomain, QuizRun } from '../utils/progress';
+import type { Level } from '../types/lesson';
 import { DEFAULT_VOICE, VOICES } from '../utils/speech';
 import type { VoiceId } from '../utils/speech';
 import {
@@ -15,8 +16,9 @@ import {
   reviewItem,
   markKnown,
   recordLessonAttempt,
+  recordExam,
   recordQuizRun,
-  toggleStory,
+  readStory,
   addStudyTime,
   isLessonPassed,
   passedLessonIds,
@@ -48,7 +50,9 @@ interface AppContextType {
   review: (domain: SrsDomain, id: string, correct: boolean) => void;
   /** Force un item au niveau « acquis » (ou l'en retire). */
   setKnown: (domain: SrsDomain, id: string, known: boolean) => void;
-  submitLesson: (lessonId: string, score: number, total: number) => void;
+  /** `vocabIds` : les mots nouveaux de la leçon, mis en révision si elle est validée. */
+  submitLesson: (lessonId: string, score: number, total: number, vocabIds?: string[]) => void;
+  submitExam: (level: Level, attempt: Omit<ExamAttempt, 'at'>) => void;
   submitQuiz: (run: Omit<QuizRun, 'at'>) => void;
   resetData: () => void;
 }
@@ -94,18 +98,21 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => { saveProgress(progress); }, [progress]);
 
   /* ── Temps d'étude réel ─────────────────────────────────────────────── */
-  // Compté par tranches d'une minute, et seulement quand l'onglet est
-  // visible : laisser l'application ouverte toute la nuit ne gonfle pas
-  // artificiellement les statistiques.
-  const visibleRef = useRef(true);
+  // Compté par minute, si l'onglet est visible et que l'élève a bougé depuis
+  // moins de deux minutes : une page laissée ouverte toute la nuit ne fait
+  // pas dix heures de travail.
+  const lastMove = useRef(0);
   useEffect(() => {
-    const onVisibility = () => { visibleRef.current = !document.hidden; };
-    document.addEventListener('visibilitychange', onVisibility);
+    const moved = () => { lastMove.current = Date.now(); };
+    const events = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchmove'] as const;
+    events.forEach((e) => window.addEventListener(e, moved, { passive: true }));
     const timer = window.setInterval(() => {
-      if (visibleRef.current) setProgress((p) => addStudyTime(p, 60));
+      if (!document.hidden && Date.now() - lastMove.current < 120_000) {
+        setProgress((p) => addStudyTime(p, 60));
+      }
     }, 60_000);
     return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
+      events.forEach((e) => window.removeEventListener(e, moved));
       window.clearInterval(timer);
     };
   }, []);
@@ -119,8 +126,12 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     setProgress((p) => markKnown(p, domain, id, known));
   }, []);
 
-  const submitLesson = useCallback((lessonId: string, score: number, total: number) => {
-    setProgress((p) => recordLessonAttempt(p, lessonId, score, total));
+  const submitLesson = useCallback((lessonId: string, score: number, total: number, vocabIds?: string[]) => {
+    setProgress((p) => recordLessonAttempt(p, lessonId, score, total, vocabIds));
+  }, []);
+
+  const submitExam = useCallback((level: Level, attempt: Omit<ExamAttempt, 'at'>) => {
+    setProgress((p) => recordExam(p, level, attempt));
   }, []);
 
   const submitQuiz = useCallback((run: Omit<QuizRun, 'at'>) => {
@@ -128,9 +139,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const completeStory = useCallback((id: string) => {
-    // Les mots de l'histoire entrent en révision : c'est là qu'ils ont
-    // été rencontrés en contexte.
-    setProgress((p) => toggleStory(p, id, STORY_LEXICON[id] ?? []));
+    setProgress((p) => readStory(p, id, (LEXICON.stories as Record<string, string[]>)[id] ?? []));
   }, []);
 
   const toggleLightDark = useCallback(() => {
@@ -162,7 +171,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         isLessonCompleted: (id) => isLessonPassed(progress.lessons[id]),
         completedStories: progress.stories,
         completeStory,
-        review, setKnown, submitLesson, submitQuiz,
+        review, setKnown, submitLesson, submitExam, submitQuiz,
         resetData,
       }}
     >

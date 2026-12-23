@@ -1,19 +1,34 @@
-/* Schéma des leçons et des exercices.
-   Les anciennes leçons ne contenaient que des QCM : beaucoup portaient sur le
-   texte de la leçon (« combien de lettres rebelles ? ») plutôt que sur la
-   langue elle-même. Les types ci-dessous permettent de demander à l'étudiant
-   de *produire* quelque chose. */
+/* Schéma du cours, des leçons et des exercices.
+
+   Les exercices sont partagés entre les leçons et les examens : une carte ne
+   sait pas dans lequel des deux elle s'affiche, elle montre une question,
+   recueille une réponse, et révèle la correction quand on le lui demande. */
+
+export type Level = 'A1' | 'A2' | 'B1';
+
+export const LEVELS: Level[] = ['A1', 'A2', 'B1'];
+
+/** Un texte à lire, sur lequel portent une ou plusieurs questions. */
+export type Passage = {
+  /** Le texte, vocalisé. */
+  arabic: string;
+  translation: string;
+  /** Présenté sans voyelles, comme dans un journal, jusqu'à la réponse. */
+  bare?: boolean;
+};
 
 export type ExerciseBase = {
   /** Consigne affichée en haut de la carte. */
   question: string;
   /** Pourquoi la réponse est celle-là. Affichée après validation. */
   explanation?: string;
+  /** Clé du texte (voir `Lesson.texts`) auquel la question se rapporte. */
+  text?: string;
 };
 
-/** Choix multiple classique. */
+/** Choix multiple. */
 export type QcmExercise = ExerciseBase & {
-  type?: 'qcm';
+  type: 'qcm';
   options: string[];
   answer: string;
 };
@@ -23,115 +38,108 @@ export type FillExercise = ExerciseBase & {
   type: 'fill';
   /** Phrase contenant `___` à l'emplacement du mot manquant. */
   sentence: string;
-  /** Traduction de la phrase complète, affichée comme indice. */
   hint?: string;
   options: string[];
   answer: string;
 };
 
-/** Remise en ordre : teste l'ordre des mots (nom + adjectif, iḍāfa…). */
+/** Remise en ordre. */
 export type OrderExercise = ExerciseBase & {
   type: 'order';
-  /** Jetons proposés, dans le désordre. */
+  /** Jetons proposés. Il peut y en avoir plus que nécessaire. */
   tokens: string[];
-  /** La bonne séquence, de droite à gauche comme on lit l'arabe. */
+  /** La bonne séquence, dans l'ordre de lecture. */
   answer: string[];
-  hint?: string;
 };
 
-/** Association arabe ↔ français. */
+/** Association de paires. */
 export type MatchExercise = ExerciseBase & {
   type: 'match';
-  /** Paires `[arabe, français]`. */
   pairs: [string, string][];
 };
 
 /** Construction d'un mot à partir de ses lettres isolées. */
 export type BuildExercise = ExerciseBase & {
   type: 'build';
-  /** Le mot à reconstituer, vocalisé. */
   word: string;
-  /** Sens du mot, montré comme consigne. */
   meaning: string;
 };
 
-/** Saisie libre au clavier arabe : le seul exercice de vraie production. */
+/** Traduction vers l'arabe, au clavier. */
 export type WriteExercise = ExerciseBase & {
   type: 'write';
-  /** Ce qu'il faut écrire, vocalisé. */
   answer: string;
   /** L'invite en français. */
   prompt: string;
-  /** Première lettre offerte, pour débloquer. */
-  starter?: string;
+  /** Autres réponses recevables. */
+  accept?: string[];
 };
 
-/**
- * Écoute : la phrase est jouée, son texte est caché.
- *
- * C'était le trou le plus net du dispositif. L'audio existait partout, mais
- * on ne l'entendait jamais sans voir l'écrit en même temps — autrement dit
- * on vérifiait une lecture, jamais une compréhension. Ici le son est la
- * seule source : l'élève peut réécouter autant qu'il veut, et ne découvre
- * le texte qu'une fois sa réponse donnée.
- */
+/** Écoute : la phrase est jouée, son texte reste caché jusqu'à la réponse. */
 export type ListenExercise = ExerciseBase & {
   type: 'listen';
-  /** La phrase jouée, vocalisée. Révélée après la réponse. */
+  /** Ce qui est joué. `{أ}` et `{ب}` y ouvrent les répliques d'un dialogue. */
   audio: string;
-  /** Ce qu'on demande : soit reconnaître le texte, soit le comprendre. */
   options: string[];
   answer: string;
-  /** Traduction, montrée avec le texte après la réponse. */
   meaning?: string;
 };
 
-/**
- * Transformation : appliquer une règle à une forme donnée.
- *
- * Le pont qui manquait entre reconnaître une règle et s'en servir. Un QCM
- * sur le pluriel vérifie qu'on sait l'identifier ; produire le pluriel
- * vérifie qu'on sait le former.
- */
+/** Transformation : appliquer une règle à une forme donnée. */
 export type TransformExercise = ExerciseBase & {
   type: 'transform';
-  /** La forme de départ, vocalisée. */
   source: string;
-  /** Ce qu'il faut en faire : « au pluriel », « au passé »… */
+  /** Ce qu'il faut en faire : « Mettez au pluriel »… */
   instruction: string;
-  /** La forme attendue, vocalisée. */
   answer: string;
-  /** Sens de la forme de départ, pour lever l'ambiguïté. */
   meaning?: string;
+  accept?: string[];
+};
+
+/** Dictée : écrire ce que l'on entend. */
+export type DictationExercise = ExerciseBase & {
+  type: 'dictation';
+  audio: string;
+  answer: string;
+  meaning?: string;
+  accept?: string[];
 };
 
 export type Exercise =
-  | QcmExercise | FillExercise | OrderExercise | MatchExercise
-  | BuildExercise | WriteExercise | ListenExercise | TransformExercise;
+  | QcmExercise | FillExercise | OrderExercise | MatchExercise | BuildExercise
+  | WriteExercise | ListenExercise | TransformExercise | DictationExercise;
+
+/**
+ * Réponse donnée par l'élève : l'option choisie ou le texte écrit, la suite
+ * des jetons posés, ou les paires associées.
+ */
+export type Answer = string | string[] | Record<string, string>;
+
+/* ─── Leçons ───────────────────────────────────────────────────────────── */
 
 export type Lesson = {
   id: string;
-  category: string;
+  unit: string;
   title: string;
   description: string;
   content: string;
-  exercises?: Exercise[];
+  texts?: Record<string, Passage>;
+  exercises: Exercise[];
 };
 
-export type ExerciseKind =
-  | 'qcm' | 'fill' | 'order' | 'match' | 'build' | 'write' | 'listen' | 'transform';
-
-export const exerciseType = (ex: Exercise): ExerciseKind =>
-  ('type' in ex && ex.type ? ex.type : 'qcm');
-
-/** Libellé court du type, pour les récapitulatifs. */
-export const EXERCISE_LABEL: Record<ExerciseKind, string> = {
-  qcm: 'Choix multiple',
-  fill: 'Phrase à trou',
-  order: 'Remise en ordre',
-  match: 'Association',
-  build: 'Construction du mot',
-  write: 'Écriture',
-  listen: 'Écoute',
-  transform: 'Transformation',
+/** Ce que le sommaire a besoin de savoir d'une leçon, sans la charger. */
+export type LessonSummary = {
+  id: string;
+  title: string;
+  description: string;
+  exercises: number;
 };
+
+export type Unit = {
+  id: string;
+  title: string;
+  description: string;
+  lessons: LessonSummary[];
+};
+
+export type CourseLevel = { level: Level; units: Unit[] };
