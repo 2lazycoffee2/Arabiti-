@@ -21,16 +21,9 @@ Rien n'est envoyé sur un serveur : la progression reste dans le navigateur.
 
 ## Le programme
 
-L'ordre des leçons suit les référentiels du CECRL pour l'arabe :
-
-- [Programmes d'arabe de l'Université de Vienne, A1 à B1](https://sprachenzentrum.univie.ac.at/en/niveau-beschreibungen/arabic)
-- [Programme d'arabe du lycée](https://www.education.gouv.fr/sites/default/files/ensel621_annexe6.pdf) et
-  [repères de progressivité](https://eduscol.education.fr/document/14587/download)
-- [Guide du candidat au CIMA](https://imarabe.org/sites/default/files/2024-10/guide-du-candidat-cima.pdf), Institut du monde arabe
-- [telc Arabic B1](https://www.telc.net/en/language-examinations/certificate-exams/arabic/telc-arabic-b1/)
-
-Les examens du site s'inspirent de ces épreuves, mais ne délivrent aucun
-diplôme, et n'évaluent pas l'expression orale.
+L'ordre des leçons suit les référentiels du CECRL pour l'arabe, listés dans les
+[sources](#sources). Les examens du site s'inspirent d'épreuves existantes, mais
+ne délivrent aucun diplôme, et n'évaluent pas l'expression orale.
 
 ## Développer
 
@@ -64,3 +57,12 @@ python3 -m venv .venv && .venv/bin/pip install edge-tts
 ```
 
 L'architecture est décrite dans [DETAILS.md](DETAILS.md).
+
+## Sources
+
+- [Programmes d'arabe de l'Université de Vienne, A1 à B1](https://sprachenzentrum.univie.ac.at/en/niveau-beschreibungen/arabic)
+- [Programme d'arabe du lycée](https://www.education.gouv.fr/sites/default/files/ensel621_annexe6.pdf), ministère de l'Éducation nationale
+- [Repères de progressivité](https://eduscol.education.fr/document/14587/download), Éduscol
+- [Guide du candidat au CIMA](https://imarabe.org/sites/default/files/2024-10/guide-du-candidat-cima.pdf), Institut du monde arabe
+- [telc Arabic B1](https://www.telc.net/en/language-examinations/certificate-exams/arabic/telc-arabic-b1/)
+- [Taille du vocabulaire par niveau](https://web-archive.southampton.ac.uk/www.llas.ac.uk/resources/paper/2715), Université de Southampton
