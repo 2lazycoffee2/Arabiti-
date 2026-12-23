@@ -24,8 +24,18 @@ const CATEGORIES = [
   { key: 'Avancé', title: 'Avancé', description: 'Relatives, passif, conditionnel, bilan.' },
 ];
 
-/** Numéro de leçon, extrait de l'identifiant, pour l'ordre d'affichage. */
-const lessonNumber = (id: string) => Number(id.match(/-l(\d+)$/)?.[1] ?? 0);
+/**
+ * Numéro de leçon, extrait de l'identifiant, pour l'ordre d'affichage.
+ *
+ * Un identifiant hors convention renvoyait 0 et passait donc *devant* la
+ * leçon 1 — c'est ainsi que les leçons d'écoute se sont retrouvées en tête
+ * du parcours débutant. Un intrus se range maintenant en fin de liste, où
+ * il se remarque, et `check:data` refuse le cas.
+ */
+const lessonNumber = (id: string) => {
+  const n = id.match(/-l(\d+)$/)?.[1];
+  return n ? Number(n) : Number.POSITIVE_INFINITY;
+};
 
 const Lessons = () => {
   const { completedLessons, progress } = useAppContext();

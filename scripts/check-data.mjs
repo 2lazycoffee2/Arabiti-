@@ -297,6 +297,12 @@ if (problems.length) {
 
 console.log('✔ Contenu vérifié');
 console.log(`   ${lessons.length} leçons · ${exerciseCount} exercices (tous expliqués)`);
+/* L'ordre d'affichage se lit dans l'identifiant : un intrus se glissait
+   silencieusement en tête de son niveau. */
+for (const l of lessons) {
+  if (!/-l\d+$/.test(l.id)) fail(`leçon ${l.id} : identifiant hors convention « …-l<numéro> »`);
+}
+
 /* ─── Recyclage du vocabulaire ───────────────────────────────────────────
    Un mot vu une seule fois n'est pas appris, il est croisé. Ce contrôle
    n'échoue pas — il mesure, parce que le recyclage se corrige en écrivant

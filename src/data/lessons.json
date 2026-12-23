@@ -4326,7 +4326,7 @@
     ]
   },
   {
-    "id": "ecoute-debutant",
+    "id": "debutant-l15",
     "category": "Débutant",
     "title": "Compréhension orale",
     "description": "Écouter une phrase sans la lire, et en saisir le sens.",
@@ -4475,7 +4475,7 @@
     ]
   },
   {
-    "id": "ecoute-intermediaire",
+    "id": "intermediaire-l16",
     "category": "Intermédiaire",
     "title": "Compréhension orale",
     "description": "Écouter une phrase sans la lire, et en saisir le sens.",
@@ -4624,7 +4624,7 @@
     ]
   },
   {
-    "id": "ecoute-avance",
+    "id": "avance-l8",
     "category": "Avancé",
     "title": "Compréhension orale",
     "description": "Écouter une phrase sans la lire, et en saisir le sens.",
