@@ -41,11 +41,12 @@ DATA = ROOT / "src" / "data"
 AUDIO = ROOT / "public" / "audio"
 MANIFEST = DATA / "audio-manifest.json"
 
-# Voix livrées. Chaque voix ajoutée pèse ~12 Mo dans le dépôt : en ajouter
-# une ne demande qu'une ligne ici, suivie de `npm run build:audio`.
-# Autres voix marocaines disponibles : ar-MA-MounaNeural (femme).
+# Voix livrées. Chaque voix pèse ~11 Mo dans le dépôt ; en retirer une ne
+# demande que de supprimer sa ligne, puis `npm run build:audio` — le script
+# efface alors son dossier et la retire du manifeste.
 VOICES = [
     {"id": "jamal", "voice": "ar-MA-JamalNeural", "label": "Jamal", "accent": "Maroc", "gender": "Homme"},
+    {"id": "mouna", "voice": "ar-MA-MounaNeural", "label": "Mouna", "accent": "Maroc", "gender": "Femme"},
 ]
 
 CONCURRENCY = 6          # requêtes simultanées vers le service de synthèse
