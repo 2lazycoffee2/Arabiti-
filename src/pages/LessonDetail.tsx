@@ -1,467 +1,216 @@
 import { useParams, Link } from 'react-router-dom';
-import { useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import lessonsData from '../data/lessons.json';
+import { useState, useEffect, useMemo } from 'react';
+import rawLessons from '../data/lessons.json';
 import { useAppContext } from '../context/AppContext';
-import { ArrowLeft, CheckCircle, Award, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect } from 'react';
-import { transliterateArabic } from '../utils/arabic';
+import { ArrowLeft, Award, ChevronLeft, ChevronRight, Dumbbell, BookOpen } from 'lucide-react';
+import type { Lesson, Exercise } from '../types/lesson';
+import { ExerciseRunner, ExerciseResult } from '../components/ExerciseRunner';
+import LessonBody from '../components/LessonBody';
+import type { ExerciseOutcome } from '../components/ExerciseRunner';
 
+const lessonsData = rawLessons as Lesson[];
+
+/**
+ * Enveloppe qui lit l'identifiant de l'URL. La vue est remontée à chaque
+ * changement de leçon grâce à la clé React : son état (onglet, série en
+ * cours, résultat) repart de zéro sans effet de remise à zéro.
+ */
 const LessonDetail = () => {
   const { lessonId } = useParams();
+  const lesson = lessonsData.find((l) => l.id === lessonId);
+
+  if (!lesson) {
+    return (
+      <div style={{ textAlign: 'center', marginTop: '4rem' }}>
+        Leçon introuvable. <Link to="/lessons" style={{ color: 'var(--pk-primary)' }}>Retour aux leçons</Link>
+      </div>
+    );
+  }
+
+  return <LessonView key={lesson.id} lesson={lesson} />;
+};
+
+const LessonView = ({ lesson }: { lesson: Lesson }) => {
+  const lessonId = lesson.id;
+  const { isLessonCompleted, submitLesson, progress } = useAppContext();
+
   const [activeTab, setActiveTab] = useState<'content' | 'exercises'>('content');
-  const [score, setScore] = useState<number | null>(null);
-  const [userAnswers, setUserAnswers] = useState<Record<number, string>>({});
-  const [showReview, setShowReview] = useState(false);
-  const { showTashkeel, showRomanization, completeLesson, completedLessons } = useAppContext();
+  /** Sous-ensemble d'exercices en cours (série complète ou erreurs seules). */
+  const [queue, setQueue] = useState<Exercise[] | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{ score: number; total: number; wrong: Exercise[] } | null>(null);
 
-  const lesson = lessonsData.find(l => l.id === lessonId);
-  const currentIndex = lessonsData.findIndex(l => l.id === lessonId);
+  const currentIndex = lessonsData.findIndex((l) => l.id === lessonId);
   const prevLesson = currentIndex > 0 ? lessonsData[currentIndex - 1] : null;
-  const nextLesson = currentIndex < lessonsData.length - 1 ? lessonsData[currentIndex + 1] : null;
+  const nextLesson =
+    currentIndex >= 0 && currentIndex < lessonsData.length - 1 ? lessonsData[currentIndex + 1] : null;
 
-  const isCompleted = lessonId ? completedLessons.includes(lessonId) : false;
-  
-  // Get current content based on active sublesson
-  const getCurrentContent = () => {
-    // Les leçons n'ont plus de sous-leçons, retourner toujours la leçon principale
-    return lesson;
-  };
-  
-  const currentContent = getCurrentContent()!;
+  const exercises = useMemo(() => lesson.exercises ?? [], [lesson]);
+  const isCompleted = isLessonCompleted(lessonId);
+  const best = progress.lessons[lessonId];
 
+  // Remonter en haut est une action sur le DOM, pas une mise à jour d'état.
   useEffect(() => {
-    setActiveTab('content');
-    setScore(null);
-    setUserAnswers({});
-    setShowReview(false);
     window.scrollTo(0, 0);
   }, [lessonId]);
 
-  if (!lesson) {
-    return <div style={{ textAlign: 'center', marginTop: '4rem' }}>Leçon introuvable. <Link to="/lessons">Retour</Link></div>;
-  }
-
-  const removeTashkeel = (text: string) => {
-    if (showTashkeel) return text;
-    return text.replace(/[\u0617-\u061A\u064B-\u0652]/g, '');
+  const startSeries = (items: Exercise[]) => {
+    setQueue(items);
+    setResult(null);
+    setAttempt((a) => a + 1);
   };
 
-  const handleQuizSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    let correctCount = 0;
-    const answers: Record<number, string> = {};
-
-    currentContent.exercises?.forEach((ex: any, idx: number) => {
-      const selected = formData.get(`question-${idx}`) as string;
-      answers[idx] = selected;
-      if (selected === ex.answer) {
-        correctCount++;
-      }
-    });
-
-    setUserAnswers(answers);
-    setScore(correctCount);
-    
-    if (correctCount === currentContent.exercises?.length && lessonId) {
-      completeLesson(lessonId);
+  const handleFinish = (score: number, total: number, outcomes: ExerciseOutcome[]) => {
+    const running = queue ?? exercises;
+    const wrong = outcomes.filter((o) => !o.correct).map((o) => running[o.index]);
+    setResult({ score, total, wrong });
+    // Seule la série complète compte pour la progression : rejouer uniquement
+    // ses erreurs ne doit pas permettre de valider une leçon à 100 %.
+    if (lessonId && running.length === exercises.length) {
+      submitLesson(lessonId, score, total);
     }
-  };
-  const renderTextWithArabic = (children: React.ReactNode): React.ReactNode => {
-    const arabicRegex = /([\u0600-\u06FF]+(?:[\s\u0600-\u06FF]*[\u0600-\u06FF]+)*)/g;
-
-    if (typeof children === 'string') {
-      const parts = children.split(arabicRegex);
-      return parts.map((part, i) => {
-        if (arabicRegex.test(part)) {
-          return (
-            <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', verticalAlign: 'middle', flexWrap: 'wrap' }}>
-              <span className="arabic-text" style={{ fontSize: '1.3rem', lineHeight: '1.8' }}>
-                {removeTashkeel(part)}
-              </span>
-              {showRomanization && (
-                <span style={{ fontSize: '0.9rem', color: 'var(--pk-primary)', fontStyle: 'italic', fontWeight: 500, direction: 'ltr' }}>
-                  [{transliterateArabic(part)}]
-                </span>
-              )}
-            </span>
-          );
-        }
-        return part;
-      });
-    }
-
-    if (Array.isArray(children)) {
-      return children.map((child, i) => <span key={i}>{renderTextWithArabic(child)}</span>);
-    }
-
-    return children;
   };
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', maxWidth: '800px', margin: '0 auto' }}>
-      
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <Link to="/lessons" className="action-btn" style={{ borderRadius: '50%', width: '40px', height: '40px' }}>
-            <ArrowLeft size={20} />
-          </Link>
-          <div>
-            <h1 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-              {lesson.title}
-              {isCompleted && <Award size={24} color="var(--pk-accent)" />}
-            </h1>
-            <span style={{ color: 'var(--pk-text-secondary)', fontSize: '0.9rem' }}>{lesson.description}</span>
-          </div>
+    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', maxWidth: '820px', margin: '0 auto' }}>
+
+      {/* En-tête */}
+      <header className="lesson-head">
+        <Link to="/lessons" className="btn btn--ghost btn--icon" aria-label="Retour aux leçons">
+          <ArrowLeft size={19} />
+        </Link>
+        <div className="lesson-head__text">
+          <span className="lesson-head__crumb">{lesson.category}</span>
+          <h1 className="lesson-head__title">
+            {lesson.title.replace(/^Leçon\s*\d+\s*:\s*/, '')}
+          </h1>
+          <p className="lesson-head__desc">{lesson.description}</p>
         </div>
         {isCompleted && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', padding: '0.5rem 1rem', borderRadius: '50px', fontSize: '0.85rem', fontWeight: 'bold' }}>
-            <CheckCircle size={16} /> Complétée
-          </div>
+          <span className="lesson-head__badge">
+            <Award size={15} /> Validée
+          </span>
         )}
-      </div>
+      </header>
 
-      <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid var(--pk-border)' }}>
-        <button 
+      {/* Onglets */}
+      <div className="lesson-tabs" role="tablist">
+        <button
+          role="tab"
+          aria-selected={activeTab === 'content'}
           onClick={() => setActiveTab('content')}
-          style={{ 
-            padding: '1rem 2rem', 
-            borderBottom: activeTab === 'content' ? '3px solid var(--pk-primary)' : '3px solid transparent',
-            color: activeTab === 'content' ? 'var(--pk-text-primary)' : 'var(--pk-text-secondary)',
-            fontWeight: activeTab === 'content' ? 'bold' : 'normal'
-          }}
         >
-          Apprentissage
+          <BookOpen size={16} /> Apprentissage
         </button>
-        {currentContent.exercises && currentContent.exercises.length > 0 && (
-          <button 
+        {exercises.length > 0 && (
+          <button
+            role="tab"
+            aria-selected={activeTab === 'exercises'}
             onClick={() => setActiveTab('exercises')}
-            style={{ 
-              padding: '1rem 2rem', 
-              borderBottom: activeTab === 'exercises' ? '3px solid var(--pk-primary)' : '3px solid transparent',
-              color: activeTab === 'exercises' ? 'var(--pk-text-primary)' : 'var(--pk-text-secondary)',
-              fontWeight: activeTab === 'exercises' ? 'bold' : 'normal'
-            }}
           >
-            Exercices
+            <Dumbbell size={16} /> Exercices
+            <span className="lesson-tabs__count">{exercises.length}</span>
           </button>
         )}
       </div>
 
-      <div className="glass-panel" style={{ minHeight: '400px', padding: '2rem' }}>
+      <div
+        className="glass-panel lesson-panel"
+        style={{ minHeight: '420px', padding: 'var(--sp-4)' }}
+      >
         {activeTab === 'content' ? (
-          <div className="markdown-content">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                h2: ({node, ...props}) => <h2 style={{ color: 'var(--pk-primary)', marginTop: '2rem', marginBottom: '1rem' }} {...props} />,
-                h3: ({node, ...props}) => <h3 style={{ color: 'var(--pk-secondary)', marginTop: '1.5rem', marginBottom: '0.8rem' }} {...props} />,
-                p: ({node, ...props}) => (
-                  <p style={{ fontSize: '1.1rem', marginBottom: '1.2rem', color: 'var(--pk-text-secondary)' }}>
-                    {renderTextWithArabic(props.children)}
-                  </p>
-                ),
-                li: ({node, ...props}) => (
-                  <li style={{ marginBottom: '0.5rem', color: 'var(--pk-text-secondary)' }}>
-                    {renderTextWithArabic(props.children)}
-                  </li>
-                ),
-                strong: ({node, ...props}) => {
-                  const content = String(props.children);
-                  const isArabic = /[\u0600-\u06FF]/.test(content);
-                  if (isArabic) {
-                    return (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', verticalAlign: 'middle', flexWrap: 'wrap' }}>
-                        <strong className="arabic-text" style={{ fontSize: '1.4rem', fontWeight: 'bold', lineHeight: '2' }}>
-                          {removeTashkeel(content)}
-                        </strong>
-                        {showRomanization && (
-                          <span style={{ fontSize: '0.9rem', color: 'var(--pk-primary)', fontStyle: 'italic', fontWeight: 500, direction: 'ltr' }}>
-                            [{transliterateArabic(content)}]
-                          </span>
-                        )}
-                      </span>
-                    );
-                  }
-                  return <strong style={{ color: 'var(--pk-text-primary)' }} {...props} />;
-                },
-                code: ({node, ...props}) => (
-                  <code style={{ background: 'var(--pk-surface-solid)', padding: '0.2rem 0.4rem', borderRadius: '4px', fontSize: '0.9rem', color: 'var(--pk-text-primary)' }} {...props} />
-                ),
-                table: ({node, ...props}) => (
-                  <div style={{ overflowX: 'auto', margin: '1.5rem 0' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }} {...props} />
-                  </div>
-                ),
-                thead: ({node, ...props}) => (
-                  <thead style={{ background: 'rgba(99, 102, 241, 0.15)' }} {...props} />
-                ),
-                tr: ({node, ...props}) => (
-                  <tr style={{ borderBottom: '1px solid var(--pk-border)' }} {...props} />
-                ),
-                th: ({node, ...props}) => (
-                  <th style={{ padding: '0.75rem 1rem', textAlign: 'left', color: 'var(--pk-text-primary)', fontWeight: '600', whiteSpace: 'nowrap' }} {...props} />
-                ),
-                td: ({node, ...props}) => (
-                  <td style={{ padding: '0.75rem 1rem', color: 'var(--pk-text-secondary)', verticalAlign: 'middle' }} {...props} />
-                ),
-              }}
-            >
-              {currentContent.content}
-            </ReactMarkdown>
-          </div>
-        ) : (
-          <div>
-            {score !== null ? (
-              <>
-                {!showReview ? (
-                  <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-                    <div style={{ 
-                      position: 'relative', 
-                      display: 'inline-flex', 
-                      alignItems: 'center', 
-                      justifyContent: 'center',
-                      marginBottom: '2rem',
-                      width: '120px',
-                      height: '120px',
-                      borderRadius: '50%',
-                      background: score / (currentContent.exercises?.length || 1) <= 0.6 ? '#ef4444' : 
-                                 score === currentContent.exercises?.length ? '#10b981' : '#f59e0b',
-                      boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.3)',
-                      border: '4px solid rgba(255, 255, 255, 0.2)'
-                    }}>
-                      <div style={{ 
-                        display: 'flex', 
-                        flexDirection: 'column', 
-                        alignItems: 'center', 
-                        justifyContent: 'center',
-                        color: 'white'
-                      }}>
-                        <span style={{ 
-                          fontSize: '2.2rem', 
-                          fontWeight: '900', 
-                          lineHeight: '1',
-                          textShadow: '0 2px 4px rgba(0,0,0,0.2)'
-                        }}>
-                          {Math.round((score / (currentContent.exercises?.length || 1)) * 100)}%
-                        </span>
-                        <div style={{ 
-                          fontSize: '0.8rem', 
-                          textTransform: 'uppercase', 
-                          fontWeight: '800',
-                          marginTop: '4px',
-                          letterSpacing: '0.05em',
-                          opacity: 0.9
-                        }}>
-                          Score
-                        </div>
-                      </div>
-                      
-                      <div style={{ 
-                        position: 'absolute', 
-                        bottom: '0', 
-                        right: '0', 
-                        background: 'white',
-                        borderRadius: '50%',
-                        width: '32px',
-                        height: '32px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                        color: score / (currentContent.exercises?.length || 1) <= 0.6 ? '#ef4444' : 
-                               score === currentContent.exercises?.length ? '#10b981' : '#f59e0b'
-                      }}>
-                        {score / (currentContent.exercises?.length || 1) <= 0.6 ? (
-                          <span style={{ fontWeight: '900', fontSize: '1.2rem' }}>✕</span>
-                        ) : (
-                          <CheckCircle size={20} />
-                        )}
-                      </div>
-                    </div>
-                    
-                    <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem', color: 'var(--pk-text-primary)' }}>
-                      {score === currentContent.exercises?.length ? 'Parfait ! 🎉' : 
-                       score / (currentContent.exercises?.length || 1) <= 0.6 ? 'Réessaie encore !' : 'Bien tenté !'}
-                    </h2>
-                    <h3 style={{ color: 'var(--pk-text-secondary)', marginBottom: '2rem' }}>
-                      Tu as obtenu {score} / {currentContent.exercises?.length} bonnes réponses.
-                    </h3>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem', maxWidth: '300px', margin: '0 auto' }}>
-                      {score < (currentContent.exercises?.length || 0) && (
-                        <button 
-                          onClick={() => setShowReview(true)}
-                          className="action-btn"
-                          style={{ padding: '1rem', borderRadius: '12px', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
-                        >
-                          Voir mes erreurs
-                        </button>
-                      )}
-                      
-                      {score === currentContent.exercises?.length && nextLesson && (
-                        <Link 
-                          to={`/lessons/${nextLesson.id}`}
-                          className="bg-gradient-primary"
-                          style={{ padding: '1rem', borderRadius: '12px', color: 'white', fontWeight: 'bold', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
-                        >
-                          Leçon suivante <ChevronRight size={20} />
-                        </Link>
-                      )}
-
-                      <button 
-                        onClick={() => {
-                          setScore(null);
-                          setUserAnswers({});
-                          setShowReview(false);
-                        }}
-                        className={score === lesson.exercises?.length ? "action-btn" : "bg-gradient-primary"}
-                        style={{ padding: '1rem', borderRadius: '12px', color: score === lesson.exercises?.length ? 'var(--pk-text-primary)' : 'white', fontWeight: 'bold' }}
-                      >
-                        Recommencer le quiz
-                      </button>
-
-                      <Link 
-                        to="/lessons"
-                        style={{ padding: '1rem', borderRadius: '12px', border: '1px solid var(--pk-border)', color: 'var(--pk-text-secondary)', textDecoration: 'none' }}
-                      >
-                        Retour aux leçons
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                      <button onClick={() => setShowReview(false)} className="action-btn" style={{ borderRadius: '50%', width: '40px', height: '40px' }}>
-                        <ArrowLeft size={20} />
-                      </button>
-                      <h2 style={{ margin: 0 }}>Révision des erreurs</h2>
-                    </div>
-
-                    {currentContent.exercises?.map((ex: any, idx: number) => {
-                      const isCorrect = userAnswers[idx] === ex.answer;
-                      return (
-                        <div key={idx} style={{ 
-                          background: isCorrect ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)', 
-                          padding: '1.5rem', 
-                          borderRadius: '12px', 
-                          border: `1px solid ${isCorrect ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)'}` 
-                        }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                            <h3 style={{ margin: 0, fontSize: '1.1rem', flex: 1 }}>{idx + 1}. {ex.question}</h3>
-                            {isCorrect ? <CheckCircle size={20} color="#10b981" /> : <div style={{ color: '#ef4444', fontWeight: 'bold' }}>✕</div>}
-                          </div>
-                          
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                            <div style={{ fontSize: '0.9rem', color: 'var(--pk-text-secondary)' }}>Ta réponse :</div>
-                            <div style={{ 
-                              padding: '0.75rem', 
-                              background: isCorrect ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)', 
-                              borderRadius: '8px',
-                              color: isCorrect ? '#10b981' : '#ef4444',
-                              fontWeight: '500'
-                            }}>
-                              {renderTextWithArabic(userAnswers[idx] || "(Pas de réponse)")}
-                            </div>
-                            
-                            {!isCorrect && (
-                              <>
-                                <div style={{ fontSize: '0.9rem', color: 'var(--pk-text-secondary)', marginTop: '0.5rem' }}>Réponse correcte :</div>
-                                <div style={{ 
-                                  padding: '0.75rem', 
-                                  background: 'rgba(16, 185, 129, 0.1)', 
-                                  borderRadius: '8px',
-                                  color: '#10b981',
-                                  fontWeight: 'bold'
-                                }}>
-                                  {renderTextWithArabic(ex.answer)}
-                                </div>
-                              </>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-
-                    <button 
-                      onClick={() => {
-                        setScore(null);
-                        setUserAnswers({});
-                        setShowReview(false);
-                      }}
-                      className="bg-gradient-primary"
-                      style={{ padding: '1rem', borderRadius: '12px', color: 'white', fontWeight: 'bold', marginTop: '1rem' }}
-                    >
-                      Réessayer le quiz
-                    </button>
-                  </div>
-                )}
-              </>
-            ) : (
-              <form onSubmit={handleQuizSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                {currentContent.exercises?.map((ex: any, idx: number) => (
-                  <div key={idx} style={{ background: 'var(--pk-surface)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--pk-border)' }}>
-                    <h3 style={{ marginBottom: '1rem', color: 'var(--pk-text-primary)' }}>{idx + 1}. {ex.question}</h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                      {ex.options.map((opt: string, optIdx: number) => (
-                        <label key={optIdx} style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem', background: 'var(--pk-surface-solid)', borderRadius: '8px', cursor: 'pointer', transition: 'all 0.2s' }} className="hover-lift">
-                          <input type="radio" name={`question-${idx}`} value={opt} required style={{ transform: 'scale(1.2)' }} />
-                          <span style={{ fontSize: '1.05rem' }}>{renderTextWithArabic(opt)}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-                <button type="submit" className="bg-gradient-primary" style={{ padding: '1rem', borderRadius: '12px', color: 'white', fontWeight: 'bold', fontSize: '1.1rem', boxShadow: '0 4px 15px rgba(99, 102, 241, 0.3)' }}>
-                  Valider mes réponses
-                </button>
-              </form>
+          <LessonBody markdown={lesson.content} />
+        ) : result ? (
+          <ExerciseResult
+            score={result.score}
+            total={result.total}
+            onRetryAll={() => startSeries(exercises)}
+            onRetryWrong={result.wrong.length ? () => startSeries(result.wrong) : null}
+          >
+            {nextLesson && (
+              <Link
+                to={`/lessons/${nextLesson.id}`}
+                style={{ padding: '0.95rem', borderRadius: '12px', border: '1px solid var(--pk-border)', color: 'var(--pk-text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+              >
+                Leçon suivante <ChevronRight size={18} />
+              </Link>
             )}
-          </div>
+          </ExerciseResult>
+        ) : queue ? (
+          <ExerciseRunner exercises={queue} attemptKey={attempt} onFinish={handleFinish} />
+        ) : (
+          <ExerciseIntro
+            count={exercises.length}
+            best={best ? { score: best.bestScore, total: best.total, attempts: best.attempts } : null}
+            onStart={() => startSeries(exercises)}
+          />
         )}
       </div>
 
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center', 
-        marginTop: '2rem', 
-        padding: '2rem 0',
-        borderTop: '1px solid var(--pk-border)'
-      }}>
+      {/* Navigation entre leçons */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', paddingTop: '1.5rem', borderTop: '1px solid var(--pk-border)' }}>
         {prevLesson ? (
-          <Link 
-            to={`/lessons/${prevLesson.id}`}
-            className="action-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.5rem', borderRadius: '12px' }}
-          >
+          <Link to={`/lessons/${prevLesson.id}`} className="action-btn" style={{ width: 'auto', padding: '0.75rem 1.2rem', borderRadius: '12px' }}>
             <ChevronLeft size={20} />
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--pk-text-secondary)', textTransform: 'uppercase' }}>Précédent</span>
+              <span style={{ fontSize: '0.7rem', color: 'var(--pk-text-secondary)', textTransform: 'uppercase' }}>Précédent</span>
               <span style={{ fontWeight: 'bold' }}>{prevLesson.title.split(':')[0]}</span>
             </div>
           </Link>
         ) : <div />}
 
         {nextLesson ? (
-          <Link 
-            to={`/lessons/${nextLesson.id}`}
-            className="bg-gradient-primary"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.5rem', borderRadius: '12px', color: 'white', fontWeight: 'bold' }}
-          >
+          <Link to={`/lessons/${nextLesson.id}`} className="bg-gradient-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.2rem', borderRadius: '12px', color: 'white', fontWeight: 'bold' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-              <span style={{ fontSize: '0.75rem', opacity: 0.8, textTransform: 'uppercase' }}>Suivant</span>
+              <span style={{ fontSize: '0.7rem', opacity: 0.8, textTransform: 'uppercase' }}>Suivant</span>
               <span>{nextLesson.title.split(':')[0]}</span>
             </div>
             <ChevronRight size={20} />
           </Link>
         ) : <div />}
       </div>
-
     </div>
   );
 };
+
+/* ─── Écran d'accueil des exercices ────────────────────────────────────── */
+
+const ExerciseIntro = ({
+  count, best, onStart,
+}: {
+  count: number;
+  best: { score: number; total: number; attempts: number } | null;
+  onStart: () => void;
+}) => (
+  <div style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
+    <div
+      style={{
+        width: '72px', height: '72px', borderRadius: '50%', margin: '0 auto 1.5rem',
+        background: 'rgba(99,102,241,0.15)', color: 'var(--pk-primary)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}
+    >
+      <Dumbbell size={32} />
+    </div>
+    <h2 style={{ fontSize: '1.6rem', marginBottom: '0.5rem' }}>{count} exercices</h2>
+    <p style={{ color: 'var(--pk-text-secondary)', maxWidth: '420px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
+      Une question à la fois, avec la correction expliquée juste après.
+      Il faut <strong>80 % de bonnes réponses</strong> pour valider la leçon.
+    </p>
+    {best && (
+      <p style={{ color: 'var(--pk-text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+        Meilleur score : <strong style={{ color: 'var(--pk-text-primary)' }}>{best.score} / {best.total}</strong>
+        {' · '}{best.attempts} tentative{best.attempts > 1 ? 's' : ''}
+      </p>
+    )}
+    <button
+      onClick={onStart}
+      className="bg-gradient-primary"
+      style={{ padding: '1rem 2.2rem', borderRadius: '50px', color: 'white', fontWeight: 'bold', fontSize: '1.05rem' }}
+    >
+      {best ? 'Refaire les exercices' : 'Commencer'}
+    </button>
+  </div>
+);
 
 export default LessonDetail;

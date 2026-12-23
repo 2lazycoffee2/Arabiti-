@@ -1,262 +1,296 @@
+/* Hauteur de l'en-tête fixe : le sommaire des leçons s'y accroche. */
+:root { --app-header-h: 60px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Navigation — barre latérale au-delà de 1024 px, barre basse en dessous.
+   ═══════════════════════════════════════════════════════════════════════ */
+
 .navbar {
   position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 280px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-right: 1px solid var(--pk-border);
+  inset: 0 auto 0 0;
+  width: 248px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 1.5rem;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: var(--sp-4);
+  background: var(--glass-bg);
+  border-right: 1px solid var(--pk-border);
 }
 
 .navbar-container {
   display: flex;
   flex-direction: column;
   height: 100%;
+  gap: var(--sp-2);
 }
 
+/* ─── Logo ───────────────────────────────────────────────────────────── */
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  text-decoration: none;
-  padding: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: var(--sp-3);
+  padding: var(--sp-2);
+  margin-bottom: var(--sp-3);
 }
 
-.logo-icon {
-  color: var(--pk-primary);
-  width: 36px;
-  height: 36px;
-}
+.logo-icon { color: var(--pk-primary); width: 30px; height: 30px; flex-shrink: 0; }
 
 .logo-text {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #a855f7, #ec4899);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+  color: var(--pk-text-primary);
 }
 
+/* ─── Liens ──────────────────────────────────────────────────────────── */
 .nav-links {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 2px;
   flex-grow: 1;
 }
 
 .nav-link {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 1.2rem;
-  padding: 0.8rem 1.2rem;
-  border-radius: 12px;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
   color: var(--pk-text-secondary);
   font-weight: 600;
-  transition: all 0.2s ease;
-  text-decoration: none;
+  font-size: 0.94rem;
+  transition: background var(--t-fast), color var(--t-fast);
 }
 
-.nav-link:hover {
-  background: rgba(99, 102, 241, 0.05);
-  color: var(--pk-primary);
-  transform: translateX(4px);
-}
+.nav-link:hover { background: var(--pk-surface-solid); color: var(--pk-text-primary); }
 
+/* Un liseré plutôt qu'un bloc plein : on repère la page active sans que le
+   bouton n'aspire tout le regard. */
 .nav-link.active {
-  background: var(--pk-primary);
-  color: white;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  background: color-mix(in srgb, var(--pk-primary) 14%, transparent);
+  color: var(--pk-primary);
 }
 
-.nav-actions {
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--pk-primary);
+}
+
+/* ─── Pied : chiffres et réglages ────────────────────────────────────── */
+.nav-foot {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding-top: 1rem;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
   border-top: 1px solid var(--pk-border);
   flex-shrink: 0;
 }
 
-.action-btn {
-  display: flex;
+.nav-stats { display: flex; gap: var(--sp-2); }
+
+.nav-stat {
+  flex: 1;
+  display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.7rem 1rem;
-  border-radius: 10px;
+  justify-content: center;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  border-radius: var(--r-sm);
   background: var(--pk-surface-solid);
   border: 1px solid var(--pk-border);
-  color: var(--pk-text-primary);
-  font-weight: 600;
-  transition: all 0.2s;
-  width: 100%;
-  font-size: 0.9rem;
+  color: var(--pk-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
+.nav-stat:first-child { color: #f97316; }
+.nav-stat:last-child { color: var(--pk-accent); }
 
-.action-btn:hover {
-  border-color: var(--pk-primary);
-  color: var(--pk-primary);
-  transform: translateY(-2px);
-}
+.nav-toggles { display: flex; gap: var(--sp-2); }
 
-.action-btn.active {
-  border-color: var(--pk-primary);
-  color: var(--pk-primary);
-  position: relative;
-}
-
-.action-btn.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 60%;
-  background: var(--pk-primary);
-  border-radius: 0 2px 2px 0;
-}
-
-/* Remove vertical bar for romanization button when active */
-.action-btn.romanization-btn.active::before {
-  display: none;
-}
-
-/* Romanisation slash effect when disabled */
-.action-btn.romanization-off .icon-slash-wrapper {
-  position: relative;
+/* ─── Bascules compactes ─────────────────────────────────────────────── */
+.icon-toggle {
+  flex: 1;
+  min-width: 36px;
+  height: 36px;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface-solid);
+  color: var(--pk-text-secondary);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.icon-toggle:hover { border-color: var(--pk-primary); color: var(--pk-primary); }
+.icon-toggle.is-on {
+  border-color: var(--pk-primary);
+  background: color-mix(in srgb, var(--pk-primary) 16%, transparent);
+  color: var(--pk-primary);
 }
 
-.action-btn.romanization-off .icon-slash-wrapper::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 2px;
-  height: 130%;
-  background: currentColor;
-  transform: translate(-50%, -50%) rotate(45deg);
-  border-radius: 1px;
+.icon-toggle__tag {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  line-height: 1;
+}
+.icon-toggle__tag--latin {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-style: italic;
 }
 
-/* Mobile Layout */
+/* ─── En-tête mobile ─────────────────────────────────────────────────── */
 .mobile-header {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 70px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--pk-border);
+  inset: 0 0 auto 0;
+  height: var(--app-header-h);
   z-index: 1000;
-  padding: 0 1.5rem;
+  padding: 0 var(--sp-4);
   align-items: center;
   justify-content: space-between;
+  gap: var(--sp-3);
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--pk-border);
 }
 
-.theme-toggle-mobile {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--pk-surface-solid);
-  border: 1px solid var(--pk-border);
-  border-radius: 12px;
-  color: var(--pk-text-primary);
-}
+.mobile-header .nav-logo { margin-bottom: 0; padding: 0; }
+.mobile-header__actions { display: flex; gap: var(--sp-2); }
+.mobile-header__actions .icon-toggle { flex: 0 0 auto; width: 36px; }
 
+/* ═══ Mobile ═══════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
-  .desktop-only {
-    display: none !important;
-  }
+  .desktop-only { display: none !important; }
 
   .navbar {
+    inset: auto 0 0 0;
     width: 100%;
-    left: 0;
-    top: auto;
-    bottom: 0;
-    height: 80px;
-    padding: 0 1rem;
+    height: 62px;
+    padding: 0;
+    flex-direction: row;
     border-right: none;
     border-top: 1px solid var(--pk-border);
-    flex-direction: row;
+    /* Respecte la barre gestuelle des téléphones récents. */
+    padding-bottom: env(safe-area-inset-bottom, 0);
   }
 
-  .navbar-container {
-    width: 100%;
-    flex-direction: row;
-    align-items: center;
-  }
+  .navbar-container { flex-direction: row; align-items: stretch; gap: 0; }
 
   .nav-links {
     flex-direction: row;
     width: 100%;
-    justify-content: space-around;
     gap: 0;
   }
 
   .nav-link {
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.8rem 0;
-    font-size: 0.75rem;
     flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: var(--sp-1);
     border-radius: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
-  .nav-link:hover {
-    transform: none;
-    background: none;
+  .nav-link:hover { background: none; }
+
+  .nav-link.active { background: none; }
+  .nav-link.active::before {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 3px;
+    width: 26px;
+    border-radius: 0 0 3px 3px;
   }
 
-  .nav-link.active {
-    background: none;
-    color: var(--pk-primary);
-    box-shadow: none;
-  }
-
-  .nav-link.active::after {
-    content: '';
-    position: absolute;
-    top: 5px;
-    width: 4px;
-    height: 4px;
-    background: var(--pk-primary);
-    border-radius: 50%;
-  }
-
-  .mobile-header {
-    display: flex;
-  }
-
-  .nav-logo {
-    margin-bottom: 0;
-  }
+  .mobile-header { display: flex; }
 }
 
-/* Adjust layout based on screen size */
+/* ═══ Décalage du contenu ══════════════════════════════════════════════ */
 @media (min-width: 1025px) {
-  body {
-    padding-left: 280px;
-  }
+  body { padding-left: 248px; }
 }
 
 @media (max-width: 1024px) {
   body {
-    padding-top: 70px;
-    padding-bottom: 80px;
+    padding-top: var(--app-header-h);
+    padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
   }
+}
+
+
+/* ═══ Fenêtre moyenne : barre haute, pas barre de téléphone ════════════
+   Le seuil unique à 1024 px traitait en téléphone toute fenêtre plus
+   étroite. Or une fenêtre scindée sur un écran large fait ~960 px : on se
+   retrouvait avec cinq libellés tassés en bas, alors qu'il reste largement
+   la place d'une barre horizontale lisible.
+
+   En dessous de 600 px la barre basse reprend : là, elle est le bon
+   dispositif, à portée du pouce.
+   ═════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .navbar {
+    inset: var(--app-header-h) 0 auto 0;
+    height: auto;
+    border-top: none;
+    border-bottom: 1px solid var(--pk-border);
+    padding-bottom: 0;
+  }
+
+  .navbar-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--sp-4);
+  }
+
+  .nav-links { gap: var(--sp-1); justify-content: flex-start; }
+
+  .nav-link {
+    /* Icône et libellé côte à côte : une ligne au lieu de deux, et le
+       libellé cesse d'être tronqué. */
+    flex: 0 1 auto;
+    flex-direction: row;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-3);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .nav-link svg { width: 17px; height: 17px; }
+
+  .nav-link.active::before {
+    top: auto;
+    bottom: 0;
+    left: var(--sp-3);
+    right: var(--sp-3);
+    width: auto;
+    transform: none;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+  }
+
+  body {
+    padding-top: calc(var(--app-header-h) + 49px);
+    padding-bottom: var(--sp-5);
+  }
+}
+
+/* La barre du sommaire des leçons se cale sous les deux rangées. */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .lesson-toc { top: calc(var(--app-header-h) + 49px); }
 }

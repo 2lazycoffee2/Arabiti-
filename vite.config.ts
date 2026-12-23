@@ -10,6 +10,20 @@ export default defineConfig({
       injectRegister: 'auto',
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
+        // Les 6 Mo d'audio ne sont pas préchargés : ce serait imposer un gros
+        // téléchargement à l'installation. Ils sont mis en cache au fil de
+        // l'écoute, et restent donc disponibles hors ligne une fois entendus.
+        runtimeCaching: [
+          {
+            urlPattern: /\/audio\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'arabiti-audio',
+              expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 180 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
       manifest: {
         name: 'Arabiti',
@@ -34,7 +48,7 @@ export default defineConfig({
       }
     })
   ],
-  base: '/Arabiti-/' // <-- si ton repo GitHub s'appelle "Arabi"
+  base: '/Arabiti-/', // doit correspondre au nom du dépôt GitHub Pages
 })
 
 

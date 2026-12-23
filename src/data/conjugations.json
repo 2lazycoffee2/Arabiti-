@@ -1,345 +1,5731 @@
 [
   {
-    "id": "verb1",
+    "id": "katab",
     "arabic": "كَتَبَ",
+    "present": "يَكْتُبُ",
     "root": "ك-ت-ب",
     "translation": "écrire",
     "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
     "conjugations": {
       "past": {
         "singular": {
-          "1st": "كَتَبْتُ - j'ai écrit",
-          "2nd_m": "كَتَبْتَ - tu as écrit (m)",
-          "2nd_f": "كَتَبْتِ - tu as écrit (f)",
-          "3rd_m": "كَتَبَ - il a écrit",
-          "3rd_f": "كَتَبَتْ - elle a écrit"
+          "1st": {
+            "ar": "كَتَبْتُ",
+            "fr": "j'ai écrit"
+          },
+          "2nd_m": {
+            "ar": "كَتَبْتَ",
+            "fr": "tu as écrit (m)"
+          },
+          "2nd_f": {
+            "ar": "كَتَبْتِ",
+            "fr": "tu as écrit (f)"
+          },
+          "3rd_m": {
+            "ar": "كَتَبَ",
+            "fr": "il a écrit"
+          },
+          "3rd_f": {
+            "ar": "كَتَبَتْ",
+            "fr": "elle a écrit"
+          }
         },
         "dual": {
-          "2nd": "كَتَبْتُمَا - vous avez écrit (2)",
-          "3rd": "كَتَبَا - ils/elles ont écrit (2)"
+          "2nd": {
+            "ar": "كَتَبْتُمَا",
+            "fr": "vous avez écrit (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "كَتَبَا",
+            "fr": "ils ont écrit (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "كَتَبَتَا",
+            "fr": "elles ont écrit (elles deux)"
+          }
         },
         "plural": {
-          "1st": "كَتَبْنَا - nous avons écrit",
-          "2nd_m": "كَتَبْتُمْ - vous avez écrit (m)",
-          "2nd_f": "كَتَبْتُنَّ - vous avez écrit (f)",
-          "3rd_m": "كَتَبُوا - ils ont écrit",
-          "3rd_f": "كَتَبْنَ - elles ont écrit"
+          "1st": {
+            "ar": "كَتَبْنَا",
+            "fr": "nous avons écrit"
+          },
+          "2nd_m": {
+            "ar": "كَتَبْتُمْ",
+            "fr": "vous avez écrit (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "كَتَبْتُنَّ",
+            "fr": "vous avez écrit (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "كَتَبُوا",
+            "fr": "ils ont écrit"
+          },
+          "3rd_f": {
+            "ar": "كَتَبْنَ",
+            "fr": "elles ont écrit"
+          }
         }
       },
       "present": {
         "singular": {
-          "1st": "أَكْتُبُ - j'écris",
-          "2nd_m": "تَكْتُبُ - tu écris (m)",
-          "2nd_f": "تَكْتُبِينَ - tu écris (f)",
-          "3rd_m": "يَكْتُبُ - il écrit",
-          "3rd_f": "تَكْتُبُ - elle écrit"
+          "1st": {
+            "ar": "أَكْتُبُ",
+            "fr": "j'écris"
+          },
+          "2nd_m": {
+            "ar": "تَكْتُبُ",
+            "fr": "tu écris (m)"
+          },
+          "2nd_f": {
+            "ar": "تَكْتُبِينَ",
+            "fr": "tu écris (f)"
+          },
+          "3rd_m": {
+            "ar": "يَكْتُبُ",
+            "fr": "il écrit"
+          },
+          "3rd_f": {
+            "ar": "تَكْتُبُ",
+            "fr": "elle écrit"
+          }
         },
         "dual": {
-          "2nd": "تَكْتُبَانِ - vous écrivez (2)",
-          "3rd": "يَكْتُبَانِ - ils/elles écrivent (2)"
+          "2nd": {
+            "ar": "تَكْتُبَانِ",
+            "fr": "vous écrivez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَكْتُبَانِ",
+            "fr": "ils écrivent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَكْتُبَانِ",
+            "fr": "elles écrivent (elles deux)"
+          }
         },
         "plural": {
-          "1st": "نَكْتُبُ - nous écrivons",
-          "2nd_m": "تَكْتُبُونَ - vous écrivez (m)",
-          "2nd_f": "تَكْتُبْنَ - vous écrivez (f)",
-          "3rd_m": "يَكْتُبُونَ - ils écrivent",
-          "3rd_f": "يَكْتُبْنَ - elles écrivent"
+          "1st": {
+            "ar": "نَكْتُبُ",
+            "fr": "nous écrivons"
+          },
+          "2nd_m": {
+            "ar": "تَكْتُبُونَ",
+            "fr": "vous écrivez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَكْتُبْنَ",
+            "fr": "vous écrivez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَكْتُبُونَ",
+            "fr": "ils écrivent"
+          },
+          "3rd_f": {
+            "ar": "يَكْتُبْنَ",
+            "fr": "elles écrivent"
+          }
         }
       },
       "future": {
         "singular": {
-          "1st": "سَأَكْتُبُ - je vais écrire",
-          "2nd_m": "سَتَكْتُبُ - tu vas écrire (m)",
-          "2nd_f": "سَتَكْتُبِينَ - tu vas écrire (f)",
-          "3rd_m": "سَيَكْتُبُ - il va écrit",
-          "3rd_f": "سَتَكْتُبُ - elle va écrit"
+          "1st": {
+            "ar": "سَأَكْتُبُ",
+            "fr": "je vais écrire"
+          },
+          "2nd_m": {
+            "ar": "سَتَكْتُبُ",
+            "fr": "tu vas écrire (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَكْتُبِينَ",
+            "fr": "tu vas écrire (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَكْتُبُ",
+            "fr": "il va écrire"
+          },
+          "3rd_f": {
+            "ar": "سَتَكْتُبُ",
+            "fr": "elle va écrire"
+          }
         },
         "dual": {
-          "2nd": "سَتَكْتُبَانِ - vous allez écrire (2)",
-          "3rd": "سَيَكْتُبَانِ - ils/elles vont écrire (2)"
+          "2nd": {
+            "ar": "سَتَكْتُبَانِ",
+            "fr": "vous allez écrire (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَكْتُبَانِ",
+            "fr": "ils vont écrire (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَكْتُبَانِ",
+            "fr": "elles vont écrire (elles deux)"
+          }
         },
         "plural": {
-          "1st": "سَنَكْتُبُ - nous allons écrire",
-          "2nd_m": "سَتَكْتُبُونَ - vous allez écrire (m)",
-          "2nd_f": "سَتَكْتُبْنَ - vous allez écrire (f)",
-          "3rd_m": "سَيَكْتُبُونَ - ils vont écrire",
-          "3rd_f": "سَيَكْتُبْنَ - elles vont écrire"
+          "1st": {
+            "ar": "سَنَكْتُبُ",
+            "fr": "nous allons écrire"
+          },
+          "2nd_m": {
+            "ar": "سَتَكْتُبُونَ",
+            "fr": "vous allez écrire (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَكْتُبْنَ",
+            "fr": "vous allez écrire (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَكْتُبُونَ",
+            "fr": "ils vont écrire"
+          },
+          "3rd_f": {
+            "ar": "سَيَكْتُبْنَ",
+            "fr": "elles vont écrire"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اُكْتُبْ",
+            "fr": "écris ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اُكْتُبِي",
+            "fr": "écris ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اُكْتُبَا",
+            "fr": "écrivez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اُكْتُبُوا",
+            "fr": "écrivez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اُكْتُبْنَ",
+            "fr": "écrivez ! (à des femmes)"
+          }
         }
       }
     }
   },
   {
-    "id": "verb2",
+    "id": "daras",
+    "arabic": "دَرَسَ",
+    "present": "يَدْرُسُ",
+    "root": "د-ر-س",
+    "translation": "étudier",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "دَرَسْتُ",
+            "fr": "j'ai étudié"
+          },
+          "2nd_m": {
+            "ar": "دَرَسْتَ",
+            "fr": "tu as étudié (m)"
+          },
+          "2nd_f": {
+            "ar": "دَرَسْتِ",
+            "fr": "tu as étudié (f)"
+          },
+          "3rd_m": {
+            "ar": "دَرَسَ",
+            "fr": "il a étudié"
+          },
+          "3rd_f": {
+            "ar": "دَرَسَتْ",
+            "fr": "elle a étudié"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "دَرَسْتُمَا",
+            "fr": "vous avez étudié (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "دَرَسَا",
+            "fr": "ils ont étudié (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "دَرَسَتَا",
+            "fr": "elles ont étudié (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "دَرَسْنَا",
+            "fr": "nous avons étudié"
+          },
+          "2nd_m": {
+            "ar": "دَرَسْتُمْ",
+            "fr": "vous avez étudié (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "دَرَسْتُنَّ",
+            "fr": "vous avez étudié (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "دَرَسُوا",
+            "fr": "ils ont étudié"
+          },
+          "3rd_f": {
+            "ar": "دَرَسْنَ",
+            "fr": "elles ont étudié"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَدْرُسُ",
+            "fr": "j'étudie"
+          },
+          "2nd_m": {
+            "ar": "تَدْرُسُ",
+            "fr": "tu étudies (m)"
+          },
+          "2nd_f": {
+            "ar": "تَدْرُسِينَ",
+            "fr": "tu étudies (f)"
+          },
+          "3rd_m": {
+            "ar": "يَدْرُسُ",
+            "fr": "il étudie"
+          },
+          "3rd_f": {
+            "ar": "تَدْرُسُ",
+            "fr": "elle étudie"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَدْرُسَانِ",
+            "fr": "vous étudiez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَدْرُسَانِ",
+            "fr": "ils étudient (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَدْرُسَانِ",
+            "fr": "elles étudient (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَدْرُسُ",
+            "fr": "nous étudions"
+          },
+          "2nd_m": {
+            "ar": "تَدْرُسُونَ",
+            "fr": "vous étudiez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَدْرُسْنَ",
+            "fr": "vous étudiez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَدْرُسُونَ",
+            "fr": "ils étudient"
+          },
+          "3rd_f": {
+            "ar": "يَدْرُسْنَ",
+            "fr": "elles étudient"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَدْرُسُ",
+            "fr": "je vais étudier"
+          },
+          "2nd_m": {
+            "ar": "سَتَدْرُسُ",
+            "fr": "tu vas étudier (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَدْرُسِينَ",
+            "fr": "tu vas étudier (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَدْرُسُ",
+            "fr": "il va étudier"
+          },
+          "3rd_f": {
+            "ar": "سَتَدْرُسُ",
+            "fr": "elle va étudier"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَدْرُسَانِ",
+            "fr": "vous allez étudier (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَدْرُسَانِ",
+            "fr": "ils vont étudier (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَدْرُسَانِ",
+            "fr": "elles vont étudier (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَدْرُسُ",
+            "fr": "nous allons étudier"
+          },
+          "2nd_m": {
+            "ar": "سَتَدْرُسُونَ",
+            "fr": "vous allez étudier (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَدْرُسْنَ",
+            "fr": "vous allez étudier (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَدْرُسُونَ",
+            "fr": "ils vont étudier"
+          },
+          "3rd_f": {
+            "ar": "سَيَدْرُسْنَ",
+            "fr": "elles vont étudier"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اُدْرُسْ",
+            "fr": "étudie ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اُدْرُسِي",
+            "fr": "étudie ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اُدْرُسَا",
+            "fr": "étudiez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اُدْرُسُوا",
+            "fr": "étudiez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اُدْرُسْنَ",
+            "fr": "étudiez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "dhahab",
     "arabic": "ذَهَبَ",
+    "present": "يَذْهَبُ",
     "root": "ذ-ه-ب",
     "translation": "aller",
     "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
     "conjugations": {
       "past": {
         "singular": {
-          "1st": "ذَهَبْتُ - je suis allé",
-          "2nd_m": "ذَهَبْتَ - tu es allé (m)",
-          "2nd_f": "ذَهَبْتِ - tu es allée (f)",
-          "3rd_m": "ذَهَبَ - il est allé",
-          "3rd_f": "ذَهَبَتْ - elle est allée"
+          "1st": {
+            "ar": "ذَهَبْتُ",
+            "fr": "je suis allé"
+          },
+          "2nd_m": {
+            "ar": "ذَهَبْتَ",
+            "fr": "tu es allé (m)"
+          },
+          "2nd_f": {
+            "ar": "ذَهَبْتِ",
+            "fr": "tu es allée (f)"
+          },
+          "3rd_m": {
+            "ar": "ذَهَبَ",
+            "fr": "il est allé"
+          },
+          "3rd_f": {
+            "ar": "ذَهَبَتْ",
+            "fr": "elle est allée"
+          }
         },
         "dual": {
-          "2nd": "ذَهَبْتُمَا - vous êtes allés (2)",
-          "3rd": "ذَهَبَا - ils/elles sont allés (2)"
+          "2nd": {
+            "ar": "ذَهَبْتُمَا",
+            "fr": "vous êtes allés (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "ذَهَبَا",
+            "fr": "ils sont allés (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "ذَهَبَتَا",
+            "fr": "elles sont allées (elles deux)"
+          }
         },
         "plural": {
-          "1st": "ذَهَبْنَا - nous sommes allés",
-          "2nd_m": "ذَهَبْتُمْ - vous êtes allés (m)",
-          "2nd_f": "ذَهَبْتُنَّ - vous êtes allées (f)",
-          "3rd_m": "ذَهَبُوا - ils sont allés",
-          "3rd_f": "ذَهَبْنَ - elles sont allées"
+          "1st": {
+            "ar": "ذَهَبْنَا",
+            "fr": "nous sommes allés"
+          },
+          "2nd_m": {
+            "ar": "ذَهَبْتُمْ",
+            "fr": "vous êtes allés (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "ذَهَبْتُنَّ",
+            "fr": "vous êtes allées (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "ذَهَبُوا",
+            "fr": "ils sont allés"
+          },
+          "3rd_f": {
+            "ar": "ذَهَبْنَ",
+            "fr": "elles sont allées"
+          }
         }
       },
       "present": {
         "singular": {
-          "1st": "أَذْهَبُ - je vais",
-          "2nd_m": "تَذْهَبُ - tu vas (m)",
-          "2nd_f": "تَذْهَبِينَ - tu vas (f)",
-          "3rd_m": "يَذْهَبُ - il va",
-          "3rd_f": "تَذْهَبُ - elle va"
+          "1st": {
+            "ar": "أَذْهَبُ",
+            "fr": "je vais"
+          },
+          "2nd_m": {
+            "ar": "تَذْهَبُ",
+            "fr": "tu vas (m)"
+          },
+          "2nd_f": {
+            "ar": "تَذْهَبِينَ",
+            "fr": "tu vas (f)"
+          },
+          "3rd_m": {
+            "ar": "يَذْهَبُ",
+            "fr": "il va"
+          },
+          "3rd_f": {
+            "ar": "تَذْهَبُ",
+            "fr": "elle va"
+          }
         },
         "dual": {
-          "2nd": "تَذْهَبَانِ - vous allez (2)",
-          "3rd": "يَذْهَبَانِ - ils/elles vont (2)"
+          "2nd": {
+            "ar": "تَذْهَبَانِ",
+            "fr": "vous allez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَذْهَبَانِ",
+            "fr": "ils vont (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَذْهَبَانِ",
+            "fr": "elles vont (elles deux)"
+          }
         },
         "plural": {
-          "1st": "نَذْهَبُ - nous allons",
-          "2nd_m": "تَذْهَبُونَ - vous allez (m)",
-          "2nd_f": "تَذْهَبْنَ - vous allez (f)",
-          "3rd_m": "يَذْهَبُونَ - ils vont",
-          "3rd_f": "يَذْهَبْنَ - elles vont"
+          "1st": {
+            "ar": "نَذْهَبُ",
+            "fr": "nous allons"
+          },
+          "2nd_m": {
+            "ar": "تَذْهَبُونَ",
+            "fr": "vous allez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَذْهَبْنَ",
+            "fr": "vous allez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَذْهَبُونَ",
+            "fr": "ils vont"
+          },
+          "3rd_f": {
+            "ar": "يَذْهَبْنَ",
+            "fr": "elles vont"
+          }
         }
       },
       "future": {
         "singular": {
-          "1st": "سَأَذْهَبُ - je vais",
-          "2nd_m": "سَتَذْهَبُ - tu vas vas (m)",
-          "2nd_f": "سَتَذْهَبِينَ - tu vas vas (f)",
-          "3rd_m": "سَيَذْهَبُ - il va va",
-          "3rd_f": "سَتَذْهَبُ - elle va va"
+          "1st": {
+            "ar": "سَأَذْهَبُ",
+            "fr": "je vais aller"
+          },
+          "2nd_m": {
+            "ar": "سَتَذْهَبُ",
+            "fr": "tu vas aller (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَذْهَبِينَ",
+            "fr": "tu vas aller (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَذْهَبُ",
+            "fr": "il va aller"
+          },
+          "3rd_f": {
+            "ar": "سَتَذْهَبُ",
+            "fr": "elle va aller"
+          }
         },
         "dual": {
-          "2nd": "سَتَذْهَبَانِ - vous allez allez (2)",
-          "3rd": "سَيَذْهَبَانِ - ils/elles vont vont (2)"
+          "2nd": {
+            "ar": "سَتَذْهَبَانِ",
+            "fr": "vous allez aller (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَذْهَبَانِ",
+            "fr": "ils vont aller (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَذْهَبَانِ",
+            "fr": "elles vont aller (elles deux)"
+          }
         },
         "plural": {
-          "1st": "سَنَذْهَبُ - nous allons allons",
-          "2nd_m": "سَتَذْهَبُونَ - vous allez allez (m)",
-          "2nd_f": "سَتَذْهَبْنَ - vous allez allez (f)",
-          "3rd_m": "سَيَذْهَبُونَ - ils vont vont",
-          "3rd_f": "سَيَذْهَبْنَ - elles vont vont"
+          "1st": {
+            "ar": "سَنَذْهَبُ",
+            "fr": "nous allons aller"
+          },
+          "2nd_m": {
+            "ar": "سَتَذْهَبُونَ",
+            "fr": "vous allez aller (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَذْهَبْنَ",
+            "fr": "vous allez aller (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَذْهَبُونَ",
+            "fr": "ils vont aller"
+          },
+          "3rd_f": {
+            "ar": "سَيَذْهَبْنَ",
+            "fr": "elles vont aller"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِذْهَبْ",
+            "fr": "va ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِذْهَبِي",
+            "fr": "va ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِذْهَبَا",
+            "fr": "allez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِذْهَبُوا",
+            "fr": "allez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِذْهَبْنَ",
+            "fr": "allez ! (à des femmes)"
+          }
         }
       }
     }
   },
   {
-    "id": "verb3",
-    "arabic": "سَمِعَ",
-    "root": "س-م-ع",
-    "translation": "entendre",
-    "type": "sound",
-    "conjugations": {
-      "past": {
-        "singular": {
-          "1st": "سَمِعْتُ - j'ai entendu",
-          "2nd_m": "سَمِعْتَ - tu as entendu (m)",
-          "2nd_f": "سَمِعْتِ - tu as entendu (f)",
-          "3rd_m": "سَمِعَ - il a entendu",
-          "3rd_f": "سَمِعَتْ - elle a entendu"
-        },
-        "dual": {
-          "2nd": "سَمِعْتُمَا - vous avez entendu (2)",
-          "3rd": "سَمِعَا - ils/elles ont entendu (2)"
-        },
-        "plural": {
-          "1st": "سَمِعْنَا - nous avons entendu",
-          "2nd_m": "سَمِعْتُمْ - vous avez entendu (m)",
-          "2nd_f": "سَمِعْتُنَّ - vous avez entendu (f)",
-          "3rd_m": "سَمِعُوا - ils ont entendu",
-          "3rd_f": "سَمِعْنَ - elles ont entendu"
-        }
-      },
-      "present": {
-        "singular": {
-          "1st": "أَسْمَعُ - j'entends",
-          "2nd_m": "تَسْمَعُ - tu entends (m)",
-          "2nd_f": "تَسْمَعِينَ - tu entends (f)",
-          "3rd_m": "يَسْمَعُ - il entend",
-          "3rd_f": "تَسْمَعُ - elle entend"
-        },
-        "dual": {
-          "2nd": "تَسْمَعَانِ - vous entendez (2)",
-          "3rd": "يَسْمَعَانِ - ils/elles entendent (2)"
-        },
-        "plural": {
-          "1st": "نَسْمَعُ - nous entendons",
-          "2nd_m": "تَسْمَعُونَ - vous entendez (m)",
-          "2nd_f": "تَسْمَعْنَ - vous entendez (f)",
-          "3rd_m": "يَسْمَعُونَ - ils entendent",
-          "3rd_f": "يَسْمَعْنَ - elles entendent"
-        }
-      },
-      "future": {
-        "singular": {
-          "1st": "سَأَسْمَعُ - je vais entendrere",
-          "2nd_m": "سَتَسْمَعُ - tu vas entendrere (m)",
-          "2nd_f": "سَتَسْمَعِينَ - tu vas entendrere (f)",
-          "3rd_m": "سَيَسْمَعُ - il va entendre",
-          "3rd_f": "سَتَسْمَعُ - elle va entendre"
-        },
-        "dual": {
-          "2nd": "سَتَسْمَعَانِ - vous allez entendreez (2)",
-          "3rd": "سَيَسْمَعَانِ - ils/elles vont entendreent (2)"
-        },
-        "plural": {
-          "1st": "سَنَسْمَعُ - nous allons entendreons",
-          "2nd_m": "سَتَسْمَعُونَ - vous allez entendreez (m)",
-          "2nd_f": "سَتَسْمَعْنَ - vous allez entendreez (f)",
-          "3rd_m": "سَيَسْمَعُونَ - ils vont entendreent",
-          "3rd_f": "سَيَسْمَعْنَ - elles vont entendreent"
-        }
-      }
-    }
-  },
-  {
-    "id": "verb4",
+    "id": "fatah",
     "arabic": "فَتَحَ",
+    "present": "يَفْتَحُ",
     "root": "ف-ت-ح",
     "translation": "ouvrir",
     "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
     "conjugations": {
       "past": {
         "singular": {
-          "1st": "فَتَحْتُ - j'ai ouvert",
-          "2nd_m": "فَتَحْتَ - tu as ouvert (m)",
-          "2nd_f": "فَتَحْتِ - tu as ouvert (f)",
-          "3rd_m": "فَتَحَ - il a ouvert",
-          "3rd_f": "فَتَحَتْ - elle a ouvert"
+          "1st": {
+            "ar": "فَتَحْتُ",
+            "fr": "j'ai ouvert"
+          },
+          "2nd_m": {
+            "ar": "فَتَحْتَ",
+            "fr": "tu as ouvert (m)"
+          },
+          "2nd_f": {
+            "ar": "فَتَحْتِ",
+            "fr": "tu as ouvert (f)"
+          },
+          "3rd_m": {
+            "ar": "فَتَحَ",
+            "fr": "il a ouvert"
+          },
+          "3rd_f": {
+            "ar": "فَتَحَتْ",
+            "fr": "elle a ouvert"
+          }
         },
         "dual": {
-          "2nd": "فَتَحْتُمَا - vous avez ouvert (2)",
-          "3rd": "فَتَحَا - ils/elles ont ouvert (2)"
+          "2nd": {
+            "ar": "فَتَحْتُمَا",
+            "fr": "vous avez ouvert (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "فَتَحَا",
+            "fr": "ils ont ouvert (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "فَتَحَتَا",
+            "fr": "elles ont ouvert (elles deux)"
+          }
         },
         "plural": {
-          "1st": "فَتَحْنَا - nous avons ouvert",
-          "2nd_m": "فَتَحْتُمْ - vous avez ouvert (m)",
-          "2nd_f": "فَتَحْتُنَّ - vous avez ouvert (f)",
-          "3rd_m": "فَتَحُوا - ils ont ouvert",
-          "3rd_f": "فَتَحْنَ - elles ont ouvert"
+          "1st": {
+            "ar": "فَتَحْنَا",
+            "fr": "nous avons ouvert"
+          },
+          "2nd_m": {
+            "ar": "فَتَحْتُمْ",
+            "fr": "vous avez ouvert (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "فَتَحْتُنَّ",
+            "fr": "vous avez ouvert (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "فَتَحُوا",
+            "fr": "ils ont ouvert"
+          },
+          "3rd_f": {
+            "ar": "فَتَحْنَ",
+            "fr": "elles ont ouvert"
+          }
         }
       },
       "present": {
         "singular": {
-          "1st": "أَفْتَحُ - j'ouvre",
-          "2nd_m": "تَفْتَحُ - tu ouvres (m)",
-          "2nd_f": "تَفْتَحِينَ - tu ouvres (f)",
-          "3rd_m": "يَفْتَحُ - il ouvre",
-          "3rd_f": "تَفْتَحُ - elle ouvre"
+          "1st": {
+            "ar": "أَفْتَحُ",
+            "fr": "j'ouvre"
+          },
+          "2nd_m": {
+            "ar": "تَفْتَحُ",
+            "fr": "tu ouvres (m)"
+          },
+          "2nd_f": {
+            "ar": "تَفْتَحِينَ",
+            "fr": "tu ouvres (f)"
+          },
+          "3rd_m": {
+            "ar": "يَفْتَحُ",
+            "fr": "il ouvre"
+          },
+          "3rd_f": {
+            "ar": "تَفْتَحُ",
+            "fr": "elle ouvre"
+          }
         },
         "dual": {
-          "2nd": "تَفْتَحَانِ - vous ouvrez (2)",
-          "3rd": "يَفْتَحَانِ - ils/elles ouvrent (2)"
+          "2nd": {
+            "ar": "تَفْتَحَانِ",
+            "fr": "vous ouvrez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَفْتَحَانِ",
+            "fr": "ils ouvrent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَفْتَحَانِ",
+            "fr": "elles ouvrent (elles deux)"
+          }
         },
         "plural": {
-          "1st": "نَفْتَحُ - nous ouvrons",
-          "2nd_m": "تَفْتَحُونَ - vous ouvrez (m)",
-          "2nd_f": "تَفْتَحْنَ - vous ouvrez (f)",
-          "3rd_m": "يَفْتَحُونَ - ils ouvrent",
-          "3rd_f": "يَفْتَحْنَ - elles ouvrent"
+          "1st": {
+            "ar": "نَفْتَحُ",
+            "fr": "nous ouvrons"
+          },
+          "2nd_m": {
+            "ar": "تَفْتَحُونَ",
+            "fr": "vous ouvrez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَفْتَحْنَ",
+            "fr": "vous ouvrez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَفْتَحُونَ",
+            "fr": "ils ouvrent"
+          },
+          "3rd_f": {
+            "ar": "يَفْتَحْنَ",
+            "fr": "elles ouvrent"
+          }
         }
       },
       "future": {
         "singular": {
-          "1st": "سَأَفْتَحُ - je vais ouvrir",
-          "2nd_m": "سَتَفْتَحُ - tu vas ouvrir (m)",
-          "2nd_f": "سَتَفْتَحِينَ - tu vas ouvrir (f)",
-          "3rd_m": "سَيَفْتَحُ - il va ouvrir",
-          "3rd_f": "سَتَفْتَحُ - elle va ouvrir"
+          "1st": {
+            "ar": "سَأَفْتَحُ",
+            "fr": "je vais ouvrir"
+          },
+          "2nd_m": {
+            "ar": "سَتَفْتَحُ",
+            "fr": "tu vas ouvrir (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَفْتَحِينَ",
+            "fr": "tu vas ouvrir (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَفْتَحُ",
+            "fr": "il va ouvrir"
+          },
+          "3rd_f": {
+            "ar": "سَتَفْتَحُ",
+            "fr": "elle va ouvrir"
+          }
         },
         "dual": {
-          "2nd": "سَتَفْتَحَانِ - vous allez ouvrirz (2)",
-          "3rd": "سَيَفْتَحَانِ - ils/elles vont ouvrirnt (2)"
+          "2nd": {
+            "ar": "سَتَفْتَحَانِ",
+            "fr": "vous allez ouvrir (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَفْتَحَانِ",
+            "fr": "ils vont ouvrir (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَفْتَحَانِ",
+            "fr": "elles vont ouvrir (elles deux)"
+          }
         },
         "plural": {
-          "1st": "سَنَفْتَحُ - nous allons ouvrir",
-          "2nd_m": "سَتَفْتَحُونَ - vous allez ouvrirz (m)",
-          "2nd_f": "سَتَفْتَحْنَ - vous allez ouvrirz (f)",
-          "3rd_m": "سَيَفْتَحُونَ - ils vont ouvrirnt",
-          "3rd_f": "سَيَفْتَحْنَ - elles vont ouvrirnt"
+          "1st": {
+            "ar": "سَنَفْتَحُ",
+            "fr": "nous allons ouvrir"
+          },
+          "2nd_m": {
+            "ar": "سَتَفْتَحُونَ",
+            "fr": "vous allez ouvrir (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَفْتَحْنَ",
+            "fr": "vous allez ouvrir (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَفْتَحُونَ",
+            "fr": "ils vont ouvrir"
+          },
+          "3rd_f": {
+            "ar": "سَيَفْتَحْنَ",
+            "fr": "elles vont ouvrir"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِفْتَحْ",
+            "fr": "ouvre ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِفْتَحِي",
+            "fr": "ouvre ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِفْتَحَا",
+            "fr": "ouvrez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِفْتَحُوا",
+            "fr": "ouvrez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِفْتَحْنَ",
+            "fr": "ouvrez ! (à des femmes)"
+          }
         }
       }
     }
   },
   {
-    "id": "verb5",
-    "arabic": "قَالَ",
-    "root": "ق-و-ل",
-    "translation": "dire",
-    "type": "defective",
+    "id": "sharib",
+    "arabic": "شَرِبَ",
+    "present": "يَشْرَبُ",
+    "root": "ش-ر-ب",
+    "translation": "boire",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
     "conjugations": {
       "past": {
         "singular": {
-          "1st": "قُلْتُ - j'ai dit",
-          "2nd_m": "قُلْتَ - tu as dit (m)",
-          "2nd_f": "قُلْتِ - tu as dit (f)",
-          "3rd_m": "قَالَ - il a dit",
-          "3rd_f": "قَالَتْ - elle a dit"
+          "1st": {
+            "ar": "شَرِبْتُ",
+            "fr": "j'ai bu"
+          },
+          "2nd_m": {
+            "ar": "شَرِبْتَ",
+            "fr": "tu as bu (m)"
+          },
+          "2nd_f": {
+            "ar": "شَرِبْتِ",
+            "fr": "tu as bu (f)"
+          },
+          "3rd_m": {
+            "ar": "شَرِبَ",
+            "fr": "il a bu"
+          },
+          "3rd_f": {
+            "ar": "شَرِبَتْ",
+            "fr": "elle a bu"
+          }
         },
         "dual": {
-          "2nd": "قُلْتُمَا - vous avez dit (2)",
-          "3rd": "قَالَا - ils/elles ont dit (2)"
+          "2nd": {
+            "ar": "شَرِبْتُمَا",
+            "fr": "vous avez bu (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "شَرِبَا",
+            "fr": "ils ont bu (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "شَرِبَتَا",
+            "fr": "elles ont bu (elles deux)"
+          }
         },
         "plural": {
-          "1st": "قُلْنَا - nous avons dit",
-          "2nd_m": "قُلْتُمْ - vous avez dit (m)",
-          "2nd_f": "قُلْتُنَّ - vous avez dit (f)",
-          "3rd_m": "قَالُوا - ils ont dit",
-          "3rd_f": "قُلْنَ - elles ont dit"
+          "1st": {
+            "ar": "شَرِبْنَا",
+            "fr": "nous avons bu"
+          },
+          "2nd_m": {
+            "ar": "شَرِبْتُمْ",
+            "fr": "vous avez bu (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "شَرِبْتُنَّ",
+            "fr": "vous avez bu (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "شَرِبُوا",
+            "fr": "ils ont bu"
+          },
+          "3rd_f": {
+            "ar": "شَرِبْنَ",
+            "fr": "elles ont bu"
+          }
         }
       },
       "present": {
         "singular": {
-          "1st": "أَقُولُ - je dis",
-          "2nd_m": "تَقُولُ - tu dis (m)",
-          "2nd_f": "تَقُولِينَ - tu dis (f)",
-          "3rd_m": "يَقُولُ - il dit",
-          "3rd_f": "تَقُولُ - elle dit"
+          "1st": {
+            "ar": "أَشْرَبُ",
+            "fr": "je bois"
+          },
+          "2nd_m": {
+            "ar": "تَشْرَبُ",
+            "fr": "tu bois (m)"
+          },
+          "2nd_f": {
+            "ar": "تَشْرَبِينَ",
+            "fr": "tu bois (f)"
+          },
+          "3rd_m": {
+            "ar": "يَشْرَبُ",
+            "fr": "il boit"
+          },
+          "3rd_f": {
+            "ar": "تَشْرَبُ",
+            "fr": "elle boit"
+          }
         },
         "dual": {
-          "2nd": "تَقُولَانِ - vous dites (2)",
-          "3rd": "يَقُولَانِ - ils/elles disent (2)"
+          "2nd": {
+            "ar": "تَشْرَبَانِ",
+            "fr": "vous buvez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَشْرَبَانِ",
+            "fr": "ils boivent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَشْرَبَانِ",
+            "fr": "elles boivent (elles deux)"
+          }
         },
         "plural": {
-          "1st": "نَقُولُ - nous disons",
-          "2nd_m": "تَقُولُونَ - vous dites (m)",
-          "2nd_f": "تَقُلْنَ - vous dites (f)",
-          "3rd_m": "يَقُولُونَ - ils disent",
-          "3rd_f": "يَقُلْنَ - elles disent"
+          "1st": {
+            "ar": "نَشْرَبُ",
+            "fr": "nous buvons"
+          },
+          "2nd_m": {
+            "ar": "تَشْرَبُونَ",
+            "fr": "vous buvez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَشْرَبْنَ",
+            "fr": "vous buvez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَشْرَبُونَ",
+            "fr": "ils boivent"
+          },
+          "3rd_f": {
+            "ar": "يَشْرَبْنَ",
+            "fr": "elles boivent"
+          }
         }
       },
       "future": {
         "singular": {
-          "1st": "سَأَقُولُ - je dire",
-          "2nd_m": "سَتَقُولُ - tu vas dire (m)",
-          "2nd_f": "سَتَقُولِينَ - tu vas dire (f)",
-          "3rd_m": "سَيَقُولُ - il va dire",
-          "3rd_f": "سَتَقُولُ - elle va dire"
+          "1st": {
+            "ar": "سَأَشْرَبُ",
+            "fr": "je vais boire"
+          },
+          "2nd_m": {
+            "ar": "سَتَشْرَبُ",
+            "fr": "tu vas boire (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَشْرَبِينَ",
+            "fr": "tu vas boire (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَشْرَبُ",
+            "fr": "il va boire"
+          },
+          "3rd_f": {
+            "ar": "سَتَشْرَبُ",
+            "fr": "elle va boire"
+          }
         },
         "dual": {
-          "2nd": "سَتَقُولَانِ - vous allez direes (2)",
-          "3rd": "سَيَقُولَانِ - ils/elles vont direent (2)"
+          "2nd": {
+            "ar": "سَتَشْرَبَانِ",
+            "fr": "vous allez boire (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَشْرَبَانِ",
+            "fr": "ils vont boire (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَشْرَبَانِ",
+            "fr": "elles vont boire (elles deux)"
+          }
         },
         "plural": {
-          "1st": "سَنَقُولُ - nous allons direons",
-          "2nd_m": "سَتَقُولُونَ - vous allez direes (m)",
-          "2nd_f": "سَتَقُلْنَ - vous allez direes (f)",
-          "3rd_m": "سَيَقُولُونَ - ils vont direent",
-          "3rd_f": "سَيَقُلْنَ - elles vont direent"
+          "1st": {
+            "ar": "سَنَشْرَبُ",
+            "fr": "nous allons boire"
+          },
+          "2nd_m": {
+            "ar": "سَتَشْرَبُونَ",
+            "fr": "vous allez boire (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَشْرَبْنَ",
+            "fr": "vous allez boire (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَشْرَبُونَ",
+            "fr": "ils vont boire"
+          },
+          "3rd_f": {
+            "ar": "سَيَشْرَبْنَ",
+            "fr": "elles vont boire"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِشْرَبْ",
+            "fr": "bois ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِشْرَبِي",
+            "fr": "bois ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِشْرَبَا",
+            "fr": "buvez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِشْرَبُوا",
+            "fr": "buvez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِشْرَبْنَ",
+            "fr": "buvez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "samiʿ",
+    "arabic": "سَمِعَ",
+    "present": "يَسْمَعُ",
+    "root": "س-م-ع",
+    "translation": "entendre",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "سَمِعْتُ",
+            "fr": "j'ai entendu"
+          },
+          "2nd_m": {
+            "ar": "سَمِعْتَ",
+            "fr": "tu as entendu (m)"
+          },
+          "2nd_f": {
+            "ar": "سَمِعْتِ",
+            "fr": "tu as entendu (f)"
+          },
+          "3rd_m": {
+            "ar": "سَمِعَ",
+            "fr": "il a entendu"
+          },
+          "3rd_f": {
+            "ar": "سَمِعَتْ",
+            "fr": "elle a entendu"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَمِعْتُمَا",
+            "fr": "vous avez entendu (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَمِعَا",
+            "fr": "ils ont entendu (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَمِعَتَا",
+            "fr": "elles ont entendu (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَمِعْنَا",
+            "fr": "nous avons entendu"
+          },
+          "2nd_m": {
+            "ar": "سَمِعْتُمْ",
+            "fr": "vous avez entendu (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَمِعْتُنَّ",
+            "fr": "vous avez entendu (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَمِعُوا",
+            "fr": "ils ont entendu"
+          },
+          "3rd_f": {
+            "ar": "سَمِعْنَ",
+            "fr": "elles ont entendu"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَسْمَعُ",
+            "fr": "j'entends"
+          },
+          "2nd_m": {
+            "ar": "تَسْمَعُ",
+            "fr": "tu entends (m)"
+          },
+          "2nd_f": {
+            "ar": "تَسْمَعِينَ",
+            "fr": "tu entends (f)"
+          },
+          "3rd_m": {
+            "ar": "يَسْمَعُ",
+            "fr": "il entend"
+          },
+          "3rd_f": {
+            "ar": "تَسْمَعُ",
+            "fr": "elle entend"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَسْمَعَانِ",
+            "fr": "vous entendez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَسْمَعَانِ",
+            "fr": "ils entendent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَسْمَعَانِ",
+            "fr": "elles entendent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَسْمَعُ",
+            "fr": "nous entendons"
+          },
+          "2nd_m": {
+            "ar": "تَسْمَعُونَ",
+            "fr": "vous entendez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَسْمَعْنَ",
+            "fr": "vous entendez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَسْمَعُونَ",
+            "fr": "ils entendent"
+          },
+          "3rd_f": {
+            "ar": "يَسْمَعْنَ",
+            "fr": "elles entendent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَسْمَعُ",
+            "fr": "je vais entendre"
+          },
+          "2nd_m": {
+            "ar": "سَتَسْمَعُ",
+            "fr": "tu vas entendre (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَسْمَعِينَ",
+            "fr": "tu vas entendre (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَسْمَعُ",
+            "fr": "il va entendre"
+          },
+          "3rd_f": {
+            "ar": "سَتَسْمَعُ",
+            "fr": "elle va entendre"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَسْمَعَانِ",
+            "fr": "vous allez entendre (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَسْمَعَانِ",
+            "fr": "ils vont entendre (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَسْمَعَانِ",
+            "fr": "elles vont entendre (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَسْمَعُ",
+            "fr": "nous allons entendre"
+          },
+          "2nd_m": {
+            "ar": "سَتَسْمَعُونَ",
+            "fr": "vous allez entendre (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَسْمَعْنَ",
+            "fr": "vous allez entendre (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَسْمَعُونَ",
+            "fr": "ils vont entendre"
+          },
+          "3rd_f": {
+            "ar": "سَيَسْمَعْنَ",
+            "fr": "elles vont entendre"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِسْمَعْ",
+            "fr": "écoute ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِسْمَعِي",
+            "fr": "écoute ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِسْمَعَا",
+            "fr": "écoutez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِسْمَعُوا",
+            "fr": "écoutez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِسْمَعْنَ",
+            "fr": "écoutez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "ʿamil",
+    "arabic": "عَمِلَ",
+    "present": "يَعْمَلُ",
+    "root": "ع-م-ل",
+    "translation": "travailler, faire",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "عَمِلْتُ",
+            "fr": "j'ai travaillé"
+          },
+          "2nd_m": {
+            "ar": "عَمِلْتَ",
+            "fr": "tu as travaillé (m)"
+          },
+          "2nd_f": {
+            "ar": "عَمِلْتِ",
+            "fr": "tu as travaillé (f)"
+          },
+          "3rd_m": {
+            "ar": "عَمِلَ",
+            "fr": "il a travaillé"
+          },
+          "3rd_f": {
+            "ar": "عَمِلَتْ",
+            "fr": "elle a travaillé"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "عَمِلْتُمَا",
+            "fr": "vous avez travaillé (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "عَمِلَا",
+            "fr": "ils ont travaillé (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "عَمِلَتَا",
+            "fr": "elles ont travaillé (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "عَمِلْنَا",
+            "fr": "nous avons travaillé"
+          },
+          "2nd_m": {
+            "ar": "عَمِلْتُمْ",
+            "fr": "vous avez travaillé (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "عَمِلْتُنَّ",
+            "fr": "vous avez travaillé (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "عَمِلُوا",
+            "fr": "ils ont travaillé"
+          },
+          "3rd_f": {
+            "ar": "عَمِلْنَ",
+            "fr": "elles ont travaillé"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَعْمَلُ",
+            "fr": "je travaille"
+          },
+          "2nd_m": {
+            "ar": "تَعْمَلُ",
+            "fr": "tu travailles (m)"
+          },
+          "2nd_f": {
+            "ar": "تَعْمَلِينَ",
+            "fr": "tu travailles (f)"
+          },
+          "3rd_m": {
+            "ar": "يَعْمَلُ",
+            "fr": "il travaille"
+          },
+          "3rd_f": {
+            "ar": "تَعْمَلُ",
+            "fr": "elle travaille"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَعْمَلَانِ",
+            "fr": "vous travaillez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَعْمَلَانِ",
+            "fr": "ils travaillent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَعْمَلَانِ",
+            "fr": "elles travaillent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَعْمَلُ",
+            "fr": "nous travaillons"
+          },
+          "2nd_m": {
+            "ar": "تَعْمَلُونَ",
+            "fr": "vous travaillez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَعْمَلْنَ",
+            "fr": "vous travaillez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَعْمَلُونَ",
+            "fr": "ils travaillent"
+          },
+          "3rd_f": {
+            "ar": "يَعْمَلْنَ",
+            "fr": "elles travaillent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَعْمَلُ",
+            "fr": "je vais travailler"
+          },
+          "2nd_m": {
+            "ar": "سَتَعْمَلُ",
+            "fr": "tu vas travailler (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَعْمَلِينَ",
+            "fr": "tu vas travailler (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَعْمَلُ",
+            "fr": "il va travailler"
+          },
+          "3rd_f": {
+            "ar": "سَتَعْمَلُ",
+            "fr": "elle va travailler"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَعْمَلَانِ",
+            "fr": "vous allez travailler (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَعْمَلَانِ",
+            "fr": "ils vont travailler (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَعْمَلَانِ",
+            "fr": "elles vont travailler (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَعْمَلُ",
+            "fr": "nous allons travailler"
+          },
+          "2nd_m": {
+            "ar": "سَتَعْمَلُونَ",
+            "fr": "vous allez travailler (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَعْمَلْنَ",
+            "fr": "vous allez travailler (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَعْمَلُونَ",
+            "fr": "ils vont travailler"
+          },
+          "3rd_f": {
+            "ar": "سَيَعْمَلْنَ",
+            "fr": "elles vont travailler"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِعْمَلْ",
+            "fr": "travaille ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِعْمَلِي",
+            "fr": "travaille ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِعْمَلَا",
+            "fr": "travaillez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِعْمَلُوا",
+            "fr": "travaillez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِعْمَلْنَ",
+            "fr": "travaillez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "jalas",
+    "arabic": "جَلَسَ",
+    "present": "يَجْلِسُ",
+    "root": "ج-ل-س",
+    "translation": "s'asseoir",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "جَلَسْتُ",
+            "fr": "je suis assis"
+          },
+          "2nd_m": {
+            "ar": "جَلَسْتَ",
+            "fr": "tu es assis (m)"
+          },
+          "2nd_f": {
+            "ar": "جَلَسْتِ",
+            "fr": "tu es assise (f)"
+          },
+          "3rd_m": {
+            "ar": "جَلَسَ",
+            "fr": "il est assis"
+          },
+          "3rd_f": {
+            "ar": "جَلَسَتْ",
+            "fr": "elle est assise"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "جَلَسْتُمَا",
+            "fr": "vous êtes assiss (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "جَلَسَا",
+            "fr": "ils sont assiss (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "جَلَسَتَا",
+            "fr": "elles sont assises (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "جَلَسْنَا",
+            "fr": "nous sommes assiss"
+          },
+          "2nd_m": {
+            "ar": "جَلَسْتُمْ",
+            "fr": "vous êtes assiss (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "جَلَسْتُنَّ",
+            "fr": "vous êtes assises (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "جَلَسُوا",
+            "fr": "ils sont assiss"
+          },
+          "3rd_f": {
+            "ar": "جَلَسْنَ",
+            "fr": "elles sont assises"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَجْلِسُ",
+            "fr": "je m'assieds"
+          },
+          "2nd_m": {
+            "ar": "تَجْلِسُ",
+            "fr": "tu t'assieds (m)"
+          },
+          "2nd_f": {
+            "ar": "تَجْلِسِينَ",
+            "fr": "tu t'assieds (f)"
+          },
+          "3rd_m": {
+            "ar": "يَجْلِسُ",
+            "fr": "il s'assied"
+          },
+          "3rd_f": {
+            "ar": "تَجْلِسُ",
+            "fr": "elle s'assied"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَجْلِسَانِ",
+            "fr": "vous vous asseyez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَجْلِسَانِ",
+            "fr": "ils s'asseyent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَجْلِسَانِ",
+            "fr": "elles s'asseyent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَجْلِسُ",
+            "fr": "nous nous asseyons"
+          },
+          "2nd_m": {
+            "ar": "تَجْلِسُونَ",
+            "fr": "vous vous asseyez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَجْلِسْنَ",
+            "fr": "vous vous asseyez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَجْلِسُونَ",
+            "fr": "ils s'asseyent"
+          },
+          "3rd_f": {
+            "ar": "يَجْلِسْنَ",
+            "fr": "elles s'asseyent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَجْلِسُ",
+            "fr": "je vais s'asseoir"
+          },
+          "2nd_m": {
+            "ar": "سَتَجْلِسُ",
+            "fr": "tu vas s'asseoir (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَجْلِسِينَ",
+            "fr": "tu vas s'asseoir (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَجْلِسُ",
+            "fr": "il va s'asseoir"
+          },
+          "3rd_f": {
+            "ar": "سَتَجْلِسُ",
+            "fr": "elle va s'asseoir"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَجْلِسَانِ",
+            "fr": "vous allez s'asseoir (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَجْلِسَانِ",
+            "fr": "ils vont s'asseoir (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَجْلِسَانِ",
+            "fr": "elles vont s'asseoir (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَجْلِسُ",
+            "fr": "nous allons s'asseoir"
+          },
+          "2nd_m": {
+            "ar": "سَتَجْلِسُونَ",
+            "fr": "vous allez s'asseoir (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَجْلِسْنَ",
+            "fr": "vous allez s'asseoir (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَجْلِسُونَ",
+            "fr": "ils vont s'asseoir"
+          },
+          "3rd_f": {
+            "ar": "سَيَجْلِسْنَ",
+            "fr": "elles vont s'asseoir"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِجْلِسْ",
+            "fr": "assieds-toi ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِجْلِسِي",
+            "fr": "assieds-toi ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِجْلِسَا",
+            "fr": "asseyez-vous ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِجْلِسُوا",
+            "fr": "asseyez-vous ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِجْلِسْنَ",
+            "fr": "asseyez-vous ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "laʿib",
+    "arabic": "لَعِبَ",
+    "present": "يَلْعَبُ",
+    "root": "ل-ع-ب",
+    "translation": "jouer",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "لَعِبْتُ",
+            "fr": "j'ai joué"
+          },
+          "2nd_m": {
+            "ar": "لَعِبْتَ",
+            "fr": "tu as joué (m)"
+          },
+          "2nd_f": {
+            "ar": "لَعِبْتِ",
+            "fr": "tu as joué (f)"
+          },
+          "3rd_m": {
+            "ar": "لَعِبَ",
+            "fr": "il a joué"
+          },
+          "3rd_f": {
+            "ar": "لَعِبَتْ",
+            "fr": "elle a joué"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "لَعِبْتُمَا",
+            "fr": "vous avez joué (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "لَعِبَا",
+            "fr": "ils ont joué (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "لَعِبَتَا",
+            "fr": "elles ont joué (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "لَعِبْنَا",
+            "fr": "nous avons joué"
+          },
+          "2nd_m": {
+            "ar": "لَعِبْتُمْ",
+            "fr": "vous avez joué (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "لَعِبْتُنَّ",
+            "fr": "vous avez joué (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "لَعِبُوا",
+            "fr": "ils ont joué"
+          },
+          "3rd_f": {
+            "ar": "لَعِبْنَ",
+            "fr": "elles ont joué"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَلْعَبُ",
+            "fr": "je joue"
+          },
+          "2nd_m": {
+            "ar": "تَلْعَبُ",
+            "fr": "tu joues (m)"
+          },
+          "2nd_f": {
+            "ar": "تَلْعَبِينَ",
+            "fr": "tu joues (f)"
+          },
+          "3rd_m": {
+            "ar": "يَلْعَبُ",
+            "fr": "il joue"
+          },
+          "3rd_f": {
+            "ar": "تَلْعَبُ",
+            "fr": "elle joue"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَلْعَبَانِ",
+            "fr": "vous jouez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَلْعَبَانِ",
+            "fr": "ils jouent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَلْعَبَانِ",
+            "fr": "elles jouent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَلْعَبُ",
+            "fr": "nous jouons"
+          },
+          "2nd_m": {
+            "ar": "تَلْعَبُونَ",
+            "fr": "vous jouez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَلْعَبْنَ",
+            "fr": "vous jouez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَلْعَبُونَ",
+            "fr": "ils jouent"
+          },
+          "3rd_f": {
+            "ar": "يَلْعَبْنَ",
+            "fr": "elles jouent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَلْعَبُ",
+            "fr": "je vais jouer"
+          },
+          "2nd_m": {
+            "ar": "سَتَلْعَبُ",
+            "fr": "tu vas jouer (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَلْعَبِينَ",
+            "fr": "tu vas jouer (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَلْعَبُ",
+            "fr": "il va jouer"
+          },
+          "3rd_f": {
+            "ar": "سَتَلْعَبُ",
+            "fr": "elle va jouer"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَلْعَبَانِ",
+            "fr": "vous allez jouer (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَلْعَبَانِ",
+            "fr": "ils vont jouer (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَلْعَبَانِ",
+            "fr": "elles vont jouer (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَلْعَبُ",
+            "fr": "nous allons jouer"
+          },
+          "2nd_m": {
+            "ar": "سَتَلْعَبُونَ",
+            "fr": "vous allez jouer (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَلْعَبْنَ",
+            "fr": "vous allez jouer (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَلْعَبُونَ",
+            "fr": "ils vont jouer"
+          },
+          "3rd_f": {
+            "ar": "سَيَلْعَبْنَ",
+            "fr": "elles vont jouer"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِلْعَبْ",
+            "fr": "joue ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِلْعَبِي",
+            "fr": "joue ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِلْعَبَا",
+            "fr": "jouez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِلْعَبُوا",
+            "fr": "jouez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِلْعَبْنَ",
+            "fr": "jouez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "kharaj",
+    "arabic": "خَرَجَ",
+    "present": "يَخْرُجُ",
+    "root": "خ-ر-ج",
+    "translation": "sortir",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "خَرَجْتُ",
+            "fr": "je suis sorti"
+          },
+          "2nd_m": {
+            "ar": "خَرَجْتَ",
+            "fr": "tu es sorti (m)"
+          },
+          "2nd_f": {
+            "ar": "خَرَجْتِ",
+            "fr": "tu es sortie (f)"
+          },
+          "3rd_m": {
+            "ar": "خَرَجَ",
+            "fr": "il est sorti"
+          },
+          "3rd_f": {
+            "ar": "خَرَجَتْ",
+            "fr": "elle est sortie"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "خَرَجْتُمَا",
+            "fr": "vous êtes sortis (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "خَرَجَا",
+            "fr": "ils sont sortis (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "خَرَجَتَا",
+            "fr": "elles sont sorties (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "خَرَجْنَا",
+            "fr": "nous sommes sortis"
+          },
+          "2nd_m": {
+            "ar": "خَرَجْتُمْ",
+            "fr": "vous êtes sortis (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "خَرَجْتُنَّ",
+            "fr": "vous êtes sorties (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "خَرَجُوا",
+            "fr": "ils sont sortis"
+          },
+          "3rd_f": {
+            "ar": "خَرَجْنَ",
+            "fr": "elles sont sorties"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَخْرُجُ",
+            "fr": "je sors"
+          },
+          "2nd_m": {
+            "ar": "تَخْرُجُ",
+            "fr": "tu sors (m)"
+          },
+          "2nd_f": {
+            "ar": "تَخْرُجِينَ",
+            "fr": "tu sors (f)"
+          },
+          "3rd_m": {
+            "ar": "يَخْرُجُ",
+            "fr": "il sort"
+          },
+          "3rd_f": {
+            "ar": "تَخْرُجُ",
+            "fr": "elle sort"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَخْرُجَانِ",
+            "fr": "vous sortez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَخْرُجَانِ",
+            "fr": "ils sortent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَخْرُجَانِ",
+            "fr": "elles sortent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَخْرُجُ",
+            "fr": "nous sortons"
+          },
+          "2nd_m": {
+            "ar": "تَخْرُجُونَ",
+            "fr": "vous sortez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَخْرُجْنَ",
+            "fr": "vous sortez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَخْرُجُونَ",
+            "fr": "ils sortent"
+          },
+          "3rd_f": {
+            "ar": "يَخْرُجْنَ",
+            "fr": "elles sortent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَخْرُجُ",
+            "fr": "je vais sortir"
+          },
+          "2nd_m": {
+            "ar": "سَتَخْرُجُ",
+            "fr": "tu vas sortir (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَخْرُجِينَ",
+            "fr": "tu vas sortir (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَخْرُجُ",
+            "fr": "il va sortir"
+          },
+          "3rd_f": {
+            "ar": "سَتَخْرُجُ",
+            "fr": "elle va sortir"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَخْرُجَانِ",
+            "fr": "vous allez sortir (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَخْرُجَانِ",
+            "fr": "ils vont sortir (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَخْرُجَانِ",
+            "fr": "elles vont sortir (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَخْرُجُ",
+            "fr": "nous allons sortir"
+          },
+          "2nd_m": {
+            "ar": "سَتَخْرُجُونَ",
+            "fr": "vous allez sortir (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَخْرُجْنَ",
+            "fr": "vous allez sortir (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَخْرُجُونَ",
+            "fr": "ils vont sortir"
+          },
+          "3rd_f": {
+            "ar": "سَيَخْرُجْنَ",
+            "fr": "elles vont sortir"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اُخْرُجْ",
+            "fr": "sors ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اُخْرُجِي",
+            "fr": "sors ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اُخْرُجَا",
+            "fr": "sortez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اُخْرُجُوا",
+            "fr": "sortez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اُخْرُجْنَ",
+            "fr": "sortez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "dakhal",
+    "arabic": "دَخَلَ",
+    "present": "يَدْخُلُ",
+    "root": "د-خ-ل",
+    "translation": "entrer",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "دَخَلْتُ",
+            "fr": "je suis entré"
+          },
+          "2nd_m": {
+            "ar": "دَخَلْتَ",
+            "fr": "tu es entré (m)"
+          },
+          "2nd_f": {
+            "ar": "دَخَلْتِ",
+            "fr": "tu es entrée (f)"
+          },
+          "3rd_m": {
+            "ar": "دَخَلَ",
+            "fr": "il est entré"
+          },
+          "3rd_f": {
+            "ar": "دَخَلَتْ",
+            "fr": "elle est entrée"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "دَخَلْتُمَا",
+            "fr": "vous êtes entrés (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "دَخَلَا",
+            "fr": "ils sont entrés (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "دَخَلَتَا",
+            "fr": "elles sont entrées (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "دَخَلْنَا",
+            "fr": "nous sommes entrés"
+          },
+          "2nd_m": {
+            "ar": "دَخَلْتُمْ",
+            "fr": "vous êtes entrés (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "دَخَلْتُنَّ",
+            "fr": "vous êtes entrées (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "دَخَلُوا",
+            "fr": "ils sont entrés"
+          },
+          "3rd_f": {
+            "ar": "دَخَلْنَ",
+            "fr": "elles sont entrées"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَدْخُلُ",
+            "fr": "j'entre"
+          },
+          "2nd_m": {
+            "ar": "تَدْخُلُ",
+            "fr": "tu entres (m)"
+          },
+          "2nd_f": {
+            "ar": "تَدْخُلِينَ",
+            "fr": "tu entres (f)"
+          },
+          "3rd_m": {
+            "ar": "يَدْخُلُ",
+            "fr": "il entre"
+          },
+          "3rd_f": {
+            "ar": "تَدْخُلُ",
+            "fr": "elle entre"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَدْخُلَانِ",
+            "fr": "vous entrez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَدْخُلَانِ",
+            "fr": "ils entrent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَدْخُلَانِ",
+            "fr": "elles entrent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَدْخُلُ",
+            "fr": "nous entrons"
+          },
+          "2nd_m": {
+            "ar": "تَدْخُلُونَ",
+            "fr": "vous entrez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَدْخُلْنَ",
+            "fr": "vous entrez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَدْخُلُونَ",
+            "fr": "ils entrent"
+          },
+          "3rd_f": {
+            "ar": "يَدْخُلْنَ",
+            "fr": "elles entrent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَدْخُلُ",
+            "fr": "je vais entrer"
+          },
+          "2nd_m": {
+            "ar": "سَتَدْخُلُ",
+            "fr": "tu vas entrer (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَدْخُلِينَ",
+            "fr": "tu vas entrer (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَدْخُلُ",
+            "fr": "il va entrer"
+          },
+          "3rd_f": {
+            "ar": "سَتَدْخُلُ",
+            "fr": "elle va entrer"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَدْخُلَانِ",
+            "fr": "vous allez entrer (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَدْخُلَانِ",
+            "fr": "ils vont entrer (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَدْخُلَانِ",
+            "fr": "elles vont entrer (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَدْخُلُ",
+            "fr": "nous allons entrer"
+          },
+          "2nd_m": {
+            "ar": "سَتَدْخُلُونَ",
+            "fr": "vous allez entrer (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَدْخُلْنَ",
+            "fr": "vous allez entrer (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَدْخُلُونَ",
+            "fr": "ils vont entrer"
+          },
+          "3rd_f": {
+            "ar": "سَيَدْخُلْنَ",
+            "fr": "elles vont entrer"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اُدْخُلْ",
+            "fr": "entre ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اُدْخُلِي",
+            "fr": "entre ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اُدْخُلَا",
+            "fr": "entrez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اُدْخُلُوا",
+            "fr": "entrez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اُدْخُلْنَ",
+            "fr": "entrez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fahim",
+    "arabic": "فَهِمَ",
+    "present": "يَفْهَمُ",
+    "root": "ف-ه-م",
+    "translation": "comprendre",
+    "type": "sound",
+    "typeLabel": "Verbe sain (forme I)",
+    "level": "easy",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "فَهِمْتُ",
+            "fr": "j'ai compris"
+          },
+          "2nd_m": {
+            "ar": "فَهِمْتَ",
+            "fr": "tu as compris (m)"
+          },
+          "2nd_f": {
+            "ar": "فَهِمْتِ",
+            "fr": "tu as compris (f)"
+          },
+          "3rd_m": {
+            "ar": "فَهِمَ",
+            "fr": "il a compris"
+          },
+          "3rd_f": {
+            "ar": "فَهِمَتْ",
+            "fr": "elle a compris"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "فَهِمْتُمَا",
+            "fr": "vous avez compris (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "فَهِمَا",
+            "fr": "ils ont compris (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "فَهِمَتَا",
+            "fr": "elles ont compris (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "فَهِمْنَا",
+            "fr": "nous avons compris"
+          },
+          "2nd_m": {
+            "ar": "فَهِمْتُمْ",
+            "fr": "vous avez compris (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "فَهِمْتُنَّ",
+            "fr": "vous avez compris (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "فَهِمُوا",
+            "fr": "ils ont compris"
+          },
+          "3rd_f": {
+            "ar": "فَهِمْنَ",
+            "fr": "elles ont compris"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَفْهَمُ",
+            "fr": "je comprends"
+          },
+          "2nd_m": {
+            "ar": "تَفْهَمُ",
+            "fr": "tu comprends (m)"
+          },
+          "2nd_f": {
+            "ar": "تَفْهَمِينَ",
+            "fr": "tu comprends (f)"
+          },
+          "3rd_m": {
+            "ar": "يَفْهَمُ",
+            "fr": "il comprend"
+          },
+          "3rd_f": {
+            "ar": "تَفْهَمُ",
+            "fr": "elle comprend"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَفْهَمَانِ",
+            "fr": "vous comprenez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَفْهَمَانِ",
+            "fr": "ils comprennent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَفْهَمَانِ",
+            "fr": "elles comprennent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَفْهَمُ",
+            "fr": "nous comprenons"
+          },
+          "2nd_m": {
+            "ar": "تَفْهَمُونَ",
+            "fr": "vous comprenez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَفْهَمْنَ",
+            "fr": "vous comprenez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَفْهَمُونَ",
+            "fr": "ils comprennent"
+          },
+          "3rd_f": {
+            "ar": "يَفْهَمْنَ",
+            "fr": "elles comprennent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَفْهَمُ",
+            "fr": "je vais comprendre"
+          },
+          "2nd_m": {
+            "ar": "سَتَفْهَمُ",
+            "fr": "tu vas comprendre (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَفْهَمِينَ",
+            "fr": "tu vas comprendre (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَفْهَمُ",
+            "fr": "il va comprendre"
+          },
+          "3rd_f": {
+            "ar": "سَتَفْهَمُ",
+            "fr": "elle va comprendre"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَفْهَمَانِ",
+            "fr": "vous allez comprendre (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَفْهَمَانِ",
+            "fr": "ils vont comprendre (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَفْهَمَانِ",
+            "fr": "elles vont comprendre (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَفْهَمُ",
+            "fr": "nous allons comprendre"
+          },
+          "2nd_m": {
+            "ar": "سَتَفْهَمُونَ",
+            "fr": "vous allez comprendre (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَفْهَمْنَ",
+            "fr": "vous allez comprendre (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَفْهَمُونَ",
+            "fr": "ils vont comprendre"
+          },
+          "3rd_f": {
+            "ar": "سَيَفْهَمْنَ",
+            "fr": "elles vont comprendre"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِفْهَمْ",
+            "fr": "comprends ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِفْهَمِي",
+            "fr": "comprends ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِفْهَمَا",
+            "fr": "comprenez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِفْهَمُوا",
+            "fr": "comprenez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِفْهَمْنَ",
+            "fr": "comprenez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "akal",
+    "arabic": "أَكَلَ",
+    "present": "يَأْكُلُ",
+    "root": "أ-ك-ل",
+    "translation": "manger",
+    "type": "hamzated",
+    "typeLabel": "Verbe à hamza initiale",
+    "level": "medium",
+    "note": "La hamza de la 1re radicale change de support selon la voyelle : أَكَلَ mais يَأْكُلُ.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "أَكَلْتُ",
+            "fr": "j'ai mangé"
+          },
+          "2nd_m": {
+            "ar": "أَكَلْتَ",
+            "fr": "tu as mangé (m)"
+          },
+          "2nd_f": {
+            "ar": "أَكَلْتِ",
+            "fr": "tu as mangé (f)"
+          },
+          "3rd_m": {
+            "ar": "أَكَلَ",
+            "fr": "il a mangé"
+          },
+          "3rd_f": {
+            "ar": "أَكَلَتْ",
+            "fr": "elle a mangé"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "أَكَلْتُمَا",
+            "fr": "vous avez mangé (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "أَكَلَا",
+            "fr": "ils ont mangé (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "أَكَلَتَا",
+            "fr": "elles ont mangé (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "أَكَلْنَا",
+            "fr": "nous avons mangé"
+          },
+          "2nd_m": {
+            "ar": "أَكَلْتُمْ",
+            "fr": "vous avez mangé (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "أَكَلْتُنَّ",
+            "fr": "vous avez mangé (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "أَكَلُوا",
+            "fr": "ils ont mangé"
+          },
+          "3rd_f": {
+            "ar": "أَكَلْنَ",
+            "fr": "elles ont mangé"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "آكُلُ",
+            "fr": "je mange"
+          },
+          "2nd_m": {
+            "ar": "تَأْكُلُ",
+            "fr": "tu manges (m)"
+          },
+          "2nd_f": {
+            "ar": "تَأْكُلِينَ",
+            "fr": "tu manges (f)"
+          },
+          "3rd_m": {
+            "ar": "يَأْكُلُ",
+            "fr": "il mange"
+          },
+          "3rd_f": {
+            "ar": "تَأْكُلُ",
+            "fr": "elle mange"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَأْكُلَانِ",
+            "fr": "vous mangez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَأْكُلَانِ",
+            "fr": "ils mangent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَأْكُلَانِ",
+            "fr": "elles mangent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَأْكُلُ",
+            "fr": "nous mangeons"
+          },
+          "2nd_m": {
+            "ar": "تَأْكُلُونَ",
+            "fr": "vous mangez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَأْكُلْنَ",
+            "fr": "vous mangez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَأْكُلُونَ",
+            "fr": "ils mangent"
+          },
+          "3rd_f": {
+            "ar": "يَأْكُلْنَ",
+            "fr": "elles mangent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَآكُلُ",
+            "fr": "je vais manger"
+          },
+          "2nd_m": {
+            "ar": "سَتَأْكُلُ",
+            "fr": "tu vas manger (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَأْكُلِينَ",
+            "fr": "tu vas manger (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَأْكُلُ",
+            "fr": "il va manger"
+          },
+          "3rd_f": {
+            "ar": "سَتَأْكُلُ",
+            "fr": "elle va manger"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَأْكُلَانِ",
+            "fr": "vous allez manger (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَأْكُلَانِ",
+            "fr": "ils vont manger (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَأْكُلَانِ",
+            "fr": "elles vont manger (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَأْكُلُ",
+            "fr": "nous allons manger"
+          },
+          "2nd_m": {
+            "ar": "سَتَأْكُلُونَ",
+            "fr": "vous allez manger (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَأْكُلْنَ",
+            "fr": "vous allez manger (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَأْكُلُونَ",
+            "fr": "ils vont manger"
+          },
+          "3rd_f": {
+            "ar": "سَيَأْكُلْنَ",
+            "fr": "elles vont manger"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "كُلْ",
+            "fr": "mange ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "كُلِي",
+            "fr": "mange ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "كُلَا",
+            "fr": "mangez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "كُلُوا",
+            "fr": "mangez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "كُلْنَ",
+            "fr": "mangez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "qaraʾ",
+    "arabic": "قَرَأَ",
+    "present": "يَقْرَأُ",
+    "root": "ق-ر-أ",
+    "translation": "lire",
+    "type": "hamzated",
+    "typeLabel": "Verbe à hamza finale",
+    "level": "medium",
+    "note": "La hamza finale change de support selon la voyelle la plus forte : قَرَأْتُ, mais تَقْرَئِينَ (devant -ī), يَقْرَؤُونَ (devant -ū) et قَرَآ (devant l'alif).",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "قَرَأْتُ",
+            "fr": "j'ai lu"
+          },
+          "2nd_m": {
+            "ar": "قَرَأْتَ",
+            "fr": "tu as lu (m)"
+          },
+          "2nd_f": {
+            "ar": "قَرَأْتِ",
+            "fr": "tu as lu (f)"
+          },
+          "3rd_m": {
+            "ar": "قَرَأَ",
+            "fr": "il a lu"
+          },
+          "3rd_f": {
+            "ar": "قَرَأَتْ",
+            "fr": "elle a lu"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "قَرَأْتُمَا",
+            "fr": "vous avez lu (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "قَرَآ",
+            "fr": "ils ont lu (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "قَرَأَتَا",
+            "fr": "elles ont lu (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "قَرَأْنَا",
+            "fr": "nous avons lu"
+          },
+          "2nd_m": {
+            "ar": "قَرَأْتُمْ",
+            "fr": "vous avez lu (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "قَرَأْتُنَّ",
+            "fr": "vous avez lu (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "قَرَؤُوا",
+            "fr": "ils ont lu"
+          },
+          "3rd_f": {
+            "ar": "قَرَأْنَ",
+            "fr": "elles ont lu"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَقْرَأُ",
+            "fr": "je lis"
+          },
+          "2nd_m": {
+            "ar": "تَقْرَأُ",
+            "fr": "tu lis (m)"
+          },
+          "2nd_f": {
+            "ar": "تَقْرَئِينَ",
+            "fr": "tu lis (f)"
+          },
+          "3rd_m": {
+            "ar": "يَقْرَأُ",
+            "fr": "il lit"
+          },
+          "3rd_f": {
+            "ar": "تَقْرَأُ",
+            "fr": "elle lit"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَقْرَآنِ",
+            "fr": "vous lisez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَقْرَآنِ",
+            "fr": "ils lisent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَقْرَآنِ",
+            "fr": "elles lisent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَقْرَأُ",
+            "fr": "nous lisons"
+          },
+          "2nd_m": {
+            "ar": "تَقْرَؤُونَ",
+            "fr": "vous lisez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَقْرَأْنَ",
+            "fr": "vous lisez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَقْرَؤُونَ",
+            "fr": "ils lisent"
+          },
+          "3rd_f": {
+            "ar": "يَقْرَأْنَ",
+            "fr": "elles lisent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَقْرَأُ",
+            "fr": "je vais lire"
+          },
+          "2nd_m": {
+            "ar": "سَتَقْرَأُ",
+            "fr": "tu vas lire (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَقْرَئِينَ",
+            "fr": "tu vas lire (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَقْرَأُ",
+            "fr": "il va lire"
+          },
+          "3rd_f": {
+            "ar": "سَتَقْرَأُ",
+            "fr": "elle va lire"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَقْرَآنِ",
+            "fr": "vous allez lire (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَقْرَآنِ",
+            "fr": "ils vont lire (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَقْرَآنِ",
+            "fr": "elles vont lire (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَقْرَأُ",
+            "fr": "nous allons lire"
+          },
+          "2nd_m": {
+            "ar": "سَتَقْرَؤُونَ",
+            "fr": "vous allez lire (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَقْرَأْنَ",
+            "fr": "vous allez lire (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَقْرَؤُونَ",
+            "fr": "ils vont lire"
+          },
+          "3rd_f": {
+            "ar": "سَيَقْرَأْنَ",
+            "fr": "elles vont lire"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِقْرَأْ",
+            "fr": "lis ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِقْرَئِي",
+            "fr": "lis ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِقْرَآ",
+            "fr": "lisez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِقْرَؤُوا",
+            "fr": "lisez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِقْرَأْنَ",
+            "fr": "lisez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "wasal",
+    "arabic": "وَصَلَ",
+    "present": "يَصِلُ",
+    "root": "و-ص-ل",
+    "translation": "arriver",
+    "type": "assimilated",
+    "typeLabel": "Verbe assimilé (1re radicale و)",
+    "level": "medium",
+    "note": "Le و disparaît à l'inaccompli : وَصَلَ → يَصِلُ. L'impératif n'a donc pas besoin d'alif.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "وَصَلْتُ",
+            "fr": "je suis arrivé"
+          },
+          "2nd_m": {
+            "ar": "وَصَلْتَ",
+            "fr": "tu es arrivé (m)"
+          },
+          "2nd_f": {
+            "ar": "وَصَلْتِ",
+            "fr": "tu es arrivée (f)"
+          },
+          "3rd_m": {
+            "ar": "وَصَلَ",
+            "fr": "il est arrivé"
+          },
+          "3rd_f": {
+            "ar": "وَصَلَتْ",
+            "fr": "elle est arrivée"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "وَصَلْتُمَا",
+            "fr": "vous êtes arrivés (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "وَصَلَا",
+            "fr": "ils sont arrivés (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "وَصَلَتَا",
+            "fr": "elles sont arrivées (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "وَصَلْنَا",
+            "fr": "nous sommes arrivés"
+          },
+          "2nd_m": {
+            "ar": "وَصَلْتُمْ",
+            "fr": "vous êtes arrivés (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "وَصَلْتُنَّ",
+            "fr": "vous êtes arrivées (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "وَصَلُوا",
+            "fr": "ils sont arrivés"
+          },
+          "3rd_f": {
+            "ar": "وَصَلْنَ",
+            "fr": "elles sont arrivées"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَصِلُ",
+            "fr": "j'arrive"
+          },
+          "2nd_m": {
+            "ar": "تَصِلُ",
+            "fr": "tu arrives (m)"
+          },
+          "2nd_f": {
+            "ar": "تَصِلِينَ",
+            "fr": "tu arrives (f)"
+          },
+          "3rd_m": {
+            "ar": "يَصِلُ",
+            "fr": "il arrive"
+          },
+          "3rd_f": {
+            "ar": "تَصِلُ",
+            "fr": "elle arrive"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَصِلَانِ",
+            "fr": "vous arrivez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَصِلَانِ",
+            "fr": "ils arrivent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَصِلَانِ",
+            "fr": "elles arrivent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَصِلُ",
+            "fr": "nous arrivons"
+          },
+          "2nd_m": {
+            "ar": "تَصِلُونَ",
+            "fr": "vous arrivez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَصِلْنَ",
+            "fr": "vous arrivez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَصِلُونَ",
+            "fr": "ils arrivent"
+          },
+          "3rd_f": {
+            "ar": "يَصِلْنَ",
+            "fr": "elles arrivent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَصِلُ",
+            "fr": "je vais arriver"
+          },
+          "2nd_m": {
+            "ar": "سَتَصِلُ",
+            "fr": "tu vas arriver (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَصِلِينَ",
+            "fr": "tu vas arriver (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَصِلُ",
+            "fr": "il va arriver"
+          },
+          "3rd_f": {
+            "ar": "سَتَصِلُ",
+            "fr": "elle va arriver"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَصِلَانِ",
+            "fr": "vous allez arriver (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَصِلَانِ",
+            "fr": "ils vont arriver (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَصِلَانِ",
+            "fr": "elles vont arriver (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَصِلُ",
+            "fr": "nous allons arriver"
+          },
+          "2nd_m": {
+            "ar": "سَتَصِلُونَ",
+            "fr": "vous allez arriver (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَصِلْنَ",
+            "fr": "vous allez arriver (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَصِلُونَ",
+            "fr": "ils vont arriver"
+          },
+          "3rd_f": {
+            "ar": "سَيَصِلْنَ",
+            "fr": "elles vont arriver"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "صِلْ",
+            "fr": "arrive ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "صِلِي",
+            "fr": "arrive ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "صِلَا",
+            "fr": "arrivez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "صِلُوا",
+            "fr": "arrivez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "صِلْنَ",
+            "fr": "arrivez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "wajad",
+    "arabic": "وَجَدَ",
+    "present": "يَجِدُ",
+    "root": "و-ج-د",
+    "translation": "trouver",
+    "type": "assimilated",
+    "typeLabel": "Verbe assimilé (1re radicale و)",
+    "level": "medium",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "وَجَدْتُ",
+            "fr": "j'ai trouvé"
+          },
+          "2nd_m": {
+            "ar": "وَجَدْتَ",
+            "fr": "tu as trouvé (m)"
+          },
+          "2nd_f": {
+            "ar": "وَجَدْتِ",
+            "fr": "tu as trouvé (f)"
+          },
+          "3rd_m": {
+            "ar": "وَجَدَ",
+            "fr": "il a trouvé"
+          },
+          "3rd_f": {
+            "ar": "وَجَدَتْ",
+            "fr": "elle a trouvé"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "وَجَدْتُمَا",
+            "fr": "vous avez trouvé (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "وَجَدَا",
+            "fr": "ils ont trouvé (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "وَجَدَتَا",
+            "fr": "elles ont trouvé (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "وَجَدْنَا",
+            "fr": "nous avons trouvé"
+          },
+          "2nd_m": {
+            "ar": "وَجَدْتُمْ",
+            "fr": "vous avez trouvé (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "وَجَدْتُنَّ",
+            "fr": "vous avez trouvé (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "وَجَدُوا",
+            "fr": "ils ont trouvé"
+          },
+          "3rd_f": {
+            "ar": "وَجَدْنَ",
+            "fr": "elles ont trouvé"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَجِدُ",
+            "fr": "je trouve"
+          },
+          "2nd_m": {
+            "ar": "تَجِدُ",
+            "fr": "tu trouves (m)"
+          },
+          "2nd_f": {
+            "ar": "تَجِدِينَ",
+            "fr": "tu trouves (f)"
+          },
+          "3rd_m": {
+            "ar": "يَجِدُ",
+            "fr": "il trouve"
+          },
+          "3rd_f": {
+            "ar": "تَجِدُ",
+            "fr": "elle trouve"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَجِدَانِ",
+            "fr": "vous trouvez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَجِدَانِ",
+            "fr": "ils trouvent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَجِدَانِ",
+            "fr": "elles trouvent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَجِدُ",
+            "fr": "nous trouvons"
+          },
+          "2nd_m": {
+            "ar": "تَجِدُونَ",
+            "fr": "vous trouvez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَجِدْنَ",
+            "fr": "vous trouvez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَجِدُونَ",
+            "fr": "ils trouvent"
+          },
+          "3rd_f": {
+            "ar": "يَجِدْنَ",
+            "fr": "elles trouvent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَجِدُ",
+            "fr": "je vais trouver"
+          },
+          "2nd_m": {
+            "ar": "سَتَجِدُ",
+            "fr": "tu vas trouver (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَجِدِينَ",
+            "fr": "tu vas trouver (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَجِدُ",
+            "fr": "il va trouver"
+          },
+          "3rd_f": {
+            "ar": "سَتَجِدُ",
+            "fr": "elle va trouver"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَجِدَانِ",
+            "fr": "vous allez trouver (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَجِدَانِ",
+            "fr": "ils vont trouver (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَجِدَانِ",
+            "fr": "elles vont trouver (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَجِدُ",
+            "fr": "nous allons trouver"
+          },
+          "2nd_m": {
+            "ar": "سَتَجِدُونَ",
+            "fr": "vous allez trouver (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَجِدْنَ",
+            "fr": "vous allez trouver (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَجِدُونَ",
+            "fr": "ils vont trouver"
+          },
+          "3rd_f": {
+            "ar": "سَيَجِدْنَ",
+            "fr": "elles vont trouver"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "جِدْ",
+            "fr": "trouve ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "جِدِي",
+            "fr": "trouve ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "جِدَا",
+            "fr": "trouvez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "جِدُوا",
+            "fr": "trouvez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "جِدْنَ",
+            "fr": "trouvez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "qal",
+    "arabic": "قَالَ",
+    "present": "يَقُولُ",
+    "root": "ق-و-ل",
+    "translation": "dire",
+    "type": "hollow",
+    "typeLabel": "Verbe creux (2e radicale و)",
+    "level": "medium",
+    "note": "Devant un suffixe commençant par une consonne, la voyelle longue s'abrège : قَالَ mais قُلْتُ.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "قُلْتُ",
+            "fr": "j'ai dit"
+          },
+          "2nd_m": {
+            "ar": "قُلْتَ",
+            "fr": "tu as dit (m)"
+          },
+          "2nd_f": {
+            "ar": "قُلْتِ",
+            "fr": "tu as dit (f)"
+          },
+          "3rd_m": {
+            "ar": "قَالَ",
+            "fr": "il a dit"
+          },
+          "3rd_f": {
+            "ar": "قَالَتْ",
+            "fr": "elle a dit"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "قُلْتُمَا",
+            "fr": "vous avez dit (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "قَالَا",
+            "fr": "ils ont dit (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "قَالَتَا",
+            "fr": "elles ont dit (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "قُلْنَا",
+            "fr": "nous avons dit"
+          },
+          "2nd_m": {
+            "ar": "قُلْتُمْ",
+            "fr": "vous avez dit (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "قُلْتُنَّ",
+            "fr": "vous avez dit (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "قَالُوا",
+            "fr": "ils ont dit"
+          },
+          "3rd_f": {
+            "ar": "قُلْنَ",
+            "fr": "elles ont dit"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَقُولُ",
+            "fr": "je dis"
+          },
+          "2nd_m": {
+            "ar": "تَقُولُ",
+            "fr": "tu dis (m)"
+          },
+          "2nd_f": {
+            "ar": "تَقُولِينَ",
+            "fr": "tu dis (f)"
+          },
+          "3rd_m": {
+            "ar": "يَقُولُ",
+            "fr": "il dit"
+          },
+          "3rd_f": {
+            "ar": "تَقُولُ",
+            "fr": "elle dit"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَقُولَانِ",
+            "fr": "vous dites (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَقُولَانِ",
+            "fr": "ils disent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَقُولَانِ",
+            "fr": "elles disent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَقُولُ",
+            "fr": "nous disons"
+          },
+          "2nd_m": {
+            "ar": "تَقُولُونَ",
+            "fr": "vous dites (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَقُلْنَ",
+            "fr": "vous dites (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَقُولُونَ",
+            "fr": "ils disent"
+          },
+          "3rd_f": {
+            "ar": "يَقُلْنَ",
+            "fr": "elles disent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَقُولُ",
+            "fr": "je vais dire"
+          },
+          "2nd_m": {
+            "ar": "سَتَقُولُ",
+            "fr": "tu vas dire (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَقُولِينَ",
+            "fr": "tu vas dire (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَقُولُ",
+            "fr": "il va dire"
+          },
+          "3rd_f": {
+            "ar": "سَتَقُولُ",
+            "fr": "elle va dire"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَقُولَانِ",
+            "fr": "vous allez dire (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَقُولَانِ",
+            "fr": "ils vont dire (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَقُولَانِ",
+            "fr": "elles vont dire (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَقُولُ",
+            "fr": "nous allons dire"
+          },
+          "2nd_m": {
+            "ar": "سَتَقُولُونَ",
+            "fr": "vous allez dire (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَقُلْنَ",
+            "fr": "vous allez dire (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَقُولُونَ",
+            "fr": "ils vont dire"
+          },
+          "3rd_f": {
+            "ar": "سَيَقُلْنَ",
+            "fr": "elles vont dire"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "قُلْ",
+            "fr": "dis ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "قُولِي",
+            "fr": "dis ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "قُولَا",
+            "fr": "dites ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "قُولُوا",
+            "fr": "dites ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "قُلْنَ",
+            "fr": "dites ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "kan",
+    "arabic": "كَانَ",
+    "present": "يَكُونُ",
+    "root": "ك-و-ن",
+    "translation": "être",
+    "type": "hollow",
+    "typeLabel": "Verbe creux (2e radicale و)",
+    "level": "hard",
+    "note": "Le verbe « être », inexistant au présent, sert à exprimer le passé : كَانَ الطَّقْسُ جَمِيلًا.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "كُنْتُ",
+            "fr": "j'ai été"
+          },
+          "2nd_m": {
+            "ar": "كُنْتَ",
+            "fr": "tu as été (m)"
+          },
+          "2nd_f": {
+            "ar": "كُنْتِ",
+            "fr": "tu as été (f)"
+          },
+          "3rd_m": {
+            "ar": "كَانَ",
+            "fr": "il a été"
+          },
+          "3rd_f": {
+            "ar": "كَانَتْ",
+            "fr": "elle a été"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "كُنْتُمَا",
+            "fr": "vous avez été (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "كَانَا",
+            "fr": "ils ont été (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "كَانَتَا",
+            "fr": "elles ont été (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "كُنَّا",
+            "fr": "nous avons été"
+          },
+          "2nd_m": {
+            "ar": "كُنْتُمْ",
+            "fr": "vous avez été (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "كُنْتُنَّ",
+            "fr": "vous avez été (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "كَانُوا",
+            "fr": "ils ont été"
+          },
+          "3rd_f": {
+            "ar": "كُنَّ",
+            "fr": "elles ont été"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَكُونُ",
+            "fr": "je suis"
+          },
+          "2nd_m": {
+            "ar": "تَكُونُ",
+            "fr": "tu es (m)"
+          },
+          "2nd_f": {
+            "ar": "تَكُونِينَ",
+            "fr": "tu es (f)"
+          },
+          "3rd_m": {
+            "ar": "يَكُونُ",
+            "fr": "il est"
+          },
+          "3rd_f": {
+            "ar": "تَكُونُ",
+            "fr": "elle est"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَكُونَانِ",
+            "fr": "vous êtes (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَكُونَانِ",
+            "fr": "ils sont (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَكُونَانِ",
+            "fr": "elles sont (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَكُونُ",
+            "fr": "nous sommes"
+          },
+          "2nd_m": {
+            "ar": "تَكُونُونَ",
+            "fr": "vous êtes (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَكُنَّ",
+            "fr": "vous êtes (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَكُونُونَ",
+            "fr": "ils sont"
+          },
+          "3rd_f": {
+            "ar": "يَكُنَّ",
+            "fr": "elles sont"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَكُونُ",
+            "fr": "je vais être"
+          },
+          "2nd_m": {
+            "ar": "سَتَكُونُ",
+            "fr": "tu vas être (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَكُونِينَ",
+            "fr": "tu vas être (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَكُونُ",
+            "fr": "il va être"
+          },
+          "3rd_f": {
+            "ar": "سَتَكُونُ",
+            "fr": "elle va être"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَكُونَانِ",
+            "fr": "vous allez être (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَكُونَانِ",
+            "fr": "ils vont être (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَكُونَانِ",
+            "fr": "elles vont être (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَكُونُ",
+            "fr": "nous allons être"
+          },
+          "2nd_m": {
+            "ar": "سَتَكُونُونَ",
+            "fr": "vous allez être (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَكُنَّ",
+            "fr": "vous allez être (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَكُونُونَ",
+            "fr": "ils vont être"
+          },
+          "3rd_f": {
+            "ar": "سَيَكُنَّ",
+            "fr": "elles vont être"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "كُنْ",
+            "fr": "sois ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "كُونِي",
+            "fr": "sois ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "كُونَا",
+            "fr": "soyez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "كُونُوا",
+            "fr": "soyez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "كُنَّ",
+            "fr": "soyez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zar",
+    "arabic": "زَارَ",
+    "present": "يَزُورُ",
+    "root": "ز-و-ر",
+    "translation": "visiter",
+    "type": "hollow",
+    "typeLabel": "Verbe creux (2e radicale و)",
+    "level": "medium",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "زُرْتُ",
+            "fr": "j'ai visité"
+          },
+          "2nd_m": {
+            "ar": "زُرْتَ",
+            "fr": "tu as visité (m)"
+          },
+          "2nd_f": {
+            "ar": "زُرْتِ",
+            "fr": "tu as visité (f)"
+          },
+          "3rd_m": {
+            "ar": "زَارَ",
+            "fr": "il a visité"
+          },
+          "3rd_f": {
+            "ar": "زَارَتْ",
+            "fr": "elle a visité"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "زُرْتُمَا",
+            "fr": "vous avez visité (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "زَارَا",
+            "fr": "ils ont visité (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "زَارَتَا",
+            "fr": "elles ont visité (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "زُرْنَا",
+            "fr": "nous avons visité"
+          },
+          "2nd_m": {
+            "ar": "زُرْتُمْ",
+            "fr": "vous avez visité (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "زُرْتُنَّ",
+            "fr": "vous avez visité (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "زَارُوا",
+            "fr": "ils ont visité"
+          },
+          "3rd_f": {
+            "ar": "زُرْنَ",
+            "fr": "elles ont visité"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَزُورُ",
+            "fr": "je visite"
+          },
+          "2nd_m": {
+            "ar": "تَزُورُ",
+            "fr": "tu visites (m)"
+          },
+          "2nd_f": {
+            "ar": "تَزُورِينَ",
+            "fr": "tu visites (f)"
+          },
+          "3rd_m": {
+            "ar": "يَزُورُ",
+            "fr": "il visite"
+          },
+          "3rd_f": {
+            "ar": "تَزُورُ",
+            "fr": "elle visite"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَزُورَانِ",
+            "fr": "vous visitez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَزُورَانِ",
+            "fr": "ils visitent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَزُورَانِ",
+            "fr": "elles visitent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَزُورُ",
+            "fr": "nous visitons"
+          },
+          "2nd_m": {
+            "ar": "تَزُورُونَ",
+            "fr": "vous visitez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَزُرْنَ",
+            "fr": "vous visitez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَزُورُونَ",
+            "fr": "ils visitent"
+          },
+          "3rd_f": {
+            "ar": "يَزُرْنَ",
+            "fr": "elles visitent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَزُورُ",
+            "fr": "je vais visiter"
+          },
+          "2nd_m": {
+            "ar": "سَتَزُورُ",
+            "fr": "tu vas visiter (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَزُورِينَ",
+            "fr": "tu vas visiter (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَزُورُ",
+            "fr": "il va visiter"
+          },
+          "3rd_f": {
+            "ar": "سَتَزُورُ",
+            "fr": "elle va visiter"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَزُورَانِ",
+            "fr": "vous allez visiter (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَزُورَانِ",
+            "fr": "ils vont visiter (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَزُورَانِ",
+            "fr": "elles vont visiter (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَزُورُ",
+            "fr": "nous allons visiter"
+          },
+          "2nd_m": {
+            "ar": "سَتَزُورُونَ",
+            "fr": "vous allez visiter (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَزُرْنَ",
+            "fr": "vous allez visiter (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَزُورُونَ",
+            "fr": "ils vont visiter"
+          },
+          "3rd_f": {
+            "ar": "سَيَزُرْنَ",
+            "fr": "elles vont visiter"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "زُرْ",
+            "fr": "visite ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "زُورِي",
+            "fr": "visite ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "زُورَا",
+            "fr": "visitez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "زُورُوا",
+            "fr": "visitez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "زُرْنَ",
+            "fr": "visitez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "nam",
+    "arabic": "نَامَ",
+    "present": "يَنَامُ",
+    "root": "ن-و-م",
+    "translation": "dormir",
+    "type": "hollow",
+    "typeLabel": "Verbe creux (2e radicale و)",
+    "level": "hard",
+    "note": "Creux à voyelle brève en -i- à l'accompli : نَامَ mais نِمْتُ, et non « نُمْتُ ».",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "نِمْتُ",
+            "fr": "j'ai dormi"
+          },
+          "2nd_m": {
+            "ar": "نِمْتَ",
+            "fr": "tu as dormi (m)"
+          },
+          "2nd_f": {
+            "ar": "نِمْتِ",
+            "fr": "tu as dormi (f)"
+          },
+          "3rd_m": {
+            "ar": "نَامَ",
+            "fr": "il a dormi"
+          },
+          "3rd_f": {
+            "ar": "نَامَتْ",
+            "fr": "elle a dormi"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "نِمْتُمَا",
+            "fr": "vous avez dormi (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "نَامَا",
+            "fr": "ils ont dormi (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "نَامَتَا",
+            "fr": "elles ont dormi (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نِمْنَا",
+            "fr": "nous avons dormi"
+          },
+          "2nd_m": {
+            "ar": "نِمْتُمْ",
+            "fr": "vous avez dormi (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "نِمْتُنَّ",
+            "fr": "vous avez dormi (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "نَامُوا",
+            "fr": "ils ont dormi"
+          },
+          "3rd_f": {
+            "ar": "نِمْنَ",
+            "fr": "elles ont dormi"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَنَامُ",
+            "fr": "je dors"
+          },
+          "2nd_m": {
+            "ar": "تَنَامُ",
+            "fr": "tu dors (m)"
+          },
+          "2nd_f": {
+            "ar": "تَنَامِينَ",
+            "fr": "tu dors (f)"
+          },
+          "3rd_m": {
+            "ar": "يَنَامُ",
+            "fr": "il dort"
+          },
+          "3rd_f": {
+            "ar": "تَنَامُ",
+            "fr": "elle dort"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَنَامَانِ",
+            "fr": "vous dormez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَنَامَانِ",
+            "fr": "ils dorment (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَنَامَانِ",
+            "fr": "elles dorment (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَنَامُ",
+            "fr": "nous dormons"
+          },
+          "2nd_m": {
+            "ar": "تَنَامُونَ",
+            "fr": "vous dormez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَنَمْنَ",
+            "fr": "vous dormez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَنَامُونَ",
+            "fr": "ils dorment"
+          },
+          "3rd_f": {
+            "ar": "يَنَمْنَ",
+            "fr": "elles dorment"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَنَامُ",
+            "fr": "je vais dormir"
+          },
+          "2nd_m": {
+            "ar": "سَتَنَامُ",
+            "fr": "tu vas dormir (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَنَامِينَ",
+            "fr": "tu vas dormir (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَنَامُ",
+            "fr": "il va dormir"
+          },
+          "3rd_f": {
+            "ar": "سَتَنَامُ",
+            "fr": "elle va dormir"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَنَامَانِ",
+            "fr": "vous allez dormir (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَنَامَانِ",
+            "fr": "ils vont dormir (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَنَامَانِ",
+            "fr": "elles vont dormir (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَنَامُ",
+            "fr": "nous allons dormir"
+          },
+          "2nd_m": {
+            "ar": "سَتَنَامُونَ",
+            "fr": "vous allez dormir (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَنَمْنَ",
+            "fr": "vous allez dormir (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَنَامُونَ",
+            "fr": "ils vont dormir"
+          },
+          "3rd_f": {
+            "ar": "سَيَنَمْنَ",
+            "fr": "elles vont dormir"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "نَمْ",
+            "fr": "dors ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "نَامِي",
+            "fr": "dors ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "نَامَا",
+            "fr": "dormez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "نَامُوا",
+            "fr": "dormez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "نَمْنَ",
+            "fr": "dormez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "baʿ",
+    "arabic": "بَاعَ",
+    "present": "يَبِيعُ",
+    "root": "ب-ي-ع",
+    "translation": "vendre",
+    "type": "hollow",
+    "typeLabel": "Verbe creux (2e radicale ي)",
+    "level": "hard",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "بِعْتُ",
+            "fr": "j'ai vendu"
+          },
+          "2nd_m": {
+            "ar": "بِعْتَ",
+            "fr": "tu as vendu (m)"
+          },
+          "2nd_f": {
+            "ar": "بِعْتِ",
+            "fr": "tu as vendu (f)"
+          },
+          "3rd_m": {
+            "ar": "بَاعَ",
+            "fr": "il a vendu"
+          },
+          "3rd_f": {
+            "ar": "بَاعَتْ",
+            "fr": "elle a vendu"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "بِعْتُمَا",
+            "fr": "vous avez vendu (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "بَاعَا",
+            "fr": "ils ont vendu (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "بَاعَتَا",
+            "fr": "elles ont vendu (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "بِعْنَا",
+            "fr": "nous avons vendu"
+          },
+          "2nd_m": {
+            "ar": "بِعْتُمْ",
+            "fr": "vous avez vendu (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "بِعْتُنَّ",
+            "fr": "vous avez vendu (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "بَاعُوا",
+            "fr": "ils ont vendu"
+          },
+          "3rd_f": {
+            "ar": "بِعْنَ",
+            "fr": "elles ont vendu"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَبِيعُ",
+            "fr": "je vends"
+          },
+          "2nd_m": {
+            "ar": "تَبِيعُ",
+            "fr": "tu vends (m)"
+          },
+          "2nd_f": {
+            "ar": "تَبِيعِينَ",
+            "fr": "tu vends (f)"
+          },
+          "3rd_m": {
+            "ar": "يَبِيعُ",
+            "fr": "il vend"
+          },
+          "3rd_f": {
+            "ar": "تَبِيعُ",
+            "fr": "elle vend"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَبِيعَانِ",
+            "fr": "vous vendez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَبِيعَانِ",
+            "fr": "ils vendent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَبِيعَانِ",
+            "fr": "elles vendent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَبِيعُ",
+            "fr": "nous vendons"
+          },
+          "2nd_m": {
+            "ar": "تَبِيعُونَ",
+            "fr": "vous vendez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَبِعْنَ",
+            "fr": "vous vendez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَبِيعُونَ",
+            "fr": "ils vendent"
+          },
+          "3rd_f": {
+            "ar": "يَبِعْنَ",
+            "fr": "elles vendent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَبِيعُ",
+            "fr": "je vais vendre"
+          },
+          "2nd_m": {
+            "ar": "سَتَبِيعُ",
+            "fr": "tu vas vendre (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَبِيعِينَ",
+            "fr": "tu vas vendre (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَبِيعُ",
+            "fr": "il va vendre"
+          },
+          "3rd_f": {
+            "ar": "سَتَبِيعُ",
+            "fr": "elle va vendre"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَبِيعَانِ",
+            "fr": "vous allez vendre (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَبِيعَانِ",
+            "fr": "ils vont vendre (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَبِيعَانِ",
+            "fr": "elles vont vendre (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَبِيعُ",
+            "fr": "nous allons vendre"
+          },
+          "2nd_m": {
+            "ar": "سَتَبِيعُونَ",
+            "fr": "vous allez vendre (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَبِعْنَ",
+            "fr": "vous allez vendre (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَبِيعُونَ",
+            "fr": "ils vont vendre"
+          },
+          "3rd_f": {
+            "ar": "سَيَبِعْنَ",
+            "fr": "elles vont vendre"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "بِعْ",
+            "fr": "vends ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "بِيعِي",
+            "fr": "vends ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "بِيعَا",
+            "fr": "vendez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "بِيعُوا",
+            "fr": "vendez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "بِعْنَ",
+            "fr": "vendez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "radd",
+    "arabic": "رَدَّ",
+    "present": "يَرُدُّ",
+    "root": "ر-د-د",
+    "translation": "répondre, rendre",
+    "type": "doubled",
+    "typeLabel": "Verbe redoublé (2e et 3e radicales identiques)",
+    "level": "hard",
+    "note": "Les deux radicales identiques fusionnent en shadda, sauf devant un suffixe à sukūn : رَدَّ mais رَدَدْتُ.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "رَدَدْتُ",
+            "fr": "j'ai répondu"
+          },
+          "2nd_m": {
+            "ar": "رَدَدْتَ",
+            "fr": "tu as répondu (m)"
+          },
+          "2nd_f": {
+            "ar": "رَدَدْتِ",
+            "fr": "tu as répondu (f)"
+          },
+          "3rd_m": {
+            "ar": "رَدَّ",
+            "fr": "il a répondu"
+          },
+          "3rd_f": {
+            "ar": "رَدَّتْ",
+            "fr": "elle a répondu"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "رَدَدْتُمَا",
+            "fr": "vous avez répondu (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "رَدَّا",
+            "fr": "ils ont répondu (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "رَدَّتَا",
+            "fr": "elles ont répondu (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "رَدَدْنَا",
+            "fr": "nous avons répondu"
+          },
+          "2nd_m": {
+            "ar": "رَدَدْتُمْ",
+            "fr": "vous avez répondu (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "رَدَدْتُنَّ",
+            "fr": "vous avez répondu (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "رَدُّوا",
+            "fr": "ils ont répondu"
+          },
+          "3rd_f": {
+            "ar": "رَدَدْنَ",
+            "fr": "elles ont répondu"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَرُدُّ",
+            "fr": "je réponds"
+          },
+          "2nd_m": {
+            "ar": "تَرُدُّ",
+            "fr": "tu réponds (m)"
+          },
+          "2nd_f": {
+            "ar": "تَرُدِّينَ",
+            "fr": "tu réponds (f)"
+          },
+          "3rd_m": {
+            "ar": "يَرُدُّ",
+            "fr": "il répond"
+          },
+          "3rd_f": {
+            "ar": "تَرُدُّ",
+            "fr": "elle répond"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَرُدَّانِ",
+            "fr": "vous répondez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَرُدَّانِ",
+            "fr": "ils répondent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَرُدَّانِ",
+            "fr": "elles répondent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَرُدُّ",
+            "fr": "nous répondons"
+          },
+          "2nd_m": {
+            "ar": "تَرُدُّونَ",
+            "fr": "vous répondez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَرْدُدْنَ",
+            "fr": "vous répondez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَرُدُّونَ",
+            "fr": "ils répondent"
+          },
+          "3rd_f": {
+            "ar": "يَرْدُدْنَ",
+            "fr": "elles répondent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَرُدُّ",
+            "fr": "je vais répondre"
+          },
+          "2nd_m": {
+            "ar": "سَتَرُدُّ",
+            "fr": "tu vas répondre (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَرُدِّينَ",
+            "fr": "tu vas répondre (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَرُدُّ",
+            "fr": "il va répondre"
+          },
+          "3rd_f": {
+            "ar": "سَتَرُدُّ",
+            "fr": "elle va répondre"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَرُدَّانِ",
+            "fr": "vous allez répondre (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَرُدَّانِ",
+            "fr": "ils vont répondre (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَرُدَّانِ",
+            "fr": "elles vont répondre (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَرُدُّ",
+            "fr": "nous allons répondre"
+          },
+          "2nd_m": {
+            "ar": "سَتَرُدُّونَ",
+            "fr": "vous allez répondre (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَرْدُدْنَ",
+            "fr": "vous allez répondre (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَرُدُّونَ",
+            "fr": "ils vont répondre"
+          },
+          "3rd_f": {
+            "ar": "سَيَرْدُدْنَ",
+            "fr": "elles vont répondre"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "رُدَّ",
+            "fr": "réponds ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "رُدِّي",
+            "fr": "réponds ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "رُدَّا",
+            "fr": "répondez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "رُدُّوا",
+            "fr": "répondez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اُرْدُدْنَ",
+            "fr": "répondez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "darras",
+    "arabic": "دَرَّسَ",
+    "present": "يُدَرِّسُ",
+    "root": "د-ر-س",
+    "translation": "enseigner",
+    "type": "form-II",
+    "typeLabel": "Forme II (فَعَّلَ) — intensif / factitif",
+    "level": "hard",
+    "note": "Le doublement de la 2e radicale rend le verbe factitif : دَرَسَ (étudier) → دَرَّسَ (faire étudier, enseigner).",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "دَرَّسْتُ",
+            "fr": "j'ai enseigné"
+          },
+          "2nd_m": {
+            "ar": "دَرَّسْتَ",
+            "fr": "tu as enseigné (m)"
+          },
+          "2nd_f": {
+            "ar": "دَرَّسْتِ",
+            "fr": "tu as enseigné (f)"
+          },
+          "3rd_m": {
+            "ar": "دَرَّسَ",
+            "fr": "il a enseigné"
+          },
+          "3rd_f": {
+            "ar": "دَرَّسَتْ",
+            "fr": "elle a enseigné"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "دَرَّسْتُمَا",
+            "fr": "vous avez enseigné (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "دَرَّسَا",
+            "fr": "ils ont enseigné (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "دَرَّسَتَا",
+            "fr": "elles ont enseigné (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "دَرَّسْنَا",
+            "fr": "nous avons enseigné"
+          },
+          "2nd_m": {
+            "ar": "دَرَّسْتُمْ",
+            "fr": "vous avez enseigné (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "دَرَّسْتُنَّ",
+            "fr": "vous avez enseigné (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "دَرَّسُوا",
+            "fr": "ils ont enseigné"
+          },
+          "3rd_f": {
+            "ar": "دَرَّسْنَ",
+            "fr": "elles ont enseigné"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أُدَرِّسُ",
+            "fr": "j'enseigne"
+          },
+          "2nd_m": {
+            "ar": "تُدَرِّسُ",
+            "fr": "tu enseignes (m)"
+          },
+          "2nd_f": {
+            "ar": "تُدَرِّسِينَ",
+            "fr": "tu enseignes (f)"
+          },
+          "3rd_m": {
+            "ar": "يُدَرِّسُ",
+            "fr": "il enseigne"
+          },
+          "3rd_f": {
+            "ar": "تُدَرِّسُ",
+            "fr": "elle enseigne"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تُدَرِّسَانِ",
+            "fr": "vous enseignez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يُدَرِّسَانِ",
+            "fr": "ils enseignent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تُدَرِّسَانِ",
+            "fr": "elles enseignent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نُدَرِّسُ",
+            "fr": "nous enseignons"
+          },
+          "2nd_m": {
+            "ar": "تُدَرِّسُونَ",
+            "fr": "vous enseignez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تُدَرِّسْنَ",
+            "fr": "vous enseignez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يُدَرِّسُونَ",
+            "fr": "ils enseignent"
+          },
+          "3rd_f": {
+            "ar": "يُدَرِّسْنَ",
+            "fr": "elles enseignent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأُدَرِّسُ",
+            "fr": "je vais enseigner"
+          },
+          "2nd_m": {
+            "ar": "سَتُدَرِّسُ",
+            "fr": "tu vas enseigner (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتُدَرِّسِينَ",
+            "fr": "tu vas enseigner (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيُدَرِّسُ",
+            "fr": "il va enseigner"
+          },
+          "3rd_f": {
+            "ar": "سَتُدَرِّسُ",
+            "fr": "elle va enseigner"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتُدَرِّسَانِ",
+            "fr": "vous allez enseigner (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيُدَرِّسَانِ",
+            "fr": "ils vont enseigner (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتُدَرِّسَانِ",
+            "fr": "elles vont enseigner (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنُدَرِّسُ",
+            "fr": "nous allons enseigner"
+          },
+          "2nd_m": {
+            "ar": "سَتُدَرِّسُونَ",
+            "fr": "vous allez enseigner (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتُدَرِّسْنَ",
+            "fr": "vous allez enseigner (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيُدَرِّسُونَ",
+            "fr": "ils vont enseigner"
+          },
+          "3rd_f": {
+            "ar": "سَيُدَرِّسْنَ",
+            "fr": "elles vont enseigner"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "دَرِّسْ",
+            "fr": "enseigne ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "دَرِّسِي",
+            "fr": "enseigne ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "دَرِّسَا",
+            "fr": "enseignez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "دَرِّسُوا",
+            "fr": "enseignez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "دَرِّسْنَ",
+            "fr": "enseignez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "safar",
+    "arabic": "سَافَرَ",
+    "present": "يُسَافِرُ",
+    "root": "س-ف-ر",
+    "translation": "voyager",
+    "type": "form-III",
+    "typeLabel": "Forme III (فَاعَلَ) — réciprocité / effort",
+    "level": "hard",
+    "note": "L'alif après la 1re radicale et le préfixe en ḍamma (يُـ) signalent la forme III.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "سَافَرْتُ",
+            "fr": "j'ai voyagé"
+          },
+          "2nd_m": {
+            "ar": "سَافَرْتَ",
+            "fr": "tu as voyagé (m)"
+          },
+          "2nd_f": {
+            "ar": "سَافَرْتِ",
+            "fr": "tu as voyagé (f)"
+          },
+          "3rd_m": {
+            "ar": "سَافَرَ",
+            "fr": "il a voyagé"
+          },
+          "3rd_f": {
+            "ar": "سَافَرَتْ",
+            "fr": "elle a voyagé"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَافَرْتُمَا",
+            "fr": "vous avez voyagé (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَافَرَا",
+            "fr": "ils ont voyagé (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَافَرَتَا",
+            "fr": "elles ont voyagé (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَافَرْنَا",
+            "fr": "nous avons voyagé"
+          },
+          "2nd_m": {
+            "ar": "سَافَرْتُمْ",
+            "fr": "vous avez voyagé (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَافَرْتُنَّ",
+            "fr": "vous avez voyagé (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَافَرُوا",
+            "fr": "ils ont voyagé"
+          },
+          "3rd_f": {
+            "ar": "سَافَرْنَ",
+            "fr": "elles ont voyagé"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أُسَافِرُ",
+            "fr": "je voyage"
+          },
+          "2nd_m": {
+            "ar": "تُسَافِرُ",
+            "fr": "tu voyages (m)"
+          },
+          "2nd_f": {
+            "ar": "تُسَافِرِينَ",
+            "fr": "tu voyages (f)"
+          },
+          "3rd_m": {
+            "ar": "يُسَافِرُ",
+            "fr": "il voyage"
+          },
+          "3rd_f": {
+            "ar": "تُسَافِرُ",
+            "fr": "elle voyage"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تُسَافِرَانِ",
+            "fr": "vous voyagez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يُسَافِرَانِ",
+            "fr": "ils voyagent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تُسَافِرَانِ",
+            "fr": "elles voyagent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نُسَافِرُ",
+            "fr": "nous voyageons"
+          },
+          "2nd_m": {
+            "ar": "تُسَافِرُونَ",
+            "fr": "vous voyagez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تُسَافِرْنَ",
+            "fr": "vous voyagez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يُسَافِرُونَ",
+            "fr": "ils voyagent"
+          },
+          "3rd_f": {
+            "ar": "يُسَافِرْنَ",
+            "fr": "elles voyagent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأُسَافِرُ",
+            "fr": "je vais voyager"
+          },
+          "2nd_m": {
+            "ar": "سَتُسَافِرُ",
+            "fr": "tu vas voyager (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتُسَافِرِينَ",
+            "fr": "tu vas voyager (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيُسَافِرُ",
+            "fr": "il va voyager"
+          },
+          "3rd_f": {
+            "ar": "سَتُسَافِرُ",
+            "fr": "elle va voyager"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتُسَافِرَانِ",
+            "fr": "vous allez voyager (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيُسَافِرَانِ",
+            "fr": "ils vont voyager (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتُسَافِرَانِ",
+            "fr": "elles vont voyager (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنُسَافِرُ",
+            "fr": "nous allons voyager"
+          },
+          "2nd_m": {
+            "ar": "سَتُسَافِرُونَ",
+            "fr": "vous allez voyager (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتُسَافِرْنَ",
+            "fr": "vous allez voyager (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيُسَافِرُونَ",
+            "fr": "ils vont voyager"
+          },
+          "3rd_f": {
+            "ar": "سَيُسَافِرْنَ",
+            "fr": "elles vont voyager"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "سَافِرْ",
+            "fr": "voyage ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "سَافِرِي",
+            "fr": "voyage ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَافِرَا",
+            "fr": "voyagez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "سَافِرُوا",
+            "fr": "voyagez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "سَافِرْنَ",
+            "fr": "voyagez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "takallam",
+    "arabic": "تَكَلَّمَ",
+    "present": "يَتَكَلَّمُ",
+    "root": "ك-ل-م",
+    "translation": "parler",
+    "type": "form-V",
+    "typeLabel": "Forme V (تَفَعَّلَ) — réfléchi de la forme II",
+    "level": "hard",
+    "note": "Le préfixe تَـ reste présent à tous les temps, ce qui allonge le verbe sans compliquer les suffixes.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "تَكَلَّمْتُ",
+            "fr": "j'ai parlé"
+          },
+          "2nd_m": {
+            "ar": "تَكَلَّمْتَ",
+            "fr": "tu as parlé (m)"
+          },
+          "2nd_f": {
+            "ar": "تَكَلَّمْتِ",
+            "fr": "tu as parlé (f)"
+          },
+          "3rd_m": {
+            "ar": "تَكَلَّمَ",
+            "fr": "il a parlé"
+          },
+          "3rd_f": {
+            "ar": "تَكَلَّمَتْ",
+            "fr": "elle a parlé"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَكَلَّمْتُمَا",
+            "fr": "vous avez parlé (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "تَكَلَّمَا",
+            "fr": "ils ont parlé (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَكَلَّمَتَا",
+            "fr": "elles ont parlé (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "تَكَلَّمْنَا",
+            "fr": "nous avons parlé"
+          },
+          "2nd_m": {
+            "ar": "تَكَلَّمْتُمْ",
+            "fr": "vous avez parlé (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَكَلَّمْتُنَّ",
+            "fr": "vous avez parlé (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "تَكَلَّمُوا",
+            "fr": "ils ont parlé"
+          },
+          "3rd_f": {
+            "ar": "تَكَلَّمْنَ",
+            "fr": "elles ont parlé"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَتَكَلَّمُ",
+            "fr": "je parle"
+          },
+          "2nd_m": {
+            "ar": "تَتَكَلَّمُ",
+            "fr": "tu parles (m)"
+          },
+          "2nd_f": {
+            "ar": "تَتَكَلَّمِينَ",
+            "fr": "tu parles (f)"
+          },
+          "3rd_m": {
+            "ar": "يَتَكَلَّمُ",
+            "fr": "il parle"
+          },
+          "3rd_f": {
+            "ar": "تَتَكَلَّمُ",
+            "fr": "elle parle"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَتَكَلَّمَانِ",
+            "fr": "vous parlez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَتَكَلَّمَانِ",
+            "fr": "ils parlent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَتَكَلَّمَانِ",
+            "fr": "elles parlent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَتَكَلَّمُ",
+            "fr": "nous parlons"
+          },
+          "2nd_m": {
+            "ar": "تَتَكَلَّمُونَ",
+            "fr": "vous parlez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَتَكَلَّمْنَ",
+            "fr": "vous parlez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَتَكَلَّمُونَ",
+            "fr": "ils parlent"
+          },
+          "3rd_f": {
+            "ar": "يَتَكَلَّمْنَ",
+            "fr": "elles parlent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَتَكَلَّمُ",
+            "fr": "je vais parler"
+          },
+          "2nd_m": {
+            "ar": "سَتَتَكَلَّمُ",
+            "fr": "tu vas parler (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَتَكَلَّمِينَ",
+            "fr": "tu vas parler (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَتَكَلَّمُ",
+            "fr": "il va parler"
+          },
+          "3rd_f": {
+            "ar": "سَتَتَكَلَّمُ",
+            "fr": "elle va parler"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَتَكَلَّمَانِ",
+            "fr": "vous allez parler (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَتَكَلَّمَانِ",
+            "fr": "ils vont parler (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَتَكَلَّمَانِ",
+            "fr": "elles vont parler (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَتَكَلَّمُ",
+            "fr": "nous allons parler"
+          },
+          "2nd_m": {
+            "ar": "سَتَتَكَلَّمُونَ",
+            "fr": "vous allez parler (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَتَكَلَّمْنَ",
+            "fr": "vous allez parler (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَتَكَلَّمُونَ",
+            "fr": "ils vont parler"
+          },
+          "3rd_f": {
+            "ar": "سَيَتَكَلَّمْنَ",
+            "fr": "elles vont parler"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "تَكَلَّمْ",
+            "fr": "parle ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "تَكَلَّمِي",
+            "fr": "parle ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَكَلَّمَا",
+            "fr": "parlez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "تَكَلَّمُوا",
+            "fr": "parlez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "تَكَلَّمْنَ",
+            "fr": "parlez ! (à des femmes)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "istaʿmal",
+    "arabic": "اِسْتَعْمَلَ",
+    "present": "يَسْتَعْمِلُ",
+    "root": "ع-م-ل",
+    "translation": "utiliser",
+    "type": "form-X",
+    "typeLabel": "Forme X (اِسْتَفْعَلَ) — demander / chercher à",
+    "level": "hard",
+    "note": "Forme X : préfixe اِسْتَـ à l'accompli, qui devient سْتَـ après le préfixe personnel de l'inaccompli.",
+    "conjugations": {
+      "past": {
+        "singular": {
+          "1st": {
+            "ar": "اِسْتَعْمَلْتُ",
+            "fr": "j'ai utilisé"
+          },
+          "2nd_m": {
+            "ar": "اِسْتَعْمَلْتَ",
+            "fr": "tu as utilisé (m)"
+          },
+          "2nd_f": {
+            "ar": "اِسْتَعْمَلْتِ",
+            "fr": "tu as utilisé (f)"
+          },
+          "3rd_m": {
+            "ar": "اِسْتَعْمَلَ",
+            "fr": "il a utilisé"
+          },
+          "3rd_f": {
+            "ar": "اِسْتَعْمَلَتْ",
+            "fr": "elle a utilisé"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِسْتَعْمَلْتُمَا",
+            "fr": "vous avez utilisé (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "اِسْتَعْمَلَا",
+            "fr": "ils ont utilisé (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "اِسْتَعْمَلَتَا",
+            "fr": "elles ont utilisé (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "اِسْتَعْمَلْنَا",
+            "fr": "nous avons utilisé"
+          },
+          "2nd_m": {
+            "ar": "اِسْتَعْمَلْتُمْ",
+            "fr": "vous avez utilisé (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "اِسْتَعْمَلْتُنَّ",
+            "fr": "vous avez utilisé (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "اِسْتَعْمَلُوا",
+            "fr": "ils ont utilisé"
+          },
+          "3rd_f": {
+            "ar": "اِسْتَعْمَلْنَ",
+            "fr": "elles ont utilisé"
+          }
+        }
+      },
+      "present": {
+        "singular": {
+          "1st": {
+            "ar": "أَسْتَعْمِلُ",
+            "fr": "j'utilise"
+          },
+          "2nd_m": {
+            "ar": "تَسْتَعْمِلُ",
+            "fr": "tu utilises (m)"
+          },
+          "2nd_f": {
+            "ar": "تَسْتَعْمِلِينَ",
+            "fr": "tu utilises (f)"
+          },
+          "3rd_m": {
+            "ar": "يَسْتَعْمِلُ",
+            "fr": "il utilise"
+          },
+          "3rd_f": {
+            "ar": "تَسْتَعْمِلُ",
+            "fr": "elle utilise"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "تَسْتَعْمِلَانِ",
+            "fr": "vous utilisez (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "يَسْتَعْمِلَانِ",
+            "fr": "ils utilisent (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "تَسْتَعْمِلَانِ",
+            "fr": "elles utilisent (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "نَسْتَعْمِلُ",
+            "fr": "nous utilisons"
+          },
+          "2nd_m": {
+            "ar": "تَسْتَعْمِلُونَ",
+            "fr": "vous utilisez (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "تَسْتَعْمِلْنَ",
+            "fr": "vous utilisez (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "يَسْتَعْمِلُونَ",
+            "fr": "ils utilisent"
+          },
+          "3rd_f": {
+            "ar": "يَسْتَعْمِلْنَ",
+            "fr": "elles utilisent"
+          }
+        }
+      },
+      "future": {
+        "singular": {
+          "1st": {
+            "ar": "سَأَسْتَعْمِلُ",
+            "fr": "je vais utiliser"
+          },
+          "2nd_m": {
+            "ar": "سَتَسْتَعْمِلُ",
+            "fr": "tu vas utiliser (m)"
+          },
+          "2nd_f": {
+            "ar": "سَتَسْتَعْمِلِينَ",
+            "fr": "tu vas utiliser (f)"
+          },
+          "3rd_m": {
+            "ar": "سَيَسْتَعْمِلُ",
+            "fr": "il va utiliser"
+          },
+          "3rd_f": {
+            "ar": "سَتَسْتَعْمِلُ",
+            "fr": "elle va utiliser"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "سَتَسْتَعْمِلَانِ",
+            "fr": "vous allez utiliser (vous deux)"
+          },
+          "3rd_m": {
+            "ar": "سَيَسْتَعْمِلَانِ",
+            "fr": "ils vont utiliser (eux deux)"
+          },
+          "3rd_f": {
+            "ar": "سَتَسْتَعْمِلَانِ",
+            "fr": "elles vont utiliser (elles deux)"
+          }
+        },
+        "plural": {
+          "1st": {
+            "ar": "سَنَسْتَعْمِلُ",
+            "fr": "nous allons utiliser"
+          },
+          "2nd_m": {
+            "ar": "سَتَسْتَعْمِلُونَ",
+            "fr": "vous allez utiliser (m, pl)"
+          },
+          "2nd_f": {
+            "ar": "سَتَسْتَعْمِلْنَ",
+            "fr": "vous allez utiliser (f, pl)"
+          },
+          "3rd_m": {
+            "ar": "سَيَسْتَعْمِلُونَ",
+            "fr": "ils vont utiliser"
+          },
+          "3rd_f": {
+            "ar": "سَيَسْتَعْمِلْنَ",
+            "fr": "elles vont utiliser"
+          }
+        }
+      },
+      "imperative": {
+        "singular": {
+          "2nd_m": {
+            "ar": "اِسْتَعْمِلْ",
+            "fr": "utilise ! (à un homme)"
+          },
+          "2nd_f": {
+            "ar": "اِسْتَعْمِلِي",
+            "fr": "utilise ! (à une femme)"
+          }
+        },
+        "dual": {
+          "2nd": {
+            "ar": "اِسْتَعْمِلَا",
+            "fr": "utilisez ! (à deux personnes)"
+          }
+        },
+        "plural": {
+          "2nd_m": {
+            "ar": "اِسْتَعْمِلُوا",
+            "fr": "utilisez ! (à des hommes)"
+          },
+          "2nd_f": {
+            "ar": "اِسْتَعْمِلْنَ",
+            "fr": "utilisez ! (à des femmes)"
+          }
         }
       }
     }
