@@ -62,7 +62,7 @@ const AlphabetGames = ({ letters }: { letters: AlphabetEntry[] }) => {
   };
 
   return (
-    <section className="game">
+    <section className="game" data-session={session.total > 0 || undefined}>
       <div className="chips" role="tablist" aria-label="Exercice">
         {MODES.map((m) => (
           <button key={m.id} role="tab" className="chip" aria-selected={m.id === mode} aria-pressed={m.id === mode} onClick={() => { setMode(m.id); next(m.id); }}>

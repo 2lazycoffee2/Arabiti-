@@ -45,6 +45,10 @@
 .badges .is-done strong { color: var(--pk-text-primary); }
 .badges .is-done > svg { opacity: 1; color: var(--pk-primary-ink); }
 
+.backup__intro { margin: 0 0 var(--sp-3); font-size: .95rem; }
+.backup__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.backup__message { margin: var(--sp-3) 0 0; font-size: .95rem; }
+
 .settings { display: grid; gap: var(--sp-4); }
 .settings h2 { margin: 0; }
 .settings fieldset { border: 0; border-top: 1px solid var(--pk-border); padding: var(--sp-4) 0 0; min-width: 0; }
@@ -64,6 +68,7 @@
 .dialog { margin: auto; max-width: 420px; width: calc(100% - 2rem); padding: var(--sp-5); border: 1px solid var(--pk-border-strong); border-radius: var(--r-lg); background: var(--pk-surface-raised); color: var(--pk-text-primary); }
 .dialog::backdrop { background: rgb(0 0 0 / .55); }
 .dialog h2 { margin: 0 0 var(--sp-2); font-size: 1.25rem; }
+.dialog p + p { margin-top: var(--sp-3); }
 .dialog p { margin: 0; color: var(--pk-text-secondary); }
 .dialog__actions { display: flex; justify-content: flex-end; gap: var(--sp-3); margin-top: var(--sp-5); }
 

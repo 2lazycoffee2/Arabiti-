@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Book, BookOpen, Brain, Flame, GraduationCap, Edit3, Moon, Sun, Type, User } from 'lucide-react';
+import { ReadingPanel } from './ReadingPanel';
 import { useAppContext } from '../context/AppContext';
 import { isDarkTheme } from '../utils/theme';
 import { currentStreak } from '../utils/progress';
@@ -7,16 +8,18 @@ import './Navbar.css';
 
 /* ──────────────────────────────────────────────────────────────────────────
    Navigation : colonne sur grand écran, barre haute dans une fenêtre
-   scindée, barre basse sur téléphone. Les réglages de lecture restent à un
-   geste, puisqu'on en change en cours de lecture.
+   scindée, barre basse sur téléphone. Les réglages de lecture restent à portée
+   de main, puisqu'on en change en cours de lecture.
 ────────────────────────────────────────────────────────────────────────── */
 
+/** `short` : libellé de la barre basse, où six entrées se partagent l'écran. */
 const SECTIONS = [
-  { path: '/lessons', icon: Book, label: 'Cours' },
-  { path: '/vocabulary', icon: Brain, label: 'Vocabulaire' },
-  { path: '/conjugaison', icon: Edit3, label: 'Conjugaison' },
-  { path: '/alphabet', icon: Type, label: 'Alphabet' },
-  { path: '/stories', icon: BookOpen, label: 'Histoires' },
+  { path: '/lessons', icon: Book, label: 'Cours', short: 'Cours' },
+  { path: '/vocabulary', icon: Brain, label: 'Vocabulaire', short: 'Mots' },
+  { path: '/conjugaison', icon: Edit3, label: 'Conjugaison', short: 'Verbes' },
+  { path: '/alphabet', icon: Type, label: 'Alphabet', short: 'Lettres' },
+  { path: '/stories', icon: BookOpen, label: 'Histoires', short: 'Histoires' },
+  { path: '/examen', icon: GraduationCap, label: 'Examens', short: 'Examens' },
 ];
 
 /** La lettre ʿayn, celle qui ouvre le mot « arabe » : عَرَبِيّ. */
@@ -37,15 +40,17 @@ const Navbar = () => {
   const streak = currentStreak(progress);
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
-  const link = (path: string, label: string, Icon: typeof Book, extra = '') => (
+  const link = (path: string, label: string, Icon: typeof Book, short = label, extra = '') => (
     <Link
       key={path}
       to={path}
       className={`nav-link ${extra} ${isActive(path) ? 'active' : ''}`}
       aria-current={isActive(path) ? 'page' : undefined}
+      aria-label={label}
     >
       <Icon size={20} aria-hidden="true" />
-      <span>{label}</span>
+      <span className="nav-link__full">{label}</span>
+      <span className="nav-link__short" aria-hidden="true">{short}</span>
     </Link>
   );
 
@@ -88,7 +93,8 @@ const Navbar = () => {
       <header className="mobile-header">
         <Link to="/" className="nav-logo"><Logo /> <span className="logo-text">Arabiti</span></Link>
         <div className="mobile-header__actions">
-          {toggles}
+          <div className="not-on-phone mobile-header__toggles">{toggles}</div>
+          <ReadingPanel />
           <Link to="/profile" className={`icon-toggle ${isActive('/profile') ? 'is-on' : ''}`} aria-label="Profil" title="Profil">
             <User size={18} />
           </Link>
@@ -99,9 +105,8 @@ const Navbar = () => {
         <div className="navbar-container">
           <Link to="/" className="nav-logo desktop-only"><Logo /> <span className="logo-text">Arabiti</span></Link>
           <div className="nav-links">
-            {SECTIONS.map((s) => link(s.path, s.label, s.icon))}
-            {link('/examen', 'Examens', GraduationCap, 'not-on-phone')}
-            {link('/profile', userName || 'Profil', User, 'desktop-only')}
+            {SECTIONS.map((s) => link(s.path, s.label, s.icon, s.short))}
+            {link('/profile', userName || 'Profil', User, undefined, 'desktop-only')}
           </div>
           <div className="nav-foot desktop-only">
             {streak > 1 && (

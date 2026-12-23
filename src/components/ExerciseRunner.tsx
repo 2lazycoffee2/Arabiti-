@@ -69,7 +69,7 @@ export const ExerciseRunner = ({ exercises, texts, attemptKey, onAnswered, onFin
   }, [revealed]);
 
   return (
-    <div className="ex-run" ref={top}>
+    <div className="ex-run" ref={top} data-session>
       <div className="ex-run__progress">
         <div
           className="ex-run__bar"

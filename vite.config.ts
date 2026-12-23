@@ -7,9 +7,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      // L'enregistrement est fait par src/utils/update.ts, qui choisit aussi le
+      // moment de recharger la page.
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png}'],
         // L'audio pèse plusieurs dizaines de Mo : l'imposer à l'installation
         // serait absurde. Chaque clip est gardé à sa première écoute, et reste

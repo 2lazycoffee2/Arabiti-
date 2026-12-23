@@ -4,6 +4,7 @@ import { remarkTables } from '../utils/remarkTables';
 import { Lightbulb, AlertTriangle, Info } from 'lucide-react';
 import { MixedText, ArabicText } from './ArabicText';
 import SpeakButton from './SpeakButton';
+import { LessonTable } from './LessonTable';
 import { isArabicOnly, isMarkOnly } from '../utils/richText';
 import { hasAudio } from '../utils/speech';
 import { LETTER_NAMES } from '../data/letterNames';
@@ -163,9 +164,7 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
 
           code: ({ children }) => <code className="lesson-code">{children}</code>,
 
-          table: ({ children }) => (
-            <div className="lesson-table-wrap"><table className="lesson-table">{children}</table></div>
-          ),
+          table: ({ children }) => <LessonTable>{children}</LessonTable>,
           th: ({ children }) => <th><MixedText>{children}</MixedText></th>,
           td: ({ children }) => {
             const text = plain(children).trim();

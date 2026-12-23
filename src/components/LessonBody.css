@@ -168,8 +168,40 @@
 .lesson-table td.is-arabic { white-space: nowrap; }
 .td-ar { display: inline-flex; align-items: center; gap: .4rem; }
 
+/* Lignes dépliées, quand même ainsi le tableau ne tient pas (voir LessonTable). */
+.is-stacked .lesson-table, .is-stacked .lesson-table tbody { display: block; }
+.is-stacked .lesson-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-stacked .lesson-table tbody tr {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem;
+  padding: .6rem .75rem; border-bottom: 1px solid var(--pk-border);
+}
+.is-stacked .lesson-table tbody tr:last-child { border-bottom: 0; }
+.is-stacked .lesson-table td, .is-stacked .lesson-table td:first-child { padding: 0; border: 0; text-align: left !important; }
+.is-stacked .lesson-table td::before {
+  content: attr(data-label); display: block;
+  font-size: .74rem; line-height: 1.4; color: var(--pk-text-secondary);
+}
+.is-stacked .lesson-table td:first-child { flex-basis: 100%; font-weight: 600; }
+.is-stacked .lesson-table td:first-child::before { display: none; }
+.is-stacked .lesson-table td:empty { display: none; }
+
+/* Sur téléphone, un tableau doit tenir dans l'écran : une colonne coupée est
+   une colonne que personne ne lit. On récupère la place des boutons d'écoute,
+   en rendant toute la case tactile, et on laisse les textes passer à la ligne. */
 @media (max-width: 640px) {
-  .lesson-table { font-size: .9rem; }
-  .lesson-table thead th, .lesson-table td { padding: var(--sp-2); }
+  .lesson-table { font-size: .88rem; line-height: 1.45; }
+  .lesson-table thead th { white-space: normal; font-size: .78rem; line-height: 1.3; vertical-align: bottom; }
+  .lesson-table thead th, .lesson-table td { padding: .45rem .4rem; }
+  .lesson-table td:first-child, .lesson-table th:first-child { padding-left: .6rem; }
+  .lesson-table td.is-arabic { position: relative; white-space: normal; }
+  .lesson-table .arabic-text { font-size: 1.25rem !important; line-height: 1.6; }
+  .td-ar { gap: .15rem; }
+  .td-ar .speak {
+    width: 1rem; height: 1rem; min-width: 0; padding: 0;
+    border: 0; background: none; color: var(--pk-text-secondary);
+  }
+  .td-ar .speak.is-playing { color: var(--pk-primary-ink); }
+  .td-ar .speak svg { width: 12px; height: 12px; }
+  .td-ar .speak::after { content: ''; position: absolute; inset: 0; }
   .lesson-h2 { margin-top: var(--sp-6); }
 }

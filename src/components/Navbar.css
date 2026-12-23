@@ -133,11 +133,16 @@
 
 .mobile-header .nav-logo { margin-bottom: 0; padding: 0; }
 .mobile-header__actions { display: flex; gap: var(--sp-2); }
-.mobile-header__actions .icon-toggle { width: 40px; }
-.mobile-header__actions .icon-toggle span { display: none; }
+.mobile-header__toggles { display: flex; gap: var(--sp-2); }
+.mobile-header__toggles .icon-toggle { padding: 0 var(--sp-3); }
+.nav-link__short { display: none; }
 
 /* ═══ Mobile ═══════════════════════════════════════════════════════════ */
-@media (max-width: 599px) { .not-on-phone { display: none !important; } }
+@media (max-width: 599px) {
+  .not-on-phone { display: none !important; }
+  .nav-link__full { display: none; }
+  .nav-link__short { display: block; }
+}
 
 @media (max-width: 1024px) {
   .desktop-only { display: none !important; }

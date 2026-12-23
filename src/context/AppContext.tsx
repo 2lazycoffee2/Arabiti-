@@ -20,9 +20,12 @@ import {
   recordQuizRun,
   readStory,
   addStudyTime,
+  traceLetter,
   isLessonPassed,
   passedLessonIds,
 } from '../utils/progress';
+import { mergeProgress } from '../utils/backup';
+import type { Backup } from '../utils/backup';
 
 interface AppContextType {
   showTashkeel: boolean;
@@ -54,6 +57,10 @@ interface AppContextType {
   submitLesson: (lessonId: string, score: number, total: number, vocabIds?: string[]) => void;
   submitExam: (level: Level, attempt: Omit<ExamAttempt, 'at'>) => void;
   submitQuiz: (run: Omit<QuizRun, 'at'>) => void;
+  /** Une lettre vient d'être tracée de mémoire. */
+  submitTrace: (letterId: string) => void;
+  /** Fond une sauvegarde dans la progression présente. */
+  restore: (backup: Backup) => void;
   resetData: () => void;
 }
 
@@ -142,6 +149,15 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     setProgress((p) => readStory(p, id, (LEXICON.stories as Record<string, string[]>)[id] ?? []));
   }, []);
 
+  const submitTrace = useCallback((letterId: string) => {
+    setProgress((p) => traceLetter(p, letterId));
+  }, []);
+
+  const restore = useCallback((backup: Backup) => {
+    setProgress((p) => mergeProgress(p, backup.progress));
+    setUserName((name) => name || backup.name);
+  }, []);
+
   const toggleLightDark = useCallback(() => {
     setTheme((t) => THEME_PAIRS[t] ?? 'light');
   }, []);
@@ -172,7 +188,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         completedStories: progress.stories,
         completeStory,
         review, setKnown, submitLesson, submitExam, submitQuiz,
-        resetData,
+        submitTrace, restore, resetData,
       }}
     >
       {children}

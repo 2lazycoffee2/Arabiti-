@@ -6,7 +6,7 @@
    ancienne leçon renvoie à celle qui en reprend le contenu.
 ────────────────────────────────────────────────────────────────────────── */
 
-import type { LessonResult } from './progress';
+import type { LessonResult } from './progress.ts';
 
 const RENAMED: Record<string, string> = {
   'debutant-l1': 'a1-01', 'debutant-l2': 'a1-02', 'debutant-l3': 'a1-03', 'debutant-l4': 'a1-04',

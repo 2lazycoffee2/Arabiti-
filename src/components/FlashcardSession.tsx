@@ -102,7 +102,7 @@ export const FlashcardSession = ({ words, reverse, onClose, onAgain }: Props) =>
   const details = word.plural ?? word.present ?? word.feminine;
 
   return (
-    <div className="flash">
+    <div className="flash" data-session>
       <div className="ex-run__progress">
         <div className="ex-run__bar"><i style={{ width: `${(index / steps.length) * 100}%` }} /></div>
         <button type="button" className="ex-link" onClick={onClose}>Arrêter</button>

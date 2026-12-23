@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import { Check, Download, Upload } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import SpeakButton from '../components/SpeakButton';
 import { Glyph } from '../components/glyphNames';
@@ -18,6 +18,10 @@ import {
 } from '../utils/progress';
 import { VOICES } from '../utils/speech';
 import type { Theme } from '../utils/theme';
+import { describeBackup, makeBackup, readBackup } from '../utils/backup';
+import type { Backup } from '../utils/backup';
+import { safeGetItem, safeSetItem } from '../utils/storage';
+import { dayKey } from '../utils/progress';
 import './Profile.css';
 
 const THEMES: { id: Theme; label: string; tone: string }[] = [
@@ -127,6 +131,7 @@ const Profile = () => {
         </ul>
       </section>
 
+      <Backups />
       <Settings />
       <Danger lessons={completedLessons.length} />
     </div>
@@ -178,6 +183,103 @@ const Memory = ({ label, unit, ids, domain }: { label: string; unit: string; ids
         {parts.map((p) => <span key={p.key}><i className={`is-${p.key}`} /> {p.n} {p.name}</span>)}
       </p>
     </div>
+  );
+};
+
+/* ─── Sauvegarde ───────────────────────────────────────────────────────── */
+
+const LAST_BACKUP = 'arabiti-derniere-sauvegarde';
+
+const Backups = () => {
+  const { progress, userName, restore } = useAppContext();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const [found, setFound] = useState<Backup | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [last, setLast] = useState(() => safeGetItem(LAST_BACKUP));
+
+  const save = async () => {
+    const name = `arabiti-${dayKey()}.json`;
+    const file = new File([JSON.stringify(makeBackup(progress, userName))], name, { type: 'application/json' });
+    // Demande au navigateur de ne pas effacer ces données faute de place.
+    void navigator.storage?.persist?.().catch(() => false);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = name;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    const today = dayKey();
+    safeSetItem(LAST_BACKUP, today);
+    setLast(today);
+    setMessage(`Fichier « ${name} » enregistré. Envoyez-le-vous, ou gardez-le dans un espace en ligne.`);
+  };
+
+  const open = async (file: File | undefined) => {
+    if (!file) return;
+    const backup = readBackup(await file.text().catch(() => ''));
+    if (!backup) {
+      setMessage('Ce fichier n’est pas une sauvegarde d’Arabiti. Votre progression n’a pas changé.');
+      return;
+    }
+    setMessage(null);
+    setFound(backup);
+    dialog.current?.showModal();
+  };
+
+  const content = found && describeBackup(found);
+  return (
+    <section>
+      <h2>Sauvegarde</h2>
+      <p className="muted backup__intro">
+        Votre progression n’existe que dans ce navigateur. Un fichier la met à
+        l’abri, et permet de la retrouver sur un autre appareil.
+        {last && ` Dernière sauvegarde\u00A0: ${formatDay(last)}.`}
+      </p>
+      <div className="backup__actions">
+        <button type="button" className="btn btn--primary" onClick={() => void save()}>
+          <Download size={17} /> Sauvegarder
+        </button>
+        <button type="button" className="btn btn--ghost" onClick={() => picker.current?.click()}>
+          <Upload size={17} /> Reprendre une sauvegarde
+        </button>
+        <input
+          ref={picker}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={(e) => { void open(e.target.files?.[0]); e.target.value = ''; }}
+        />
+      </div>
+      {message && <p className="backup__message" role="status">{message}</p>}
+
+      <dialog ref={dialog} className="dialog" onClose={() => setFound(null)} aria-labelledby="backup-title">
+        {found && content && (
+          <>
+            <h2 id="backup-title">Reprendre cette sauvegarde&#8239;?</h2>
+            <p>
+              {found.name && `${found.name}, le `}{found.name ? formatDay(found.at) : `Fichier du ${formatDay(found.at)}`}&nbsp;:{' '}
+              {plural(content.lessons, 'leçon validée', 'leçons validées')}, {plural(content.words, 'mot')} en
+              révision, {plural(content.days, 'jour')} de travail.
+            </p>
+            <p>Elle s’ajoute à ce que vous avez déjà ici. Le meilleur des deux est gardé, rien n’est perdu.</p>
+            <div className="dialog__actions">
+              <button type="button" className="btn btn--ghost" onClick={() => dialog.current?.close()}>Annuler</button>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => {
+                  restore(found);
+                  dialog.current?.close();
+                  setMessage('Sauvegarde reprise. Votre progression est à jour.');
+                }}
+              >
+                Reprendre
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
+    </section>
   );
 };
 

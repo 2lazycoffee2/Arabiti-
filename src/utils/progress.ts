@@ -7,9 +7,9 @@
    n'écrivait jamais : les statistiques affichées étaient donc fictives.
 ────────────────────────────────────────────────────────────────────────── */
 
-import { safeGetJSON, safeSetJSON, safeGetItem, safeRemoveItem } from './storage';
-import { migrateLessonIds, REMOVED_WORDS } from './migration';
-import type { Level } from '../types/lesson';
+import { safeGetJSON, safeSetJSON, safeGetItem, safeRemoveItem } from './storage.ts';
+import { migrateLessonIds, REMOVED_WORDS } from './migration.ts';
+import type { Level } from '../types/lesson.ts';
 
 export const PROGRESS_KEY = 'arabiti-progress';
 const PROGRESS_VERSION = 3;
@@ -81,6 +81,8 @@ export type ProgressState = {
   /** Les 50 dernières sessions de quiz. */
   quizzes: QuizRun[];
   exams: Partial<Record<Level, ExamRecord>>;
+  /** Lettres déjà tracées de mémoire. */
+  traced: string[];
 };
 
 export type SrsDomain = 'vocab' | 'verb' | 'letter';
@@ -121,10 +123,11 @@ export const emptyProgress = (): ProgressState => ({
   stories: [],
   quizzes: [],
   exams: {},
+  traced: [],
 });
 
 /** Complète un état partiel ou issu d'une version antérieure. */
-const normalize = (raw: Partial<ProgressState> | null): ProgressState => {
+export const normalize = (raw: Partial<ProgressState> | null): ProgressState => {
   const base = emptyProgress();
   if (!raw || typeof raw !== 'object') return base;
   const srs = { ...(raw.srs ?? {}) };
@@ -145,6 +148,7 @@ const normalize = (raw: Partial<ProgressState> | null): ProgressState => {
     stories: Array.isArray(raw.stories) ? raw.stories : [],
     quizzes: Array.isArray(raw.quizzes) ? raw.quizzes.slice(-50) : [],
     exams: raw.exams ?? {},
+    traced: Array.isArray(raw.traced) ? raw.traced : [],
   };
 };
 
@@ -260,6 +264,7 @@ export const XP = {
   reviewCorrect: 3,
   reviewWrong: 1,
   quizCorrect: 3,
+  letterTraced: 2,
   story: 15,
 } as const;
 
@@ -406,6 +411,13 @@ export const readStory = (
     XP.story,
   );
 };
+
+/** Une lettre tracée de mémoire. */
+export const traceLetter = (state: ProgressState, id: string): ProgressState =>
+  withActivity(
+    state.traced.includes(id) ? state : { ...state, traced: [...state.traced, id] },
+    XP.letterTraced,
+  );
 
 /* ─── Lectures dérivées ────────────────────────────────────────────────── */
 
