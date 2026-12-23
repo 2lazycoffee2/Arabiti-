@@ -18,8 +18,10 @@ export type RichToken =
 
 const LETTER = '\\u0621-\\u064A\\u0671';
 
+// Le premier groupe tient lieu de « non précédé de » : l'assertion arrière
+// (`(?<!…)`) fait échouer toute la page sur les iPhone d'avant iOS 16.4.
 const ISOLATED = new RegExp(
-  `(?<![${LETTER}\\p{M}])[\\u0640\\u25CC]?(\\p{M}+)\\u0640?(?![${LETTER}\\p{M}])`,
+  `(^|[^${LETTER}\\p{M}\\u0640])[\\u0640\\u25CC]?(\\p{M}+)\\u0640?(?![${LETTER}\\p{M}])`,
   'u',
 );
 
@@ -77,8 +79,9 @@ function splitMarks(text: string): RichToken[] {
   while (rest) {
     const m = ISOLATED.exec(rest);
     if (!m) break;
-    if (m.index > 0) out.push(...splitArabic(rest.slice(0, m.index)));
-    out.push({ kind: 'mark', value: m[1] });
+    const start = m.index + m[1].length;
+    if (start > 0) out.push(...splitArabic(rest.slice(0, start)));
+    out.push({ kind: 'mark', value: m[2] });
     rest = rest.slice(m.index + m[0].length);
   }
   if (rest) out.push(...splitArabic(rest));
