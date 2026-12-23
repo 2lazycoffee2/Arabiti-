@@ -114,7 +114,10 @@ const LessonView = ({ lesson }: { lesson: Lesson }) => {
         )}
       </div>
 
-      <div className="glass-panel" style={{ minHeight: '420px', padding: 'clamp(1.2rem, 4vw, 2rem)' }}>
+      <div
+        className="glass-panel lesson-panel"
+        style={{ minHeight: '420px', padding: 'var(--sp-4)' }}
+      >
         {activeTab === 'content' ? (
           <LessonBody markdown={lesson.content} />
         ) : result ? (

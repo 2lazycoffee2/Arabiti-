@@ -14,34 +14,92 @@
 }
 
 /* ─── Sommaire ──────────────────────────────────────────────────────── */
+/* Collant sous l'en-tête : on garde le plan sous la main pendant la lecture.
+   Ce sont des boutons, pas des ancres — en HashRouter un href="#x" ferait
+   croire au routeur à un changement de page. */
 .lesson-toc {
-  margin-bottom: var(--sp-6);
-  padding: var(--sp-4);
-  border-radius: var(--r-md);
-  background: var(--pk-surface-solid);
-  border: 1px solid var(--pk-border);
+  position: sticky;
+  /* Sous l'en-tête fixe de l'application, sinon les pastilles passent
+     dessous et deviennent incliquables dès qu'on fait défiler. */
+  top: var(--app-header-h, 60px);
+  z-index: 5;
+  margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) var(--sp-5);
+  padding: var(--sp-3) var(--sp-4);
+  background: color-mix(in srgb, var(--pk-surface-solid) 94%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pk-border);
 }
+
 .lesson-toc__head {
-  display: flex; align-items: center; gap: var(--sp-2);
-  font-size: .74rem; font-weight: 700; letter-spacing: .07em;
-  text-transform: uppercase; color: var(--pk-text-secondary);
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--pk-text-secondary);
   margin-bottom: var(--sp-2);
 }
+
 .lesson-toc ol {
-  margin: 0; padding: 0; list-style: none;
-  display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2);
-  counter-reset: toc;
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+  /* Défilement horizontal plutôt que retour à la ligne : la barre garde une
+     hauteur constante, même sur une leçon à huit sections. */
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  /* Barre masquée : un dégradé sur le bord droit suffit à dire qu'il reste
+     des sections, sans ajouter un trait épais sous les pastilles. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
 }
-.lesson-toc li { counter-increment: toc; }
-.lesson-toc a {
-  display: inline-flex; align-items: baseline; gap: .4rem;
-  padding: .25rem .7rem; border-radius: 999px;
-  background: var(--pk-surface); border: 1px solid var(--pk-border);
-  font-size: .82rem; color: var(--pk-text-secondary);
+
+.lesson-toc ol::-webkit-scrollbar { display: none; }
+
+/* Sans débordement, pas de dégradé à droite : le masque s'efface. */
+.lesson-toc ol:not(:hover) { scroll-behavior: smooth; }
+
+.lesson-toc li { scroll-snap-align: start; }
+
+.lesson-toc button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  white-space: nowrap;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface);
+  color: var(--pk-text-secondary);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
   transition: all var(--t-fast);
 }
-.lesson-toc a::before { content: counter(toc); font-weight: 700; color: var(--pk-primary); font-size: .74rem; }
-.lesson-toc a:hover { border-color: var(--pk-primary); color: var(--pk-text-primary); }
+
+.lesson-toc button:hover {
+  border-color: var(--pk-primary);
+  color: var(--pk-text-primary);
+}
+
+.lesson-toc button.is-active {
+  background: var(--pk-primary);
+  border-color: var(--pk-primary);
+  color: #fff;
+}
+
+.lesson-toc__num {
+  font-size: .68rem;
+  font-weight: 800;
+  opacity: .75;
+}
+
+.lesson-toc button.is-active .lesson-toc__num { opacity: .9; }
 
 /* ─── Titres ────────────────────────────────────────────────────────── */
 .lesson-h2 {
@@ -51,10 +109,22 @@
   font-size: 1.32rem;
   color: var(--pk-text-primary);
   border-bottom: 2px solid var(--pk-border);
-  scroll-margin-top: 5rem;
+  /* Dégage l'en-tête fixe *et* la barre du sommaire. */
+  scroll-margin-top: 9.5rem;
 }
 .lesson-body > :first-child.lesson-h2,
 .lesson-toc + .lesson-h2 { margin-top: 0; }
+
+/* Filet coloré devant les titres ordinaires : un repère de section discret,
+   là où les encadrés portent une icône. */
+.lesson-h2__rule {
+  width: 3px;
+  height: 1.1em;
+  flex-shrink: 0;
+  margin-top: .18em;
+  border-radius: 2px;
+  background: var(--pk-primary);
+}
 
 /* Un titre qui annonce une astuce ou un piège devient un encadré coloré :
    on repère d'un coup d'œil ce qui est une règle et ce qui est un avertissement. */
@@ -239,4 +309,12 @@
   padding: .05rem .4rem; border-radius: 999px;
   background: var(--pk-surface-solid);
   border: 1px solid var(--pk-border);
+}
+
+/* Le panneau ne doit pas rogner la barre collante du sommaire. */
+.lesson-panel { overflow: visible; }
+.lesson-panel > * { padding-inline: var(--sp-2); }
+@media (min-width: 720px) {
+  .lesson-panel { padding: var(--sp-5) !important; }
+  .lesson-toc { margin-inline: calc(var(--sp-5) * -1); padding-inline: var(--sp-5); }
 }

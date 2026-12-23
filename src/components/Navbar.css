@@ -1,3 +1,6 @@
+/* Hauteur de l'en-tête fixe : le sommaire des leçons s'y accroche. */
+:root { --app-header-h: 60px; }
+
 /* ═══════════════════════════════════════════════════════════════════════
    Navigation — barre latérale au-delà de 1024 px, barre basse en dessous.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -157,7 +160,7 @@
   display: none;
   position: fixed;
   inset: 0 0 auto 0;
-  height: 60px;
+  height: var(--app-header-h);
   z-index: 1000;
   padding: 0 var(--sp-4);
   align-items: center;
