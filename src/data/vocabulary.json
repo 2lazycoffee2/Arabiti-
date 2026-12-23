@@ -2,721 +2,1137 @@
   {
     "id": "v1",
     "arabic": "مَرْحَبًا",
-    "transliteration": "Marḥaba",
+    "transliteration": "marḥaban",
     "translation": "Bonjour",
     "category": "Salutations",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v2",
     "arabic": "شُكْرًا",
-    "transliteration": "Shukran",
+    "transliteration": "shukran",
     "translation": "Merci",
     "category": "Salutations",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v3",
     "arabic": "نَعَمْ",
-    "transliteration": "Na‘am",
+    "transliteration": "naʿam",
     "translation": "Oui",
     "category": "Bases",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v4",
     "arabic": "لا",
-    "transliteration": "Laa",
+    "transliteration": "l",
     "translation": "Non",
     "category": "Bases",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v5",
-    "arabic": "ٱسْمِي",
-    "transliteration": "Ismi",
+    "arabic": "اِسْمِي",
+    "transliteration": "ismī",
     "translation": "Mon nom",
     "category": "Présentation",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v6",
     "arabic": "مَدِينَة",
-    "transliteration": "Madina",
+    "transliteration": "madīna",
     "translation": "Ville",
     "category": "Lieux",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v7",
     "arabic": "صَبَاحُ ٱلْخَيْرِ",
-    "transliteration": "Ṣabāḥ al-khayr",
+    "transliteration": "ṣabāḥu l-khayri",
     "translation": "Bonjour (Matin)",
     "category": "Salutations",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v8",
     "arabic": "كَيْفَ حَالُكَ؟",
-    "transliteration": "Kayf ḥāluk?",
+    "transliteration": "kayfa ḥāluka?",
     "translation": "Comment ça va ?",
     "category": "Salutations",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v9",
-    "arabic": "بِخَيْرٍ",
-    "transliteration": "Bikhayr",
+    "arabic": "بِخَيْر",
+    "transliteration": "bikhayr",
     "translation": "Bien (réponse à comment ça va)",
     "category": "Salutations",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v10",
     "arabic": "مِنْ فَضْلِكَ",
-    "transliteration": "Min fadlik",
+    "transliteration": "min faḍlika",
     "translation": "S'il te plaît",
     "category": "Bases",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v11",
     "arabic": "عَفْوًا",
-    "transliteration": "‘Afwan",
+    "transliteration": "ʿafw",
     "translation": "De rien / Pardon",
     "category": "Bases",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v12",
     "arabic": "مَعَ ٱلسَّلَامَةِ",
-    "transliteration": "Ma‘a as-salāma",
+    "transliteration": "maʿa s-salāmati",
     "translation": "Au revoir",
     "category": "Salutations",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v13",
-    "arabic": "ٱلْيَوْمِ",
-    "transliteration": "Al-yawm",
+    "arabic": "اليَوْمَ",
+    "transliteration": "al-yawma",
     "translation": "Aujourd'hui",
     "category": "Temps",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v14",
     "arabic": "غَدًا",
-    "transliteration": "Ghadan",
+    "transliteration": "ghadan",
     "translation": "Demain",
     "category": "Temps",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v15",
     "arabic": "أَمْسِ",
-    "transliteration": "Ams",
+    "transliteration": "ʾamsi",
     "translation": "Hier",
     "category": "Temps",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v16",
-    "arabic": "مَاءٌ",
-    "transliteration": "Maa'",
+    "arabic": "مَاء",
+    "transliteration": "māʾ",
     "translation": "Eau",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v17",
-    "arabic": "خُبْزٌ",
-    "transliteration": "Khubz",
+    "arabic": "خُبْز",
+    "transliteration": "khubz",
     "translation": "Pain",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v18",
-    "arabic": "قَهْوَةٌ",
-    "transliteration": "Qahwa",
+    "arabic": "قَهْوَة",
+    "transliteration": "qahwa",
     "translation": "Café",
     "category": "Boissons",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v19",
-    "arabic": "شَايٌ",
-    "transliteration": "Shaay",
+    "arabic": "شَاي",
+    "transliteration": "shāy",
     "translation": "Thé",
     "category": "Boissons",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v20",
-    "arabic": "كِتَابٌ",
-    "transliteration": "Kitaab",
+    "arabic": "كِتَاب",
+    "transliteration": "kitāb",
     "translation": "Livre",
     "category": "Objets",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v21",
-    "arabic": "قَلَمٌ",
-    "transliteration": "Qalam",
+    "arabic": "قَلَم",
+    "transliteration": "qalam",
     "translation": "Stylo",
     "category": "Objets",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v22",
-    "arabic": "سَيَّارَةٌ",
-    "transliteration": "Sayyaara",
+    "arabic": "سَيَّارَة",
+    "transliteration": "sayyāra",
     "translation": "Voiture",
     "category": "Transports",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v23",
-    "arabic": "قِطَارٌ",
-    "transliteration": "Qiṭār",
+    "arabic": "قِطَار",
+    "transliteration": "qiṭār",
     "translation": "Train",
     "category": "Transports",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v24",
-    "arabic": "طَائِرَةٌ",
-    "transliteration": "Ṭā'ira",
+    "arabic": "طَائِرَة",
+    "transliteration": "ṭāʾira",
     "translation": "Avion",
     "category": "Transports",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v25",
-    "arabic": "مَطَارٌ",
-    "transliteration": "Maṭār",
+    "arabic": "مَطَار",
+    "transliteration": "maṭār",
     "translation": "Aéroport",
     "category": "Lieux",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v26",
-    "arabic": "فُنْدُقٌ",
-    "transliteration": "Funduq",
+    "arabic": "فُنْدُق",
+    "transliteration": "funduq",
     "translation": "Hôtel",
     "category": "Lieux",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v27",
-    "arabic": "مُسْتَشْفًى",
-    "transliteration": "Mustashfa",
+    "arabic": "مُسْتَشْفَى",
+    "transliteration": "mustashfā",
     "translation": "Hôpital",
     "category": "Lieux",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v28",
-    "arabic": "كَبِيرٌ",
-    "transliteration": "Kabīr",
+    "arabic": "كَبِير",
+    "transliteration": "kabīr",
     "translation": "Grand",
     "category": "Adjectifs",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v29",
-    "arabic": "صَغِيرٌ",
-    "transliteration": "Ṣaghīr",
+    "arabic": "صَغِير",
+    "transliteration": "ṣaghīr",
     "translation": "Petit",
     "category": "Adjectifs",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v30",
-    "arabic": "جَمِيلٌ",
-    "transliteration": "Jamīl",
+    "arabic": "جَمِيل",
+    "transliteration": "jamīl",
     "translation": "Beau / Magnifique",
     "category": "Adjectifs",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v31",
-    "arabic": "جَيِّدٌ",
-    "transliteration": "Jayyid",
+    "arabic": "جَيِّد",
+    "transliteration": "jayyid",
     "translation": "Bon",
     "category": "Adjectifs",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v32",
-    "arabic": "سَيِّئٌ",
-    "transliteration": "Sayyi'",
+    "arabic": "سَيِّئ",
+    "transliteration": "sayyiʾ",
     "translation": "Mauvais",
     "category": "Adjectifs",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v33",
-    "arabic": "سَعِيدٌ",
-    "transliteration": "Sa‘īd",
+    "arabic": "سَعِيد",
+    "transliteration": "saʿīd",
     "translation": "Heureux",
     "category": "Émotions",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v34",
-    "arabic": "حَزِينٌ",
-    "transliteration": "Ḥazīn",
+    "arabic": "حَزِين",
+    "transliteration": "ḥazīn",
     "translation": "Triste",
     "category": "Émotions",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v35",
-    "arabic": "رَجُلٌ",
-    "transliteration": "Rajul",
+    "arabic": "رَجُل",
+    "transliteration": "rajul",
     "translation": "Homme",
     "category": "Personnes",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v36",
-    "arabic": "ٱمْرَأَةٌ",
-    "transliteration": "Imra'a",
+    "arabic": "اِمْرَأَة",
+    "transliteration": "imraʾa",
     "translation": "Femme",
     "category": "Personnes",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v37",
-    "arabic": "وَلَدٌ",
-    "transliteration": "Walad",
+    "arabic": "وَلَد",
+    "transliteration": "walad",
     "translation": "Garçon",
     "category": "Personnes",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v38",
-    "arabic": "بِنْتٌ",
-    "transliteration": "Bint",
+    "arabic": "بِنْت",
+    "transliteration": "bint",
     "translation": "Fille",
     "category": "Personnes",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v39",
-    "arabic": "أَبٌ",
-    "transliteration": "Ab",
+    "arabic": "أَب",
+    "transliteration": "ʾab",
     "translation": "Père",
     "category": "Famille",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v40",
     "arabic": "أُمٌّ",
-    "transliteration": "Umm",
+    "transliteration": "ʾummun",
     "translation": "Mère",
     "category": "Famille",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v41",
-    "arabic": "وَاحِدٌ",
-    "transliteration": "Waahid",
+    "arabic": "وَاحِد",
+    "transliteration": "wāḥid",
     "translation": "Un",
     "category": "Nombres",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v42",
-    "arabic": "ٱثْنَانِ",
-    "transliteration": "Ithnaan",
+    "arabic": "اِثْنَانِ",
+    "transliteration": "ithnāni",
     "translation": "Deux",
     "category": "Nombres",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v43",
-    "arabic": "ثَلَاثَةٌ",
-    "transliteration": "Thalaatha",
+    "arabic": "ثَلَاثَة",
+    "transliteration": "thalātha",
     "translation": "Trois",
     "category": "Nombres",
-    "mastery": 0
+    "level": "débutant"
   },
   {
     "id": "v44",
     "arabic": "أَكَلَ",
-    "transliteration": "Akala",
+    "transliteration": "ʾakala",
     "translation": "Manger (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v45",
     "arabic": "شَرِبَ",
-    "transliteration": "Shariba",
+    "transliteration": "shariba",
     "translation": "Boire (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v46",
     "arabic": "ذَهَبَ",
-    "transliteration": "Dhahaba",
+    "transliteration": "dhahaba",
     "translation": "Aller (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v47",
     "arabic": "قَرَأَ",
-    "transliteration": "Qara'a",
-    "translation": "Lire ",
+    "transliteration": "qaraʾa",
+    "translation": "Lire",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v48",
     "arabic": "كَتَبَ",
-    "transliteration": "Kataba",
-    "translation": "Écrire ",
+    "transliteration": "kataba",
+    "translation": "Écrire",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v49",
     "arabic": "أَيْنَ",
-    "transliteration": "Ayna",
+    "transliteration": "ʾayna",
     "translation": "Où",
     "category": "Questions",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v50",
     "arabic": "مَتَى",
-    "transliteration": "Matā",
+    "transliteration": "matā",
     "translation": "Quand",
     "category": "Questions",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v51",
-    "arabic": "حَلِيبٌ",
-    "transliteration": "Ḥalīb",
+    "arabic": "حَلِيب",
+    "transliteration": "ḥalīb",
     "translation": "Lait",
     "category": "Boissons",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v52",
-    "arabic": "فَاكِهَةٌ",
-    "transliteration": "Fākiha",
+    "arabic": "فَاكِهَة",
+    "transliteration": "fākiha",
     "translation": "Fruit",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v53",
-    "arabic": "خُضَارٌ",
-    "transliteration": "Khuḍār",
+    "arabic": "خُضَار",
+    "transliteration": "khuḍār",
     "translation": "Légumes",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v54",
-    "arabic": "دَجَاجٌ",
-    "transliteration": "Dajāj",
+    "arabic": "دَجَاج",
+    "transliteration": "dajāj",
     "translation": "Poulet",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v55",
-    "arabic": "سَمَكٌ",
-    "transliteration": "Samak",
+    "arabic": "سَمَك",
+    "transliteration": "samak",
     "translation": "Poisson",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v56",
-    "arabic": "قَمِيصٌ",
-    "transliteration": "Qamīṣ",
+    "arabic": "قَمِيص",
+    "transliteration": "qamīṣ",
     "translation": "Chemise",
     "category": "Vêtements",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v57",
-    "arabic": "سِرْوَالٌ",
-    "transliteration": "Sirwāl",
+    "arabic": "سِرْوَال",
+    "transliteration": "sirwāl",
     "translation": "Pantalon",
     "category": "Vêtements",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v58",
-    "arabic": "فُسْتَانٌ",
-    "transliteration": "Fustān",
+    "arabic": "فُسْتَان",
+    "transliteration": "fustān",
     "translation": "Robe",
     "category": "Vêtements",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v59",
-    "arabic": "حِذَاءٌ",
-    "transliteration": "Ḥidhā'",
+    "arabic": "حِذَاء",
+    "transliteration": "ḥidhāʾ",
     "translation": "Chaussures",
     "category": "Vêtements",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v60",
-    "arabic": "مَعْطَفٌ",
-    "transliteration": "Ma'ṭaf",
+    "arabic": "مِعْطَف",
+    "transliteration": "miʿṭaf",
     "translation": "Manteau",
     "category": "Vêtements",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v61",
-    "arabic": "بَحْرٌ",
-    "transliteration": "Baḥr",
+    "arabic": "بَحْر",
+    "transliteration": "baḥr",
     "translation": "Mer",
     "category": "Nature",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v62",
-    "arabic": "جَبَلٌ",
-    "transliteration": "Jabal",
+    "arabic": "جَبَل",
+    "transliteration": "jabal",
     "translation": "Montagne",
     "category": "Nature",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v63",
-    "arabic": "شَمْسٌ",
-    "transliteration": "Shams",
+    "arabic": "شَمْس",
+    "transliteration": "shams",
     "translation": "Soleil",
     "category": "Nature",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v64",
-    "arabic": "قَمَرٌ",
-    "transliteration": "Qamar",
+    "arabic": "قَمَر",
+    "transliteration": "qamar",
     "translation": "Lune",
     "category": "Nature",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v65",
-    "arabic": "مَدْرَسَةٌ",
-    "transliteration": "Madrasa",
+    "arabic": "مَدْرَسَة",
+    "transliteration": "madrasa",
     "translation": "École",
     "category": "Lieux",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v66",
     "arabic": "نَامَ",
-    "transliteration": "Nāma",
+    "transliteration": "nāma",
     "translation": "Dormir (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v67",
     "arabic": "جَلَسَ",
-    "transliteration": "Jalasa",
+    "transliteration": "jalasa",
     "translation": "S'asseoir (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v68",
     "arabic": "وَقَفَ",
-    "transliteration": "Waqafa",
+    "transliteration": "waqafa",
     "translation": "Se tenir debout (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v69",
     "arabic": "سَافَرَ",
-    "transliteration": "Sāfara",
+    "transliteration": "sāfara",
     "translation": "Voyager (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v70",
     "arabic": "دَرَسَ",
-    "transliteration": "Darasa",
+    "transliteration": "darasa",
     "translation": "Étudier (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v71",
-    "arabic": "أَكَلَ",
-    "transliteration": "Akala",
-    "translation": "Manger (Verbe)",
+    "arabic": "رَكَضَ",
+    "transliteration": "rakaḍa",
+    "translation": "Courir",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v72",
-    "arabic": "شَرِبَ",
-    "transliteration": "Shariba",
-    "translation": "Boire (Verbe)",
+    "arabic": "طَبَخَ",
+    "transliteration": "ṭabakha",
+    "translation": "Cuisiner",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v73",
     "arabic": "كَلَّمَ",
-    "transliteration": "Kallama",
+    "transliteration": "kallama",
     "translation": "Parler (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v74",
     "arabic": "سَمِعَ",
-    "transliteration": "Sami'a",
+    "transliteration": "samiʿa",
     "translation": "Entendre (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v75",
     "arabic": "رَأَى",
-    "transliteration": "Ra'a",
+    "transliteration": "raʾā",
     "translation": "Voir (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v76",
     "arabic": "عَمِلَ",
-    "transliteration": "Amila",
+    "transliteration": "ʿamila",
     "translation": "Travailler (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v77",
     "arabic": "لَعِبَ",
-    "transliteration": "La'iba",
+    "transliteration": "laʿiba",
     "translation": "Jouer (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v78",
-    "arabic": "قَرَأَ",
-    "transliteration": "Qara'a",
-    "translation": "Lire (Verbe)",
+    "arabic": "عَرَفَ",
+    "transliteration": "ʿarafa",
+    "translation": "Savoir, connaître",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v79",
-    "arabic": "كَتَبَ",
-    "transliteration": "Kataba",
-    "translation": "Écrire (Verbe)",
+    "arabic": "دَخَلَ",
+    "transliteration": "dakhala",
+    "translation": "Entrer",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v80",
     "arabic": "فَهِمَ",
-    "transliteration": "Fahima",
+    "transliteration": "fahima",
     "translation": "Comprendre (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v81",
-    "arabic": "ذَهَبَ",
-    "transliteration": "Dhahaba",
-    "translation": "Aller (Verbe)",
+    "arabic": "خَرَجَ",
+    "transliteration": "kharaja",
+    "translation": "Sortir",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v82",
     "arabic": "جَاءَ",
-    "transliteration": "Ja'a",
+    "transliteration": "jāʾa",
     "translation": "Venir (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v83",
     "arabic": "طَلَبَ",
-    "transliteration": "Talaba",
+    "transliteration": "ṭalaba",
     "translation": "Demander (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v84",
     "arabic": "وَجَدَ",
-    "transliteration": "Wajada",
+    "transliteration": "wajada",
     "translation": "Trouver (Verbe)",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v85",
     "arabic": "بَحَثَ",
-    "transliteration": "Bahatha",
+    "transliteration": "baḥatha",
     "translation": "Chercher",
     "category": "Verbes",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v86",
     "arabic": "طَاجِين",
-    "transliteration": "Tajin",
+    "transliteration": "ṭājīn",
     "translation": "Tajine",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v87",
     "arabic": "كُسْكُس",
-    "transliteration": "Kuskus",
+    "transliteration": "kuskus",
     "translation": "Couscous",
     "category": "Nourriture",
-    "mastery": 0
+    "level": "intermédiaire"
   },
   {
     "id": "v88",
     "arabic": "دَرَّاجَة",
-    "transliteration": "Darraja",
+    "transliteration": "darrāja",
     "translation": "Vélo",
     "category": "Transports",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v89",
     "arabic": "حَافِلَة",
-    "transliteration": "Hafila",
+    "transliteration": "ḥāfila",
     "translation": "Bus",
     "category": "Transports",
-    "mastery": 0
+    "level": "avancé"
   },
   {
     "id": "v90",
     "arabic": "سَفِينَة",
-    "transliteration": "Safina",
+    "transliteration": "safīna",
     "translation": "Bateau",
     "category": "Transports",
-    "mastery": 0
+    "level": "avancé"
+  },
+  {
+    "id": "v91",
+    "arabic": "حُبّ",
+    "translation": "Amour",
+    "category": "Émotions",
+    "level": "avancé",
+    "transliteration": "ḥubb"
+  },
+  {
+    "id": "v92",
+    "arabic": "صَدِيق",
+    "translation": "Ami",
+    "category": "Personnes",
+    "level": "débutant",
+    "transliteration": "ṣadīq"
+  },
+  {
+    "id": "v93",
+    "arabic": "شَارِع",
+    "translation": "Rue",
+    "category": "Lieux",
+    "level": "intermédiaire",
+    "transliteration": "shāriʿ"
+  },
+  {
+    "id": "v94",
+    "arabic": "سُوق",
+    "translation": "Marché",
+    "category": "Lieux",
+    "level": "intermédiaire",
+    "transliteration": "sūq"
+  },
+  {
+    "id": "v95",
+    "arabic": "مَطْعَم",
+    "translation": "Restaurant",
+    "category": "Lieux",
+    "level": "intermédiaire",
+    "transliteration": "maṭʿam"
+  },
+  {
+    "id": "v96",
+    "arabic": "أَحْمَر",
+    "translation": "Rouge",
+    "category": "Couleurs",
+    "transliteration": "ʾaḥmar",
+    "level": "débutant"
+  },
+  {
+    "id": "v97",
+    "arabic": "أَزْرَق",
+    "translation": "Bleu",
+    "category": "Couleurs",
+    "transliteration": "ʾazraq",
+    "level": "débutant"
+  },
+  {
+    "id": "v98",
+    "arabic": "أَخْضَر",
+    "translation": "Vert",
+    "category": "Couleurs",
+    "transliteration": "ʾakhḍar",
+    "level": "débutant"
+  },
+  {
+    "id": "v99",
+    "arabic": "أَصْفَر",
+    "translation": "Jaune",
+    "category": "Couleurs",
+    "transliteration": "ʾaṣfar",
+    "level": "débutant"
+  },
+  {
+    "id": "v100",
+    "arabic": "أَبْيَض",
+    "translation": "Blanc",
+    "category": "Couleurs",
+    "transliteration": "ʾabyaḍ",
+    "level": "débutant"
+  },
+  {
+    "id": "v101",
+    "arabic": "أَسْوَد",
+    "translation": "Noir",
+    "category": "Couleurs",
+    "transliteration": "ʾaswad",
+    "level": "débutant"
+  },
+  {
+    "id": "v102",
+    "arabic": "بُنِّيّ",
+    "translation": "Marron",
+    "category": "Couleurs",
+    "transliteration": "bunnī",
+    "level": "débutant"
+  },
+  {
+    "id": "v103",
+    "arabic": "رَمَادِيّ",
+    "translation": "Gris",
+    "category": "Couleurs",
+    "transliteration": "ramādī",
+    "level": "débutant"
+  },
+  {
+    "id": "v104",
+    "arabic": "أَرْبَعَة",
+    "translation": "Quatre",
+    "category": "Nombres",
+    "transliteration": "ʾarbaʿa",
+    "level": "débutant"
+  },
+  {
+    "id": "v105",
+    "arabic": "خَمْسَة",
+    "translation": "Cinq",
+    "category": "Nombres",
+    "transliteration": "khamsa",
+    "level": "débutant"
+  },
+  {
+    "id": "v106",
+    "arabic": "عَشَرَة",
+    "translation": "Dix",
+    "category": "Nombres",
+    "transliteration": "ʿashara",
+    "level": "débutant"
+  },
+  {
+    "id": "v107",
+    "arabic": "كَيْفَ",
+    "translation": "Comment",
+    "category": "Questions",
+    "transliteration": "kayfa",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v108",
+    "arabic": "لِمَاذَا",
+    "translation": "Pourquoi",
+    "category": "Questions",
+    "transliteration": "limādhā",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v109",
+    "arabic": "مَنْ",
+    "translation": "Qui",
+    "category": "Questions",
+    "transliteration": "man",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v110",
+    "arabic": "كَمْ",
+    "translation": "Combien",
+    "category": "Questions",
+    "transliteration": "kam",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v111",
+    "arabic": "أَخ",
+    "translation": "Frère",
+    "category": "Famille",
+    "transliteration": "ʾakh",
+    "level": "débutant"
+  },
+  {
+    "id": "v112",
+    "arabic": "أُخْت",
+    "translation": "Sœur",
+    "category": "Famille",
+    "transliteration": "ʾukht",
+    "level": "débutant"
+  },
+  {
+    "id": "v113",
+    "arabic": "اِبْن",
+    "translation": "Fils",
+    "category": "Famille",
+    "transliteration": "ibn",
+    "level": "débutant"
+  },
+  {
+    "id": "v114",
+    "arabic": "جَدّ",
+    "translation": "Grand-père",
+    "category": "Famille",
+    "transliteration": "jadd",
+    "level": "débutant"
+  },
+  {
+    "id": "v115",
+    "arabic": "غَاضِب",
+    "translation": "En colère",
+    "category": "Émotions",
+    "transliteration": "ghāḍib",
+    "level": "avancé"
+  },
+  {
+    "id": "v116",
+    "arabic": "خَائِف",
+    "translation": "Effrayé",
+    "category": "Émotions",
+    "transliteration": "khāʾif",
+    "level": "avancé"
+  },
+  {
+    "id": "v117",
+    "arabic": "مُتْعَب",
+    "translation": "Fatigué",
+    "category": "Émotions",
+    "transliteration": "mutʿab",
+    "level": "avancé"
+  },
+  {
+    "id": "v118",
+    "arabic": "طَوِيل",
+    "translation": "Grand (taille), long",
+    "category": "Adjectifs",
+    "transliteration": "ṭawīl",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v119",
+    "arabic": "قَصِير",
+    "translation": "Petit (taille), court",
+    "category": "Adjectifs",
+    "transliteration": "qaṣīr",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v120",
+    "arabic": "جَدِيد",
+    "translation": "Neuf, nouveau",
+    "category": "Adjectifs",
+    "transliteration": "jadīd",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v121",
+    "arabic": "قَدِيم",
+    "translation": "Ancien, vieux",
+    "category": "Adjectifs",
+    "transliteration": "qadīm",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v122",
+    "arabic": "شَجَرَة",
+    "translation": "Arbre",
+    "category": "Nature",
+    "transliteration": "shajara",
+    "level": "avancé"
+  },
+  {
+    "id": "v123",
+    "arabic": "نَهْر",
+    "translation": "Fleuve, rivière",
+    "category": "Nature",
+    "transliteration": "nahr",
+    "level": "avancé"
+  },
+  {
+    "id": "v124",
+    "arabic": "سَمَاء",
+    "translation": "Ciel",
+    "category": "Nature",
+    "transliteration": "samāʾ",
+    "level": "avancé"
+  },
+  {
+    "id": "v125",
+    "arabic": "مِفْتَاح",
+    "translation": "Clé",
+    "category": "Objets",
+    "transliteration": "miftāḥ",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v126",
+    "arabic": "هَاتِف",
+    "translation": "Téléphone",
+    "category": "Objets",
+    "transliteration": "hātif",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v127",
+    "arabic": "كُرْسِيّ",
+    "translation": "Chaise",
+    "category": "Objets",
+    "transliteration": "kursī",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v128",
+    "arabic": "طَاوِلَة",
+    "translation": "Table",
+    "category": "Objets",
+    "transliteration": "ṭāwila",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v129",
+    "arabic": "نَافِذَة",
+    "translation": "Fenêtre",
+    "category": "Objets",
+    "transliteration": "nāfidha",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v130",
+    "arabic": "بَاب",
+    "translation": "Porte",
+    "category": "Objets",
+    "transliteration": "bāb",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v131",
+    "arabic": "مَسْجِد",
+    "translation": "Mosquée",
+    "category": "Lieux",
+    "transliteration": "masjid",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v132",
+    "arabic": "مَكْتَبَة",
+    "translation": "Bibliothèque, librairie",
+    "category": "Lieux",
+    "transliteration": "maktaba",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v133",
+    "arabic": "بَنْك",
+    "translation": "Banque",
+    "category": "Lieux",
+    "transliteration": "bank",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v134",
+    "arabic": "عَصِير",
+    "translation": "Jus",
+    "category": "Boissons",
+    "transliteration": "ʿaṣīr",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v135",
+    "arabic": "أَرُزّ",
+    "translation": "Riz",
+    "category": "Nourriture",
+    "transliteration": "ʾaruzz",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v136",
+    "arabic": "لَحْم",
+    "translation": "Viande",
+    "category": "Nourriture",
+    "transliteration": "laḥm",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v137",
+    "arabic": "جُبْن",
+    "translation": "Fromage",
+    "category": "Nourriture",
+    "transliteration": "jubn",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v138",
+    "arabic": "بَيْضَة",
+    "translation": "Œuf",
+    "category": "Nourriture",
+    "transliteration": "bayḍa",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v139",
+    "arabic": "أُسْبُوع",
+    "translation": "Semaine",
+    "category": "Temps",
+    "transliteration": "ʾusbūʿ",
+    "level": "débutant"
+  },
+  {
+    "id": "v140",
+    "arabic": "شَهْر",
+    "translation": "Mois",
+    "category": "Temps",
+    "transliteration": "shahr",
+    "level": "débutant"
+  },
+  {
+    "id": "v141",
+    "arabic": "سَنَة",
+    "translation": "Année",
+    "category": "Temps",
+    "transliteration": "sana",
+    "level": "débutant"
+  },
+  {
+    "id": "v142",
+    "arabic": "سَاعَة",
+    "translation": "Heure, montre",
+    "category": "Temps",
+    "transliteration": "sāʿa",
+    "level": "débutant"
   }
 ]

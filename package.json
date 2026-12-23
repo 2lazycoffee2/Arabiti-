@@ -9,7 +9,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "check:data": "node scripts/check-data.mjs",
+    "preview": "vite preview",
+    "build:audio": ".venv/bin/python scripts/build_audio.py",
+    "check:audio": "node scripts/check-audio.mjs",
+    "check": "npm run check:data && npm run check:audio"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environnement de synthèse vocale (voix de 61 Mo, non versionnée)
+.venv/

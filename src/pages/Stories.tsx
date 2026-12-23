@@ -1,141 +1,177 @@
-import { useState } from 'react';
-import _storiesData from '../data/stories.json';
+import { useMemo, useState } from 'react';
+import rawStories from '../data/stories.json';
 import { useAppContext } from '../context/AppContext';
-import { BookOpen, ChevronDown, ChevronUp, CheckCircle } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronUp, CheckCircle, Eye, EyeOff } from 'lucide-react';
+import { ArabicText } from '../components/ArabicText';
+import SpeakButton from '../components/SpeakButton';
 
 type Segment = { arabic: string; translation: string; romanization?: string };
 type Story = { id: string; title: string; difficulty: string; segments: Segment[] };
-const storiesData: Story[] = _storiesData as Story[];
+
+const stories = rawStories as Story[];
+
+const DIFFICULTY_COLOR: Record<string, string> = {
+  'Débutant': '#10b981',
+  'Intermédiaire': '#f59e0b',
+  'Avancé': '#ef4444',
+};
 
 const Stories = () => {
-  const [activeDifficulty, setActiveDifficulty] = useState<string>('Tous');
-  const [expandedStoryId, setExpandedStoryId] = useState<string | null>(null);
-  const { showTashkeel, showRomanization, completeStory, completedStories } = useAppContext();
+  const [difficulty, setDifficulty] = useState('Tous');
+  const [openId, setOpenId] = useState<string | null>(null);
+  /* Mode « lecture seule » : masque la colonne française pour forcer la
+     compréhension avant de vérifier. */
+  const [hideTranslation, setHideTranslation] = useState(false);
+  const { completeStory, completedStories } = useAppContext();
 
-  const difficulties = ['Tous', 'Débutant', 'Intermédiaire', 'Avancé'];
+  const filtered = useMemo(
+    () => (difficulty === 'Tous' ? stories : stories.filter((s) => s.difficulty === difficulty)),
+    [difficulty],
+  );
 
-  const filteredStories = activeDifficulty === 'Tous' 
-    ? storiesData 
-    : storiesData.filter(s => s.difficulty === activeDifficulty);
-
-  const toggleStory = (id: string) => {
-    setExpandedStoryId(prev => (prev === id ? null : id));
-  };
-
-  const removeTashkeel = (text: string) => {
-    if (showTashkeel) return text;
-    return text.replace(/[\u0617-\u061A\u064B-\u0652]/g, '');
-  };
+  const doneCount = completedStories.length;
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <div>
-        <h1 className="text-gradient">Histoires Courtes</h1>
-        <p style={{ color: 'var(--pk-text-secondary)', fontSize: '1.1rem' }}>
-          Explorez des récits adaptés à votre niveau pour améliorer votre compréhension.
+        <h1 className="text-gradient" style={{ fontSize: 'clamp(1.8rem, 6vw, 2.4rem)' }}>Histoires courtes</h1>
+        <p style={{ color: 'var(--pk-text-secondary)', fontSize: '1.05rem' }}>
+          {stories.length} récits bilingues · {doneCount} lu{doneCount > 1 ? 's' : ''}
         </p>
       </div>
 
-      <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
-        {difficulties.map(diff => (
+      <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+        {['Tous', 'Débutant', 'Intermédiaire', 'Avancé'].map((diff) => (
           <button
             key={diff}
-            onClick={() => { setActiveDifficulty(diff); setExpandedStoryId(null); }}
+            onClick={() => { setDifficulty(diff); setOpenId(null); }}
             style={{
-              padding: '0.6rem 1.2rem',
-              borderRadius: '50px',
-              fontSize: '0.9rem',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-              border: '1px solid var(--pk-border)',
-              background: activeDifficulty === diff ? 'var(--pk-primary)' : 'rgba(255,255,255,0.05)',
-              color: activeDifficulty === diff ? 'white' : 'var(--pk-text-secondary)',
-              boxShadow: activeDifficulty === diff ? '0 4px 12px rgba(99, 102, 241, 0.3)' : 'none'
+              padding: '0.55rem 1.1rem', borderRadius: '50px', fontSize: '0.9rem', fontWeight: 600,
+              border: `1px solid ${difficulty === diff ? 'var(--pk-primary)' : 'var(--pk-border)'}`,
+              background: difficulty === diff ? 'var(--pk-primary)' : 'var(--pk-surface)',
+              color: difficulty === diff ? 'white' : 'var(--pk-text-secondary)',
             }}
           >
             {diff}
           </button>
         ))}
+
+        <button
+          onClick={() => setHideTranslation((h) => !h)}
+          className="action-btn"
+          style={{ width: 'auto', marginLeft: 'auto', padding: '0.55rem 1rem', borderRadius: '50px', fontSize: '0.85rem' }}
+          title="Masquer la traduction pour lire en autonomie"
+        >
+          {hideTranslation ? <EyeOff size={16} /> : <Eye size={16} />}
+          {hideTranslation ? 'Traduction masquée' : 'Traduction visible'}
+        </button>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        {filteredStories.map((story) => {
-          const isExpanded = expandedStoryId === story.id;
-          const isCompleted = completedStories.includes(story.id);
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+        {filtered.map((story) => {
+          const isOpen = openId === story.id;
+          const isDone = completedStories.includes(story.id);
+          const color = DIFFICULTY_COLOR[story.difficulty] ?? 'var(--pk-text-secondary)';
 
           return (
-            <div key={story.id} className="glass-panel" style={{ 
-              overflow: 'hidden', 
-              padding: isExpanded ? '2rem' : '1.5rem', 
-              transition: 'all 0.3s ease',
-              border: isCompleted ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(255,255,255,0.05)'
-            }}>
-              
-              <div 
-                onClick={() => toggleStory(story.id)}
-                style={{ 
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-                  cursor: 'pointer', userSelect: 'none'
+            <div
+              key={story.id}
+              className="glass-panel"
+              style={{
+                overflow: 'hidden', padding: 0,
+                border: `1px solid ${isDone ? 'rgba(16, 185, 129, 0.35)' : 'var(--pk-border)'}`,
+              }}
+            >
+              <div
+                className="section-header"
+                role="button"
+                tabIndex={0}
+                aria-expanded={isOpen}
+                onClick={() => setOpenId(isOpen ? null : story.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenId(isOpen ? null : story.id); }
                 }}
+                style={{ borderBottom: isOpen ? '1px solid var(--pk-border)' : 'none' }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <h2 style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', margin: 0, color: isCompleted ? '#10b981' : 'var(--pk-text-primary)' }}>
-                    <BookOpen color={isCompleted ? '#10b981' : 'var(--pk-primary)'} /> {story.title}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', flex: 1, minWidth: 0 }}>
+                  <BookOpen size={20} color={isDone ? '#10b981' : 'var(--pk-primary)'} style={{ flexShrink: 0 }} />
+                  <h2 style={{ color: isDone ? '#10b981' : 'var(--pk-text-primary)', fontSize: '1.1rem' }}>
+                    {story.title}
                   </h2>
-                  {isCompleted && <CheckCircle size={20} color="#10b981" />}
+                  {isDone && <CheckCircle size={18} color="#10b981" style={{ flexShrink: 0 }} />}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ 
-                    color: story.difficulty === 'Débutant' ? '#10b981' : story.difficulty === 'Intermédiaire' ? '#f59e0b' : '#ef4444', 
-                    fontSize: '0.9rem', background: 'rgba(255,255,255,0.05)', padding: '0.4rem 0.8rem', borderRadius: '50px' 
-                  }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', flexShrink: 0 }}>
+                  <span
+                    style={{
+                      color, fontSize: '0.8rem', fontWeight: 600,
+                      background: `${color}1a`, padding: '0.3rem 0.7rem', borderRadius: '50px',
+                      border: `1px solid ${color}44`, whiteSpace: 'nowrap',
+                    }}
+                  >
                     {story.difficulty}
                   </span>
-                  {isExpanded ? <ChevronUp size={24} color="var(--pk-text-secondary)" /> : <ChevronDown size={24} color="var(--pk-text-secondary)" />}
+                  {isOpen ? <ChevronUp size={22} color="var(--pk-text-secondary)" /> : <ChevronDown size={22} color="var(--pk-text-secondary)" />}
                 </div>
               </div>
 
-              {isExpanded && (
-                <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '2rem', borderTop: '1px solid var(--pk-border)', paddingTop: '2rem' }}>
-                  {story.segments.map((segment, index) => (
-                    <div key={index} style={{ 
-                      display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', padding: '1.5rem', 
-                      background: index % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent', 
-                      borderRadius: '12px' 
-                    }}>
-                      <div style={{ borderRight: '1px solid var(--pk-border)', paddingRight: '2rem', textAlign: 'right' }}>
-                        <p className="arabic-text" style={{ fontSize: '1.8rem', margin: 0, lineHeight: '2' }}>
-                          {removeTashkeel(segment.arabic)}
-                        </p>
-                        {showRomanization && segment.romanization && (
-                          <p style={{ color: 'var(--pk-primary)', fontSize: '1rem', marginTop: '0.5rem', fontStyle: 'italic', opacity: 0.8 }}>
-                            {segment.romanization}
-                          </p>
+              {isOpen && (
+                <div className="animate-fade-in" style={{ padding: 'clamp(1rem, 3vw, 1.8rem)' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    {story.segments.map((segment, index) => (
+                      <div
+                        key={index}
+                        className={hideTranslation ? 'story-row story-row--solo' : 'story-row'}
+                        style={{ background: index % 2 === 0 ? 'var(--pk-surface)' : 'transparent' }}
+                      >
+                        <div style={{ textAlign: 'right' }}>
+                          <div className="row" style={{ justifyContent: 'flex-end', gap: '0.6rem', alignItems: 'flex-start' }}>
+                            <SpeakButton text={segment.arabic} withSlow size="sm" />
+                            <ArabicText size="clamp(1.4rem, 4.5vw, 1.8rem)" noRoman style={{ display: 'block', flex: 1 }}>
+                              {segment.arabic}
+                            </ArabicText>
+                          </div>
+                          {segment.romanization && (
+                            <p className="roman-text" style={{ marginTop: '0.4rem', fontSize: '0.9rem', textAlign: 'right' }}>
+                              {segment.romanization}
+                            </p>
+                          )}
+                        </div>
+                        {!hideTranslation && (
+                          <div style={{ display: 'flex', alignItems: 'center' }}>
+                            <p style={{ color: 'var(--pk-text-secondary)', fontSize: '1.02rem', margin: 0, lineHeight: 1.7 }}>
+                              {segment.translation}
+                            </p>
+                          </div>
                         )}
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center' }}>
-                        <p style={{ color: 'var(--pk-text-secondary)', fontSize: '1.1rem', margin: 0 }}>{segment.translation}</p>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
 
-                  {!isCompleted ? (
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); completeStory(story.id); }}
-                      className="bg-gradient-primary"
-                      style={{ marginTop: '2rem', padding: '1rem', borderRadius: '12px', color: 'white', fontWeight: 'bold', cursor: 'pointer', border: 'none' }}
-                    >
-                      Marquer comme terminée
-                    </button>
-                  ) : (
-                    <div style={{ marginTop: '2rem', textAlign: 'center', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
-                      <CheckCircle size={20} /> Histoire terminée
-                    </div>
-                  )}
+                  <div style={{ marginTop: '1.8rem', display: 'flex', justifyContent: 'center' }}>
+                    {isDone ? (
+                      <button
+                        onClick={() => completeStory(story.id)}
+                        style={{
+                          color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.5rem',
+                          fontWeight: 'bold', padding: '0.8rem 1.4rem', borderRadius: '12px',
+                          border: '1px solid rgba(16,185,129,0.4)', background: 'rgba(16,185,129,0.08)',
+                        }}
+                        title="Retirer de la liste des histoires lues"
+                      >
+                        <CheckCircle size={18} /> Histoire terminée
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => completeStory(story.id)}
+                        className="bg-gradient-primary"
+                        style={{ padding: '0.9rem 1.8rem', borderRadius: '12px', color: 'white', fontWeight: 'bold' }}
+                      >
+                        Marquer comme terminée
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
-
             </div>
           );
         })}

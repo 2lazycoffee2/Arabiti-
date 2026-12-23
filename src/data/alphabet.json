@@ -7,9 +7,11 @@
     "initial": "-",
     "medial": "-",
     "final": "-",
-    "pronunciation": "coup de glotte ",
-    "type": "consonant (n'est pas réellement une lettre)",
-    "category": "Lettres"
+    "pronunciation": "coup de glotte",
+    "type": "coup de glotte",
+    "category": "Lettres",
+    "transliteration": "ʾ",
+    "nameArabic": "هَمْزَة"
   },
   {
     "id": "alif",
@@ -20,12 +22,14 @@
     "medial": "ـا",
     "final": "ـا",
     "pronunciation": "a / aa",
-    "type": "consonant",
-    "category": "Lettres"
+    "type": "support de voyelle longue",
+    "category": "Lettres",
+    "transliteration": "ā",
+    "nameArabic": "أَلِف"
   },
   {
     "id": "baa",
-    "name": "Baa",
+    "name": "Bāʾ",
     "letter": "ب",
     "isolated": "ب",
     "initial": "بـ",
@@ -33,11 +37,13 @@
     "final": "ـب",
     "pronunciation": "b",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "b",
+    "nameArabic": "بَاء"
   },
   {
     "id": "taa",
-    "name": "Taa",
+    "name": "Tāʾ",
     "letter": "ت",
     "isolated": "ت",
     "initial": "تـ",
@@ -45,23 +51,27 @@
     "final": "ـت",
     "pronunciation": "t",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "t",
+    "nameArabic": "تَاء"
   },
   {
     "id": "thaa",
-    "name": "Thaa",
+    "name": "Thāʾ",
     "letter": "ث",
     "isolated": "ث",
     "initial": "ثـ",
     "medial": "ـثـ",
     "final": "ـث",
-    "pronunciation": "th (comme 'think')",
+    "pronunciation": "th (think)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "th",
+    "nameArabic": "ثَاء"
   },
   {
     "id": "jeem",
-    "name": "Jeem",
+    "name": "Jīm",
     "letter": "ج",
     "isolated": "ج",
     "initial": "جـ",
@@ -69,23 +79,27 @@
     "final": "ـج",
     "pronunciation": "j",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "j",
+    "nameArabic": "جِيم"
   },
   {
     "id": "haa",
-    "name": "Haa",
+    "name": "Ḥāʾ",
     "letter": "ح",
     "isolated": "ح",
     "initial": "حـ",
     "medial": "ـحـ",
     "final": "ـح",
-    "pronunciation": "ḥ (très expiré/fort)",
+    "pronunciation": "H (forte)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "ḥ",
+    "nameArabic": "حَاء"
   },
   {
     "id": "khaa",
-    "name": "Khaa",
+    "name": "Khāʾ",
     "letter": "خ",
     "isolated": "خ",
     "initial": "خـ",
@@ -93,11 +107,13 @@
     "final": "ـخ",
     "pronunciation": "kh (raclement)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "kh",
+    "nameArabic": "خَاء"
   },
   {
     "id": "daal",
-    "name": "Daal",
+    "name": "Dāl",
     "letter": "د",
     "isolated": "د",
     "initial": "د",
@@ -105,23 +121,27 @@
     "final": "ـد",
     "pronunciation": "d",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "d",
+    "nameArabic": "دَال"
   },
   {
     "id": "thaal",
-    "name": "Thaal",
+    "name": "Dhāl",
     "letter": "ذ",
     "isolated": "ذ",
     "initial": "ذ",
     "medial": "ـذ",
     "final": "ـذ",
-    "pronunciation": "dh (comme 'this')",
+    "pronunciation": "dh (this)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "dh",
+    "nameArabic": "ذَال"
   },
   {
     "id": "raa",
-    "name": "Raa",
+    "name": "Rāʾ",
     "letter": "ر",
     "isolated": "ر",
     "initial": "ر",
@@ -129,11 +149,13 @@
     "final": "ـر",
     "pronunciation": "r (roulé)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "r",
+    "nameArabic": "رَاء"
   },
   {
     "id": "zaay",
-    "name": "Zaay",
+    "name": "Zāy",
     "letter": "ز",
     "isolated": "ز",
     "initial": "ز",
@@ -141,11 +163,13 @@
     "final": "ـز",
     "pronunciation": "z",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "z",
+    "nameArabic": "زَاي"
   },
   {
     "id": "seen",
-    "name": "Seen",
+    "name": "Sīn",
     "letter": "س",
     "isolated": "س",
     "initial": "سـ",
@@ -153,11 +177,13 @@
     "final": "ـس",
     "pronunciation": "s",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "s",
+    "nameArabic": "سِين"
   },
   {
     "id": "sheen",
-    "name": "Sheen",
+    "name": "Shīn",
     "letter": "ش",
     "isolated": "ش",
     "initial": "شـ",
@@ -165,67 +191,79 @@
     "final": "ـش",
     "pronunciation": "sh",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "sh",
+    "nameArabic": "شِين"
   },
   {
     "id": "saad",
-    "name": "Saad",
+    "name": "Ṣād",
     "letter": "ص",
     "isolated": "ص",
     "initial": "صـ",
     "medial": "ـصـ",
     "final": "ـص",
-    "pronunciation": "ṣ (S emph. / lourd)",
+    "pronunciation": "S (emphatique)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "ṣ",
+    "nameArabic": "صَاد"
   },
   {
     "id": "daad",
-    "name": "Daad",
+    "name": "Ḍād",
     "letter": "ض",
     "isolated": "ض",
     "initial": "ضـ",
     "medial": "ـضـ",
     "final": "ـض",
-    "pronunciation": "ḍ (D emph. / lourd)",
+    "pronunciation": "D (emphatique)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "ḍ",
+    "nameArabic": "ضَاد"
   },
   {
     "id": "taa2",
-    "name": "Taa (Emp.)",
+    "name": "Ṭāʾ",
     "letter": "ط",
     "isolated": "ط",
     "initial": "طـ",
     "medial": "ـطـ",
     "final": "ـط",
-    "pronunciation": "ṭ (T emph. / lourd)",
+    "pronunciation": "T (emphatique)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "ṭ",
+    "nameArabic": "طَاء"
   },
   {
     "id": "zaa",
-    "name": "Zaa",
+    "name": "Ẓāʾ",
     "letter": "ظ",
     "isolated": "ظ",
     "initial": "ظـ",
     "medial": "ـظـ",
     "final": "ـظ",
-    "pronunciation": "ẓ (Z emph. / lourd)",
+    "pronunciation": "DH (emphatique)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "ẓ",
+    "nameArabic": "ظَاء"
   },
   {
     "id": "ayn",
-    "name": "Ayn",
+    "name": "ʿAyn",
     "letter": "ع",
     "isolated": "ع",
     "initial": "عـ",
     "medial": "ـعـ",
     "final": "ـع",
-    "pronunciation": "‘ (Ayn guttural)",
+    "pronunciation": "ayn (gutturale)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "ʿ",
+    "nameArabic": "عَيْن"
   },
   {
     "id": "ghayn",
@@ -235,13 +273,15 @@
     "initial": "غـ",
     "medial": "ـغـ",
     "final": "ـغ",
-    "pronunciation": "gh (R parisien)",
+    "pronunciation": "gh (r parisien)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "gh",
+    "nameArabic": "غَيْن"
   },
   {
     "id": "faa",
-    "name": "Faa",
+    "name": "Fāʾ",
     "letter": "ف",
     "isolated": "ف",
     "initial": "فـ",
@@ -249,11 +289,13 @@
     "final": "ـف",
     "pronunciation": "f",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "f",
+    "nameArabic": "فَاء"
   },
   {
     "id": "qaaf",
-    "name": "Qaaf",
+    "name": "Qāf",
     "letter": "ق",
     "isolated": "ق",
     "initial": "قـ",
@@ -261,11 +303,13 @@
     "final": "ـق",
     "pronunciation": "q (profond)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "q",
+    "nameArabic": "قَاف"
   },
   {
     "id": "kaaf",
-    "name": "Kaaf",
+    "name": "Kāf",
     "letter": "ك",
     "isolated": "ك",
     "initial": "كـ",
@@ -273,11 +317,13 @@
     "final": "ـك",
     "pronunciation": "k",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "k",
+    "nameArabic": "كَاف"
   },
   {
     "id": "laam",
-    "name": "Laam",
+    "name": "Lām",
     "letter": "ل",
     "isolated": "ل",
     "initial": "لـ",
@@ -285,11 +331,13 @@
     "final": "ـل",
     "pronunciation": "l",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "l",
+    "nameArabic": "لَام"
   },
   {
     "id": "meem",
-    "name": "Meem",
+    "name": "Mīm",
     "letter": "م",
     "isolated": "م",
     "initial": "مـ",
@@ -297,11 +345,13 @@
     "final": "ـم",
     "pronunciation": "m",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "m",
+    "nameArabic": "مِيم"
   },
   {
     "id": "noon",
-    "name": "Noon",
+    "name": "Nūn",
     "letter": "ن",
     "isolated": "ن",
     "initial": "نـ",
@@ -309,23 +359,27 @@
     "final": "ـن",
     "pronunciation": "n",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "n",
+    "nameArabic": "نُون"
   },
   {
     "id": "haa2",
-    "name": "Haa (Light)",
+    "name": "Hāʾ",
     "letter": "ه",
     "isolated": "ه",
     "initial": "هـ",
     "medial": "ـهـ",
     "final": "ـه",
-    "pronunciation": "h (léger/soupir)",
+    "pronunciation": "h (soupir)",
     "type": "consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "h",
+    "nameArabic": "هَاء"
   },
   {
     "id": "waaw",
-    "name": "Waaw",
+    "name": "Wāw",
     "letter": "و",
     "isolated": "و",
     "initial": "و",
@@ -333,11 +387,13 @@
     "final": "ـو",
     "pronunciation": "w / ou",
     "type": "vowel/consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "w / ū",
+    "nameArabic": "وَاو"
   },
   {
     "id": "yaa",
-    "name": "Yaa",
+    "name": "Yāʾ",
     "letter": "ي",
     "isolated": "ي",
     "initial": "يـ",
@@ -345,7 +401,9 @@
     "final": "ـي",
     "pronunciation": "y / i",
     "type": "vowel/consonant",
-    "category": "Lettres"
+    "category": "Lettres",
+    "transliteration": "y / ī",
+    "nameArabic": "يَاء"
   },
   {
     "id": "fatha",
@@ -357,7 +415,9 @@
     "final": "-",
     "pronunciation": "a (bref)",
     "type": "vowel",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "a",
+    "nameArabic": "فَتْحَة"
   },
   {
     "id": "damma",
@@ -369,7 +429,9 @@
     "final": "-",
     "pronunciation": "ou (bref)",
     "type": "vowel",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "u",
+    "nameArabic": "ضَمَّة"
   },
   {
     "id": "kasra",
@@ -381,7 +443,9 @@
     "final": "-",
     "pronunciation": "i (bref)",
     "type": "vowel",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "i",
+    "nameArabic": "كَسْرَة"
   },
   {
     "id": "shadda",
@@ -393,7 +457,9 @@
     "final": "-",
     "pronunciation": "doublement",
     "type": "diacritic",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "(doublement)",
+    "nameArabic": "شَدَّة"
   },
   {
     "id": "sukun",
@@ -405,7 +471,9 @@
     "final": "-",
     "pronunciation": "absence de voyelle",
     "type": "diacritic",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "(sans voyelle)",
+    "nameArabic": "سُكُون"
   },
   {
     "id": "tanween_fatha",
@@ -417,7 +485,9 @@
     "final": "-",
     "pronunciation": "an",
     "type": "nunation",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "an",
+    "nameArabic": "تَنْوِين فَتْح"
   },
   {
     "id": "tanween_damma",
@@ -429,7 +499,9 @@
     "final": "-",
     "pronunciation": "oun",
     "type": "nunation",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "un",
+    "nameArabic": "تَنْوِين ضَمّ"
   },
   {
     "id": "tanween_kasra",
@@ -441,13 +513,15 @@
     "final": "-",
     "pronunciation": "in",
     "type": "nunation",
-    "category": "Tashkeel"
+    "category": "Tashkeel",
+    "transliteration": "in",
+    "nameArabic": "تَنْوِين كَسْر"
   },
   {
     "id": "vl_alif",
     "name": "Alif Madd",
     "letter": "آ / ا",
-    "isolated": "آ",
+    "isolated": "ā",
     "initial": "-",
     "medial": "-",
     "final": "-",
@@ -455,13 +529,15 @@
     "type": "voyelle longue",
     "category": "Voyelles Longues",
     "description": "L'Alif prolonge le son 'A' de la Fatha. Écrit ا après une Fatha, ou آ au début d'un mot. C'est deux fois plus long qu'un A bref.",
-    "example": "بَابٌ (bāb = porte) — كِتَابٌ (kitāb = livre)"
+    "example": "بَابٌ (bāb = porte) — كِتَابٌ (kitāb = livre)",
+    "transliteration": "ā",
+    "nameArabic": "أَلِف الْمَدّ"
   },
   {
     "id": "vl_waaw",
     "name": "Wāw Al-Madd",
     "letter": "و",
-    "isolated": "و",
+    "isolated": "ū",
     "initial": "-",
     "medial": "-",
     "final": "-",
@@ -469,13 +545,15 @@
     "type": "voyelle longue",
     "category": "Voyelles Longues",
     "description": "Le Waaw allonge le son 'OU' de la Damma. La lettre و après une Damma produit un OU long — différent du W consonantique.",
-    "example": "نُورٌ (nūr = lumière) — يَقُولُ (yaqūlu = il dit)"
+    "example": "نُورٌ (nūr = lumière) — يَقُولُ (yaqūlu = il dit)",
+    "transliteration": "ū",
+    "nameArabic": "وَاو الْمَدّ"
   },
   {
     "id": "vl_yaa",
     "name": "Yā' Al-Madd",
     "letter": "ي",
-    "isolated": "ي",
+    "isolated": "ī",
     "initial": "-",
     "medial": "-",
     "final": "-",
@@ -483,6 +561,56 @@
     "type": "voyelle longue",
     "category": "Voyelles Longues",
     "description": "Le Yaa allonge le son 'I' de la Kasra. La lettre ي après une Kasra produit un I long — différent du Y consonantique.",
-    "example": "كَبِيرٌ (kabīr = grand) — فِي (fī = dans)"
+    "example": "كَبِيرٌ (kabīr = grand) — فِي (fī = dans)",
+    "transliteration": "ī",
+    "nameArabic": "يَاء الْمَدّ"
+  },
+  {
+    "id": "taa_marbuta",
+    "name": "Tāʾ Marbūṭa",
+    "letter": "ة",
+    "isolated": "ة",
+    "initial": "-",
+    "medial": "-",
+    "final": "ـة",
+    "transliteration": "a / at",
+    "pronunciation": "a (à la pause) / at (en liaison)",
+    "type": "marque du féminin",
+    "category": "Lettres spéciales",
+    "description": "Ce n'est pas une 29e lettre mais un ت « attaché », coiffé des deux points du ت. Il marque le féminin et n'apparaît qu'en fin de mot. À l'arrêt on n'entend que la voyelle (مَدْرَسَة = madrasa) ; devant un suffixe ou en liaison, le t ressort (مَدْرَسَتِي = madrasatī).",
+    "example": "مَدْرَسَة (madrasa = école) — طَالِبَة (ṭāliba = étudiante)",
+    "nameArabic": "تَاء مَرْبُوطَة"
+  },
+  {
+    "id": "alif_maqsura",
+    "name": "Alif Maqṣūra",
+    "letter": "ى",
+    "isolated": "ى",
+    "initial": "-",
+    "medial": "-",
+    "final": "ـى",
+    "transliteration": "ā",
+    "pronunciation": "ā long",
+    "type": "alif « raccourci »",
+    "category": "Lettres spéciales",
+    "description": "Un alif qui s'écrit comme un ي sans points. Il se prononce exactement comme un alif long, mais ne porte jamais de voyelle. On le trouve à la fin de certains mots et verbes.",
+    "example": "عَلَى (ʿalā = sur) — مَتَى (matā = quand) — مُسْتَشْفَى (mustashfā = hôpital)",
+    "nameArabic": "أَلِف مَقْصُورَة"
+  },
+  {
+    "id": "lam_alif",
+    "name": "Lām-Alif",
+    "letter": "لا",
+    "isolated": "لا",
+    "initial": "لا",
+    "medial": "ـلا",
+    "final": "ـلا",
+    "transliteration": "lā",
+    "pronunciation": "lā",
+    "type": "ligature obligatoire",
+    "category": "Lettres spéciales",
+    "description": "Quand un ل est suivi d'un ا, les deux fusionnent obligatoirement en une seule forme. Ce n'est pas une lettre de plus : c'est une ligature, comme le « œ » français. On la rencontre dès le premier mot de négation.",
+    "example": "لَا (lā = non) — طَالِب (ṭālib = étudiant) — سَلَام (salām = paix)",
+    "nameArabic": "لَام أَلِف"
   }
 ]
