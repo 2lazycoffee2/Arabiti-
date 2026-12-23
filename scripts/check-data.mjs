@@ -51,7 +51,20 @@ for (const name of DATA_FILES) {
 
 /* ─── 2. Vocabulaire ───────────────────────────────────────────────────── */
 
+/* Un exercice d'écoute sans clip est injouable : on vérifie donc que le son
+   existe, avec le même hachage que l'application et le générateur. */
+const manifest = JSON.parse(readFileSync(join(root, 'src', 'data', 'audio-manifest.json'), 'utf8'));
+const clips = new Set(manifest.clips ?? []);
+const hash = (text) => {
+  let h = 0x811c9dc5;
+  for (const c of text.normalize('NFC')) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36);
+};
+
 const vocab = load('vocabulary');
+let recyclage = '';
+const avertissements = [];
+const avertir = (m) => avertissements.push(m);
 const seenWord = new Map();
 const LEVELS = new Set(['débutant', 'intermédiaire', 'avancé']);
 
@@ -66,6 +79,12 @@ for (const w of vocab) {
   }
   if (w.level && !LEVELS.has(w.level)) fail(`vocabulaire ${w.id} : niveau « ${w.level} » inconnu`);
   if (/[a-zA-Z]/.test(w.arabic)) fail(`vocabulaire ${w.id} : lettres latines dans le champ arabe`);
+  // Un mot sans voyelles ne peut être ni lu par un débutant ni translittéré :
+  // « لا » donnait « l » parce que le moteur ne voyait qu'un lām isolé.
+  if (!/[\u064B-\u0652]/.test(w.arabic)) fail(`vocabulaire ${w.id} « ${w.arabic} » : mot non vocalisé`);
+  // Forme de citation pausale, comme dans un dictionnaire : le tanwīn final
+  // appartient à la phrase, pas au mot isolé.
+  if (/[\u064B-\u064D]$/.test(w.arabic)) fail(`vocabulaire ${w.id} « ${w.arabic} » : tanwīn final, citer en forme pausale`);
   if (w.translation !== w.translation.trim()) fail(`vocabulaire ${w.id} : espace superflue`);
 }
 
@@ -121,6 +140,18 @@ for (const lesson of lessons) {
     } else if (type === 'write') {
       if (!/[\u0621-\u064A]/.test(ex.answer ?? '')) fail(`${where} : réponse arabe manquante`);
       if (!ex.prompt) fail(`${where} : invite en français manquante`);
+    } else if (type === 'listen') {
+      if (!/[\u0621-\u064A]/.test(ex.audio ?? '')) fail(`${where} : phrase arabe à jouer manquante`);
+      if (!Array.isArray(ex.options) || ex.options.length < 3) fail(`${where} : au moins trois propositions`);
+      if (!ex.options?.includes(ex.answer)) fail(`${where} : la réponse n'est pas dans les propositions`);
+      // Sans clip, l'exercice est injouable : c'est le seul type dont tout
+      // dépend d'un fichier produit hors de l'application.
+      if (!clips.has(hash(ex.audio ?? ''))) fail(`${where} : aucun clip audio pour « ${ex.audio} »`);
+    } else if (type === 'transform') {
+      if (!/[\u0621-\u064A]/.test(ex.source ?? '')) fail(`${where} : forme de départ manquante`);
+      if (!/[\u0621-\u064A]/.test(ex.answer ?? '')) fail(`${where} : forme attendue manquante`);
+      if (!ex.instruction) fail(`${where} : consigne de transformation manquante`);
+      if (ex.source === ex.answer) fail(`${where} : la réponse est identique au départ`);
     } else {
       fail(`${where} : type « ${type} » inconnu`);
     }
@@ -266,5 +297,53 @@ if (problems.length) {
 
 console.log('✔ Contenu vérifié');
 console.log(`   ${lessons.length} leçons · ${exerciseCount} exercices (tous expliqués)`);
+/* ─── Recyclage du vocabulaire ───────────────────────────────────────────
+   Un mot vu une seule fois n'est pas appris, il est croisé. Ce contrôle
+   n'échoue pas — il mesure, parce que le recyclage se corrige en écrivant
+   des textes, pas en changeant du code. Il donne le chiffre à suivre.
+   ───────────────────────────────────────────────────────────────────── */
+{
+  const squelette = (m) => m.normalize('NFC')
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/[^\u0621-\u064A]/g, '');
+
+  const parForme = new Map(vocab.map((w) => [squelette(w.arabic), w.id]));
+  const vues = new Map();
+
+  for (const histoire of load('stories')) {
+    for (const seg of histoire.segments ?? []) {
+      for (const brut of (seg.arabic ?? '').split(/\s+/)) {
+        const f = squelette(brut);
+        if (f.length < 2) continue;
+        // L'alef de l'accusatif subsiste une fois les voyelles ôtées
+        // (دَجَاجًا → دجاجا) : sans lui, presque aucun complément ne
+        // rejoignait sa fiche.
+        const sansArticle = f.replace(/^(?:[وفبكل]?ال|لل)/, '');
+        const candidats = [
+          f, sansArticle, f.replace(/^[وفبكلس]/, ''),
+          f.replace(/ا$/, ''), sansArticle.replace(/ا$/, ''),
+        ];
+        const id = candidats.map((c) => parForme.get(c)).find(Boolean);
+        if (id) vues.set(id, (vues.get(id) ?? 0) + 1);
+      }
+    }
+  }
+
+  const rencontres = vues.size;
+  const rares = [...vues.values()].filter((n) => n < 3).length;
+  const part = rencontres ? Math.round((rares / rencontres) * 100) : 0;
+  recyclage = `${rencontres}/${vocab.length} mots en contexte, ${part} % vus moins de 3 fois`;
+  if (part > 60) {
+    avertir(`recyclage faible : ${part} % des mots des histoires sont vus moins de 3 fois`);
+  }
+}
+
+if (avertissements.length) {
+  console.log('');
+  for (const a of avertissements) console.log(`⚠  ${a}`);
+  console.log('');
+}
 console.log(`   ${vocab.length} mots · ${verbs.length} verbes · ${formCount} formes conjuguées`);
+console.log(`   recyclage : ${recyclage}`);
 console.log(`   ${alphabet.length} entrées d'alphabet · ${load('expressions').length} expressions · ${load('stories').length} histoires`);

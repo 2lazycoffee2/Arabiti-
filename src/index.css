@@ -1250,3 +1250,60 @@ hr { border: none; border-top: 1px solid var(--pk-border); }
   color: var(--pk-text-primary);
   white-space: nowrap;
 }
+
+/* ═══ Exercice d'écoute ════════════════════════════════════════════════
+   Le texte reste caché tant qu'on n'a pas répondu : c'est tout l'intérêt
+   de l'exercice. Visible, il ne mesurerait qu'une lecture.
+   ═════════════════════════════════════════════════════════════════════ */
+
+.listen-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-4);
+  margin-bottom: var(--sp-4);
+  border: 1px solid var(--pk-border);
+  border-radius: var(--r-md);
+  background: var(--pk-surface-raised);
+  text-align: center;
+}
+
+.listen-stage__hint {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--pk-text-secondary);
+}
+
+.listen-stage__reveal {
+  width: 100%;
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--pk-border);
+}
+
+.listen-stage__reveal p { margin: var(--sp-2) 0 0; font-size: .88rem; }
+
+/* ═══ Exercice de transformation ═══════════════════════════════════════ */
+
+.transform-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-5) var(--sp-4);
+  margin-bottom: var(--sp-4);
+  border: 1px solid var(--pk-border);
+  border-radius: var(--r-md);
+  background: var(--pk-surface-raised);
+  text-align: center;
+}
+
+.transform-stage__label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pk-primary-ink);
+}
+
+.transform-stage p { margin: 0; font-size: .85rem; }

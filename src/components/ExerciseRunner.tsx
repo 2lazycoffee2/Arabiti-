@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Check, CheckCircle, Lightbulb, PenLine, RotateCcw, Undo2, XCircle } from 'lucide-react';
-import type { Exercise, MatchExercise, OrderExercise, BuildExercise, WriteExercise } from '../types/lesson';
+import type {
+  Exercise, MatchExercise, OrderExercise, BuildExercise, WriteExercise,
+  ListenExercise, TransformExercise,
+} from '../types/lesson';
 import { exerciseType } from '../types/lesson';
 import { MixedText, ArabicText } from './ArabicText';
 import { withDiacritics } from './withDiacritics';
+import SpeakButton from './SpeakButton';
 import ArabicKeyboard from './ArabicKeyboard';
 import { compareArabic, splitLetters } from '../utils/arabicCompare';
 
@@ -470,6 +474,96 @@ const BuildCard = ({
  * Les voyelles manquantes sont acceptées : c'est ainsi que l'arabe s'écrit
  * hors manuels. Voir `compareArabic` pour la gradation des réponses.
  */
+/* ──────────────────────────────────────────────────────────────────────────
+   Écoute : le son d'abord, le texte seulement après la réponse.
+
+   Toute la difficulté est là : tant que l'écrit est visible, on ne mesure
+   qu'une lecture. On masque donc la phrase, on laisse réécouter librement,
+   et on la dévoile avec sa traduction une fois la réponse donnée.
+────────────────────────────────────────────────────────────────────────── */
+const ListenCard = ({
+  exercise, options, given, onPick,
+}: {
+  exercise: ListenExercise;
+  options: string[];
+  given: string | null;
+  onPick: (value: string) => void;
+}) => {
+  const locked = given !== null;
+  return (
+    <>
+      <div className="listen-stage">
+        <SpeakButton text={exercise.audio} withSlow size="lg" label="la phrase" />
+        <p className="listen-stage__hint">
+          {locked ? 'Le texte :' : 'Écoutez autant de fois que nécessaire.'}
+        </p>
+        {locked && (
+          <div className="listen-stage__reveal">
+            <ArabicText size="1.7rem" block>{exercise.audio}</ArabicText>
+            {exercise.meaning && <p className="muted">{exercise.meaning}</p>}
+          </div>
+        )}
+      </div>
+
+      <div className="stack stack--2">
+        {options.map((opt) => {
+          const state = given === null
+            ? 'idle'
+            : opt === exercise.answer
+              ? (given === exercise.answer ? 'right' : 'missed')
+              : opt === given ? 'wrong' : 'idle';
+          return (
+            <button
+              key={opt}
+              disabled={locked}
+              onClick={() => onPick(opt)}
+              style={optionStyle(state as 'idle' | 'right' | 'wrong' | 'missed')}
+            >
+              <MixedText size="1.5rem">{opt}</MixedText>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+};
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Transformation : appliquer une règle, pas la reconnaître.
+────────────────────────────────────────────────────────────────────────── */
+const TransformCard = ({
+  exercise, given, onSubmit,
+}: {
+  exercise: TransformExercise;
+  given: string | null;
+  onSubmit: (value: string) => void;
+}) => {
+  const [draft, setDraft] = useState('');
+  const locked = given !== null;
+
+  return (
+    <>
+      <div className="transform-stage">
+        <span className="transform-stage__label">{exercise.instruction}</span>
+        <ArabicText size="2.1rem" block>{exercise.source}</ArabicText>
+        {exercise.meaning && <p className="muted">{exercise.meaning}</p>}
+      </div>
+
+      {locked ? (
+        <div className="kbd__display" dir="rtl">
+          <ArabicText size="1.9rem">{given || '—'}</ArabicText>
+        </div>
+      ) : (
+        <ArabicKeyboard
+          value={draft}
+          onChange={setDraft}
+          onSubmit={() => draft.trim() && onSubmit(draft.trim())}
+        />
+      )}
+    </>
+  );
+};
+
 const WriteCard = ({
   exercise, given, onSubmit,
 }: {
@@ -527,7 +621,7 @@ export const ExerciseRunner = ({ exercises, attemptKey, onFinish }: Props) => {
   const seed = step + attemptKey * 101;
 
   const options = useMemo(() => {
-    if (kind === 'qcm' || kind === 'fill') {
+    if (kind === 'qcm' || kind === 'fill' || kind === 'listen') {
       return shuffled((exercise as { options: string[] }).options, seed);
     }
     return [];
@@ -546,7 +640,7 @@ export const ExerciseRunner = ({ exercises, attemptKey, onFinish }: Props) => {
    * Les autres types demandent une égalité stricte.
    */
   const judge = (value: string) =>
-    kind === 'build' || kind === 'write'
+    kind === 'build' || kind === 'write' || kind === 'transform'
       ? compareArabic(value, correctValue).accepted
       : value === correctValue;
 
@@ -571,7 +665,7 @@ export const ExerciseRunner = ({ exercises, attemptKey, onFinish }: Props) => {
      est acceptée (voyelles absentes, support de hamza), au lieu de la valider
      en silence. */
   const spellingNote =
-    given !== null && (kind === 'build' || kind === 'write')
+    given !== null && (kind === 'build' || kind === 'write' || kind === 'transform')
       ? compareArabic(given, correctValue).note
       : null;
   const answeredCount = outcomes.length;
@@ -650,6 +744,23 @@ export const ExerciseRunner = ({ exercises, attemptKey, onFinish }: Props) => {
         <WriteCard
           key={`${attemptKey}-${step}`}
           exercise={exercise as WriteExercise}
+          given={given}
+          onSubmit={submit}
+        />
+      )}
+      {kind === 'listen' && (
+        <ListenCard
+          key={`${attemptKey}-${step}`}
+          exercise={exercise as ListenExercise}
+          options={options}
+          given={given}
+          onPick={submit}
+        />
+      )}
+      {kind === 'transform' && (
+        <TransformCard
+          key={`${attemptKey}-${step}`}
+          exercise={exercise as TransformExercise}
           given={given}
           onSubmit={submit}
         />

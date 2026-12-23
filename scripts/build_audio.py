@@ -200,7 +200,9 @@ def post_process(src: Path, dest: Path) -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         run([
             "ffmpeg", "-v", "error", "-y", "-i", str(trimmed), "-af", norm,
-            "-codec:a", "libmp3lame", "-b:a", "96k", "-ac", "1", "-ar", "24000", str(dest),
+            # 64 kbit/s mono à 24 kHz : au-dessus, on encode du silence et du bruit de
+        # fond. À 500 mots et deux voix on vise ~11 Mo au lieu de 22.
+        "-codec:a", "libmp3lame", "-b:a", "64k", "-ac", "1", "-ar", "24000", str(dest),
         ], check=True)
 
 

@@ -66,9 +66,48 @@ export type WriteExercise = ExerciseBase & {
   starter?: string;
 };
 
+/**
+ * Écoute : la phrase est jouée, son texte est caché.
+ *
+ * C'était le trou le plus net du dispositif. L'audio existait partout, mais
+ * on ne l'entendait jamais sans voir l'écrit en même temps — autrement dit
+ * on vérifiait une lecture, jamais une compréhension. Ici le son est la
+ * seule source : l'élève peut réécouter autant qu'il veut, et ne découvre
+ * le texte qu'une fois sa réponse donnée.
+ */
+export type ListenExercise = ExerciseBase & {
+  type: 'listen';
+  /** La phrase jouée, vocalisée. Révélée après la réponse. */
+  audio: string;
+  /** Ce qu'on demande : soit reconnaître le texte, soit le comprendre. */
+  options: string[];
+  answer: string;
+  /** Traduction, montrée avec le texte après la réponse. */
+  meaning?: string;
+};
+
+/**
+ * Transformation : appliquer une règle à une forme donnée.
+ *
+ * Le pont qui manquait entre reconnaître une règle et s'en servir. Un QCM
+ * sur le pluriel vérifie qu'on sait l'identifier ; produire le pluriel
+ * vérifie qu'on sait le former.
+ */
+export type TransformExercise = ExerciseBase & {
+  type: 'transform';
+  /** La forme de départ, vocalisée. */
+  source: string;
+  /** Ce qu'il faut en faire : « au pluriel », « au passé »… */
+  instruction: string;
+  /** La forme attendue, vocalisée. */
+  answer: string;
+  /** Sens de la forme de départ, pour lever l'ambiguïté. */
+  meaning?: string;
+};
+
 export type Exercise =
   | QcmExercise | FillExercise | OrderExercise | MatchExercise
-  | BuildExercise | WriteExercise;
+  | BuildExercise | WriteExercise | ListenExercise | TransformExercise;
 
 export type Lesson = {
   id: string;
@@ -79,7 +118,8 @@ export type Lesson = {
   exercises?: Exercise[];
 };
 
-export type ExerciseKind = 'qcm' | 'fill' | 'order' | 'match' | 'build' | 'write';
+export type ExerciseKind =
+  | 'qcm' | 'fill' | 'order' | 'match' | 'build' | 'write' | 'listen' | 'transform';
 
 export const exerciseType = (ex: Exercise): ExerciseKind =>
   ('type' in ex && ex.type ? ex.type : 'qcm');
@@ -92,4 +132,6 @@ export const EXERCISE_LABEL: Record<ExerciseKind, string> = {
   match: 'Association',
   build: 'Construction du mot',
   write: 'Écriture',
+  listen: 'Écoute',
+  transform: 'Transformation',
 };

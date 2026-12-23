@@ -684,6 +684,42 @@
         "prompt": "Mettez « étudiant » au féminin : écrivez « étudiante ».",
         "answer": "طَالِبَة",
         "explanation": "On ajoute la Tāʾ Marbūṭa : طالب → طالبة. Attention à ne pas écrire un ه ordinaire."
+      },
+      {
+        "type": "transform",
+        "source": "مُعَلِّم",
+        "instruction": "Mettez au féminin",
+        "answer": "مُعَلِّمَة",
+        "meaning": "enseignant",
+        "question": "Formez le féminin.",
+        "explanation": "On ajoute la tā' marbūṭa ـة : مُعَلِّم → مُعَلِّمَة."
+      },
+      {
+        "type": "transform",
+        "source": "كَبِير",
+        "instruction": "Mettez au féminin",
+        "answer": "كَبِيرَة",
+        "meaning": "grand",
+        "question": "Formez le féminin.",
+        "explanation": "L'adjectif suit la même règle que le nom : كَبِير → كَبِيرَة."
+      },
+      {
+        "type": "transform",
+        "source": "طَالِب",
+        "instruction": "Mettez au féminin",
+        "answer": "طَالِبَة",
+        "meaning": "étudiant",
+        "question": "Formez le féminin.",
+        "explanation": "طَالِب → طَالِبَة. La tā' marbūṭa ne se prononce pas en pause."
+      },
+      {
+        "type": "transform",
+        "source": "جَمِيل",
+        "instruction": "Mettez au féminin",
+        "answer": "جَمِيلَة",
+        "meaning": "beau",
+        "question": "Formez le féminin.",
+        "explanation": "جَمِيل → جَمِيلَة, comme tous les adjectifs réguliers."
       }
     ]
   },
@@ -1893,6 +1929,33 @@
         ],
         "answer": "Des suffixes uniquement",
         "explanation": "C’est ce qui l’oppose au présent, qui exige toujours un préfixe. Voir un préfixe أ/ت/ي/ن, c’est voir un présent."
+      },
+      {
+        "type": "transform",
+        "source": "يَكْتُبُ",
+        "instruction": "Mettez au passé, 3e personne masculin singulier",
+        "answer": "كَتَبَ",
+        "meaning": "il écrit",
+        "question": "Passez de l'inaccompli à l'accompli.",
+        "explanation": "On retire le préfixe يَـ et on applique le schème فَعَلَ : يَكْتُبُ → كَتَبَ."
+      },
+      {
+        "type": "transform",
+        "source": "يَشْرَبُ",
+        "instruction": "Mettez au passé, 3e personne masculin singulier",
+        "answer": "شَرِبَ",
+        "meaning": "il boit",
+        "question": "Passez de l'inaccompli à l'accompli.",
+        "explanation": "يَشْرَبُ → شَرِبَ. La voyelle médiane change : ici kasra à l'accompli."
+      },
+      {
+        "type": "transform",
+        "source": "يَذْهَبُ",
+        "instruction": "Mettez au passé, 3e personne masculin singulier",
+        "answer": "ذَهَبَ",
+        "meaning": "il va",
+        "question": "Passez de l'inaccompli à l'accompli.",
+        "explanation": "يَذْهَبُ → ذَهَبَ, schème فَعَلَ régulier."
       }
     ]
   },
@@ -1971,6 +2034,42 @@
         ],
         "answer": "Le sain ajoute un suffixe, le brisé modifie l’intérieur du mot",
         "explanation": "مُدَرِّس → مُدَرِّسُونَ (racine intacte) contre كِتَاب → كُتُب (voyelles entièrement remaniées)."
+      },
+      {
+        "type": "transform",
+        "source": "مُعَلِّم",
+        "instruction": "Mettez au pluriel masculin",
+        "answer": "مُعَلِّمُونَ",
+        "meaning": "enseignant",
+        "question": "Formez le pluriel régulier masculin.",
+        "explanation": "Pluriel sain masculin : on ajoute ـُونَ au nominatif. مُعَلِّم → مُعَلِّمُونَ."
+      },
+      {
+        "type": "transform",
+        "source": "مُسْلِم",
+        "instruction": "Mettez au pluriel masculin",
+        "answer": "مُسْلِمُونَ",
+        "meaning": "musulman",
+        "question": "Formez le pluriel régulier masculin.",
+        "explanation": "مُسْلِم → مُسْلِمُونَ, même schéma."
+      },
+      {
+        "type": "transform",
+        "source": "مُعَلِّمَة",
+        "instruction": "Mettez au pluriel féminin",
+        "answer": "مُعَلِّمَات",
+        "meaning": "enseignante",
+        "question": "Formez le pluriel régulier féminin.",
+        "explanation": "Pluriel sain féminin : la tā' marbūṭa tombe et ـات la remplace. مُعَلِّمَة → مُعَلِّمَات."
+      },
+      {
+        "type": "transform",
+        "source": "سَيَّارَة",
+        "instruction": "Mettez au pluriel féminin",
+        "answer": "سَيَّارَات",
+        "meaning": "voiture",
+        "question": "Formez le pluriel régulier féminin.",
+        "explanation": "سَيَّارَة → سَيَّارَات. Ce pluriel vaut aussi pour les objets."
       }
     ]
   },
@@ -2241,6 +2340,33 @@
         ],
         "answer": "Par مِثْلَ ou كَـ : كَبِيرٌ مِثْلَهُ",
         "explanation": "Le schème أَفْعَل ne sert qu’à la supériorité. L’égalité passe par la comparaison (مِثْل, كَـ), l’infériorité par أَقَلّ."
+      },
+      {
+        "type": "transform",
+        "source": "كَبِير",
+        "instruction": "Mettez au comparatif",
+        "answer": "أَكْبَر",
+        "meaning": "grand",
+        "question": "Formez le comparatif.",
+        "explanation": "Le comparatif suit le schème أَفْعَل : كَبِير → أَكْبَر, « plus grand »."
+      },
+      {
+        "type": "transform",
+        "source": "صَغِير",
+        "instruction": "Mettez au comparatif",
+        "answer": "أَصْغَر",
+        "meaning": "petit",
+        "question": "Formez le comparatif.",
+        "explanation": "صَغِير → أَصْغَر, même schème أَفْعَل."
+      },
+      {
+        "type": "transform",
+        "source": "جَمِيل",
+        "instruction": "Mettez au comparatif",
+        "answer": "أَجْمَل",
+        "meaning": "beau",
+        "question": "Formez le comparatif.",
+        "explanation": "جَمِيل → أَجْمَل. La forme ne change pas au féminin."
       }
     ]
   },
@@ -2413,6 +2539,33 @@
           ]
         ],
         "explanation": "تَعَالَ est irrégulier : il ne se forme pas à partir d’un présent et n’a pas d’alif initial."
+      },
+      {
+        "type": "transform",
+        "source": "تَكْتُبُ",
+        "instruction": "Mettez à l'impératif, 2e personne masculin singulier",
+        "answer": "اُكْتُبْ",
+        "meaning": "tu écris",
+        "question": "Formez l'impératif.",
+        "explanation": "On retire le préfixe تَـ ; comme le reste commence par un sukūn, on ajoute une hamza de liaison : تَكْتُبُ → اُكْتُبْ."
+      },
+      {
+        "type": "transform",
+        "source": "تَجْلِسُ",
+        "instruction": "Mettez à l'impératif, 2e personne masculin singulier",
+        "answer": "اِجْلِسْ",
+        "meaning": "tu t'assois",
+        "question": "Formez l'impératif.",
+        "explanation": "تَجْلِسُ → اِجْلِسْ. La voyelle de la hamza suit celle de la deuxième radicale."
+      },
+      {
+        "type": "transform",
+        "source": "تَسْمَعُ",
+        "instruction": "Mettez à l'impératif, 2e personne masculin singulier",
+        "answer": "اِسْمَعْ",
+        "meaning": "tu entends",
+        "question": "Formez l'impératif.",
+        "explanation": "تَسْمَعُ → اِسْمَعْ, avec kasra de liaison et sukūn final."
       }
     ]
   },
@@ -2492,6 +2645,33 @@
         ],
         "answer": "مُدَرِّسَانِ — le duel se suffit à lui-même",
         "explanation": "Le duel porte déjà l’idée de « deux » : ajouter le nombre serait redondant, sauf pour insister explicitement."
+      },
+      {
+        "type": "transform",
+        "source": "كِتَاب",
+        "instruction": "Mettez au duel",
+        "answer": "كِتَابَانِ",
+        "meaning": "livre",
+        "question": "Formez le duel.",
+        "explanation": "Le duel ajoute ـَانِ au nominatif : كِتَاب → كِتَابَانِ, « deux livres »."
+      },
+      {
+        "type": "transform",
+        "source": "وَلَد",
+        "instruction": "Mettez au duel",
+        "answer": "وَلَدَانِ",
+        "meaning": "garçon",
+        "question": "Formez le duel.",
+        "explanation": "وَلَد → وَلَدَانِ. L'arabe compte le deux à part du pluriel."
+      },
+      {
+        "type": "transform",
+        "source": "مَدْرَسَة",
+        "instruction": "Mettez au duel",
+        "answer": "مَدْرَسَتَانِ",
+        "meaning": "école",
+        "question": "Formez le duel.",
+        "explanation": "La tā' marbūṭa redevient un tāʾ ouvert devant la marque du duel : مَدْرَسَة → مَدْرَسَتَانِ."
       }
     ]
   },
@@ -4142,6 +4322,453 @@
         ],
         "answer": "L'université",
         "explanation": "Attention au couple جَامِع (mosquée) / جَامِعَة (université) : une seule ة les sépare."
+      }
+    ]
+  },
+  {
+    "id": "ecoute-debutant",
+    "category": "Débutant",
+    "title": "Compréhension orale",
+    "description": "Écouter une phrase sans la lire, et en saisir le sens.",
+    "content": "## Écouter sans lire\n\nJusqu'ici, chaque fois que vous entendiez une phrase, vous l'aviez\naussi sous les yeux. C'est utile pour associer un son à une graphie,\nmais cela ne dit rien de votre compréhension : le texte faisait le\ntravail.\n\n## Comment procéder\n\nÉcoutez autant de fois que nécessaire — le bouton lent est là pour\ncela. Ne cherchez pas à reconnaître chaque mot : repérez les deux ou\ntrois que vous connaissez, et déduisez le reste. Le texte écrit\ns'affiche après votre réponse.",
+    "exercises": [
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "لِسِنَّاءَ قِطٌّ صَغِيرٌ جِدًّا.",
+        "options": [
+          "Un jour, Mishmish voit une petite souris.",
+          "Le nom du chat : Mishmish.",
+          "La souris rit et s'enfuit rapidement !",
+          "Senna a un tout petit chat."
+        ],
+        "answer": "Senna a un tout petit chat.",
+        "meaning": "Senna a un tout petit chat.",
+        "explanation": "La phrase entendue est لِسِنَّاءَ قِطٌّ صَغِيرٌ جِدًّا."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "فِي اللَّيْلِ، تَجْلِسُ قُرْبَ النَّافِذَةِ وَتَنْظُرُ إِلَى الْقَمَرِ.",
+        "options": [
+          "Le chat aime jouer avec une pelote de laine toute la journée.",
+          "Nous avons un petit chat noir, ses yeux sont verts.",
+          "La nuit, il s'assoit près de la fenêtre et regarde la lune.",
+          "Le chat dort beaucoup et aime dormir sur mon lit."
+        ],
+        "answer": "La nuit, il s'assoit près de la fenêtre et regarde la lune.",
+        "meaning": "La nuit, il s'assoit près de la fenêtre et regarde la lune.",
+        "explanation": "La phrase entendue est فِي اللَّيْلِ، تَجْلِسُ قُرْبَ النَّافِذَةِ وَتَنْظُرُ إِلَى الْقَمَرِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "سِنَّاءُ تَضْحَكُ: 'مِشْمِيشْ قِطٌّ لَطِيفٌ!'.",
+        "options": [
+          "Senna a un tout petit chat.",
+          "Senna rit : 'Mishmish est un chat mignon !'",
+          "Le matin, Mishmish mange un poisson.",
+          "Le soir, Mishmish mange un poulet."
+        ],
+        "answer": "Senna rit : 'Mishmish est un chat mignon !'",
+        "meaning": "Senna rit : 'Mishmish est un chat mignon !'",
+        "explanation": "La phrase entendue est سِنَّاءُ تَضْحَكُ: 'مِشْمِيشْ قِطٌّ لَطِيفٌ!'."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "الْفَأْرَةُ تَقُولُ: 'أَنَا صَدِيقُكَ!'.",
+        "options": [
+          "Le soir, Mishmish mange un poulet.",
+          "La souris dit : 'Je suis ton ami !'",
+          "Senna a un tout petit chat.",
+          "Un jour, Mishmish voit une petite souris."
+        ],
+        "answer": "La souris dit : 'Je suis ton ami !'",
+        "meaning": "La souris dit : 'Je suis ton ami !'",
+        "explanation": "La phrase entendue est الْفَأْرَةُ تَقُولُ: 'أَنَا صَدِيقُكَ!'."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "عَائِلَةُ أَحْمَدَ صَغِيرَةٌ وَسَعِيدَةٌ.",
+        "options": [
+          "Et sa mère est enseignante dans une école primaire.",
+          "Son père travaille comme médecin dans le grand hôpital.",
+          "Le dimanche, la famille va au parc.",
+          "La famille d'Ahmed est petite et heureuse."
+        ],
+        "answer": "La famille d'Ahmed est petite et heureuse.",
+        "meaning": "La famille d'Ahmed est petite et heureuse.",
+        "explanation": "La phrase entendue est عَائِلَةُ أَحْمَدَ صَغِيرَةٌ وَسَعِيدَةٌ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "يَوْمًا مَا، مِشْمِيشْ يَرَى فَأْرَةً صَغِيرَةً.",
+        "options": [
+          "La souris rit et s'enfuit rapidement !",
+          "Un jour, Mishmish voit une petite souris.",
+          "Mishmish dort et rêve de la souris.",
+          "Senna rit : 'Mishmish est un chat mignon !'"
+        ],
+        "answer": "Un jour, Mishmish voit une petite souris.",
+        "meaning": "Un jour, Mishmish voit une petite souris.",
+        "explanation": "La phrase entendue est يَوْمًا مَا، مِشْمِيشْ يَرَى فَأْرَةً صَغِيرَةً."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "يَسْتَيْقِظُ طَارِق مُبَكِّرًا كُلَّ يَوْمٍ فِي السَّاعَةِ السَّابِعَةِ.",
+        "options": [
+          "Là-bas, il rencontre ses amis et ils discutent beaucoup.",
+          "Tariq se réveille tôt tous les jours à sept heures.",
+          "Tariq aime boire du café au lait le matin, et il lit les actualités.",
+          "Ensuite, il va à la bibliothèque de l'université avec son bus préféré."
+        ],
+        "answer": "Tariq se réveille tôt tous les jours à sept heures.",
+        "meaning": "Tariq se réveille tôt tous les jours à sept heures.",
+        "explanation": "La phrase entendue est يَسْتَيْقِظُ طَارِق مُبَكِّرًا كُلَّ يَوْمٍ فِي السَّاعَةِ السَّابِعَةِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "ثُمَّ يَذْهَبُ إِلَى مَكْتَبَةِ الْجَامِعَةِ بِحَافِلَتِهِ الْمُفَضَّلَةِ.",
+        "options": [
+          "Tariq est étudiant à l'université, il étudie la langue arabe.",
+          "Ensuite, il va à la bibliothèque de l'université avec son bus préféré.",
+          "Tariq aime boire du café au lait le matin, et il lit les actualités.",
+          "Là-bas, il rencontre ses amis et ils discutent beaucoup."
+        ],
+        "answer": "Ensuite, il va à la bibliothèque de l'université avec son bus préféré.",
+        "meaning": "Ensuite, il va à la bibliothèque de l'université avec son bus préféré.",
+        "explanation": "La phrase entendue est ثُمَّ يَذْهَبُ إِلَى مَكْتَبَةِ الْجَامِعَةِ بِحَافِلَتِهِ الْمُفَضَّلَةِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "إِنَّهُ قَرِيبٌ جِدًّا، اِذْهَبْ عَلَى طُولِ ثُمَّ خُذْ أَوَّلَ شَارِعٍ يَمِينًا.",
+        "options": [
+          "Oui, il est ouvert à partir de neuf heures pile du matin.",
+          "Le musée est-il ouvert aujourd'hui ?",
+          "Où se trouve le musée national s'il vous plaît ?",
+          "C'est tout près, allez tout droit puis prenez la première rue à droite."
+        ],
+        "answer": "C'est tout près, allez tout droit puis prenez la première rue à droite.",
+        "meaning": "C'est tout près, allez tout droit puis prenez la première rue à droite.",
+        "explanation": "La phrase entendue est إِنَّهُ قَرِيبٌ جِدًّا، اِذْهَبْ عَلَى طُولِ ثُمَّ خُذْ أَوَّلَ شَارِعٍ يَمِينًا."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "ينصح الأطباء بالمشي لمدة نصف ساعة كل يوم في الهواء الطلق.",
+        "options": [
+          "Le sport renforce le cœur, les muscles et aide à dormir confortablement.",
+          "Les médecins recommandent de marcher une demi-heure chaque jour en plein air.",
+          "La pratique du sport est très bénéfique pour la santé du corps et de l'esprit.",
+          "L'eau est très importante, et il faut en boire beaucoup pendant et après l'exercice."
+        ],
+        "answer": "Les médecins recommandent de marcher une demi-heure chaque jour en plein air.",
+        "meaning": "Les médecins recommandent de marcher une demi-heure chaque jour en plein air.",
+        "explanation": "La phrase entendue est ينصح الأطباء بالمشي لمدة نصف ساعة كل يوم في الهواء الطلق."
+      }
+    ]
+  },
+  {
+    "id": "ecoute-intermediaire",
+    "category": "Intermédiaire",
+    "title": "Compréhension orale",
+    "description": "Écouter une phrase sans la lire, et en saisir le sens.",
+    "content": "## Écouter sans lire\n\nJusqu'ici, chaque fois que vous entendiez une phrase, vous l'aviez\naussi sous les yeux. C'est utile pour associer un son à une graphie,\nmais cela ne dit rien de votre compréhension : le texte faisait le\ntravail.\n\n## Comment procéder\n\nÉcoutez autant de fois que nécessaire — le bouton lent est là pour\ncela. Ne cherchez pas à reconnaître chaque mot : repérez les deux ou\ntrois que vous connaissez, et déduisez le reste. Le texte écrit\ns'affiche après votre réponse.",
+    "exercises": [
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "زَارَتْ مَدِينَةَ مُرَّاكُشَ الْجَمِيلَةَ وَالْقَدِيمَةَ وَتَجَوَّلَتْ فِي شَوَارِعِهَا الضَّيِّقَةِ.",
+        "options": [
+          "La température était très élevée, mais l'atmosphère était étonnante.",
+          "Elle a discuté avec le vendeur d'épices et a acheté du safran et du cumin.",
+          "Elle est allée au grand marché, connu sous le nom de 'La Médina'.",
+          "Elle a visité la belle et ancienne ville de Marrakech et s'est promenée dans ses rues étroites."
+        ],
+        "answer": "Elle a visité la belle et ancienne ville de Marrakech et s'est promenée dans ses rues étroites.",
+        "meaning": "Elle a visité la belle et ancienne ville de Marrakech et s'est promenée dans ses rues étroites.",
+        "explanation": "La phrase entendue est زَارَتْ مَدِينَةَ مُرَّاكُشَ الْجَمِيلَةَ وَالْقَدِيمَةَ وَتَجَوَّلَتْ فِي شَوَارِعِهَا الضَّيِّقَةِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "جَاءَ فَصْلُ الشِّتَاءِ أَخِيرًا وَتَغَيَّرَ لَوْنُ الْجِبَالِ.",
+        "options": [
+          "Le matin, les enfants sont sortis pour jouer et construire un bonhomme de neige.",
+          "La neige est tombée toute la nuit et a couvert les arbres et les maisons.",
+          "La saison d'hiver est enfin arrivée et la couleur des montagnes a changé.",
+          "Le temps est très froid et nous avons besoin de vêtements en laine épais."
+        ],
+        "answer": "La saison d'hiver est enfin arrivée et la couleur des montagnes a changé.",
+        "meaning": "La saison d'hiver est enfin arrivée et la couleur des montagnes a changé.",
+        "explanation": "La phrase entendue est جَاءَ فَصْلُ الشِّتَاءِ أَخِيرًا وَتَغَيَّرَ لَوْنُ الْجِبَالِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "وَصَلْنَا فِي الْمَوْعِدِ الْمُحَدَّدِ تَمَامًا دُونَ أَيِّ تَأْخِيرٍ.",
+        "options": [
+          "Les paysages changeaient rapidement, passant des hautes montagnes aux champs verts.",
+          "Nous sommes arrivés exactement à l'heure prévue, sans aucun retard.",
+          "Je me suis assis près de la fenêtre en lisant un livre intéressant sur l'histoire ancienne.",
+          "Le train propose une connexion Internet gratuite, ce qui m'a permis d'avancer dans mon travail."
+        ],
+        "answer": "Nous sommes arrivés exactement à l'heure prévue, sans aucun retard.",
+        "meaning": "Nous sommes arrivés exactement à l'heure prévue, sans aucun retard.",
+        "explanation": "La phrase entendue est وَصَلْنَا فِي الْمَوْعِدِ الْمُحَدَّدِ تَمَامًا دُونَ أَيِّ تَأْخِيرٍ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "الْقِطَارُ يُوَفِّرُ خِدْمَةَ الْإِنْتِرْنِتِ الْمَجَّانِيَّةَ، مِمَّا سَمَحَ لِي بِإِنْجَازِ بَعْضِ الْعَمَلِ.",
+        "options": [
+          "Je me suis assis près de la fenêtre en lisant un livre intéressant sur l'histoire ancienne.",
+          "Le train propose une connexion Internet gratuite, ce qui m'a permis d'avancer dans mon travail.",
+          "Nous sommes arrivés exactement à l'heure prévue, sans aucun retard.",
+          "J'ai pris le train à grande vitesse de la capitale en direction d'une ville côtière."
+        ],
+        "answer": "Le train propose une connexion Internet gratuite, ce qui m'a permis d'avancer dans mon travail.",
+        "meaning": "Le train propose une connexion Internet gratuite, ce qui m'a permis d'avancer dans mon travail.",
+        "explanation": "La phrase entendue est الْقِطَارُ يُوَفِّرُ خِدْمَةَ الْإِنْتِرْنِتِ الْمَجَّانِيَّةَ، مِمَّا سَمَحَ لِي بِإِنْجَازِ بَعْضِ الْعَمَلِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "ذَهَبَتْ إِلَى السُّوقِ الْكَبِيرِ، الْمَعْرُوفِ بِاسْمِ 'الْمَدِينَةَ'.",
+        "options": [
+          "Elle a visité la belle et ancienne ville de Marrakech et s'est promenée dans ses rues étroites.",
+          "La température était très élevée, mais l'atmosphère était étonnante.",
+          "Elle a discuté avec le vendeur d'épices et a acheté du safran et du cumin.",
+          "Elle est allée au grand marché, connu sous le nom de 'La Médina'."
+        ],
+        "answer": "Elle est allée au grand marché, connu sous le nom de 'La Médina'.",
+        "meaning": "Elle est allée au grand marché, connu sous le nom de 'La Médina'.",
+        "explanation": "La phrase entendue est ذَهَبَتْ إِلَى السُّوقِ الْكَبِيرِ، الْمَعْرُوفِ بِاسْمِ 'الْمَدِينَةَ'."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "سَقَطَ الثَّلْجُ طَوَالَ اللَّيْلِ وَغَطَّى الْأَشْجَارَ وَالْبُيُوتَ.",
+        "options": [
+          "La saison d'hiver est enfin arrivée et la couleur des montagnes a changé.",
+          "La neige est tombée toute la nuit et a couvert les arbres et les maisons.",
+          "Le matin, les enfants sont sortis pour jouer et construire un bonhomme de neige.",
+          "Le temps est très froid et nous avons besoin de vêtements en laine épais."
+        ],
+        "answer": "La neige est tombée toute la nuit et a couvert les arbres et les maisons.",
+        "meaning": "La neige est tombée toute la nuit et a couvert les arbres et les maisons.",
+        "explanation": "La phrase entendue est سَقَطَ الثَّلْجُ طَوَالَ اللَّيْلِ وَغَطَّى الْأَشْجَارَ وَالْبُيُوتَ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "نَعَمْ، جِئْتُ لِزِيَارَةِ أَهْلِي وَسَأَقْضِي شَهْرًا كَامِلًا.",
+        "options": [
+          "Les deux amis se sont rencontrés à l'aéroport après de longues années d'absence.",
+          "Oui, je suis venu rendre visite à ma famille et je passerai un mois entier.",
+          "Comme tu as changé Khaled ! Je ne t'ai pas vu depuis l'époque des études.",
+          "Je suis très heureux de te voir, vas-tu rester ici longtemps ?"
+        ],
+        "answer": "Oui, je suis venu rendre visite à ma famille et je passerai un mois entier.",
+        "meaning": "Oui, je suis venu rendre visite à ma famille et je passerai un mois entier.",
+        "explanation": "La phrase entendue est نَعَمْ، جِئْتُ لِزِيَارَةِ أَهْلِي وَسَأَقْضِي شَهْرًا كَامِلًا."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "مَسَاءَ أَمْسِ، ذَهَبْتُ أَنَا وَزُمَلائِي فِي الْعَمَلِ إِلَى مَطْعَمٍ لُبْنَانِيٍّ تَقْلِيدِيٍّ.",
+        "options": [
+          "L'endroit était décoré avec des lumières tamisées et une musique classique calme.",
+          "Hier soir, mes collègues de travail et moi sommes allés dans un restaurant libanais traditionnel.",
+          "Le restaurant était bondé, mais le service était rapide et excellent.",
+          "À la fin, nous avons bu du café arabe avec des pâtisseries."
+        ],
+        "answer": "Hier soir, mes collègues de travail et moi sommes allés dans un restaurant libanais traditionnel.",
+        "meaning": "Hier soir, mes collègues de travail et moi sommes allés dans un restaurant libanais traditionnel.",
+        "explanation": "La phrase entendue est مَسَاءَ أَمْسِ، ذَهَبْتُ أَنَا وَزُمَلائِي فِي الْعَمَلِ إِلَى مَطْعَمٍ لُبْنَانِيٍّ تَقْلِيدِيٍّ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "كُلُّ كِتَابٍ تَقْرَؤُهُ يُضِيفُ إِلَى عُمْرِكَ تَجْرِبَةً جَدِيدَةً وَحَيَاةً أُخْرَى.",
+        "options": [
+          "Les peuples qui lisent sont ceux qui mènent le développement et l'innovation.",
+          "Les livres augmentent notre vocabulaire et nous aident à exprimer nos idées plus clairement.",
+          "La lecture est la nourriture de l'esprit et de l'âme, et c'est une fenêtre qui donne sur des mondes inconnus.",
+          "Chaque livre que vous lisez ajoute à votre vie une nouvelle expérience et une autre vie."
+        ],
+        "answer": "Chaque livre que vous lisez ajoute à votre vie une nouvelle expérience et une autre vie.",
+        "meaning": "Chaque livre que vous lisez ajoute à votre vie une nouvelle expérience et une autre vie.",
+        "explanation": "La phrase entendue est كُلُّ كِتَابٍ تَقْرَؤُهُ يُضِيفُ إِلَى عُمْرِكَ تَجْرِبَةً جَدِيدَةً وَحَيَاةً أُخْرَى."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "لَا نَنْسَى طَبَقَ الْفُولِ الْمُدَمَّسِ وَالْخُبْزَ السَّاخِنَ وَالشَّايَ بِالنَّعْنَاعِ.",
+        "options": [
+          "Nous mangeons des olives, du thym (zaatar) avec de l'huile d'olive, et différents fromages.",
+          "Nous n'oublions pas le plat de fèves (foul mudammas), le pain chaud et le thé à la menthe.",
+          "Le petit-déjeuner est considéré comme le repas le plus important de la journée chez les Arabes.",
+          "La famille se réunit autour d'une table remplie de plats délicieux."
+        ],
+        "answer": "Nous n'oublions pas le plat de fèves (foul mudammas), le pain chaud et le thé à la menthe.",
+        "meaning": "Nous n'oublions pas le plat de fèves (foul mudammas), le pain chaud et le thé à la menthe.",
+        "explanation": "La phrase entendue est لَا نَنْسَى طَبَقَ الْفُولِ الْمُدَمَّسِ وَالْخُبْزَ السَّاخِنَ وَالشَّايَ بِالنَّعْنَاعِ."
+      }
+    ]
+  },
+  {
+    "id": "ecoute-avance",
+    "category": "Avancé",
+    "title": "Compréhension orale",
+    "description": "Écouter une phrase sans la lire, et en saisir le sens.",
+    "content": "## Écouter sans lire\n\nJusqu'ici, chaque fois que vous entendiez une phrase, vous l'aviez\naussi sous les yeux. C'est utile pour associer un son à une graphie,\nmais cela ne dit rien de votre compréhension : le texte faisait le\ntravail.\n\n## Comment procéder\n\nÉcoutez autant de fois que nécessaire — le bouton lent est là pour\ncela. Ne cherchez pas à reconnaître chaque mot : repérez les deux ou\ntrois que vous connaissez, et déduisez le reste. Le texte écrit\ns'affiche après votre réponse.",
+    "exercises": [
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "مَعَ مُرُورِ الزَّمَنِ، تَطَوَّرَتِ الرُّمُوزُ لِتُشِيرَ لِمَقَاطِعَ صَوْتِيَّةٍ مُجَرَّدَةٍ، مِمَّا أَتَاحَ تَدْوِينَ الْقَوَانِينِ وَالْقَصَائِدِ.",
+        "options": [
+          "Grâce à ces tablettes d'argile séchées, nous avons pu décrypter les civilisations antiques et comprendre comment elles vivaient.",
+          "Au début, l'écriture n'était que des inscriptions pictographiques utilisées pour enregistrer les transactions agricoles et commerciales.",
+          "La Mésopotamie a connu un grand bond civilisationnel grâce à l'invention de l'écriture cunéiforme.",
+          "Avec le temps, les symboles ont évolué pour désigner des syllabes phonétiques abstraites, permettant de noter les lois et les poèmes."
+        ],
+        "answer": "Avec le temps, les symboles ont évolué pour désigner des syllabes phonétiques abstraites, permettant de noter les lois et les poèmes.",
+        "meaning": "Avec le temps, les symboles ont évolué pour désigner des syllabes phonétiques abstraites, permettant de noter les lois et les poèmes.",
+        "explanation": "La phrase entendue est مَعَ مُرُورِ الزَّمَنِ، تَطَوَّرَتِ الرُّمُوزُ لِتُشِيرَ لِمَقَاطِعَ صَوْتِيَّةٍ مُجَرَّدَةٍ، مِمَّا أَتَاحَ تَدْوِينَ الْقَوَانِينِ وَالْقَصَائِدِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "بِفَضْلِ التِّكْنُولُوجْيَا الْحَدِيثَةِ وَأَجْهِزَةِ التِّلِسْكُوبِ الْمُتَطَوِّرَةِ، بَدَأْنَا نَكْتَشِفُ الْكَوَاكِبَ الْبَعِيدَةَ.",
+        "options": [
+          "L'envoi de robots sur Mars a constitué un bond qualitatif dans notre compréhension du système solaire.",
+          "L'Homme a longtemps regardé les étoiles en se demandant ce qu'il y a au-delà de notre atmosphère.",
+          "Grâce aux technologies modernes et aux télescopes avancés, nous avons commencé à découvrir des planètes lointaines.",
+          "Cependant, le vaste univers recèle encore d'innombrables secrets."
+        ],
+        "answer": "Grâce aux technologies modernes et aux télescopes avancés, nous avons commencé à découvrir des planètes lointaines.",
+        "meaning": "Grâce aux technologies modernes et aux télescopes avancés, nous avons commencé à découvrir des planètes lointaines.",
+        "explanation": "La phrase entendue est بِفَضْلِ التِّكْنُولُوجْيَا الْحَدِيثَةِ وَأَجْهِزَةِ التِّلِسْكُوبِ الْمُتَطَوِّرَةِ، بَدَأْنَا نَكْتَشِفُ الْكَوَاكِبَ الْبَعِيدَةَ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "إِنَّهَا أَدَاةٌ تُعَلِّمُنَا الصَّبْرَ وَالْهُدُوءَ فِي عَالَمٍ سَرِيعٍ وَمَلِيءٍ بِالضَّوْضَاءِ.",
+        "options": [
+          "La nuit, les étoiles illuminent le ciel comme de puissantes lampes dans l'obscurité totale.",
+          "C'est un outil qui nous enseigne la patience et le calme dans un monde rapide et bruyant.",
+          "Les bédouins s'assoient autour du feu, échangeant contes et poésies anciennes, et boivent du thé à la menthe.",
+          "La réalisation de la grandeur du Créateur se manifeste clairement dans ce silence grandiose."
+        ],
+        "answer": "C'est un outil qui nous enseigne la patience et le calme dans un monde rapide et bruyant.",
+        "meaning": "C'est un outil qui nous enseigne la patience et le calme dans un monde rapide et bruyant.",
+        "explanation": "La phrase entendue est إِنَّهَا أَدَاةٌ تُعَلِّمُنَا الصَّبْرَ وَالْهُدُوءَ فِي عَالَمٍ سَرِيعٍ وَمَلِيءٍ بِالضَّوْضَاءِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "التَّجَارِبُ الْأُولَى كَانَتْ مُحْبِطَةً، وَشَهِدَتِ الْعَدِيدَ مِنَ الْأَعْطَالِ وَالْمَشَاكِلِ الْفَنِّيَّةِ.",
+        "options": [
+          "Il a utilisé des matériaux légers comme la fibre de carbone pour fabriquer l'ossature.",
+          "Les premières expériences étaient frustrantes et ont connu de nombreuses pannes et problèmes techniques.",
+          "Mais avec la persévérance et l'acharnement, l'avion a finalement réussi à s'envoler haut dans le ciel de la ville.",
+          "Le jeune homme rêvait depuis son enfance de concevoir son propre avion et de le piloter."
+        ],
+        "answer": "Les premières expériences étaient frustrantes et ont connu de nombreuses pannes et problèmes techniques.",
+        "meaning": "Les premières expériences étaient frustrantes et ont connu de nombreuses pannes et problèmes techniques.",
+        "explanation": "La phrase entendue est التَّجَارِبُ الْأُولَى كَانَتْ مُحْبِطَةً، وَشَهِدَتِ الْعَدِيدَ مِنَ الْأَعْطَالِ وَالْمَشَاكِلِ الْفَنِّيَّةِ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "لَا يَسْأَلُ الْمُضِيفُ ضَيْفَهُ عَنْ حَاجَتِهِ أَوْ مُدَّةِ إِقَامَتِهِ إِلَّا بَعْدَ ثَلَاثَةِ أَيَّامٍ.",
+        "options": [
+          "Quand l'invité arrive, il est accueilli avec les meilleures paroles et on lui offre de l'encens, du café et des dattes.",
+          "La générosité est considérée comme un pilier fondamental de la culture et des traditions arabes authentiques.",
+          "Cette générosité n'est pas seulement le fait de fournir de la nourriture, mais c'est une expression de respect et d'affection.",
+          "L'hôte ne demande pas à son invité son besoin ou la durée de son séjour avant trois jours."
+        ],
+        "answer": "L'hôte ne demande pas à son invité son besoin ou la durée de son séjour avant trois jours.",
+        "meaning": "L'hôte ne demande pas à son invité son besoin ou la durée de son séjour avant trois jours.",
+        "explanation": "La phrase entendue est لَا يَسْأَلُ الْمُضِيفُ ضَيْفَهُ عَنْ حَاجَتِهِ أَوْ مُدَّةِ إِقَامَتِهِ إِلَّا بَعْدَ ثَلَاثَةِ أَيَّامٍ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "إِرْسَالُ رُوبُوتَاتٍ إِلَى الْمِرِّيخِ شَكَّلَ قَفْزَةً نَوْعِيَّةً فِي فَهْمِنَا لِلنِّظَامِ الشَّمْسِيِّ.",
+        "options": [
+          "L'Homme a longtemps regardé les étoiles en se demandant ce qu'il y a au-delà de notre atmosphère.",
+          "L'envoi de robots sur Mars a constitué un bond qualitatif dans notre compréhension du système solaire.",
+          "Grâce aux technologies modernes et aux télescopes avancés, nous avons commencé à découvrir des planètes lointaines.",
+          "Cependant, le vaste univers recèle encore d'innombrables secrets."
+        ],
+        "answer": "L'envoi de robots sur Mars a constitué un bond qualitatif dans notre compréhension du système solaire.",
+        "meaning": "L'envoi de robots sur Mars a constitué un bond qualitatif dans notre compréhension du système solaire.",
+        "explanation": "La phrase entendue est إِرْسَالُ رُوبُوتَاتٍ إِلَى الْمِرِّيخِ شَكَّلَ قَفْزَةً نَوْعِيَّةً فِي فَهْمِنَا لِلنِّظَامِ الشَّمْسِيِّ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "وَمَعَ ذَلِكَ، لَا يَزَالُ الْكَوْنُ الْوَاسِعُ يُخَبِّئُ أَسْرَارًا لَا تُعَدُّ وَلَا تُحْصَى.",
+        "options": [
+          "Peut-être que dans un avenir proche, nous pourrons voyager à travers les galaxies et vivre dans des colonies spatiales.",
+          "Cependant, le vaste univers recèle encore d'innombrables secrets.",
+          "Grâce aux technologies modernes et aux télescopes avancés, nous avons commencé à découvrir des planètes lointaines.",
+          "L'envoi de robots sur Mars a constitué un bond qualitatif dans notre compréhension du système solaire."
+        ],
+        "answer": "Cependant, le vaste univers recèle encore d'innombrables secrets.",
+        "meaning": "Cependant, le vaste univers recèle encore d'innombrables secrets.",
+        "explanation": "La phrase entendue est وَمَعَ ذَلِكَ، لَا يَزَالُ الْكَوْنُ الْوَاسِعُ يُخَبِّئُ أَسْرَارًا لَا تُعَدُّ وَلَا تُحْصَى."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "رُبَّمَا فِي الْمُسْتَقْبَلِ الْقَرِيبِ، سَنَتَمَكَّنُ مِنَ السَّفَرِ عَبْرَ الْمَجَرَّاتِ وَالْعَيْشِ فِي مُسْتَعْمَرَاتٍ فَضَائِيَّةٍ.",
+        "options": [
+          "L'Homme a longtemps regardé les étoiles en se demandant ce qu'il y a au-delà de notre atmosphère.",
+          "Peut-être que dans un avenir proche, nous pourrons voyager à travers les galaxies et vivre dans des colonies spatiales.",
+          "L'envoi de robots sur Mars a constitué un bond qualitatif dans notre compréhension du système solaire.",
+          "Cependant, le vaste univers recèle encore d'innombrables secrets."
+        ],
+        "answer": "Peut-être que dans un avenir proche, nous pourrons voyager à travers les galaxies et vivre dans des colonies spatiales.",
+        "meaning": "Peut-être que dans un avenir proche, nous pourrons voyager à travers les galaxies et vivre dans des colonies spatiales.",
+        "explanation": "La phrase entendue est رُبَّمَا فِي الْمُسْتَقْبَلِ الْقَرِيبِ، سَنَتَمَكَّنُ مِنَ السَّفَرِ عَبْرَ الْمَجَرَّاتِ وَالْعَيْشِ فِي مُسْتَعْمَرَاتٍ فَضَائِيَّةٍ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "عِنْدَمَا يَصِلُ الضَّيْفُ، يُسْتَقْبَلُ بِأَحْسَنِ الْكَلَامِ وَيُقَدَّمُ لَهُ الْبُخُورُ وَالْقَهْوَةُ وَالتَّمْرُ.",
+        "options": [
+          "Cette générosité n'est pas seulement le fait de fournir de la nourriture, mais c'est une expression de respect et d'affection.",
+          "L'hôte ne demande pas à son invité son besoin ou la durée de son séjour avant trois jours.",
+          "La générosité est considérée comme un pilier fondamental de la culture et des traditions arabes authentiques.",
+          "Quand l'invité arrive, il est accueilli avec les meilleures paroles et on lui offre de l'encens, du café et des dattes."
+        ],
+        "answer": "Quand l'invité arrive, il est accueilli avec les meilleures paroles et on lui offre de l'encens, du café et des dattes.",
+        "meaning": "Quand l'invité arrive, il est accueilli avec les meilleures paroles et on lui offre de l'encens, du café et des dattes.",
+        "explanation": "La phrase entendue est عِنْدَمَا يَصِلُ الضَّيْفُ، يُسْتَقْبَلُ بِأَحْسَنِ الْكَلَامِ وَيُقَدَّمُ لَهُ الْبُخُورُ وَالْقَهْوَةُ وَالتَّمْرُ."
+      },
+      {
+        "type": "listen",
+        "question": "Écoutez, puis choisissez la traduction correcte.",
+        "audio": "لَكِنْ بِالْإِصْرَارِ وَالْمُثَابَرَةِ، نَجَحَتِ الطَّائِرَةُ أَخِيرًا فِي التَّحْلِيقِ عَالِيًا فِي سَمَاءِ الْمَدِينَةِ.",
+        "options": [
+          "Il a passé des années à étudier l'aérodynamique et la physique pour comprendre les mécanismes de portance.",
+          "Mais avec la persévérance et l'acharnement, l'avion a finalement réussi à s'envoler haut dans le ciel de la ville.",
+          "Le jeune homme rêvait depuis son enfance de concevoir son propre avion et de le piloter.",
+          "Il a utilisé des matériaux légers comme la fibre de carbone pour fabriquer l'ossature."
+        ],
+        "answer": "Mais avec la persévérance et l'acharnement, l'avion a finalement réussi à s'envoler haut dans le ciel de la ville.",
+        "meaning": "Mais avec la persévérance et l'acharnement, l'avion a finalement réussi à s'envoler haut dans le ciel de la ville.",
+        "explanation": "La phrase entendue est لَكِنْ بِالْإِصْرَارِ وَالْمُثَابَرَةِ، نَجَحَتِ الطَّائِرَةُ أَخِيرًا فِي التَّحْلِيقِ عَالِيًا فِي سَمَاءِ الْمَدِينَةِ."
       }
     ]
   }

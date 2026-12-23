@@ -307,12 +307,47 @@ export const recordQuizRun = (state: ProgressState, run: Omit<QuizRun, 'at'>): P
     run.score * XP.quizCorrect,
   );
 
-export const toggleStory = (state: ProgressState, storyId: string): ProgressState => {
+/**
+ * Marque une histoire comme lue, et fait entrer son vocabulaire dans la
+ * file de révision.
+ *
+ * Lire un mot en contexte est le moment où il s'ancre : c'est le seul
+ * endroit de l'app où il a un sens plutôt qu'une traduction. Sans ce
+ * rattachement, on pouvait lire les vingt-et-une histoires sans qu'un
+ * seul mot soit programmé pour revenir.
+ *
+ * Les mots entrent en boîte 1, pas 0 : ils ont été rencontrés, pas appris.
+ * Un mot déjà suivi n'est pas touché — une lecture ne doit pas effacer un
+ * historique de révision plus avancé.
+ */
+export const toggleStory = (
+  state: ProgressState,
+  storyId: string,
+  vocabIds: string[] = [],
+): ProgressState => {
   const done = state.stories.includes(storyId);
   const stories = done
     ? state.stories.filter((s) => s !== storyId)
     : [...state.stories, storyId];
-  return withActivity({ ...state, stories }, done ? 0 : XP.story);
+
+  const srs = { ...state.srs };
+  if (!done) {
+    const today = dayKey();
+    for (const id of vocabIds) {
+      const key = srsKey('vocab', id);
+      if (srs[key]) continue;
+      srs[key] = {
+        box: 1,
+        due: addDays(today, BOX_INTERVALS[1]),
+        seen: 1,
+        correct: 0,
+        lapses: 0,
+        lastAt: today,
+      };
+    }
+  }
+
+  return withActivity({ ...state, stories, srs }, done ? 0 : XP.story);
 };
 
 /* ─── Lectures dérivées ────────────────────────────────────────────────── */

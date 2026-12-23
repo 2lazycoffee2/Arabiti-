@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { STORY_LEXICON } from '../utils/storyLexicon';
 import type { ReactNode } from 'react';
 import { safeGetItem, safeSetItem, safeGetJSON } from '../utils/storage';
 import { THEME_PAIRS } from '../utils/theme';
@@ -127,7 +128,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const completeStory = useCallback((id: string) => {
-    setProgress((p) => toggleStory(p, id));
+    // Les mots de l'histoire entrent en révision : c'est là qu'ils ont
+    // été rencontrés en contexte.
+    setProgress((p) => toggleStory(p, id, STORY_LEXICON[id] ?? []));
   }, []);
 
   const toggleLightDark = useCallback(() => {

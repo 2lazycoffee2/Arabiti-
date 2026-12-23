@@ -25,8 +25,8 @@
   },
   {
     "id": "v4",
-    "arabic": "لا",
-    "transliteration": "l",
+    "arabic": "لَا",
+    "transliteration": "lā",
     "translation": "Non",
     "category": "Bases",
     "level": "débutant"
@@ -36,7 +36,7 @@
     "arabic": "اِسْمِي",
     "transliteration": "ismī",
     "translation": "Mon nom",
-    "category": "Présentation",
+    "category": "Salutations",
     "level": "intermédiaire"
   },
   {
@@ -1134,5 +1134,2909 @@
     "category": "Temps",
     "transliteration": "sāʿa",
     "level": "débutant"
+  },
+  {
+    "id": "v143",
+    "arabic": "مَشَى",
+    "transliteration": "mashā",
+    "translation": "marcher",
+    "category": "Verbes",
+    "level": "débutant"
+  },
+  {
+    "id": "v144",
+    "arabic": "رَكِبَ",
+    "transliteration": "rakiba",
+    "translation": "monter dans un véhicule",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v145",
+    "arabic": "وَصَلَ",
+    "transliteration": "waṣala",
+    "translation": "arriver",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v146",
+    "arabic": "رَجَعَ",
+    "transliteration": "rajaʿa",
+    "translation": "revenir",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v147",
+    "arabic": "عَلَّمَ",
+    "transliteration": "ʿallama",
+    "translation": "enseigner",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v148",
+    "arabic": "تَعَلَّمَ",
+    "transliteration": "taʿallama",
+    "translation": "apprendre",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v149",
+    "arabic": "سَأَلَ",
+    "transliteration": "saʾala",
+    "translation": "demander",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v150",
+    "arabic": "أَجَابَ",
+    "transliteration": "ʾajāba",
+    "translation": "répondre",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v151",
+    "arabic": "تَكَلَّمَ",
+    "transliteration": "takallama",
+    "translation": "parler",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v152",
+    "arabic": "نَظَرَ",
+    "transliteration": "naẓara",
+    "translation": "regarder",
+    "category": "Verbes",
+    "level": "débutant"
+  },
+  {
+    "id": "v153",
+    "arabic": "شَاهَدَ",
+    "transliteration": "shāhada",
+    "translation": "observer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v154",
+    "arabic": "أَخَذَ",
+    "transliteration": "ʾakhadha",
+    "translation": "prendre",
+    "category": "Verbes",
+    "level": "débutant"
+  },
+  {
+    "id": "v155",
+    "arabic": "أَعْطَى",
+    "transliteration": "ʾaʿṭā",
+    "translation": "donner",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v156",
+    "arabic": "وَضَعَ",
+    "transliteration": "waḍaʿa",
+    "translation": "poser",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v157",
+    "arabic": "حَمَلَ",
+    "transliteration": "ḥamala",
+    "translation": "porter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v158",
+    "arabic": "فَتَحَ",
+    "transliteration": "fataḥa",
+    "translation": "ouvrir",
+    "category": "Verbes",
+    "level": "débutant"
+  },
+  {
+    "id": "v159",
+    "arabic": "أَغْلَقَ",
+    "transliteration": "ʾaghlaqa",
+    "translation": "fermer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v160",
+    "arabic": "بَدَأَ",
+    "transliteration": "badaʾa",
+    "translation": "commencer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v161",
+    "arabic": "انْتَهَى",
+    "transliteration": "intahā",
+    "translation": "se terminer",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v162",
+    "arabic": "اشْتَرَى",
+    "transliteration": "ishtarā",
+    "translation": "acheter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v163",
+    "arabic": "بَاعَ",
+    "transliteration": "bāʿa",
+    "translation": "vendre",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v164",
+    "arabic": "دَفَعَ",
+    "transliteration": "dafaʿa",
+    "translation": "payer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v165",
+    "arabic": "غَسَلَ",
+    "transliteration": "ghasala",
+    "translation": "laver",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v166",
+    "arabic": "لَبِسَ",
+    "transliteration": "labisa",
+    "translation": "s'habiller",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v167",
+    "arabic": "سَاعَدَ",
+    "transliteration": "sāʿada",
+    "translation": "aider",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v168",
+    "arabic": "أَحَبَّ",
+    "transliteration": "ʾaḥabba",
+    "translation": "aimer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v169",
+    "arabic": "كَرِهَ",
+    "transliteration": "kariha",
+    "translation": "détester",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v170",
+    "arabic": "نَسِيَ",
+    "transliteration": "nasiya",
+    "translation": "oublier",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v171",
+    "arabic": "تَذَكَّرَ",
+    "transliteration": "tadhakkara",
+    "translation": "se souvenir",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v172",
+    "arabic": "ظَنَّ",
+    "transliteration": "ẓanna",
+    "translation": "penser que",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v173",
+    "arabic": "أَرَادَ",
+    "transliteration": "ʾarāda",
+    "translation": "vouloir",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v174",
+    "arabic": "اسْتَطَاعَ",
+    "transliteration": "istaṭāʿa",
+    "translation": "pouvoir",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v175",
+    "arabic": "حَاوَلَ",
+    "transliteration": "ḥāwala",
+    "translation": "essayer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v176",
+    "arabic": "نَجَحَ",
+    "transliteration": "najaḥa",
+    "translation": "réussir",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v177",
+    "arabic": "فَشِلَ",
+    "transliteration": "fashila",
+    "translation": "échouer",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v178",
+    "arabic": "ضَحِكَ",
+    "transliteration": "ḍaḥika",
+    "translation": "rire",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v179",
+    "arabic": "بَكَى",
+    "transliteration": "bakā",
+    "translation": "pleurer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v180",
+    "arabic": "سَبَحَ",
+    "transliteration": "sabaḥa",
+    "translation": "nager",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v181",
+    "arabic": "طَارَ",
+    "transliteration": "ṭāra",
+    "translation": "voler dans les airs",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v182",
+    "arabic": "صَعِدَ",
+    "transliteration": "ṣaʿida",
+    "translation": "monter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v183",
+    "arabic": "نَزَلَ",
+    "transliteration": "nazala",
+    "translation": "descendre",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v184",
+    "arabic": "سَكَنَ",
+    "transliteration": "sakana",
+    "translation": "habiter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v185",
+    "arabic": "جَدَّة",
+    "transliteration": "jadda",
+    "translation": "grand-mère",
+    "category": "Famille",
+    "level": "débutant"
+  },
+  {
+    "id": "v186",
+    "arabic": "عَمٌّ",
+    "transliteration": "ʿammun",
+    "translation": "oncle paternel",
+    "category": "Famille",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v187",
+    "arabic": "عَمَّة",
+    "transliteration": "ʿamma",
+    "translation": "tante paternelle",
+    "category": "Famille",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v188",
+    "arabic": "خَال",
+    "transliteration": "khāl",
+    "translation": "oncle maternel",
+    "category": "Famille",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v189",
+    "arabic": "خَالَة",
+    "transliteration": "khāla",
+    "translation": "tante maternelle",
+    "category": "Famille",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v190",
+    "arabic": "زَوْج",
+    "transliteration": "zawj",
+    "translation": "mari",
+    "category": "Famille",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v191",
+    "arabic": "زَوْجَة",
+    "transliteration": "zawja",
+    "translation": "épouse",
+    "category": "Famille",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v192",
+    "arabic": "طِفْل",
+    "transliteration": "ṭifl",
+    "translation": "enfant",
+    "category": "Famille",
+    "level": "débutant"
+  },
+  {
+    "id": "v193",
+    "arabic": "رَأْس",
+    "transliteration": "raʾs",
+    "translation": "tête",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v194",
+    "arabic": "وَجْه",
+    "transliteration": "wajh",
+    "translation": "visage",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v195",
+    "arabic": "عَيْن",
+    "transliteration": "ʿayn",
+    "translation": "œil",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v196",
+    "arabic": "أُذُن",
+    "transliteration": "ʾudhun",
+    "translation": "oreille",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v197",
+    "arabic": "أَنْف",
+    "transliteration": "ʾanf",
+    "translation": "nez",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v198",
+    "arabic": "فَم",
+    "transliteration": "fam",
+    "translation": "bouche",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v199",
+    "arabic": "سِنٌّ",
+    "transliteration": "sinnun",
+    "translation": "dent",
+    "category": "Corps",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v200",
+    "arabic": "لِسَان",
+    "transliteration": "lisān",
+    "translation": "langue (organe)",
+    "category": "Corps",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v201",
+    "arabic": "يَد",
+    "transliteration": "yad",
+    "translation": "main",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v202",
+    "arabic": "قَلْب",
+    "transliteration": "qalb",
+    "translation": "cœur",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v203",
+    "arabic": "ظَهْر",
+    "transliteration": "ẓahr",
+    "translation": "dos",
+    "category": "Corps",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v204",
+    "arabic": "بَطْن",
+    "transliteration": "baṭn",
+    "translation": "ventre",
+    "category": "Corps",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v205",
+    "arabic": "شَعْر",
+    "transliteration": "shaʿr",
+    "translation": "cheveux",
+    "category": "Corps",
+    "level": "débutant"
+  },
+  {
+    "id": "v206",
+    "arabic": "إِصْبَع",
+    "transliteration": "ʾiṣbaʿ",
+    "translation": "doigt",
+    "category": "Corps",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v207",
+    "arabic": "بَيْت",
+    "transliteration": "bayt",
+    "translation": "maison",
+    "category": "Maison",
+    "level": "débutant"
+  },
+  {
+    "id": "v208",
+    "arabic": "غُرْفَة",
+    "transliteration": "ghurfa",
+    "translation": "chambre",
+    "category": "Maison",
+    "level": "débutant"
+  },
+  {
+    "id": "v209",
+    "arabic": "مَطْبَخ",
+    "transliteration": "maṭbakh",
+    "translation": "cuisine",
+    "category": "Maison",
+    "level": "débutant"
+  },
+  {
+    "id": "v210",
+    "arabic": "حَمَّام",
+    "transliteration": "ḥammām",
+    "translation": "salle de bain",
+    "category": "Maison",
+    "level": "débutant"
+  },
+  {
+    "id": "v211",
+    "arabic": "سَرِير",
+    "transliteration": "sarīr",
+    "translation": "lit",
+    "category": "Maison",
+    "level": "débutant"
+  },
+  {
+    "id": "v212",
+    "arabic": "مِرْآة",
+    "transliteration": "mirʾā",
+    "translation": "miroir",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v213",
+    "arabic": "سِتَارَة",
+    "transliteration": "sitāra",
+    "translation": "rideau",
+    "category": "Maison",
+    "level": "avancé"
+  },
+  {
+    "id": "v214",
+    "arabic": "سَطْح",
+    "transliteration": "saṭḥ",
+    "translation": "toit",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v215",
+    "arabic": "حَدِيقَة",
+    "transliteration": "ḥadīqa",
+    "translation": "jardin",
+    "category": "Maison",
+    "level": "débutant"
+  },
+  {
+    "id": "v216",
+    "arabic": "جِدَار",
+    "transliteration": "jidār",
+    "translation": "mur",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v217",
+    "arabic": "بَيْض",
+    "transliteration": "bayḍ",
+    "translation": "œufs",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v218",
+    "arabic": "زَيْت",
+    "transliteration": "zayt",
+    "translation": "huile",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v219",
+    "arabic": "مِلْح",
+    "transliteration": "milḥ",
+    "translation": "sel",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v220",
+    "arabic": "سُكَّر",
+    "transliteration": "sukkar",
+    "translation": "sucre",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v221",
+    "arabic": "تُفَّاح",
+    "transliteration": "tuffāḥ",
+    "translation": "pomme",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v222",
+    "arabic": "بُرْتُقَال",
+    "transliteration": "burtuqāl",
+    "translation": "orange",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v223",
+    "arabic": "مَوْز",
+    "transliteration": "mawz",
+    "translation": "banane",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v224",
+    "arabic": "عِنَب",
+    "transliteration": "ʿinab",
+    "translation": "raisin",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v225",
+    "arabic": "تَمْر",
+    "transliteration": "tamr",
+    "translation": "datte",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v226",
+    "arabic": "زَيْتُون",
+    "transliteration": "zaytūn",
+    "translation": "olive",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v227",
+    "arabic": "بَطَاطِسُ",
+    "transliteration": "baṭāṭisu",
+    "translation": "pommes de terre",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v228",
+    "arabic": "طَمَاطِمُ",
+    "transliteration": "ṭamāṭimu",
+    "translation": "tomates",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v229",
+    "arabic": "مَحَطَّة",
+    "transliteration": "maḥaṭṭa",
+    "translation": "gare",
+    "category": "Lieux",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v230",
+    "arabic": "صَيْدَلِيَّة",
+    "transliteration": "ṣaydaliyya",
+    "translation": "pharmacie",
+    "category": "Lieux",
+    "level": "avancé"
+  },
+  {
+    "id": "v231",
+    "arabic": "جَامِعَة",
+    "transliteration": "jāmiʿa",
+    "translation": "université",
+    "category": "Lieux",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v232",
+    "arabic": "شَاطِئ",
+    "transliteration": "shāṭiʾ",
+    "translation": "plage",
+    "category": "Lieux",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v233",
+    "arabic": "قَرْيَة",
+    "transliteration": "qarya",
+    "translation": "village",
+    "category": "Lieux",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v234",
+    "arabic": "بَلَد",
+    "transliteration": "balad",
+    "translation": "pays",
+    "category": "Lieux",
+    "level": "débutant"
+  },
+  {
+    "id": "v235",
+    "arabic": "عَاصِمَة",
+    "transliteration": "ʿāṣima",
+    "translation": "capitale",
+    "category": "Lieux",
+    "level": "avancé"
+  },
+  {
+    "id": "v236",
+    "arabic": "يَوْم",
+    "transliteration": "yawm",
+    "translation": "jour",
+    "category": "Temps",
+    "level": "débutant"
+  },
+  {
+    "id": "v237",
+    "arabic": "دَقِيقَة",
+    "transliteration": "daqīqa",
+    "translation": "minute",
+    "category": "Temps",
+    "level": "débutant"
+  },
+  {
+    "id": "v238",
+    "arabic": "صَبَاح",
+    "transliteration": "ṣabāḥ",
+    "translation": "matin",
+    "category": "Temps",
+    "level": "débutant"
+  },
+  {
+    "id": "v239",
+    "arabic": "مَسَاء",
+    "transliteration": "masāʾ",
+    "translation": "soir",
+    "category": "Temps",
+    "level": "débutant"
+  },
+  {
+    "id": "v240",
+    "arabic": "لَيْل",
+    "transliteration": "layl",
+    "translation": "nuit",
+    "category": "Temps",
+    "level": "débutant"
+  },
+  {
+    "id": "v241",
+    "arabic": "الآنَ",
+    "transliteration": "al-ʾāna",
+    "translation": "maintenant",
+    "category": "Temps",
+    "level": "débutant"
+  },
+  {
+    "id": "v242",
+    "arabic": "دَائِمًا",
+    "transliteration": "dāʾiman",
+    "translation": "toujours",
+    "category": "Temps",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v243",
+    "arabic": "أَحْيَانًا",
+    "transliteration": "ʾaḥyānan",
+    "translation": "parfois",
+    "category": "Temps",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v244",
+    "arabic": "نَجْم",
+    "transliteration": "najm",
+    "translation": "étoile",
+    "category": "Nature",
+    "level": "débutant"
+  },
+  {
+    "id": "v245",
+    "arabic": "أَرْض",
+    "transliteration": "ʾarḍ",
+    "translation": "terre",
+    "category": "Nature",
+    "level": "débutant"
+  },
+  {
+    "id": "v246",
+    "arabic": "زَهْرَة",
+    "transliteration": "zahra",
+    "translation": "fleur",
+    "category": "Nature",
+    "level": "débutant"
+  },
+  {
+    "id": "v247",
+    "arabic": "مَطَر",
+    "transliteration": "maṭar",
+    "translation": "pluie",
+    "category": "Nature",
+    "level": "débutant"
+  },
+  {
+    "id": "v248",
+    "arabic": "رِيح",
+    "transliteration": "rīḥ",
+    "translation": "vent",
+    "category": "Nature",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v249",
+    "arabic": "ثَلْج",
+    "transliteration": "thalj",
+    "translation": "neige",
+    "category": "Nature",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v250",
+    "arabic": "نَار",
+    "transliteration": "nār",
+    "translation": "feu",
+    "category": "Nature",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v251",
+    "arabic": "حَجَر",
+    "transliteration": "ḥajar",
+    "translation": "pierre",
+    "category": "Nature",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v252",
+    "arabic": "قَبِيح",
+    "transliteration": "qabīḥ",
+    "translation": "laid",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v253",
+    "arabic": "سَهْل",
+    "transliteration": "sahl",
+    "translation": "facile",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v254",
+    "arabic": "صَعْب",
+    "transliteration": "ṣaʿb",
+    "translation": "difficile",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v255",
+    "arabic": "سَرِيع",
+    "transliteration": "sarīʿ",
+    "translation": "rapide",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v256",
+    "arabic": "بَطِيء",
+    "transliteration": "baṭīʾ",
+    "translation": "lent",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v257",
+    "arabic": "قَوِيّ",
+    "transliteration": "qawī",
+    "translation": "fort",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v258",
+    "arabic": "ضَعِيف",
+    "transliteration": "ḍaʿīf",
+    "translation": "faible",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v259",
+    "arabic": "غَنِيّ",
+    "transliteration": "ghanī",
+    "translation": "riche",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v260",
+    "arabic": "فَقِير",
+    "transliteration": "faqīr",
+    "translation": "pauvre",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v261",
+    "arabic": "مَرِيض",
+    "transliteration": "marīḍ",
+    "translation": "malade",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v262",
+    "arabic": "نَظِيف",
+    "transliteration": "naẓīf",
+    "translation": "propre",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v263",
+    "arabic": "وَسِخ",
+    "transliteration": "wasikh",
+    "translation": "sale",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v264",
+    "arabic": "حَارّ",
+    "transliteration": "ḥārr",
+    "translation": "chaud",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v265",
+    "arabic": "بَارِد",
+    "transliteration": "bārid",
+    "translation": "froid",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v266",
+    "arabic": "مُهِمّ",
+    "transliteration": "muhimm",
+    "translation": "important",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v267",
+    "arabic": "مُمْكِن",
+    "transliteration": "mumkin",
+    "translation": "possible",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v268",
+    "arabic": "مَشْغُول",
+    "transliteration": "mashghūl",
+    "translation": "occupé",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v269",
+    "arabic": "جَاهِز",
+    "transliteration": "jāhiz",
+    "translation": "prêt",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v270",
+    "arabic": "كَثِير",
+    "transliteration": "kathīr",
+    "translation": "nombreux",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v271",
+    "arabic": "قَلِيل",
+    "transliteration": "qalīl",
+    "translation": "peu nombreux",
+    "category": "Adjectifs",
+    "level": "débutant"
+  },
+  {
+    "id": "v272",
+    "arabic": "مُمْتَاز",
+    "transliteration": "mumtāz",
+    "translation": "excellent",
+    "category": "Adjectifs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v273",
+    "arabic": "وَرَقَة",
+    "transliteration": "waraqa",
+    "translation": "feuille de papier",
+    "category": "Objets",
+    "level": "débutant"
+  },
+  {
+    "id": "v274",
+    "arabic": "حَقِيبَة",
+    "transliteration": "ḥaqība",
+    "translation": "sac",
+    "category": "Objets",
+    "level": "débutant"
+  },
+  {
+    "id": "v275",
+    "arabic": "حَاسُوب",
+    "transliteration": "ḥāsūb",
+    "translation": "ordinateur",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v276",
+    "arabic": "سَاعَة يَد",
+    "transliteration": "sāʿa yad",
+    "translation": "montre",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v277",
+    "arabic": "نَظَّارَة",
+    "transliteration": "naẓẓāra",
+    "translation": "lunettes",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v278",
+    "arabic": "مِصْبَاح",
+    "transliteration": "miṣbāḥ",
+    "translation": "lampe",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v279",
+    "arabic": "صُورَة",
+    "transliteration": "ṣūra",
+    "translation": "photo",
+    "category": "Objets",
+    "level": "débutant"
+  },
+  {
+    "id": "v280",
+    "arabic": "نُقُود",
+    "transliteration": "nuqūd",
+    "translation": "argent",
+    "category": "Objets",
+    "level": "débutant"
+  },
+  {
+    "id": "v281",
+    "arabic": "قُبَّعَة",
+    "transliteration": "qubbaʿa",
+    "translation": "chapeau",
+    "category": "Vêtements",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v282",
+    "arabic": "طَرِيق",
+    "transliteration": "ṭarīq",
+    "translation": "route",
+    "category": "Transports",
+    "level": "débutant"
+  },
+  {
+    "id": "v283",
+    "arabic": "مَاذَا",
+    "transliteration": "mādhā",
+    "translation": "quoi",
+    "category": "Questions",
+    "level": "débutant"
+  },
+  {
+    "id": "v284",
+    "arabic": "أَيّ",
+    "transliteration": "ʾayy",
+    "translation": "quel",
+    "category": "Questions",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v285",
+    "arabic": "لِأَنَّ",
+    "transliteration": "liʾanna",
+    "translation": "parce que",
+    "category": "Bases",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v286",
+    "arabic": "لَكِنْ",
+    "transliteration": "lākin",
+    "translation": "mais",
+    "category": "Bases",
+    "level": "débutant"
+  },
+  {
+    "id": "v287",
+    "arabic": "أَوْ",
+    "transliteration": "ʾaw",
+    "translation": "ou bien",
+    "category": "Bases",
+    "level": "débutant"
+  },
+  {
+    "id": "v288",
+    "arabic": "أَيْضًا",
+    "transliteration": "ʾayḍan",
+    "translation": "aussi",
+    "category": "Bases",
+    "level": "débutant"
+  },
+  {
+    "id": "v289",
+    "arabic": "جِدًّا",
+    "transliteration": "jiddan",
+    "translation": "très",
+    "category": "Bases",
+    "level": "débutant"
+  },
+  {
+    "id": "v290",
+    "arabic": "رُبَّمَا",
+    "transliteration": "rubbamā",
+    "translation": "peut-être",
+    "category": "Bases",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v291",
+    "arabic": "بِالطَّبْعِ",
+    "transliteration": "bi-ṭ-ṭabʿi",
+    "translation": "bien sûr",
+    "category": "Bases",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v292",
+    "arabic": "اسْتَعْمَلَ",
+    "transliteration": "istaʿmala",
+    "translation": "utiliser",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v293",
+    "arabic": "قَرَّرَ",
+    "transliteration": "qarrara",
+    "translation": "décider",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v294",
+    "arabic": "اخْتَارَ",
+    "transliteration": "ikhtāra",
+    "translation": "choisir",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v295",
+    "arabic": "غَيَّرَ",
+    "transliteration": "ghayyara",
+    "translation": "changer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v296",
+    "arabic": "أَكْمَلَ",
+    "transliteration": "ʾakmala",
+    "translation": "achever",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v297",
+    "arabic": "أَرْسَلَ",
+    "transliteration": "ʾarsala",
+    "translation": "envoyer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v298",
+    "arabic": "اسْتَقْبَلَ",
+    "transliteration": "istaqbala",
+    "translation": "accueillir",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v299",
+    "arabic": "انْتَظَرَ",
+    "transliteration": "intaẓara",
+    "translation": "attendre",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v300",
+    "arabic": "اجْتَمَعَ",
+    "transliteration": "ijtamaʿa",
+    "translation": "se réunir",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v301",
+    "arabic": "اشْتَرَكَ",
+    "transliteration": "ishtaraka",
+    "translation": "participer",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v302",
+    "arabic": "اعْتَقَدَ",
+    "transliteration": "iʿtaqada",
+    "translation": "croire",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v303",
+    "arabic": "اهْتَمَّ",
+    "transliteration": "ihtamma",
+    "translation": "s'intéresser",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v304",
+    "arabic": "احْتَاجَ",
+    "transliteration": "iḥtāja",
+    "translation": "avoir besoin",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v305",
+    "arabic": "اسْتَمَرَّ",
+    "transliteration": "istamarra",
+    "translation": "continuer",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v306",
+    "arabic": "تَوَقَّفَ",
+    "transliteration": "tawaqqafa",
+    "translation": "s'arrêter",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v307",
+    "arabic": "تَطَوَّرَ",
+    "transliteration": "taṭawwara",
+    "translation": "se développer",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v308",
+    "arabic": "أَصْبَحَ",
+    "transliteration": "ʾaṣbaḥa",
+    "translation": "devenir",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v309",
+    "arabic": "بَقِيَ",
+    "transliteration": "baqiya",
+    "translation": "rester",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v310",
+    "arabic": "تَرَكَ",
+    "transliteration": "taraka",
+    "translation": "laisser",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v311",
+    "arabic": "وَعَدَ",
+    "transliteration": "waʿada",
+    "translation": "promettre",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v312",
+    "arabic": "شَكَرَ",
+    "transliteration": "shakara",
+    "translation": "remercier",
+    "category": "Verbes",
+    "level": "débutant"
+  },
+  {
+    "id": "v313",
+    "arabic": "اعْتَذَرَ",
+    "transliteration": "iʿtadhara",
+    "translation": "s'excuser",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v314",
+    "arabic": "زَارَ",
+    "transliteration": "zāra",
+    "translation": "visiter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v315",
+    "arabic": "دَعَا",
+    "transliteration": "daʿā",
+    "translation": "inviter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v316",
+    "arabic": "قَابَلَ",
+    "transliteration": "qābala",
+    "translation": "rencontrer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v317",
+    "arabic": "عَادَ",
+    "transliteration": "ʿāda",
+    "translation": "retourner",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v318",
+    "arabic": "بَنَى",
+    "transliteration": "banā",
+    "translation": "construire",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v319",
+    "arabic": "كَسَرَ",
+    "transliteration": "kasara",
+    "translation": "casser",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v320",
+    "arabic": "أَصْلَحَ",
+    "transliteration": "ʾaṣlaḥa",
+    "translation": "réparer",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v321",
+    "arabic": "قَطَعَ",
+    "transliteration": "qaṭaʿa",
+    "translation": "couper",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v322",
+    "arabic": "مَلَأَ",
+    "transliteration": "malaʾa",
+    "translation": "remplir",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v323",
+    "arabic": "أَفْرَغَ",
+    "transliteration": "ʾafragha",
+    "translation": "vider",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v324",
+    "arabic": "رَفَعَ",
+    "transliteration": "rafaʿa",
+    "translation": "lever",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v325",
+    "arabic": "خَافَ",
+    "transliteration": "khāfa",
+    "translation": "avoir peur",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v326",
+    "arabic": "فَرِحَ",
+    "transliteration": "fariḥa",
+    "translation": "se réjouir",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v327",
+    "arabic": "طَبِيب",
+    "transliteration": "ṭabīb",
+    "translation": "médecin",
+    "category": "Personnes",
+    "level": "débutant"
+  },
+  {
+    "id": "v328",
+    "arabic": "مُهَنْدِس",
+    "transliteration": "muhandis",
+    "translation": "ingénieur",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v329",
+    "arabic": "مُمَرِّض",
+    "transliteration": "mumarriḍ",
+    "translation": "infirmier",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v330",
+    "arabic": "شُرْطِيّ",
+    "transliteration": "shurṭī",
+    "translation": "policier",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v331",
+    "arabic": "سَائِق",
+    "transliteration": "sāʾiq",
+    "translation": "chauffeur",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v332",
+    "arabic": "بَائِع",
+    "transliteration": "bāʾiʿ",
+    "translation": "vendeur",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v333",
+    "arabic": "فَلَّاح",
+    "transliteration": "fallāḥ",
+    "translation": "agriculteur",
+    "category": "Personnes",
+    "level": "avancé"
+  },
+  {
+    "id": "v334",
+    "arabic": "مُحَامِي",
+    "transliteration": "muḥāmī",
+    "translation": "avocat",
+    "category": "Personnes",
+    "level": "avancé"
+  },
+  {
+    "id": "v335",
+    "arabic": "صَحَفِيّ",
+    "transliteration": "ṣaḥafī",
+    "translation": "journaliste",
+    "category": "Personnes",
+    "level": "avancé"
+  },
+  {
+    "id": "v336",
+    "arabic": "جَار",
+    "transliteration": "jār",
+    "translation": "voisin",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v337",
+    "arabic": "ضَيْف",
+    "transliteration": "ḍayf",
+    "translation": "invité",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v338",
+    "arabic": "رَئِيس",
+    "transliteration": "raʾīs",
+    "translation": "président",
+    "category": "Personnes",
+    "level": "avancé"
+  },
+  {
+    "id": "v339",
+    "arabic": "حَيَاة",
+    "transliteration": "ḥayā",
+    "translation": "vie",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v340",
+    "arabic": "مَوْت",
+    "transliteration": "mawt",
+    "translation": "mort",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v341",
+    "arabic": "حُرِّيَّة",
+    "transliteration": "ḥurriyya",
+    "translation": "liberté",
+    "category": "Abstrait",
+    "level": "avancé"
+  },
+  {
+    "id": "v342",
+    "arabic": "سَلَام",
+    "transliteration": "salām",
+    "translation": "paix",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v343",
+    "arabic": "حَرْب",
+    "transliteration": "ḥarb",
+    "translation": "guerre",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v344",
+    "arabic": "تَارِيخ",
+    "transliteration": "tārīkh",
+    "translation": "histoire",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v345",
+    "arabic": "ثَقَافَة",
+    "transliteration": "thaqāfa",
+    "translation": "culture",
+    "category": "Abstrait",
+    "level": "avancé"
+  },
+  {
+    "id": "v346",
+    "arabic": "مُجْتَمَع",
+    "transliteration": "mujtamaʿ",
+    "translation": "société",
+    "category": "Abstrait",
+    "level": "avancé"
+  },
+  {
+    "id": "v347",
+    "arabic": "حُكُومَة",
+    "transliteration": "ḥukūma",
+    "translation": "gouvernement",
+    "category": "Abstrait",
+    "level": "avancé"
+  },
+  {
+    "id": "v348",
+    "arabic": "قَانُون",
+    "transliteration": "qānūn",
+    "translation": "loi",
+    "category": "Abstrait",
+    "level": "avancé"
+  },
+  {
+    "id": "v349",
+    "arabic": "حَقّ",
+    "transliteration": "ḥaqq",
+    "translation": "droit",
+    "category": "Abstrait",
+    "level": "avancé"
+  },
+  {
+    "id": "v350",
+    "arabic": "سَبَب",
+    "transliteration": "sabab",
+    "translation": "raison",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v351",
+    "arabic": "نَتِيجَة",
+    "transliteration": "natīja",
+    "translation": "résultat",
+    "category": "Abstrait",
+    "level": "avancé"
+  },
+  {
+    "id": "v352",
+    "arabic": "مُشْكِلَة",
+    "transliteration": "mushkila",
+    "translation": "problème",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v353",
+    "arabic": "حَلّ",
+    "transliteration": "ḥall",
+    "translation": "solution",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v354",
+    "arabic": "فِكْرَة",
+    "transliteration": "fikra",
+    "translation": "idée",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v355",
+    "arabic": "رَأْي",
+    "transliteration": "raʾy",
+    "translation": "avis",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v356",
+    "arabic": "خَبَر",
+    "transliteration": "khabar",
+    "translation": "nouvelle",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v357",
+    "arabic": "قِصَّة",
+    "transliteration": "qiṣṣa",
+    "translation": "histoire récit",
+    "category": "Abstrait",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v358",
+    "arabic": "كَلِمَة",
+    "transliteration": "kalima",
+    "translation": "mot",
+    "category": "Abstrait",
+    "level": "débutant"
+  },
+  {
+    "id": "v359",
+    "arabic": "سُؤَال",
+    "transliteration": "suʾāl",
+    "translation": "question",
+    "category": "Abstrait",
+    "level": "débutant"
+  },
+  {
+    "id": "v360",
+    "arabic": "جَوَاب",
+    "transliteration": "jawāb",
+    "translation": "réponse",
+    "category": "Abstrait",
+    "level": "débutant"
+  },
+  {
+    "id": "v361",
+    "arabic": "وَقْت",
+    "transliteration": "waqt",
+    "translation": "temps",
+    "category": "Abstrait",
+    "level": "débutant"
+  },
+  {
+    "id": "v362",
+    "arabic": "مَكَان",
+    "transliteration": "makān",
+    "translation": "endroit",
+    "category": "Abstrait",
+    "level": "débutant"
+  },
+  {
+    "id": "v363",
+    "arabic": "شَيْء",
+    "transliteration": "shayʾ",
+    "translation": "chose",
+    "category": "Abstrait",
+    "level": "débutant"
+  },
+  {
+    "id": "v364",
+    "arabic": "لُغَة",
+    "transliteration": "lugha",
+    "translation": "langue (idiome)",
+    "category": "Abstrait",
+    "level": "débutant"
+  },
+  {
+    "id": "v365",
+    "arabic": "مُعَلِّم",
+    "transliteration": "muʿallim",
+    "translation": "enseignant",
+    "category": "Personnes",
+    "level": "débutant"
+  },
+  {
+    "id": "v366",
+    "arabic": "تِلْمِيذ",
+    "transliteration": "tilmīdh",
+    "translation": "élève",
+    "category": "Personnes",
+    "level": "débutant"
+  },
+  {
+    "id": "v367",
+    "arabic": "طَالِب",
+    "transliteration": "ṭālib",
+    "translation": "étudiant",
+    "category": "Personnes",
+    "level": "débutant"
+  },
+  {
+    "id": "v368",
+    "arabic": "امْتِحَان",
+    "transliteration": "imtiḥān",
+    "translation": "examen",
+    "category": "École",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v369",
+    "arabic": "وَاجِب",
+    "transliteration": "wājib",
+    "translation": "devoir scolaire",
+    "category": "École",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v370",
+    "arabic": "دَفْتَر",
+    "transliteration": "daftar",
+    "translation": "cahier",
+    "category": "École",
+    "level": "débutant"
+  },
+  {
+    "id": "v371",
+    "arabic": "سَبُّورَة",
+    "transliteration": "sabbūra",
+    "translation": "tableau noir",
+    "category": "École",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v372",
+    "arabic": "فَصْل",
+    "transliteration": "faṣl",
+    "translation": "classe",
+    "category": "École",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v373",
+    "arabic": "مَعْلُومَة",
+    "transliteration": "maʿlūma",
+    "translation": "information",
+    "category": "École",
+    "level": "avancé"
+  },
+  {
+    "id": "v374",
+    "arabic": "مَبْنَى",
+    "transliteration": "mabnā",
+    "translation": "bâtiment",
+    "category": "Ville",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v375",
+    "arabic": "جِسْر",
+    "transliteration": "jisr",
+    "translation": "pont",
+    "category": "Ville",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v376",
+    "arabic": "مَيْدَان",
+    "transliteration": "maydān",
+    "translation": "place publique",
+    "category": "Ville",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v377",
+    "arabic": "مَتْحَف",
+    "transliteration": "matḥaf",
+    "translation": "musée",
+    "category": "Ville",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v378",
+    "arabic": "حَدِيقَة عَامَّة",
+    "transliteration": "ḥadīqa ʿāmma",
+    "translation": "parc",
+    "category": "Ville",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v379",
+    "arabic": "مَلْعَب",
+    "transliteration": "malʿab",
+    "translation": "stade",
+    "category": "Ville",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v380",
+    "arabic": "مَصْنَع",
+    "transliteration": "maṣnaʿ",
+    "translation": "usine",
+    "category": "Ville",
+    "level": "avancé"
+  },
+  {
+    "id": "v381",
+    "arabic": "مَزْرَعَة",
+    "transliteration": "mazraʿa",
+    "translation": "ferme",
+    "category": "Ville",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v382",
+    "arabic": "سِفَارَة",
+    "transliteration": "sifāra",
+    "translation": "ambassade",
+    "category": "Ville",
+    "level": "avancé"
+  },
+  {
+    "id": "v383",
+    "arabic": "صِحَّة",
+    "transliteration": "ṣiḥḥa",
+    "translation": "santé",
+    "category": "Santé",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v384",
+    "arabic": "مَرَض",
+    "transliteration": "maraḍ",
+    "translation": "maladie",
+    "category": "Santé",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v385",
+    "arabic": "دَوَاء",
+    "transliteration": "dawāʾ",
+    "translation": "médicament",
+    "category": "Santé",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v386",
+    "arabic": "أَلَم",
+    "transliteration": "ʾalam",
+    "translation": "douleur",
+    "category": "Santé",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v387",
+    "arabic": "حُمَّى",
+    "transliteration": "ḥummā",
+    "translation": "fièvre",
+    "category": "Santé",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v388",
+    "arabic": "جُرْح",
+    "transliteration": "jurḥ",
+    "translation": "blessure",
+    "category": "Santé",
+    "level": "avancé"
+  },
+  {
+    "id": "v389",
+    "arabic": "عِلَاج",
+    "transliteration": "ʿilāj",
+    "translation": "traitement",
+    "category": "Santé",
+    "level": "avancé"
+  },
+  {
+    "id": "v390",
+    "arabic": "سَفَر",
+    "transliteration": "safar",
+    "translation": "voyage",
+    "category": "Voyage",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v391",
+    "arabic": "تَذْكِرَة",
+    "transliteration": "tadhkira",
+    "translation": "billet",
+    "category": "Voyage",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v392",
+    "arabic": "جَوَاز سَفَر",
+    "transliteration": "jawāz safar",
+    "translation": "passeport",
+    "category": "Voyage",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v393",
+    "arabic": "حُدُود",
+    "transliteration": "ḥudūd",
+    "translation": "frontière",
+    "category": "Voyage",
+    "level": "avancé"
+  },
+  {
+    "id": "v394",
+    "arabic": "رِحْلَة",
+    "transliteration": "riḥla",
+    "translation": "trajet",
+    "category": "Voyage",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v395",
+    "arabic": "أَمْتِعَة",
+    "transliteration": "ʾamtiʿa",
+    "translation": "bagages",
+    "category": "Voyage",
+    "level": "avancé"
+  },
+  {
+    "id": "v396",
+    "arabic": "خَرِيطَة",
+    "transliteration": "kharīṭa",
+    "translation": "carte géographique",
+    "category": "Voyage",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v397",
+    "arabic": "نِصْف",
+    "transliteration": "niṣf",
+    "translation": "moitié",
+    "category": "Mesure",
+    "level": "débutant"
+  },
+  {
+    "id": "v398",
+    "arabic": "رُبْع",
+    "transliteration": "rubʿ",
+    "translation": "quart",
+    "category": "Mesure",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v399",
+    "arabic": "ثُلُث",
+    "transliteration": "thuluth",
+    "translation": "tiers",
+    "category": "Mesure",
+    "level": "avancé"
+  },
+  {
+    "id": "v400",
+    "arabic": "كُلّ",
+    "transliteration": "kull",
+    "translation": "tout",
+    "category": "Mesure",
+    "level": "débutant"
+  },
+  {
+    "id": "v401",
+    "arabic": "بَعْض",
+    "transliteration": "baʿḍ",
+    "translation": "quelques",
+    "category": "Mesure",
+    "level": "débutant"
+  },
+  {
+    "id": "v402",
+    "arabic": "أَكْثَر",
+    "transliteration": "ʾakthar",
+    "translation": "plus",
+    "category": "Mesure",
+    "level": "débutant"
+  },
+  {
+    "id": "v403",
+    "arabic": "أَقَلّ",
+    "transliteration": "ʾaqall",
+    "translation": "moins",
+    "category": "Mesure",
+    "level": "débutant"
+  },
+  {
+    "id": "v404",
+    "arabic": "مِتْر",
+    "transliteration": "mitr",
+    "translation": "mètre",
+    "category": "Mesure",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v405",
+    "arabic": "كِيلُو",
+    "transliteration": "kīlū",
+    "translation": "kilo",
+    "category": "Mesure",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v406",
+    "arabic": "عَدَد",
+    "transliteration": "ʿadad",
+    "translation": "nombre",
+    "category": "Mesure",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v407",
+    "arabic": "وَزْن",
+    "transliteration": "wazn",
+    "translation": "poids",
+    "category": "Mesure",
+    "level": "avancé"
+  },
+  {
+    "id": "v408",
+    "arabic": "طُول",
+    "transliteration": "ṭūl",
+    "translation": "longueur",
+    "category": "Mesure",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v409",
+    "arabic": "فَوْق",
+    "transliteration": "fawq",
+    "translation": "au-dessus",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v410",
+    "arabic": "تَحْت",
+    "transliteration": "taḥt",
+    "translation": "au-dessous",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v411",
+    "arabic": "أَمَام",
+    "transliteration": "ʾamām",
+    "translation": "devant",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v412",
+    "arabic": "خَلْف",
+    "transliteration": "khalf",
+    "translation": "derrière",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v413",
+    "arabic": "بَيْن",
+    "transliteration": "bayn",
+    "translation": "entre",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v414",
+    "arabic": "بِجَانِب",
+    "transliteration": "bijānib",
+    "translation": "à côté de",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v415",
+    "arabic": "دَاخِل",
+    "transliteration": "dākhil",
+    "translation": "à l'intérieur",
+    "category": "Position",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v416",
+    "arabic": "خَارِج",
+    "transliteration": "khārij",
+    "translation": "à l'extérieur",
+    "category": "Position",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v417",
+    "arabic": "يَمِين",
+    "transliteration": "yamīn",
+    "translation": "droite",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v418",
+    "arabic": "يَسَار",
+    "transliteration": "yasār",
+    "translation": "gauche",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v419",
+    "arabic": "وَسَط",
+    "transliteration": "wasaṭ",
+    "translation": "milieu",
+    "category": "Position",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v420",
+    "arabic": "بَعِيد",
+    "transliteration": "baʿīd",
+    "translation": "loin",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v421",
+    "arabic": "قَرِيب",
+    "transliteration": "qarīb",
+    "translation": "proche",
+    "category": "Position",
+    "level": "débutant"
+  },
+  {
+    "id": "v422",
+    "arabic": "حُزْن",
+    "transliteration": "ḥuzn",
+    "translation": "tristesse",
+    "category": "Émotions",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v423",
+    "arabic": "خَوْف",
+    "transliteration": "khawf",
+    "translation": "peur",
+    "category": "Émotions",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v424",
+    "arabic": "غَضَب",
+    "transliteration": "ghaḍab",
+    "translation": "colère",
+    "category": "Émotions",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v425",
+    "arabic": "أَمَل",
+    "transliteration": "ʾamal",
+    "translation": "espoir",
+    "category": "Émotions",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v426",
+    "arabic": "قِطّ",
+    "transliteration": "qiṭṭ",
+    "translation": "chat",
+    "category": "Animaux",
+    "level": "débutant"
+  },
+  {
+    "id": "v427",
+    "arabic": "كَلْب",
+    "transliteration": "kalb",
+    "translation": "chien",
+    "category": "Animaux",
+    "level": "débutant"
+  },
+  {
+    "id": "v428",
+    "arabic": "حِصَان",
+    "transliteration": "ḥiṣān",
+    "translation": "cheval",
+    "category": "Animaux",
+    "level": "débutant"
+  },
+  {
+    "id": "v429",
+    "arabic": "طَيْر",
+    "transliteration": "ṭayr",
+    "translation": "oiseau",
+    "category": "Animaux",
+    "level": "débutant"
+  },
+  {
+    "id": "v430",
+    "arabic": "جَمَل",
+    "transliteration": "jamal",
+    "translation": "chameau",
+    "category": "Animaux",
+    "level": "débutant"
+  },
+  {
+    "id": "v431",
+    "arabic": "بَقَرَة",
+    "transliteration": "baqara",
+    "translation": "vache",
+    "category": "Animaux",
+    "level": "débutant"
+  },
+  {
+    "id": "v432",
+    "arabic": "خَرُوف",
+    "transliteration": "kharūf",
+    "translation": "mouton",
+    "category": "Animaux",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v433",
+    "arabic": "أَسَد",
+    "transliteration": "ʾasad",
+    "translation": "lion",
+    "category": "Animaux",
+    "level": "débutant"
+  },
+  {
+    "id": "v434",
+    "arabic": "فَأْر",
+    "transliteration": "faʾr",
+    "translation": "souris",
+    "category": "Animaux",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v435",
+    "arabic": "نَحْلَة",
+    "transliteration": "naḥla",
+    "translation": "abeille",
+    "category": "Animaux",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v436",
+    "arabic": "شَابّ",
+    "transliteration": "shābb",
+    "translation": "jeune homme",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v437",
+    "arabic": "شَيْخ",
+    "transliteration": "shaykh",
+    "translation": "vieil homme",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v438",
+    "arabic": "نَاس",
+    "transliteration": "nās",
+    "translation": "gens",
+    "category": "Personnes",
+    "level": "débutant"
+  },
+  {
+    "id": "v439",
+    "arabic": "صَدِيقَة",
+    "transliteration": "ṣadīqa",
+    "translation": "amie",
+    "category": "Personnes",
+    "level": "débutant"
+  },
+  {
+    "id": "v440",
+    "arabic": "زَمِيل",
+    "transliteration": "zamīl",
+    "translation": "collègue",
+    "category": "Personnes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v441",
+    "arabic": "وَرْدِيّ",
+    "transliteration": "wardī",
+    "translation": "rose",
+    "category": "Couleurs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v442",
+    "arabic": "بُرْتُقَالِيّ",
+    "transliteration": "burtuqālī",
+    "translation": "orange couleur",
+    "category": "Couleurs",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v443",
+    "arabic": "ذَهَبِيّ",
+    "transliteration": "dhahabī",
+    "translation": "doré",
+    "category": "Couleurs",
+    "level": "avancé"
+  },
+  {
+    "id": "v444",
+    "arabic": "فُطُور",
+    "transliteration": "fuṭūr",
+    "translation": "petit-déjeuner",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v445",
+    "arabic": "غَدَاء",
+    "transliteration": "ghadāʾ",
+    "translation": "déjeuner",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v446",
+    "arabic": "عَشَاء",
+    "transliteration": "ʿashāʾ",
+    "translation": "dîner",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v447",
+    "arabic": "طَبَق",
+    "transliteration": "ṭabaq",
+    "translation": "plat",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v448",
+    "arabic": "مِلْعَقَة",
+    "transliteration": "milʿaqa",
+    "translation": "cuillère",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v449",
+    "arabic": "سِكِّين",
+    "transliteration": "sikkīn",
+    "translation": "couteau",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v450",
+    "arabic": "شَوْكَة",
+    "transliteration": "shawka",
+    "translation": "fourchette",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v451",
+    "arabic": "كَأْس",
+    "transliteration": "kaʾs",
+    "translation": "verre",
+    "category": "Nourriture",
+    "level": "débutant"
+  },
+  {
+    "id": "v452",
+    "arabic": "صَحْن",
+    "transliteration": "ṣaḥn",
+    "translation": "assiette",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v453",
+    "arabic": "حَلْوَى",
+    "transliteration": "ḥalwā",
+    "translation": "sucrerie",
+    "category": "Nourriture",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v454",
+    "arabic": "طَقْس",
+    "transliteration": "ṭaqs",
+    "translation": "temps météo",
+    "category": "Nature",
+    "level": "débutant"
+  },
+  {
+    "id": "v455",
+    "arabic": "غَيْم",
+    "transliteration": "ghaym",
+    "translation": "nuage",
+    "category": "Nature",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v456",
+    "arabic": "بَرْد",
+    "transliteration": "bard",
+    "translation": "froid nom",
+    "category": "Nature",
+    "level": "débutant"
+  },
+  {
+    "id": "v457",
+    "arabic": "حَرّ",
+    "transliteration": "ḥarr",
+    "translation": "chaleur",
+    "category": "Nature",
+    "level": "débutant"
+  },
+  {
+    "id": "v458",
+    "arabic": "رُطُوبَة",
+    "transliteration": "ruṭūba",
+    "translation": "humidité",
+    "category": "Nature",
+    "level": "avancé"
+  },
+  {
+    "id": "v459",
+    "arabic": "عَاصِفَة",
+    "transliteration": "ʿāṣifa",
+    "translation": "tempête",
+    "category": "Nature",
+    "level": "avancé"
+  },
+  {
+    "id": "v460",
+    "arabic": "قَامَ",
+    "transliteration": "qāma",
+    "translation": "se lever",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v461",
+    "arabic": "قَالَ",
+    "transliteration": "qāla",
+    "translation": "dire",
+    "category": "Verbes",
+    "level": "débutant"
+  },
+  {
+    "id": "v462",
+    "arabic": "كَانَ",
+    "transliteration": "kāna",
+    "translation": "être au passé",
+    "category": "Verbes",
+    "level": "débutant"
+  },
+  {
+    "id": "v463",
+    "arabic": "صَارَ",
+    "transliteration": "ṣāra",
+    "translation": "devenir soudain",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v464",
+    "arabic": "اخْتَفَى",
+    "transliteration": "ikhtafā",
+    "translation": "disparaître",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v465",
+    "arabic": "وَقَعَ",
+    "transliteration": "waqaʿa",
+    "translation": "tomber",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v466",
+    "arabic": "جَلَبَ",
+    "transliteration": "jalaba",
+    "translation": "apporter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v467",
+    "arabic": "أَخْبَرَ",
+    "transliteration": "ʾakhbara",
+    "translation": "informer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v468",
+    "arabic": "شَرَحَ",
+    "transliteration": "sharaḥa",
+    "translation": "expliquer",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v469",
+    "arabic": "ذَكَرَ",
+    "transliteration": "dhakara",
+    "translation": "mentionner",
+    "category": "Verbes",
+    "level": "avancé"
+  },
+  {
+    "id": "v470",
+    "arabic": "سَمَحَ",
+    "transliteration": "samaḥa",
+    "translation": "permettre",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v471",
+    "arabic": "مَنَعَ",
+    "transliteration": "manaʿa",
+    "translation": "interdire",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v472",
+    "arabic": "أَمَرَ",
+    "transliteration": "ʾamara",
+    "translation": "ordonner",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v473",
+    "arabic": "قَبِلَ",
+    "transliteration": "qabila",
+    "translation": "accepter",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v474",
+    "arabic": "رَفَضَ",
+    "transliteration": "rafaḍa",
+    "translation": "refuser",
+    "category": "Verbes",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v475",
+    "arabic": "مَسَاء الخَيْر",
+    "transliteration": "masāʾ al-khayr",
+    "translation": "bonsoir",
+    "category": "Salutations",
+    "level": "débutant"
+  },
+  {
+    "id": "v476",
+    "arabic": "تُصْبِح عَلَى خَيْر",
+    "transliteration": "tuṣbiḥ ʿalā khayr",
+    "translation": "bonne nuit",
+    "category": "Salutations",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v477",
+    "arabic": "أَهْلًا وَسَهْلًا",
+    "transliteration": "ʾahlan wasahlan",
+    "translation": "bienvenue",
+    "category": "Salutations",
+    "level": "débutant"
+  },
+  {
+    "id": "v478",
+    "arabic": "آسِف",
+    "transliteration": "ʾāsif",
+    "translation": "désolé",
+    "category": "Salutations",
+    "level": "débutant"
+  },
+  {
+    "id": "v479",
+    "arabic": "اسْم",
+    "transliteration": "ism",
+    "translation": "nom",
+    "category": "Bases",
+    "level": "débutant"
+  },
+  {
+    "id": "v480",
+    "arabic": "عُنْوَان",
+    "transliteration": "ʿunwān",
+    "translation": "adresse",
+    "category": "Bases",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v481",
+    "arabic": "رَقْم",
+    "transliteration": "raqm",
+    "translation": "numéro",
+    "category": "Bases",
+    "level": "débutant"
+  },
+  {
+    "id": "v482",
+    "arabic": "تَارِيخ المِيلَاد",
+    "transliteration": "tārīkh al-mīlād",
+    "translation": "date de naissance",
+    "category": "Bases",
+    "level": "avancé"
+  },
+  {
+    "id": "v483",
+    "arabic": "جِنْسِيَّة",
+    "transliteration": "jinsiyya",
+    "translation": "nationalité",
+    "category": "Bases",
+    "level": "avancé"
+  },
+  {
+    "id": "v484",
+    "arabic": "مِهْنَة",
+    "transliteration": "mihna",
+    "translation": "métier",
+    "category": "Bases",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v485",
+    "arabic": "عُمْر",
+    "transliteration": "ʿumr",
+    "translation": "âge",
+    "category": "Bases",
+    "level": "débutant"
+  },
+  {
+    "id": "v486",
+    "arabic": "مَكْتَب",
+    "transliteration": "maktab",
+    "translation": "bureau meuble",
+    "category": "Maison",
+    "level": "débutant"
+  },
+  {
+    "id": "v487",
+    "arabic": "خِزَانَة",
+    "transliteration": "khizāna",
+    "translation": "armoire",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v488",
+    "arabic": "ثَلَّاجَة",
+    "transliteration": "thallāja",
+    "translation": "réfrigérateur",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v489",
+    "arabic": "سَجَّادَة",
+    "transliteration": "sajjāda",
+    "translation": "tapis",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v490",
+    "arabic": "مِنْشَفَة",
+    "transliteration": "minshafa",
+    "translation": "serviette",
+    "category": "Maison",
+    "level": "avancé"
+  },
+  {
+    "id": "v491",
+    "arabic": "صَابُون",
+    "transliteration": "ṣābūn",
+    "translation": "savon",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v492",
+    "arabic": "مِكْنَسَة",
+    "transliteration": "miknasa",
+    "translation": "balai",
+    "category": "Maison",
+    "level": "avancé"
+  },
+  {
+    "id": "v493",
+    "arabic": "شَمْعَة",
+    "transliteration": "shamʿa",
+    "translation": "bougie",
+    "category": "Maison",
+    "level": "avancé"
+  },
+  {
+    "id": "v494",
+    "arabic": "كَهْرَبَاء",
+    "transliteration": "kahrabāʾ",
+    "translation": "électricité",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v495",
+    "arabic": "مَاء سَاخِن",
+    "transliteration": "māʾ sākhin",
+    "translation": "eau chaude",
+    "category": "Maison",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v496",
+    "arabic": "جَرِيدَة",
+    "transliteration": "jarīda",
+    "translation": "journal",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v497",
+    "arabic": "مَجَلَّة",
+    "transliteration": "majalla",
+    "translation": "magazine",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v498",
+    "arabic": "رِسَالَة",
+    "transliteration": "risāla",
+    "translation": "lettre message",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v499",
+    "arabic": "صُنْدُوق",
+    "transliteration": "ṣundūq",
+    "translation": "boîte",
+    "category": "Objets",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v500",
+    "arabic": "مِقَصّ",
+    "transliteration": "miqaṣṣ",
+    "translation": "ciseaux",
+    "category": "Objets",
+    "level": "avancé"
+  },
+  {
+    "id": "v501",
+    "arabic": "خَيْط",
+    "transliteration": "khayṭ",
+    "translation": "fil",
+    "category": "Objets",
+    "level": "avancé"
+  },
+  {
+    "id": "v502",
+    "arabic": "مَاء مَعْدِنِيّ",
+    "transliteration": "māʾ maʿdinī",
+    "translation": "eau minérale",
+    "category": "Boissons",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v503",
+    "arabic": "مَشْرُوب",
+    "transliteration": "mashrūb",
+    "translation": "boisson",
+    "category": "Boissons",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v504",
+    "arabic": "نَعْنَاع",
+    "transliteration": "naʿnāʿ",
+    "translation": "menthe",
+    "category": "Boissons",
+    "level": "intermédiaire"
+  },
+  {
+    "id": "v505",
+    "arabic": "لَيْمُون",
+    "transliteration": "laymūn",
+    "translation": "citron",
+    "category": "Boissons",
+    "level": "intermédiaire"
   }
 ]

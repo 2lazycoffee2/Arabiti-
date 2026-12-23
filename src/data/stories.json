@@ -685,5 +685,632 @@
         "translation": "Cette générosité n'est pas seulement le fait de fournir de la nourriture, mais c'est une expression de respect et d'affection."
       }
     ]
+  },
+  {
+    "title": "يَوْمٌ فِي السُّوقِ - Une journée au marché",
+    "difficulty": "Débutant",
+    "segments": [
+      {
+        "arabic": "ذَهَبَ أَحْمَدُ إِلَى السُّوقِ فِي الصَّبَاحِ.",
+        "translation": "Ahmed est allé au marché le matin.",
+        "romanization": "dhahaba ʾaḥmadu ʾilā as-sūqi fī aṣ-ṣabāḥi."
+      },
+      {
+        "arabic": "السُّوقُ كَبِيرٌ وَقَرِيبٌ مِنَ البَيْتِ.",
+        "translation": "Le marché est grand et proche de la maison.",
+        "romanization": "as-sūqu kabīrun waqarībun mina al-bayti."
+      },
+      {
+        "arabic": "اشْتَرَى أَحْمَدُ خُبْزًا وَلَحْمًا وَسَمَكًا.",
+        "translation": "Ahmed a acheté du pain, de la viande et du poisson.",
+        "romanization": "ishtarā ʾaḥmadu khubzan walaḥman wasamakan."
+      },
+      {
+        "arabic": "ثُمَّ اشْتَرَى تُفَّاحًا وَمَوْزًا وَعِنَبًا.",
+        "translation": "Puis il a acheté des pommes, des bananes et du raisin.",
+        "romanization": "thumma ishtarā tuffāḥan wamawzan waʿinaban."
+      },
+      {
+        "arabic": "سَأَلَ البَائِعَ: كَمْ هَذَا؟",
+        "translation": "Il a demandé au vendeur : combien coûte ceci ?",
+        "romanization": "saʾala al-bāʾiʿa: kam hādhā?"
+      },
+      {
+        "arabic": "أَجَابَ البَائِعُ: عِشْرُونَ دِرْهَمًا.",
+        "translation": "Le vendeur a répondu : vingt dirhams.",
+        "romanization": "ʾajāba al-bāʾiʿu: ʿishrūna dirhaman."
+      },
+      {
+        "arabic": "دَفَعَ أَحْمَدُ النُّقُودَ وَشَكَرَ البَائِعَ.",
+        "translation": "Ahmed a payé l'argent et a remercié le vendeur.",
+        "romanization": "dafaʿa ʾaḥmadu an-nuqūda washakara al-bāʾiʿa."
+      },
+      {
+        "arabic": "حَمَلَ الحَقِيبَةَ وَرَجَعَ إِلَى البَيْتِ.",
+        "translation": "Il a porté le sac et est revenu à la maison.",
+        "romanization": "ḥamala al-ḥaqībata warajaʿa ʾilā al-bayti."
+      },
+      {
+        "arabic": "فِي البَيْتِ طَبَخَتِ الأُمُّ السَّمَكَ.",
+        "translation": "À la maison, la mère a cuisiné le poisson.",
+        "romanization": "fī al-bayti ṭabakhati al-ʾummu as-samaka."
+      },
+      {
+        "arabic": "أَكَلَتِ العَائِلَةُ الغَدَاءَ وَشَرِبَتِ الشَّايَ.",
+        "translation": "La famille a mangé le déjeuner et bu le thé.",
+        "romanization": "ʾakalati al-ʿāʾilatu al-ghadāʾa washaribati ash-shāya."
+      }
+    ],
+    "id": "s21"
+  },
+  {
+    "title": "فِي المَدْرَسَةِ - À l'école",
+    "difficulty": "Débutant",
+    "segments": [
+      {
+        "arabic": "اسْمِي سَارَةُ وَأَنَا طَالِبَةٌ.",
+        "translation": "Je m'appelle Sara et je suis étudiante.",
+        "romanization": "ismī sāratu waʾanā ṭālibatun."
+      },
+      {
+        "arabic": "أَذْهَبُ إِلَى المَدْرَسَةِ كُلَّ يَوْمٍ.",
+        "translation": "Je vais à l'école chaque jour.",
+        "romanization": "ʾadhhabu ʾilā al-madrasati kulla yawmin."
+      },
+      {
+        "arabic": "المَدْرَسَةُ بَعِيدَةٌ، فَأَرْكَبُ الحَافِلَةَ.",
+        "translation": "L'école est loin, alors je prends le bus.",
+        "romanization": "al-madrasatu baʿīdatun, faʾarkabu al-ḥāfilata."
+      },
+      {
+        "arabic": "فِي الفَصْلِ كُرْسِيٌّ وَطَاوِلَةٌ وَسَبُّورَةٌ.",
+        "translation": "Dans la classe il y a une chaise, une table et un tableau.",
+        "romanization": "fī al-faṣli kursiyyun waṭāwilatun wasabbūratun."
+      },
+      {
+        "arabic": "المُعَلِّمُ رَجُلٌ طَوِيلٌ وَصَوْتُهُ قَوِيٌّ.",
+        "translation": "L'enseignant est un homme grand et sa voix est forte.",
+        "romanization": "al-muʿallimu rajulun ṭawīlun waṣawtuhu qawiyyun."
+      },
+      {
+        "arabic": "يَشْرَحُ الدَّرْسَ وَنَحْنُ نَسْمَعُ.",
+        "translation": "Il explique la leçon et nous écoutons.",
+        "romanization": "yashraḥu ad-darsa wanaḥnu nasmaʿu."
+      },
+      {
+        "arabic": "أَكْتُبُ فِي الدَّفْتَرِ بِالقَلَمِ.",
+        "translation": "J'écris dans le cahier avec le stylo.",
+        "romanization": "ʾaktubu fī ad-daftari bi-l-qalami."
+      },
+      {
+        "arabic": "الدَّرْسُ سَهْلٌ لَكِنَّ الوَاجِبَ صَعْبٌ.",
+        "translation": "La leçon est facile mais le devoir est difficile.",
+        "romanization": "ad-darsu sahlun lākin al-wājiba ṣaʿbun."
+      },
+      {
+        "arabic": "سَأَلْتُ المُعَلِّمَ وَأَجَابَ بِصَبْرٍ.",
+        "translation": "J'ai demandé à l'enseignant et il a répondu avec patience.",
+        "romanization": "saʾaltu al-muʿallima waʾajāba biṣabrin."
+      },
+      {
+        "arabic": "فَهِمْتُ الدَّرْسَ وَفَرِحْتُ كَثِيرًا.",
+        "translation": "J'ai compris la leçon et je me suis beaucoup réjouie.",
+        "romanization": "fahimtu ad-darsa wafariḥtu kathīran."
+      }
+    ],
+    "id": "s22"
+  },
+  {
+    "title": "عِنْدَ الطَّبِيبِ - Chez le médecin",
+    "difficulty": "Intermédiaire",
+    "segments": [
+      {
+        "arabic": "شَعَرَ يُوسُفُ بِأَلَمٍ فِي رَأْسِهِ.",
+        "translation": "Youssef a ressenti une douleur à la tête.",
+        "romanization": "shaʿara yūsufu biʾalamin fī raʾsihi."
+      },
+      {
+        "arabic": "كَانَ مَرِيضًا وَعِنْدَهُ حُمَّى.",
+        "translation": "Il était malade et avait de la fièvre.",
+        "romanization": "kāna marīḍan waʿindahu ḥummā."
+      },
+      {
+        "arabic": "ذَهَبَ إِلَى المُسْتَشْفَى مَعَ أُمِّهِ.",
+        "translation": "Il est allé à l'hôpital avec sa mère.",
+        "romanization": "dhahaba ʾilā al-mustashfā maʿa ʾummihi."
+      },
+      {
+        "arabic": "انْتَظَرَ سَاعَةً أَمَامَ البَابِ.",
+        "translation": "Il a attendu une heure devant la porte.",
+        "romanization": "intaẓara sāʿatan ʾamāma al-bābi."
+      },
+      {
+        "arabic": "سَأَلَهُ الطَّبِيبُ: أَيْنَ الأَلَمُ؟",
+        "translation": "Le médecin lui a demandé : où est la douleur ?",
+        "romanization": "saʾalahu aṭ-ṭabību: ʾayna al-ʾalamu?"
+      },
+      {
+        "arabic": "قَالَ يُوسُفُ: فِي رَأْسِي وَبَطْنِي.",
+        "translation": "Youssef a dit : dans ma tête et mon ventre.",
+        "romanization": "qāla yūsufu: fī raʾsī wabaṭnī."
+      },
+      {
+        "arabic": "نَظَرَ الطَّبِيبُ إِلَى عَيْنَيْهِ وَلِسَانِهِ.",
+        "translation": "Le médecin a regardé ses yeux et sa langue.",
+        "romanization": "naẓara aṭ-ṭabību ʾilā ʿaynayhi walisānihi."
+      },
+      {
+        "arabic": "كَتَبَ لَهُ دَوَاءً وَقَالَ: اشْرَبْ مَاءً كَثِيرًا.",
+        "translation": "Il lui a écrit un médicament et a dit : bois beaucoup d'eau.",
+        "romanization": "kataba lahu dawāʾan waqāla: ishrab māʾan kathīran."
+      },
+      {
+        "arabic": "نَامَ يُوسُفُ يَوْمَيْنِ فِي سَرِيرِهِ.",
+        "translation": "Youssef a dormi deux jours dans son lit.",
+        "romanization": "nāma yūsufu yawmayni fī sarīrihi."
+      },
+      {
+        "arabic": "بَعْدَ أُسْبُوعٍ أَصْبَحَ قَوِيًّا وَرَجَعَ إِلَى المَدْرَسَةِ.",
+        "translation": "Après une semaine il est devenu fort et est retourné à l'école.",
+        "romanization": "baʿda ʾusbūʿin ʾaṣbaḥa qawiyyan warajaʿa ʾilā al-madrasati."
+      }
+    ],
+    "id": "s23"
+  },
+  {
+    "title": "رِحْلَةٌ إِلَى المَطَارِ - Un trajet vers l'aéroport",
+    "difficulty": "Intermédiaire",
+    "segments": [
+      {
+        "arabic": "قَرَّرَتْ لَيْلَى أَنْ تُسَافِرَ إِلَى بَلَدٍ بَعِيدٍ.",
+        "translation": "Leïla a décidé de voyager vers un pays lointain.",
+        "romanization": "qarrarat laylā ʾan tusāfira ʾilā baladin baʿīdin."
+      },
+      {
+        "arabic": "اشْتَرَتْ تَذْكِرَةً وَأَخَذَتْ جَوَازَ سَفَرِهَا.",
+        "translation": "Elle a acheté un billet et a pris son passeport.",
+        "romanization": "ishtarat tadhkiratan waʾakhadhat jawāza safarihā."
+      },
+      {
+        "arabic": "مَلَأَتْ حَقِيبَتَهَا بِقَمِيصٍ وَبَنْطَالٍ وَحِذَاءٍ.",
+        "translation": "Elle a rempli sa valise d'une chemise, d'un pantalon et de chaussures.",
+        "romanization": "malaʾat ḥaqībatahā biqamīṣin wabanṭālin waḥidhāʾin."
+      },
+      {
+        "arabic": "فِي الصَّبَاحِ رَكِبَتْ سَيَّارَةً إِلَى المَطَارِ.",
+        "translation": "Le matin elle a pris une voiture vers l'aéroport.",
+        "romanization": "fī aṣ-ṣabāḥi rakibat sayyāratan ʾilā al-maṭāri."
+      },
+      {
+        "arabic": "كَانَ الطَّرِيقُ طَوِيلًا وَالسَّائِقُ بَطِيئًا.",
+        "translation": "La route était longue et le chauffeur lent.",
+        "romanization": "kāna aṭ-ṭarīqu ṭawīlan wa-s-sāʾiqu baṭīʾan."
+      },
+      {
+        "arabic": "وَصَلَتْ إِلَى المَطَارِ قَبْلَ سَاعَةٍ وَاحِدَةٍ.",
+        "translation": "Elle est arrivée à l'aéroport une heure avant.",
+        "romanization": "waṣalat ʾilā al-maṭāri qabla sāʿatin wāḥidatin."
+      },
+      {
+        "arabic": "وَضَعَتْ أَمْتِعَتَهَا وَانْتَظَرَتِ الطَّائِرَةَ.",
+        "translation": "Elle a posé ses bagages et a attendu l'avion.",
+        "romanization": "waḍaʿat ʾamtiʿatahā wāntaẓarati aṭ-ṭāʾirata."
+      },
+      {
+        "arabic": "نَظَرَتْ مِنَ النَّافِذَةِ إِلَى السَّمَاءِ الزَّرْقَاءِ.",
+        "translation": "Elle a regardé par la fenêtre le ciel bleu.",
+        "romanization": "naẓarat mina an-nāfidhati ʾilā as-samāʾi az-zarqāʾi."
+      },
+      {
+        "arabic": "طَارَتِ الطَّائِرَةُ فَوْقَ الجِبَالِ وَالبَحْرِ.",
+        "translation": "L'avion a volé au-dessus des montagnes et de la mer.",
+        "romanization": "ṭārati aṭ-ṭāʾiratu fawqa al-jibāli wa-l-baḥri."
+      },
+      {
+        "arabic": "شَعَرَتْ لَيْلَى بِالفَرَحِ وَالخَوْفِ مَعًا.",
+        "translation": "Leïla a ressenti de la joie et de la peur en même temps.",
+        "romanization": "shaʿarat laylā bi-l-faraḥi wa-l-khawfi maʿan."
+      }
+    ],
+    "id": "s24"
+  },
+  {
+    "title": "بَيْتُنَا الجَدِيدُ - Notre nouvelle maison",
+    "difficulty": "Débutant",
+    "segments": [
+      {
+        "arabic": "سَكَنَّا فِي بَيْتٍ جَدِيدٍ فِي قَرْيَةٍ صَغِيرَةٍ.",
+        "translation": "Nous avons habité dans une nouvelle maison dans un petit village.",
+        "romanization": "sakannā fī baytin jadīdin fī qaryatin ṣaghīratin."
+      },
+      {
+        "arabic": "البَيْتُ قَرِيبٌ مِنَ المَسْجِدِ وَالمَدْرَسَةِ.",
+        "translation": "La maison est proche de la mosquée et de l'école.",
+        "romanization": "al-baytu qarībun mina al-masjidi wa-l-madrasati."
+      },
+      {
+        "arabic": "فِيهِ أَرْبَعُ غُرَفٍ وَمَطْبَخٌ وَحَمَّامٌ.",
+        "translation": "Elle a quatre chambres, une cuisine et une salle de bain.",
+        "romanization": "fīhi ʾarbaʿu ghurafin wamaṭbakhun waḥammāmun."
+      },
+      {
+        "arabic": "فِي غُرْفَتِي سَرِيرٌ وَخِزَانَةٌ وَمَكْتَبٌ.",
+        "translation": "Dans ma chambre il y a un lit, une armoire et un bureau.",
+        "romanization": "fī ghurfatī sarīrun wakhizānatun wamaktabun."
+      },
+      {
+        "arabic": "فَوْقَ المَكْتَبِ مِصْبَاحٌ وَكُتُبٌ كَثِيرَةٌ.",
+        "translation": "Sur le bureau il y a une lampe et beaucoup de livres.",
+        "romanization": "fawqa al-maktabi miṣbāḥun wakutubun kathīratun."
+      },
+      {
+        "arabic": "خَلْفَ البَيْتِ حَدِيقَةٌ فِيهَا شَجَرَةٌ كَبِيرَةٌ.",
+        "translation": "Derrière la maison il y a un jardin avec un grand arbre.",
+        "romanization": "khalfa al-bayti ḥadīqatun fīhā shajaratun kabīratun."
+      },
+      {
+        "arabic": "تَحْتَ الشَّجَرَةِ كُرْسِيٌّ وَطَاوِلَةٌ صَغِيرَةٌ.",
+        "translation": "Sous l'arbre il y a une chaise et une petite table.",
+        "romanization": "taḥta ash-shajarati kursiyyun waṭāwilatun ṣaghīratun."
+      },
+      {
+        "arabic": "أَجْلِسُ هُنَاكَ فِي المَسَاءِ وَأَقْرَأُ.",
+        "translation": "Je m'assois là-bas le soir et je lis.",
+        "romanization": "ʾajlisu hunāka fī al-masāʾi waʾaqraʾu."
+      },
+      {
+        "arabic": "جَارُنَا رَجُلٌ طَيِّبٌ وَزَوْجَتُهُ مُعَلِّمَةٌ.",
+        "translation": "Notre voisin est un homme bon et sa femme est enseignante.",
+        "romanization": "jārunā rajulun ṭayyibun wazawjatuhu muʿallimatun."
+      },
+      {
+        "arabic": "أُحِبُّ بَيْتَنَا الجَدِيدَ جِدًّا.",
+        "translation": "J'aime beaucoup notre nouvelle maison.",
+        "romanization": "ʾuḥibbu baytanā al-jadīda jiddan."
+      }
+    ],
+    "id": "s25"
+  },
+  {
+    "title": "فِي المَطْعَمِ - Au restaurant",
+    "difficulty": "Intermédiaire",
+    "segments": [
+      {
+        "arabic": "دَعَا كَرِيمٌ صَدِيقَهُ إِلَى المَطْعَمِ.",
+        "translation": "Karim a invité son ami au restaurant.",
+        "romanization": "daʿā karīmun ṣadīqahu ʾilā al-maṭʿami."
+      },
+      {
+        "arabic": "جَلَسَا عَلَى طَاوِلَةٍ قُرْبَ النَّافِذَةِ.",
+        "translation": "Ils se sont assis à une table près de la fenêtre.",
+        "romanization": "jalasā ʿalā ṭāwilatin qurba an-nāfidhati."
+      },
+      {
+        "arabic": "طَلَبَ كَرِيمٌ دَجَاجًا وَأَرُزًّا وَخُضَارًا.",
+        "translation": "Karim a commandé du poulet, du riz et des légumes.",
+        "romanization": "ṭalaba karīmun dajājan waʾaruzzan wakhuḍāran."
+      },
+      {
+        "arabic": "وَطَلَبَ صَدِيقُهُ سَمَكًا وَسَلَطَةً.",
+        "translation": "Et son ami a commandé du poisson et une salade.",
+        "romanization": "waṭalaba ṣadīquhu samakan wasalaṭatan."
+      },
+      {
+        "arabic": "وَضَعَ النَّادِلُ الصُّحُونَ وَالمَلَاعِقَ وَالسَّكَاكِينَ.",
+        "translation": "Le serveur a posé les assiettes, les cuillères et les couteaux.",
+        "romanization": "waḍaʿa an-nādilu aṣ-ṣuḥūna wa-l-malāʿiqa wa-s-sakākīna."
+      },
+      {
+        "arabic": "كَانَ الطَّعَامُ حَارًّا وَلَذِيذًا جِدًّا.",
+        "translation": "La nourriture était chaude et très délicieuse.",
+        "romanization": "kāna aṭ-ṭaʿāmu ḥārran waladhīdhan jiddan."
+      },
+      {
+        "arabic": "شَرِبَا عَصِيرَ البُرْتُقَالِ ثُمَّ القَهْوَةَ.",
+        "translation": "Ils ont bu du jus d'orange puis du café.",
+        "romanization": "sharibā ʿaṣīra al-burtuqāli thumma al-qahwata."
+      },
+      {
+        "arabic": "تَكَلَّمَا عَنِ العَمَلِ وَالسَّفَرِ وَالعَائِلَةِ.",
+        "translation": "Ils ont parlé du travail, du voyage et de la famille.",
+        "romanization": "takallamā ʿani al-ʿamali wa-s-safari wa-l-ʿāʾilati."
+      },
+      {
+        "arabic": "ضَحِكَا كَثِيرًا وَنَسِيَا الوَقْتَ.",
+        "translation": "Ils ont beaucoup ri et ont oublié l'heure.",
+        "romanization": "ḍaḥikā kathīran wanasiyā al-waqta."
+      },
+      {
+        "arabic": "دَفَعَ كَرِيمٌ الحِسَابَ وَخَرَجَا مَعًا.",
+        "translation": "Karim a payé l'addition et ils sont sortis ensemble.",
+        "romanization": "dafaʿa karīmun al-ḥisāba wakharajā maʿan."
+      }
+    ],
+    "id": "s26"
+  },
+  {
+    "title": "فُصُولُ السَّنَةِ - Les saisons de l'année",
+    "difficulty": "Intermédiaire",
+    "segments": [
+      {
+        "arabic": "فِي السَّنَةِ أَرْبَعَةُ فُصُولٍ وَاثْنَا عَشَرَ شَهْرًا.",
+        "translation": "Dans l'année il y a quatre saisons et douze mois.",
+        "romanization": "fī as-sanati ʾarbaʿatu fuṣūlin wāthnā ʿashara shahran."
+      },
+      {
+        "arabic": "فِي الشِّتَاءِ يَنْزِلُ المَطَرُ وَأَحْيَانًا الثَّلْجُ.",
+        "translation": "En hiver la pluie tombe et parfois la neige.",
+        "romanization": "fī ash-shitāʾi yanzilu al-maṭaru waʾaḥyānan ath-thalju."
+      },
+      {
+        "arabic": "الطَّقْسُ بَارِدٌ وَالسَّمَاءُ مَلِيئَةٌ بِالغَيْمِ.",
+        "translation": "Le temps est froid et le ciel est plein de nuages.",
+        "romanization": "aṭ-ṭaqsu bāridun wa-s-samāʾu malīʾatun bi-l-ghaymi."
+      },
+      {
+        "arabic": "نَلْبَسُ مِعْطَفًا وَقُبَّعَةً عِنْدَ الخُرُوجِ.",
+        "translation": "Nous portons un manteau et un chapeau en sortant.",
+        "romanization": "nalbasu miʿṭafan waqubbaʿatan ʿinda al-khurūji."
+      },
+      {
+        "arabic": "فِي الرَّبِيعِ تَظْهَرُ الزُّهُورُ فِي الحَدَائِقِ.",
+        "translation": "Au printemps les fleurs apparaissent dans les jardins.",
+        "romanization": "fī ar-rabīʿi taẓharu az-zuhūru fī al-ḥadāʾiqi."
+      },
+      {
+        "arabic": "الطُّيُورُ تَرْجِعُ وَالنَّحْلُ يَعْمَلُ.",
+        "translation": "Les oiseaux reviennent et les abeilles travaillent.",
+        "romanization": "aṭ-ṭuyūru tarjiʿu wa-n-naḥlu yaʿmalu."
+      },
+      {
+        "arabic": "فِي الصَّيْفِ الحَرُّ شَدِيدٌ وَالشَّمْسُ قَوِيَّةٌ.",
+        "translation": "En été la chaleur est intense et le soleil est fort.",
+        "romanization": "fī aṣ-ṣayfi al-ḥarru shadīdun wa-sh-shamsu qawiyyatun."
+      },
+      {
+        "arabic": "نَذْهَبُ إِلَى الشَّاطِئِ وَنَسْبَحُ فِي البَحْرِ.",
+        "translation": "Nous allons à la plage et nous nageons dans la mer.",
+        "romanization": "nadhhabu ʾilā ash-shāṭiʾi wanasbaḥu fī al-baḥri."
+      },
+      {
+        "arabic": "فِي الخَرِيفِ تَسْقُطُ أَوْرَاقُ الشَّجَرِ.",
+        "translation": "En automne les feuilles des arbres tombent.",
+        "romanization": "fī al-kharīfi tasquṭu ʾawrāqu ash-shajari."
+      },
+      {
+        "arabic": "يَصِيرُ اللَّيْلُ طَوِيلًا وَالنَّهَارُ قَصِيرًا.",
+        "translation": "La nuit devient longue et le jour court.",
+        "romanization": "yaṣīru al-llaylu ṭawīlan wa-n-nahāru qaṣīran."
+      }
+    ],
+    "id": "s27"
+  },
+  {
+    "title": "عَائِلَتِي - Ma famille",
+    "difficulty": "Débutant",
+    "segments": [
+      {
+        "arabic": "أَبِي رَجُلٌ طَوِيلٌ وَشَعْرُهُ أَسْوَدُ.",
+        "translation": "Mon père est un homme grand et ses cheveux sont noirs.",
+        "romanization": "ʾabī rajulun ṭawīlun washaʿruhu ʾaswadu."
+      },
+      {
+        "arabic": "هُوَ مُهَنْدِسٌ وَيَعْمَلُ فِي مَصْنَعٍ كَبِيرٍ.",
+        "translation": "Il est ingénieur et travaille dans une grande usine.",
+        "romanization": "huwa muhandisun wayaʿmalu fī maṣnaʿin kabīrin."
+      },
+      {
+        "arabic": "أُمِّي طَبِيبَةٌ فِي مُسْتَشْفَى المَدِينَةِ.",
+        "translation": "Ma mère est médecin à l'hôpital de la ville.",
+        "romanization": "ʾummī ṭabībatun fī mustashfā al-madīnati."
+      },
+      {
+        "arabic": "لِي أَخٌ وَاحِدٌ وَأُخْتَانِ صَغِيرَتَانِ.",
+        "translation": "J'ai un frère et deux petites sœurs.",
+        "romanization": "lī ʾakhun wāḥidun waʾukhtāni ṣaghīratāni."
+      },
+      {
+        "arabic": "أَخِي طَالِبٌ فِي الجَامِعَةِ وَيُحِبُّ العِلْمَ.",
+        "translation": "Mon frère est étudiant à l'université et aime la science.",
+        "romanization": "ʾakhī ṭālibun fī al-jāmiʿati wayuḥibbu al-ʿilma."
+      },
+      {
+        "arabic": "جَدِّي شَيْخٌ وَجَدَّتِي امْرَأَةٌ طَيِّبَةٌ.",
+        "translation": "Mon grand-père est un vieil homme et ma grand-mère une femme bonne.",
+        "romanization": "jaddī shaykhun wajaddatī imraʾatun ṭayyibatun."
+      },
+      {
+        "arabic": "يَسْكُنَانِ فِي مَزْرَعَةٍ بَعِيدَةٍ عَنِ المَدِينَةِ.",
+        "translation": "Ils habitent dans une ferme loin de la ville.",
+        "romanization": "yaskunāni fī mazraʿatin baʿīdatin ʿani al-madīnati."
+      },
+      {
+        "arabic": "عَمِّي فَلَّاحٌ وَعَمَّتِي مُعَلِّمَةٌ.",
+        "translation": "Mon oncle paternel est agriculteur et ma tante enseignante.",
+        "romanization": "ʿammī fallāḥun waʿammatī muʿallimatun."
+      },
+      {
+        "arabic": "نَزُورُهُمْ كُلَّ شَهْرٍ وَنَأْكُلُ مَعًا.",
+        "translation": "Nous leur rendons visite chaque mois et mangeons ensemble.",
+        "romanization": "nazūruhum kulla shahrin wanaʾkulu maʿan."
+      },
+      {
+        "arabic": "أُحِبُّ عَائِلَتِي وَأَشْعُرُ بِالأَمَلِ مَعَهُمْ.",
+        "translation": "J'aime ma famille et je ressens de l'espoir avec eux.",
+        "romanization": "ʾuḥibbu ʿāʾilatī waʾashʿuru bi-l-ʾamali maʿahum."
+      }
+    ],
+    "id": "s28"
+  },
+  {
+    "title": "يَوْمِي - Ma journée",
+    "difficulty": "Débutant",
+    "segments": [
+      {
+        "arabic": "أَقُومُ مِنَ السَّرِيرِ فِي السَّاعَةِ السَّادِسَةِ.",
+        "translation": "Je me lève du lit à six heures.",
+        "romanization": "ʾaqūmu mina as-sarīri fī as-sāʿati as-sādisati."
+      },
+      {
+        "arabic": "أَغْسِلُ وَجْهِي وَيَدَيَّ بِالمَاءِ وَالصَّابُونِ.",
+        "translation": "Je lave mon visage et mes mains avec l'eau et le savon.",
+        "romanization": "ʾaghsilu wajhī wayadayya bi-l-māʾi wa-ṣ-ṣābūni."
+      },
+      {
+        "arabic": "أَنْظُرُ فِي المِرْآةِ وَأَلْبَسُ قَمِيصِي.",
+        "translation": "Je regarde dans le miroir et j'enfile ma chemise.",
+        "romanization": "ʾanẓuru fī al-mirʾāti waʾalbasu qamīṣī."
+      },
+      {
+        "arabic": "آكُلُ الفُطُورَ: خُبْزٌ وَجُبْنٌ وَبَيْضٌ.",
+        "translation": "Je mange le petit-déjeuner : du pain, du fromage et des œufs.",
+        "romanization": "ʾākulu al-fuṭūra: khubzun wajubnun wabayḍun."
+      },
+      {
+        "arabic": "أَشْرَبُ الحَلِيبَ ثُمَّ آخُذُ حَقِيبَتِي.",
+        "translation": "Je bois le lait puis je prends mon sac.",
+        "romanization": "ʾashrabu al-ḥalība thumma ʾākhudhu ḥaqībatī."
+      },
+      {
+        "arabic": "أَخْرُجُ مِنَ البَابِ وَأَمْشِي فِي الشَّارِعِ.",
+        "translation": "Je sors par la porte et je marche dans la rue.",
+        "romanization": "ʾakhruju mina al-bābi waʾamshī fī ash-shāriʿi."
+      },
+      {
+        "arabic": "فِي المَسَاءِ أَرْجِعُ وَأَجْلِسُ عَلَى الكُرْسِيِّ.",
+        "translation": "Le soir je reviens et je m'assois sur la chaise.",
+        "romanization": "fī al-masāʾi ʾarjiʿu waʾajlisu ʿalā al-kursiyyi."
+      },
+      {
+        "arabic": "أَقْرَأُ جَرِيدَةً أَوْ أَنْظُرُ إِلَى هَاتِفِي.",
+        "translation": "Je lis un journal ou je regarde mon téléphone.",
+        "romanization": "ʾaqraʾu jarīdatan ʾaw ʾanẓuru ʾilā hātifī."
+      },
+      {
+        "arabic": "أَتَكَلَّمُ مَعَ أُمِّي عَنْ يَوْمِي.",
+        "translation": "Je parle avec ma mère de ma journée.",
+        "romanization": "ʾatakallamu maʿa ʾummī ʿan yawmī."
+      },
+      {
+        "arabic": "فِي اللَّيْلِ أَنَامُ بَاكِرًا لِأَنِّي مُتْعَبٌ.",
+        "translation": "La nuit je dors tôt parce que je suis fatigué.",
+        "romanization": "fī al-llayli ʾanāmu bākiran liʾannī mutʿabun."
+      }
+    ],
+    "id": "s29"
+  },
+  {
+    "title": "الحَيَوَانَاتُ فِي القَرْيَةِ - Les animaux du village",
+    "difficulty": "Débutant",
+    "segments": [
+      {
+        "arabic": "فِي القَرْيَةِ حَيَوَانَاتٌ كَثِيرَةٌ.",
+        "translation": "Dans le village il y a beaucoup d'animaux.",
+        "romanization": "fī al-qaryati ḥayawānātun kathīratun."
+      },
+      {
+        "arabic": "عِنْدَ الفَلَّاحِ بَقَرَةٌ وَخَرُوفٌ وَحِصَانٌ.",
+        "translation": "L'agriculteur a une vache, un mouton et un cheval.",
+        "romanization": "ʿinda al-fallāḥi baqaratun wakharūfun waḥiṣānun."
+      },
+      {
+        "arabic": "الحِصَانُ قَوِيٌّ وَسَرِيعٌ وَيَجْرِي كَثِيرًا.",
+        "translation": "Le cheval est fort et rapide et court beaucoup.",
+        "romanization": "al-ḥiṣānu qawiyyun wasarīʿun wayajrī kathīran."
+      },
+      {
+        "arabic": "الكَلْبُ يَحْرُسُ البَيْتَ فِي اللَّيْلِ.",
+        "translation": "Le chien garde la maison la nuit.",
+        "romanization": "al-kalbu yaḥrusu al-bayta fī al-llayli."
+      },
+      {
+        "arabic": "القِطُّ الصَّغِيرُ يَنَامُ تَحْتَ الطَّاوِلَةِ.",
+        "translation": "Le petit chat dort sous la table.",
+        "romanization": "al-qiṭṭu aṣ-ṣaghīru yanāmu taḥta aṭ-ṭāwilati."
+      },
+      {
+        "arabic": "فِي السَّمَاءِ طَيْرٌ أَبْيَضُ يَطِيرُ بَعِيدًا.",
+        "translation": "Dans le ciel un oiseau blanc vole au loin.",
+        "romanization": "fī as-samāʾi ṭayrun ʾabyaḍu yaṭīru baʿīdan."
+      },
+      {
+        "arabic": "خَافَ الفَأْرُ مِنَ القِطِّ وَدَخَلَ الجِدَارَ.",
+        "translation": "La souris a eu peur du chat et est entrée dans le mur.",
+        "romanization": "khāfa al-faʾru mina al-qiṭṭi wadakhala al-jidāra."
+      },
+      {
+        "arabic": "النَّحْلَةُ تَعْمَلُ فَوْقَ الزَّهْرَةِ.",
+        "translation": "L'abeille travaille sur la fleur.",
+        "romanization": "an-naḥlatu taʿmalu fawqa az-zahrati."
+      },
+      {
+        "arabic": "الأَسَدُ لَا يَسْكُنُ هُنَا، هُوَ بَعِيدٌ جِدًّا.",
+        "translation": "Le lion n'habite pas ici, il est très loin.",
+        "romanization": "al-ʾasadu lā yaskunu hunā, huwa baʿīdun jiddan."
+      },
+      {
+        "arabic": "الجَمَلُ يَمْشِي بَطِيئًا وَيَحْمِلُ أَمْتِعَةً ثَقِيلَةً.",
+        "translation": "Le chameau marche lentement et porte de lourds bagages.",
+        "romanization": "al-jamalu yamshī baṭīʾan wayaḥmilu ʾamtiʿatan thaqīlatan."
+      }
+    ],
+    "id": "s30"
+  },
+  {
+    "title": "مُشْكِلَةٌ وَحَلٌّ - Un problème et une solution",
+    "difficulty": "Avancé",
+    "segments": [
+      {
+        "arabic": "كَانَتْ فِي المَدِينَةِ مُشْكِلَةٌ كَبِيرَةٌ.",
+        "translation": "Il y avait un grand problème dans la ville.",
+        "romanization": "kānat fī al-madīnati mushkilatun kabīratun."
+      },
+      {
+        "arabic": "الطَّرِيقُ القَدِيمُ ضَيِّقٌ وَالسَّيَّارَاتُ كَثِيرَةٌ.",
+        "translation": "La vieille route est étroite et les voitures nombreuses.",
+        "romanization": "aṭ-ṭarīqu al-qadīmu ḍayyiqun wa-s-sayyārātu kathīratun."
+      },
+      {
+        "arabic": "اجْتَمَعَ النَّاسُ فِي المَيْدَانِ وَتَكَلَّمُوا.",
+        "translation": "Les gens se sont réunis sur la place et ont parlé.",
+        "romanization": "ijtamaʿa an-nāsu fī al-maydāni watakallamū."
+      },
+      {
+        "arabic": "اعْتَقَدَ بَعْضُهُمْ أَنَّ الحُكُومَةَ لَا تَسْمَعُ.",
+        "translation": "Certains croyaient que le gouvernement n'écoutait pas.",
+        "romanization": "iʿtaqada baʿḍuhum ʾanna al-ḥukūmata lā tasmaʿu."
+      },
+      {
+        "arabic": "قَالَ رَجُلٌ: لِكُلِّ مُشْكِلَةٍ حَلٌّ.",
+        "translation": "Un homme a dit : chaque problème a une solution.",
+        "romanization": "qāla rajulun: likulli mushkilatin ḥallun."
+      },
+      {
+        "arabic": "شَرَحَ المُهَنْدِسُ فِكْرَتَهُ وَرَسَمَ خَرِيطَةً.",
+        "translation": "L'ingénieur a expliqué son idée et dessiné une carte.",
+        "romanization": "sharaḥa al-muhandisu fikratahu warasama kharīṭatan."
+      },
+      {
+        "arabic": "قَرَّرُوا أَنْ يَبْنُوا جِسْرًا جَدِيدًا.",
+        "translation": "Ils ont décidé de construire un nouveau pont.",
+        "romanization": "qarrarū ʾan yabnū jisran jadīdan."
+      },
+      {
+        "arabic": "اسْتَمَرَّ العَمَلُ سَنَةً كَامِلَةً.",
+        "translation": "Le travail a duré une année entière.",
+        "romanization": "istamarra al-ʿamalu sanatan kāmilatan."
+      },
+      {
+        "arabic": "فِي النِّهَايَةِ ظَهَرَتِ النَّتِيجَةُ وَنَجَحُوا.",
+        "translation": "À la fin le résultat est apparu et ils ont réussi.",
+        "romanization": "fī an-nihāyati ẓaharati an-natījatu wanajaḥū."
+      },
+      {
+        "arabic": "صَارَتِ المَدِينَةُ أَفْضَلَ وَعَادَ السَّلَامُ.",
+        "translation": "La ville est devenue meilleure et la paix est revenue.",
+        "romanization": "ṣārati al-madīnatu ʾafḍala waʿāda as-salāmu."
+      }
+    ],
+    "id": "s31"
   }
 ]
