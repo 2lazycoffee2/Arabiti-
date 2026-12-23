@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Suspense, lazy, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { PenLine } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import AlphabetGames from '../components/AlphabetGames';
 import { ArabicText } from '../components/ArabicText';
@@ -13,7 +14,11 @@ import { romanNote } from '../utils/romanNotes';
 import { MAX_BOX, srsKey } from '../utils/progress';
 import './Alphabet.css';
 
+/* Le dessin des lettres pèse plus lourd que la page : il vient à la demande. */
+const LetterTrace = lazy(() => import('../components/LetterTrace'));
+
 const entries = data as AlphabetEntry[];
+const LETTERS = entries.filter((e) => e.category === 'lettres');
 
 const GROUPS: { id: AlphabetEntry['category']; label: string; intro: string }[] = [
   { id: 'lettres', label: 'Lettres', intro: 'Les 28 lettres, dans l’ordre, et la hamza.' },
@@ -34,7 +39,10 @@ const Mark = ({ entry, size }: { entry: AlphabetEntry; size: 'md' | 'lg' }) =>
 
 const Alphabet = () => {
   const { progress } = useAppContext();
-  const [view, setView] = useState<'table' | 'games'>('table');
+  // Dans l'adresse, pour qu'une leçon puisse renvoyer droit au tracé.
+  const [params, setParams] = useSearchParams();
+  const view = params.get('vue') === 'tracer' ? 'trace' : params.get('vue') === 'jeux' ? 'games' : 'table';
+  const show = (vue: string | null) => setParams(vue ? { vue } : {}, { replace: true });
   const [group, setGroup] = useState<AlphabetEntry['category']>('lettres');
   const list = entries.filter((e) => e.category === group);
   const [selectedId, setSelectedId] = useState('baa');
@@ -49,18 +57,25 @@ const Alphabet = () => {
         <header className="page-head">
           <div>
             <h1 className="page-head__title">Alphabet</h1>
-            <p className="page-head__sub">
-              Un aide-mémoire à garder sous la main. Pour apprendre à lire pas à pas,
-              suivez les <Link to="/lessons?niveau=A1">dix premières leçons</Link>.
-            </p>
+            {view === 'table' && (
+              <p className="page-head__sub">
+                Un aide-mémoire à garder sous la main. Pour apprendre à lire pas à pas,
+                suivez les <Link to="/lessons?niveau=A1">dix premières leçons</Link>.
+              </p>
+            )}
           </div>
           <div className="segmented" role="tablist" aria-label="Affichage">
-            <button role="tab" aria-selected={view === 'table'} onClick={() => setView('table')}>Tableau</button>
-            <button role="tab" aria-selected={view === 'games'} onClick={() => setView('games')}>S’entraîner</button>
+            <button role="tab" aria-selected={view === 'table'} onClick={() => show(null)}>Tableau</button>
+            <button role="tab" aria-selected={view === 'games'} onClick={() => show('jeux')}>S’entraîner</button>
+            <button role="tab" aria-selected={view === 'trace'} onClick={() => show('tracer')}>Tracer</button>
           </div>
         </header>
 
-        {view === 'games' ? <AlphabetGames letters={entries.filter((e) => e.category === 'lettres')} /> : (
+        {view === 'games' ? <AlphabetGames letters={LETTERS} /> : view === 'trace' ? (
+          <Suspense fallback={<div className="notice" aria-busy="true" />}>
+            <LetterTrace letters={LETTERS} selectedId={selectedId} onSelect={setSelectedId} />
+          </Suspense>
+        ) : (
           <>
             <nav className="tabbar" role="tablist" aria-label="Familles de signes">
               {GROUPS.map((g) => (
@@ -100,6 +115,11 @@ const Alphabet = () => {
                       </div>
                     )).reverse()}
                   </dl>
+                )}
+                {selected.category === 'lettres' && (
+                  <button type="button" className="btn btn--soft btn--sm" onClick={() => show('tracer')}>
+                    <PenLine size={16} /> Tracer cette lettre
+                  </button>
                 )}
                 {REBELS.has(selected.id) && (
                   <p className="letter__note">

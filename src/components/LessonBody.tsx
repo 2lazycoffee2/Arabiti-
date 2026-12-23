@@ -162,6 +162,8 @@ const LessonBody = ({ markdown }: { markdown: string }) => {
           },
           em: ({ children }) => <em><MixedText>{children}</MixedText></em>,
 
+          a: ({ children, href }) => <a className="lesson-link" href={href}>{children}</a>,
+
           code: ({ children }) => <code className="lesson-code">{children}</code>,
 
           table: ({ children }) => <LessonTable>{children}</LessonTable>,

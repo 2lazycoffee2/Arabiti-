@@ -107,6 +107,8 @@
 
 .lesson-strong { color: var(--pk-text-primary); font-weight: 700; }
 
+.lesson-link { color: var(--pk-primary-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 .lesson-code {
   background: var(--pk-surface-solid);
   border: 1px solid var(--pk-border);
