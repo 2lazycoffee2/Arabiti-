@@ -39,6 +39,9 @@ export type FillExercise = ExerciseBase & {
   /** Phrase contenant `___` à l'emplacement du mot manquant. */
   sentence: string;
   hint?: string;
+  /** La phrase entière, à écouter : c'est elle qui donne le mot. */
+  audio?: string;
+  meaning?: string;
   options: string[];
   answer: string;
 };
@@ -50,6 +53,9 @@ export type OrderExercise = ExerciseBase & {
   tokens: string[];
   /** La bonne séquence, dans l'ordre de lecture. */
   answer: string[];
+  /** La phrase à écouter, quand c'est elle qui fixe l'ordre. */
+  audio?: string;
+  meaning?: string;
 };
 
 /** Association de paires. */

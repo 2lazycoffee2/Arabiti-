@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Undo2 } from 'lucide-react';
 import { ArabicText, MixedText } from '../ArabicText';
+import { AudioStage } from './AudioStage';
 import { splitLetters } from '../../utils/arabicCompare';
 import { judge } from '../../utils/judge';
 import { shuffled } from '../../utils/shuffle';
@@ -22,7 +23,7 @@ function usedFlags(pool: string[], placed: string[]): boolean[] {
 }
 
 export const AssembleCard = ({
-  exercise, answer, onAnswer, revealed, seed,
+  exercise, answer, onAnswer, revealed, seed, playLimit,
 }: CardProps<OrderExercise | BuildExercise>) => {
   const letters = exercise.type === 'build';
   const pool = useMemo(() => {
@@ -45,6 +46,10 @@ export const AssembleCard = ({
           <MixedText>{exercise.meaning}</MixedText>
           <span className="ex-prompt__note">{pool.length} lettres, de droite à gauche</span>
         </p>
+      )}
+
+      {exercise.type === 'order' && exercise.audio && (
+        <AudioStage audio={exercise.audio} meaning={exercise.meaning} revealed={revealed} limit={playLimit} />
       )}
 
       <div
@@ -73,7 +78,8 @@ export const AssembleCard = ({
       </div>
 
       {revealed ? (
-        !right && (
+        // Une phrase écoutée est déjà transcrite au-dessus.
+        !right && !(exercise.type === 'order' && exercise.audio) && (
           <div className="ex-expected">
             <span className="ex-expected__label">{letters ? 'Le mot s’écrit' : 'La phrase attendue'}</span>
             <ArabicText size="1.6rem">{expected}</ArabicText>

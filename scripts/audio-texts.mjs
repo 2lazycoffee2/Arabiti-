@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { conjugatePast } from '../src/utils/conjugate.ts';
 import { isDialogue } from '../src/utils/dialogue.ts';
+import { practiceAudio } from '../src/utils/practice.ts';
 import { isArabicOnly, isMarkOnly } from '../src/utils/richText.ts';
 
 const data = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
@@ -45,6 +46,7 @@ export function collectTexts() {
   const addExercise = (ex) => { if (ex.audio) add(ex.audio); };
 
   add('مَرْحَبًا، كَيْفَ حَالُكَ؟'); // aperçu des voix, page Profil
+  practiceAudio().forEach(add); // nombres et heures des exercices tirés au sort
   for (const l of load('alphabet')) { add(l.nameArabic); add(l.example.arabic); }
   for (const w of load('vocabulary')) add(w.arabic);
   for (const e of load('expressions')) add(e.arabic);

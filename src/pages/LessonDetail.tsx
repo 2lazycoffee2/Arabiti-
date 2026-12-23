@@ -60,6 +60,8 @@ const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
   const [tab, setTab] = useState<'content' | 'exercises'>('content');
   /** Exercices en cours : la série complète, ou les seules erreurs. */
   const [queue, setQueue] = useState<Exercise[] | null>(null);
+  const [partial, setPartial] = useState(false);
+  const [preparing, setPreparing] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ score: number; total: number; wrong: Exercise[] } | null>(null);
 
@@ -68,10 +70,27 @@ const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
   const following = LESSONS[index + 1];
   const endOfLevel = !following || following.level !== info.level;
   const best = progress.lessons[lesson.id];
-  const total = lesson.exercises.length;
+  const written = lesson.exercises.length;
 
-  const start = (items: Exercise[]) => {
+  // Prêt avant le premier appui sur « Commencer ».
+  useEffect(() => { void import('../data/practice').then((m) => m.loadSeries(info.level)).catch(() => undefined); }, [info.level]);
+
+  /** Compose une nouvelle série. Hors ligne, si le lexique n'a pas pu se
+   *  charger, il reste les exercices rédigés de la leçon. */
+  const startSeries = async () => {
+    if (preparing) return;
+    setPreparing(true);
+    const items = await import('../data/practice')
+      .then((m) => m.loadSeries(info.level))
+      .then((draw) => draw(lesson.id, best?.attempts ?? 0, 1 + Math.floor(Math.random() * 1e6)))
+      .catch(() => lesson.exercises);
+    setPreparing(false);
+    start(items, false);
+  };
+
+  const start = (items: Exercise[], onlyMistakes: boolean) => {
     setQueue(items);
+    setPartial(onlyMistakes);
     setResult(null);
     setAttempt((a) => a + 1);
     setTab('exercises');
@@ -79,11 +98,11 @@ const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
   };
 
   const finish = (score: number, wrong: Exercise[]) => {
-    const running = queue ?? lesson.exercises;
-    setResult({ score, total: running.length, wrong });
+    const { length } = queue ?? [];
+    setResult({ score, total: length, wrong });
     // Seule la série complète compte : rejouer ses erreurs ne valide rien.
-    if (running.length === total) {
-      submitLesson(lesson.id, score, total, (LEXICON.lessons as Record<string, string[]>)[lesson.id] ?? []);
+    if (!partial) {
+      submitLesson(lesson.id, score, length, (LEXICON.lessons as Record<string, string[]>)[lesson.id] ?? []);
     }
     window.scrollTo(0, 0);
   };
@@ -124,7 +143,7 @@ const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
           Le cours
         </button>
         <button role="tab" className={`tabbar__tab ${tab === 'exercises' ? 'is-active' : ''}`} aria-selected={tab === 'exercises'} onClick={() => setTab('exercises')}>
-          Les exercices <small className="tabular">{total}</small>
+          Les exercices
         </button>
       </div>
     </>
@@ -139,8 +158,8 @@ const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
           <LessonBody markdown={lesson.content} />
           <div className="lesson-end">
             <p>La suite se joue dans les exercices&nbsp;: c’est en répondant qu’on retient.</p>
-            <button type="button" className="btn btn--primary btn--lg" onClick={() => start(lesson.exercises)}>
-              Faire les {total} exercices <ArrowRight size={18} />
+            <button type="button" className="btn btn--primary btn--lg" onClick={() => void startSeries()}>
+              Faire les exercices <ArrowRight size={18} />
             </button>
           </div>
         </>
@@ -148,9 +167,9 @@ const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
         <ExerciseResult
           score={result.score}
           total={result.total}
-          partial={result.total !== total}
-          onRetryAll={() => start(lesson.exercises)}
-          onRetryWrong={result.wrong.length ? () => start(result.wrong) : null}
+          partial={partial}
+          onRetryAll={() => void startSeries()}
+          onRetryWrong={result.wrong.length ? () => start(result.wrong, true) : null}
         >
           {isLessonCompleted(lesson.id) ? onward : null}
         </ExerciseResult>
@@ -164,14 +183,16 @@ const LessonView = ({ lesson, info }: { lesson: Lesson; info: LessonRef }) => {
         />
       ) : (
         <div className="ex-result">
-          <h2>{total} exercices</h2>
+          <h2>{best ? 'Une nouvelle série' : 'Une douzaine de questions'}</h2>
           <p className="muted">
-            Chaque réponse est corrigée et expliquée aussitôt. Il faut 80&#8239;% de
-            bonnes réponses pour valider la leçon.
+            {best
+              ? `Des questions tirées au sort, mêlées à quelques-unes des ${written} du cours\u00A0: la série change à chaque fois. `
+              : `Les ${written} questions du cours, puis quelques-unes tirées au sort. Chaque réponse est corrigée et expliquée aussitôt. `}
+            Il faut 80&#8239;% de bonnes réponses pour valider la leçon.
             {best && ` Votre meilleur score\u00A0: ${best.bestScore} / ${best.total}.`}
           </p>
           <div className="ex-result__actions">
-            <button type="button" className="btn btn--primary btn--lg" onClick={() => start(lesson.exercises)}>
+            <button type="button" className="btn btn--primary btn--lg" onClick={() => void startSeries()}>
               {best ? 'Recommencer' : 'Commencer'}
             </button>
           </div>

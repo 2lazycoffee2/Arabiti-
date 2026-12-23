@@ -14,6 +14,10 @@ import { fileURLToPath } from 'node:url';
 import { collectTexts } from './audio-texts.mjs';
 import { conjugateCommand, conjugatePast, conjugatePresent } from '../src/utils/conjugate.ts';
 import { compareArabic } from '../src/utils/arabicCompare.ts';
+import { judge } from '../src/utils/judge.ts';
+import { gradeTrace } from '../src/utils/trace.ts';
+import { SERIES, buildSeries } from '../src/utils/practice.ts';
+import { audioHash as hash, practiceContext } from './practice-context.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (name) => JSON.parse(readFileSync(join(root, 'src/data', `${name}.json`), 'utf8'));
@@ -112,8 +116,9 @@ for (const { level, units } of sources.course) {
   if (summary.map((l) => l.id).join() !== lessons.map((l) => l.id).join()) fail(`course ${level}`, 'le sommaire ne correspond pas aux leçons');
 
   lessons.forEach((lesson, i) => {
-    const expected = `${level.toLowerCase()}-${String(i + 1).padStart(2, '0')}`;
-    if (lesson.id !== expected) fail(lesson.id, `rang attendu : ${expected}`);
+    // L'identifiant ne dit pas le rang : une leçon insérée garde le sien, sinon
+    // la progression des élèves pointerait vers une autre leçon.
+    if (!new RegExp(`^${level.toLowerCase()}-\\d\\d$`).test(lesson.id)) fail(lesson.id, 'identifiant mal formé');
     const card = summary[i];
     if (card?.title !== lesson.title || card?.exercises !== lesson.exercises.length) fail(lesson.id, 'le sommaire est périmé');
     if (!lesson.content.includes('## ')) fail(lesson.id, 'cours sans section');
@@ -130,6 +135,8 @@ for (const { level, units } of sources.course) {
     for (const key of Object.keys(lesson.texts ?? {})) if (!used.has(key)) fail(lesson.id, `texte « ${key} » jamais utilisé`);
   });
 }
+
+for (const id of twice(lessonIds)) fail(id, 'identifiant de leçon en double');
 
 /* ─── Examens ──────────────────────────────────────────────────────────── */
 
@@ -241,14 +248,70 @@ for (const [expected, given, accepted] of WRITTEN) {
   if (compareArabic(given, expected).accepted !== accepted) fail('correction', `« ${given} » pour « ${expected} » devrait être ${accepted ? 'accepté' : 'refusé'}`);
 }
 
+/* ─── Exercices tirés au sort : quarante séries par leçon ─────────────── */
+
+const written = exercises;
+const writtenKinds = { ...kinds };
+const practice = practiceContext();
+let drawnCount = 0;
+let repeats = 0;
+practice.lessons.forEach((lesson, rank) => {
+  const ctx = practice.contextOf(rank);
+  const own = new Set(lesson.exercises);
+  const firsts = new Set();
+  for (let seed = 1; seed <= 40; seed++) {
+    const attempts = seed % 4 ? 2 : 0;
+    const series = buildSeries(lesson, ctx, attempts, seed * 7919);
+    const drawn = series.filter((e) => !own.has(e));
+    const where = `${lesson.id} tirage ${seed}`;
+    if (series.length < SERIES - (attempts ? 0 : 2)) fail(where, `${series.length} questions seulement`);
+    if (drawn.length < 3) fail(where, `${drawn.length} question(s) tirée(s)`);
+    if (attempts) firsts.add(JSON.stringify(drawn));
+    for (const ex of drawn) {
+      drawnCount += 1;
+      checkExercise(ex, `${where} « ${ex.question} »`, {});
+      if (!ex.explanation) fail(where, 'explication manquante');
+      if (ex.audio && !ctx.spoken(ex.audio)) fail(where, `« ${ex.audio} » n’a pas de clip`);
+      walk(ex, where, (text, path) => {
+        for (const [re, label] of SPELLING) if (re.test(text)) fail(path, `${label}, « ${text} »`);
+        if (/undefined|null|NaN/.test(text)) fail(path, `« ${text} »`);
+      });
+      // La bonne réponse doit être jugée bonne par le correcteur.
+      const right = ex.type === 'match' ? Object.fromEntries(ex.pairs) : ex.type === 'build' ? [ex.word] : ex.answer;
+      if (!judge(ex, right).correct) fail(where, `la réponse attendue est refusée : ${ex.question}`);
+    }
+  }
+  repeats += 30 - firsts.size;
+});
+if (repeats) fail('tirages', `${repeats} série(s) identique(s) à une autre`);
+
+/* ─── Tracé des lettres ────────────────────────────────────────────────── */
+
+const models = load('strokes');
+const DOTS = { baa: 1, taa: 2, thaa: 3, jeem: 1, khaa: 1, thaal: 1, zaay: 1, sheen: 3, daad: 1, zaa: 1, ghayn: 1, faa: 1, qaaf: 2, noon: 1, yaa: 2 };
+/** Un tracé d'élève : le modèle, déplacé, réduit et tremblé. */
+const byHand = (m, [k, dx, dy, shake]) => [...m.strokes, ...m.dots.map((d) => [d])]
+  .map((s) => s.map(([x, y], i) => [x * k + dx + shake * Math.sin(i * 1.7), y * k + dy + shake * Math.cos(i * 2.3)]));
+for (const { id } of letters) {
+  const m = models[id];
+  if (!m?.strokes.length) { fail(`tracé ${id}`, 'modèle absent'); continue; }
+  if (m.dots.length !== (DOTS[id] ?? 0)) fail(`tracé ${id}`, `${m.dots.length} point(s) dans le modèle`);
+  for (const [free, hand] of [[false, [1, 0, 0, 1.5]], [true, [1, 0, 0, 1]], [true, [0.45, 30, 8, 0.8]]]) {
+    const v = gradeTrace(m, byHand(m, hand), free, models);
+    if (!v.ok) fail(`tracé ${id}`, `bon tracé refusé : ${v.message}`);
+  }
+  const half = [m.strokes[0].slice(0, Math.floor(m.strokes[0].length * 0.6)), ...m.dots.map((d) => [d])];
+  if (gradeTrace(m, half, false).ok) fail(`tracé ${id}`, 'une lettre à moitié tracée est acceptée');
+  // De mémoire, aucune autre lettre ne doit passer pour celle-ci.
+  for (const other of letters) {
+    if (other.id === id || !models[other.id]) continue;
+    if (gradeTrace(m, byHand(models[other.id], [1, 0, 0, 0]), true, models).ok) fail(`tracé ${id}`, `accepte un ${other.letter}`);
+  }
+}
+
 /* ─── Audio ────────────────────────────────────────────────────────────── */
 
 const manifest = load('audio-manifest');
-const hash = (text) => {
-  let h = 0x811c9dc5;
-  for (const c of text.normalize('NFC')) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
-  return h.toString(36);
-};
 const spoken = collectTexts();
 const missing = [
   ...spoken.clips.filter((t) => !manifest.clips.includes(hash(t))),
@@ -264,7 +327,8 @@ if (problems.length) {
   if (problems.length > 60) console.error(`  … et ${problems.length - 60} autres`);
   process.exit(1);
 }
-const production = ['write', 'transform', 'dictation', 'order', 'build'].reduce((n, k) => n + (kinds[k] ?? 0), 0);
+const production = ['write', 'transform', 'dictation', 'order', 'build'].reduce((n, k) => n + (writtenKinds[k] ?? 0), 0);
 console.log('✔ Contenu vérifié');
-console.log(`  ${lessonIds.length} leçons, 3 examens, ${sources.stories.length} histoires, ${exercises} exercices dont ${Math.round((production / exercises) * 100)} % de production`);
+console.log(`  ${lessonIds.length} leçons, 3 examens, ${sources.stories.length} histoires, ${written} exercices dont ${Math.round((production / written) * 100)} % de production`);
+console.log(`  ${drawnCount} exercices tirés au sort vérifiés`);
 console.log(`  ${words.length} mots (${LEVELS.map((l) => `${l} ${words.filter((w) => w.level === l).length}`).join(', ')}), ${sources.verbs.length} verbes`);

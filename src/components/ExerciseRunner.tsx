@@ -161,7 +161,7 @@ export const ExerciseResult = ({
           </button>
         )}
         <button type="button" className="btn btn--ghost btn--lg" onClick={onRetryAll}>
-          Recommencer la série
+          Nouvelle série
         </button>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Check, X } from 'lucide-react';
 import { MixedText, ArabicText } from '../ArabicText';
+import SpeakButton from '../SpeakButton';
 import { AudioStage } from './AudioStage';
 import { shuffled } from '../../utils/shuffle';
 import { isArabicOnly, isMarkOnly } from '../../utils/richText';
@@ -53,12 +54,14 @@ export const ChoiceCard = ({
 
       {exercise.type === 'fill' && (
         <div className="ex-stage">
+          {exercise.audio && <SpeakButton text={exercise.audio} withSlow size="lg" label="la phrase" />}
           <Sentence
             sentence={exercise.sentence}
             value={revealed ? exercise.answer : (answer as string | null)}
             state={revealed ? 'is-right' : ''}
           />
           {exercise.hint && <p className="ex-stage__hint"><MixedText>{exercise.hint}</MixedText></p>}
+          {revealed && exercise.meaning && <p className="ex-stage__meaning">{exercise.meaning}</p>}
         </div>
       )}
 

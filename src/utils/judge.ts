@@ -2,8 +2,8 @@
    Correction d'une réponse, commune aux leçons et aux examens.
 ────────────────────────────────────────────────────────────────────────── */
 
-import type { Answer, Exercise } from '../types/lesson';
-import { compareArabic } from './arabicCompare';
+import type { Answer, Exercise } from '../types/lesson.ts';
+import { compareArabic } from './arabicCompare.ts';
 
 /** Les exercices où un seul clic vaut réponse. */
 export const isChoice = (ex: Exercise) =>
