@@ -1,1 +1,0 @@
-import{M as e,k as t}from"./createLucideIcon-DlYirmo_.js";var n=e(t(),1);function r(e){(0,n.useEffect)(()=>{if(e)return document.body.dataset.focus=`on`,()=>{delete document.body.dataset.focus}},[e])}export{r as t};
