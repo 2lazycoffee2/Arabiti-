@@ -34,36 +34,7 @@ du menu : **https://2lazycoffee2.github.io/Arabiti-/#/relecture**. Elle présent
 l'arabe leçon par leçon, avec l'audio ; on y signale une ligne, puis on copie ses
 remarques pour les envoyer.
 
-## Développer
-
-Node 22.18 ou plus récent.
-
-```bash
-npm install
-npm run dev          # http://localhost:5173/Arabiti-/
-npm run check        # contenu, puis audio
-npm run lint
-npm run build
-npm run deploy       # publie dist/ sur la branche gh-pages
-```
-
-Un `git push` ne met pas le site à jour : c'est `npm run deploy` qui publie.
-
-### Modifier le contenu
-
-Tout est dans `src/data`. Après une modification :
-
-| Vous avez changé | Lancez |
-|---|---|
-| une leçon, une histoire ou le lexique | `npm run build:lexicon` |
-| un texte arabe qui s'écoute | `npm run build:audio` |
-| n'importe quoi | `npm run check` |
-
-La synthèse vocale demande `ffmpeg` et un environnement Python :
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install edge-tts
-```
+## Architecture 
 
 L'architecture est décrite dans [DETAILS.md](DETAILS.md).
 
